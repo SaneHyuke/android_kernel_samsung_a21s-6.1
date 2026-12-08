@@ -18,7 +18,8 @@
 
 static struct acpm_dvfs acpm_dvfs;
 static struct acpm_dvfs acpm_noti_mif;
-static struct pm_qos_request mif_request_from_acpm;
+/* 6.1: global pm_qos API removed; keep placeholder */
+static struct dev_pm_qos_request mif_request_from_acpm __maybe_unused;
 
 int exynos_acpm_set_rate(unsigned int id, unsigned long rate)
 {
@@ -132,7 +133,7 @@ int exynos_acpm_set_volt_margin(unsigned int id, int volt)
 			__func__, id, latency, ret);
 
 	vclk = cmucal_get_node(id);
-	pr_auto(ASL5, "%s: [%s] +margin %d uV\n", __func__, vclk ? margin_list[vclk->margin_id] : " ", volt);
+	pr_info("%s: [%s] +margin %d uV\n", __func__, vclk ? margin_list[vclk->margin_id] : " ", volt);
 
 	return ret;
 }
@@ -168,7 +169,7 @@ int exynos_acpm_set_cold_temp(unsigned int id, bool is_cold_temp)
 static void acpm_noti_mif_callback(unsigned int *cmd, unsigned int size)
 {
 	pr_info("%s : req %d KHz\n", __func__, cmd[1]);
-	pm_qos_update_request(&mif_request_from_acpm, cmd[1]);
+	/* 6.1 TODO: global pm_qos removed (was PM_QOS_BUS_THROUGHPUT) */
 }
 
 #if !defined(CONFIG_EXYNOS_ACPM_THERMAL) && defined(CONFIG_EXYNOS_THERMAL)
@@ -286,7 +287,7 @@ static int acpm_dvfs_probe(struct platform_device *pdev)
 	if (ret < 0)
 		return ret;
 
-	pm_qos_add_request(&mif_request_from_acpm, PM_QOS_BUS_THROUGHPUT, 0);
+	/* 6.1 TODO: global pm_qos removed (was PM_QOS_BUS_THROUGHPUT) */
 
 #if !defined(CONFIG_EXYNOS_ACPM_THERMAL) && defined(CONFIG_EXYNOS_THERMAL)
 	acpm_dvfs_get_cpu_cold_temp_list(dev);

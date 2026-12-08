@@ -39,7 +39,6 @@ int __weak s2mpu12_read_pwrmeter_regs(u8 *vals) { (void)vals; return 0; }
 #define REBOOT_MODE_RECOVERY		0xFF
 #define REBOOT_MODE_FACTORY		0xFD
 
-extern void (*arm_pm_restart)(enum reboot_mode reboot_mode, const char *cmd);
 
 struct exynos_reboot_variant {
 	int ps_hold_reg;
@@ -57,7 +56,16 @@ static struct exynos_exynos_reboot {
 	const struct exynos_reboot_variant *variant;
 	void __iomem *reg_base;
 	char reset_reason[SZ_32];
+	struct notifier_block rst_handler;
 } exynos_reboot;
+
+static int exynos_restart_notify(struct notifier_block *nb,
+		unsigned long mode, void *cmd)
+{
+	exynos_reboot.variant->reboot((enum reboot_mode)mode, cmd);
+	return NOTIFY_DONE;
+}
+
 
 static const struct exynos_reboot_variant *exynos_reboot_get_variant(struct platform_device *pdev)
 {
@@ -185,8 +193,9 @@ static int exynos_reboot_probe(struct platform_device *pdev)
 	}
 
 	if (exynos_reboot.variant->reboot) {
-		arm_pm_restart = exynos_reboot.variant->reboot;
-		dev_info(&pdev->dev, "Success to register arm_pm_restart\n");
+		exynos_reboot.rst_handler.notifier_call = exynos_restart_notify;
+		register_restart_handler(&exynos_reboot.rst_handler);
+		dev_info(&pdev->dev, "Success to register restart handler\n");
 	}
 
 	if (exynos_reboot.variant->power_off) {

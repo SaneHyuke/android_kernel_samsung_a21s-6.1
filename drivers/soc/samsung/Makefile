@@ -45,3 +45,6 @@ obj-$(CONFIG_EXYNOS_DEBUG_FREQ)		+= exynos_debug_freq.o
 obj-$(CONFIG_EXYNOS_SSP)		+= exynos-ssp.o
 obj-$(CONFIG_EXYNOS_OCP)		+= exynos-ocp.o
 obj-$(CONFIG_EXYNOS_HIU)		+= exynos-hiu.o
+
+# A21s 6.1 bringup compatibility glue
+obj-$(CONFIG_ARCH_EXYNOS)		+= exynos-bringup-compat.o

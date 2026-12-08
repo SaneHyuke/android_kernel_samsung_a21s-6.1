@@ -31,7 +31,7 @@
 static DEFINE_SPINLOCK(lock);
 
 #ifdef CONFIG_PM_SLEEP
-void samsung_clk_save(void __iomem *base,
+void samsung_clk_save_ds(void __iomem *base,
 				    struct samsung_clk_reg_dump *rd,
 				    unsigned int num_regs)
 {
@@ -39,7 +39,7 @@ void samsung_clk_save(void __iomem *base,
 		rd->value = readl(base + rd->offset);
 }
 
-void samsung_clk_restore(void __iomem *base,
+void samsung_clk_restore_ds(void __iomem *base,
 				      const struct samsung_clk_reg_dump *rd,
 				      unsigned int num_regs)
 {
@@ -47,7 +47,7 @@ void samsung_clk_restore(void __iomem *base,
 		writel(rd->value, base + rd->offset);
 }
 
-struct samsung_clk_reg_dump *samsung_clk_alloc_reg_dump(
+struct samsung_clk_reg_dump *samsung_clk_alloc_reg_dump_ds(
 						const unsigned long *rdump,
 						unsigned long nr_rdump)
 {
@@ -66,7 +66,7 @@ struct samsung_clk_reg_dump *samsung_clk_alloc_reg_dump(
 #endif /* CONFIG_PM_SLEEP */
 
 /* setup the essentials required to support clock lookup using ccf */
-struct samsung_clk_provider *__init samsung_clk_init(struct device_node *np,
+struct samsung_clk_provider *__init samsung_clk_init_ds(struct device_node *np,
 			void __iomem *base, unsigned long nr_clks)
 {
 	struct samsung_clk_provider *ctx = NULL;
@@ -95,7 +95,7 @@ struct samsung_clk_provider *__init samsung_clk_init(struct device_node *np,
 	return ctx;
 }
 
-void __init samsung_clk_of_add_provider(struct device_node *np,
+void __init samsung_clk_of_add_provider_ds(struct device_node *np,
 				struct samsung_clk_provider *ctx)
 {
 	if (np) {

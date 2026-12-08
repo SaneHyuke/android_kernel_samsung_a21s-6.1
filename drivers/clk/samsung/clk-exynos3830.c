@@ -366,7 +366,7 @@ void __init exynos3830_clk_init(struct device_node *np)
 	if (ret)
 		panic("%s: unable to initialize cal-if\n", __func__);
 
-	exynos3830_clk_provider = samsung_clk_init(np, reg_base, CLK_NR_CLKS);
+	exynos3830_clk_provider = samsung_clk_init_ds(np, reg_base, CLK_NR_CLKS);
 	if (!exynos3830_clk_provider)
 		panic("%s: unable to allocate context.\n", __func__);
 
@@ -401,7 +401,7 @@ void __init exynos3830_clk_init(struct device_node *np)
 	samsung_register_vclk(exynos3830_clk_provider, exynos3830_clkout_vclks, ARRAY_SIZE(exynos3830_clkout_vclks));
 	clk_register_fixed_factor(NULL, "pwm-clock", "fin_pll", CLK_SET_RATE_PARENT, 1, 1);
 
-	samsung_clk_of_add_provider(np, exynos3830_clk_provider);
+	samsung_clk_of_add_provider_ds(np, exynos3830_clk_provider);
 
 	late_time_init = exynos3830_vclk_init;
 

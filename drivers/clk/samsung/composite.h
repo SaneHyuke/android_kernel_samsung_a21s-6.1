@@ -509,11 +509,11 @@ struct samsung_vclk {
 extern void __init samsung_register_vclk(struct samsung_clk_provider *ctx,
 		struct init_vclk *list, unsigned int nr_vclk);
 
-extern struct samsung_clk_provider *__init samsung_clk_init(
+extern struct samsung_clk_provider *__init samsung_clk_init_ds(
 			struct device_node *np, void __iomem *base,
 			unsigned long nr_clks);
 
-extern void __init samsung_clk_of_add_provider(struct device_node *np,
+extern void __init samsung_clk_of_add_provider_ds(struct device_node *np,
 		struct samsung_clk_provider *ctx);
 
 extern void __init samsung_register_of_fixed_ext(
@@ -522,13 +522,13 @@ extern void __init samsung_register_of_fixed_ext(
 			unsigned int nr_fixed_rate_clk,
 			struct of_device_id *clk_matches);
 
-extern void samsung_clk_save(void __iomem *base,
+extern void samsung_clk_save_ds(void __iomem *base,
 			struct samsung_clk_reg_dump *rd,
 			unsigned int num_regs);
-extern void samsung_clk_restore(void __iomem *base,
+extern void samsung_clk_restore_ds(void __iomem *base,
 			const struct samsung_clk_reg_dump *rd,
 			unsigned int num_regs);
-extern struct samsung_clk_reg_dump *samsung_clk_alloc_reg_dump(
+extern struct samsung_clk_reg_dump *samsung_clk_alloc_reg_dump_ds(
 			const unsigned long *rdump,
 			unsigned long nr_rdump);
 

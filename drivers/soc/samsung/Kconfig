@@ -209,4 +209,32 @@ config EXYNOS_PM
 	bool "Exynos PM (downstream)"
 	depends on ARCH_EXYNOS
 
+config PMUCAL
+	bool "Exynos PMU CAL"
+	depends on CAL_IF
+
+config CMUCAL
+	bool "Exynos CMU CAL"
+	depends on CAL_IF
+
+config ACPM_DVFS
+	bool "Exynos ACPM DVFS"
+	depends on EXYNOS_ACPM
+
+config FLEXPMU
+	bool "Exynos FLEXPMU"
+	depends on EXYNOS_PM
+
+config CP_PMUCAL
+	bool "CP PMUCAL"
+	depends on PMUCAL
+
+config GNSS_PMUCAL
+	bool "GNSS PMUCAL"
+	depends on PMUCAL
+
+config SHUB_PMUCAL
+	bool "SHUB PMUCAL"
+	depends on PMUCAL
+
 endif
