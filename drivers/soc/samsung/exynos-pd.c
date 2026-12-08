@@ -177,12 +177,12 @@ static int exynos_pd_power_off(struct generic_pm_domain *genpd)
 			exynos_pd_prepare_forced_off(pd);
 			ret = pd->pd_control(pd->cal_pdid, 0);
 			if (unlikely(ret)) {
-				pr_auto(ASL1, EXYNOS_PD_PREFIX "%s occur error at power off!\n", genpd->name);
+				pr_info(EXYNOS_PD_PREFIX "%s occur error at power off!\n", genpd->name);
 				secdbg_exin_set_epd((char *)(genpd->name));
 				goto acc_unlock;
 			}
 		} else {
-			pr_auto(ASL1, EXYNOS_PD_PREFIX "%s occur error at power off!!\n", genpd->name);
+			pr_info(EXYNOS_PD_PREFIX "%s occur error at power off!!\n", genpd->name);
 			secdbg_exin_set_epd((char *)(genpd->name));
 			goto acc_unlock;
 		}
