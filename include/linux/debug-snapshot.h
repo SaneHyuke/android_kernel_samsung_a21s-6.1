@@ -1,5 +1,6 @@
 #include <linux/types.h>
 #include <linux/kernel.h>
+#include <linux/bug.h>
 #include <asm/barrier.h>
 /*
  * Copyright (c) 2013 Samsung Electronics Co., Ltd.

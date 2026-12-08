@@ -16,6 +16,8 @@
 #ifndef __LINUX_ION_EXYNOS_H__
 #define __LINUX_ION_EXYNOS_H__
 
+#include <linux/err.h>
+#include <linux/errno.h>
 #include <linux/dma-direction.h>
 
 struct dma_buf_attachment;
