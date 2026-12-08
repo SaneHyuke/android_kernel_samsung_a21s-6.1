@@ -11,6 +11,7 @@
 #include <linux/ctype.h>
 #include <linux/delay.h>
 #include <linux/kernel.h>
+#include <linux/sched/clock.h>
 #include <linux/list.h>
 #include <linux/of.h>
 #include <linux/of_gpio.h>
@@ -263,9 +264,10 @@ static int print_action(struct action_info *action)
 
 static int secprintf(char *buf, size_t size, s64 nsec)
 {
-	struct timeval tv = ns_to_timeval(nsec);
+	struct timespec64 ts = ns_to_timespec64(nsec);
 
-	return scnprintf(buf, size, "%lu.%06lu", (unsigned long)tv.tv_sec, tv.tv_usec);
+	return scnprintf(buf, size, "%llu.%06lu", (unsigned long long)ts.tv_sec,
+			(unsigned long)(ts.tv_nsec / NSEC_PER_USEC));
 }
 
 static void print_timer(struct timer_info *timer)
