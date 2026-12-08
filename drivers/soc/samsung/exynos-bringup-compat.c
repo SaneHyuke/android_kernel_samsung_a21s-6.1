@@ -56,3 +56,10 @@ int __weak exynos_pd_tz_restore(unsigned int addr)
 {
 	return 0;
 }
+
+/* Downstream Samsung memsize bookkeeping (mm/memblock.c in 4.19).
+ * 6.1 bringup: no-op stub until the memsize feature is ported.
+ */
+void free_memsize_reserved(phys_addr_t free_base, phys_addr_t free_size)
+{
+}

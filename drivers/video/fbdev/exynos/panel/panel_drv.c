@@ -1685,6 +1685,7 @@ static int panel_power_off(struct panel_device *panel)
 	case PANEL_STATE_ALPM:
 	case PANEL_STATE_NORMAL:
 		panel_sleep_in(panel);
+		fallthrough;
 	case PANEL_STATE_ON:
 		ret = __set_panel_power(panel, PANEL_POWER_OFF);
 		if (ret) {
@@ -1760,6 +1761,7 @@ static int panel_sleep_out(struct panel_device *panel)
 			panel_err("PANEL:ERR:%s:failed to power on\n", __func__);
 			goto do_exit;
 		}
+		fallthrough;
 	case PANEL_STATE_ON:
 		ret = __panel_seq_init(panel);
 		if (ret) {
@@ -2242,7 +2244,7 @@ static long panel_core_ioctl(struct v4l2_subdev *sd, unsigned int cmd, void *arg
 #endif
 
 	if (cmd == PANEL_IOC_EVT_VSYNC) {
-		panel->vsync.timestamp = timespec_to_ktime(*(struct timespec64 *)arg);
+		panel->vsync.timestamp = (timespec64_to_ktime(*(struct timespec64 *)arg));
 		wake_up_interruptible_all(&panel->vsync.wait);
 		panel_info("PANEL:INFO:%s:PANEL_IOC_EVT_VSYNC\n", __func__);
 		goto ioctl_exit;

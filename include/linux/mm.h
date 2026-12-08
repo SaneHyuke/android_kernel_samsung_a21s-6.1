@@ -2904,6 +2904,8 @@ extern void free_initmem(void);
 extern unsigned long free_reserved_area(void *start, void *end,
 					int poison, const char *s);
 
+extern void free_memsize_reserved(phys_addr_t free_base, phys_addr_t free_size);
+
 extern void adjust_managed_page_count(struct page *page, long count);
 extern void mem_init_print_info(void);
 

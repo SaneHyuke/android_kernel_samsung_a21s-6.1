@@ -13,6 +13,18 @@
 
 #include <linux/device.h>
 #include <linux/fb.h>
+
+/* 6.1: FB_EARLY_EVENT_BLANK/FB_EVENT_FB_REGISTERED were dropped from fb.h */
+#ifndef FB_EARLY_EVENT_BLANK
+#define FB_EARLY_EVENT_BLANK		0x10
+#endif
+#ifndef FB_R_EARLY_EVENT_BLANK
+#define FB_R_EARLY_EVENT_BLANK		0x11
+#endif
+#ifndef FB_EVENT_FB_REGISTERED
+#define FB_EVENT_FB_REGISTERED		0x05
+#endif
+
 #include <linux/notifier.h>
 #include <linux/kernel.h>
 #include <linux/regulator/consumer.h>
