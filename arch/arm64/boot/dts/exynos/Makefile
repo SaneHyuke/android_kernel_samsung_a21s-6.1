@@ -11,7 +11,7 @@ dtb-$(CONFIG_ARCH_EXYNOS) += \
 dtb-$(CONFIG_ARCH_EXYNOS) += \
 	exynos3830.dtb
 
-dtbo-$(CONFIG_ARCH_EXYNOS) += \
+dtb-$(CONFIG_ARCH_EXYNOS) += \
 	exynos3830-universal3830_r00.dtbo \
 	exynos3830-universal3830_r01.dtbo \
 	exynos3830-universal3830_r02.dtbo \

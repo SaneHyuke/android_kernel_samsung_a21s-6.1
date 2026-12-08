@@ -34,7 +34,7 @@ subdir-y += toshiba
 subdir-y += xilinx
 
 # Samsung A21s (SM-A217) - NonGKI bringup
-dtbo-$(CONFIG_ARCH_EXYNOS) += \
+dtb-$(CONFIG_ARCH_EXYNOS) += \
 	samsung/a21s/a21s_eur_open_w00_r00.dtbo \
 	samsung/a21s/a21s_eur_open_w00_r01.dtbo \
 	samsung/a21s/a21s_eur_open_w00_r02.dtbo \
