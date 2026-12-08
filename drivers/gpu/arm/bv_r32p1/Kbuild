@@ -253,3 +253,7 @@ else
 # out-of-tree
     include $(INCLUDE_SUBDIR)
 endif
+
+# A21s NonGKI 6.1 bringup: vendor code is not clean for all 6.1 -Werror
+# warnings; silence the non-functional ones for this third-party driver.
+ccflags-y += -Wno-implicit-fallthrough
