@@ -127,3 +127,12 @@ int __weak dwc3_otg_phy_enable(struct otg_fsm *fsm, int owner, bool on)
 {
 	return 0;
 }
+
+/* Downstream dwc3 otg helper used by the USB DRD PHY EOM debugfs attr.
+ * Real implementation disables U1/U2 via DCTL and returns dwc->level_val.
+ * Stub returns 0 (= Gen2 path in the caller).
+ */
+u32 __weak get_speed_and_disu1u2(void)
+{
+	return 0;
+}
