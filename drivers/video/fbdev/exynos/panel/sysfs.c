@@ -772,7 +772,7 @@ static int read_mcd_resistance(struct panel_device *panel)
 		(1U << 2),
 	};
 	s64 elapsed_usec;
-	struct timespec cur_ts, last_ts, delta_ts;
+	struct timespec64 cur_ts, last_ts, delta_ts;
 
 	ktime_get_ts(&last_ts);
 	panel_set_gpio_irq(&panel->gpio[PANEL_GPIO_DISP_DET], false);
@@ -826,8 +826,8 @@ out:
 	panel_set_gpio_irq(&panel->gpio[PANEL_GPIO_DISP_DET], true);
 
 	ktime_get_ts(&cur_ts);
-	delta_ts = timespec_sub(cur_ts, last_ts);
-	elapsed_usec = timespec_to_ns(&delta_ts) / 1000;
+	delta_ts = timespec64_sub(cur_ts, last_ts);
+	elapsed_usec = timespec64_to_ns(&delta_ts) / 1000;
 	pr_info("%s done (elapsed %2lld.%03lld msec)\n",
 			__func__, elapsed_usec / 1000, elapsed_usec % 1000);
 

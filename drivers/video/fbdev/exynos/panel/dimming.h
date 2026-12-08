@@ -231,7 +231,7 @@ typedef long long mytime_t;
 #define gettime(t)	((t) = clock())
 #define difftime(t1, t2)	(((t2) - (t1)) * 1000000 / CLOCKS_PER_SEC)
 #else
-typedef struct timespec mytime_t;
+typedef struct timespec64 mytime_t;
 #define gettime(t)	(clock_gettime(CLOCK_MONOTONIC, &(t)))
 #define BILLION 1000000000L
 #define difftime(t1, t2)	((BILLION * ((t2).tv_sec - (t1).tv_sec) + (t2).tv_nsec - (t1).tv_nsec) / 1000)

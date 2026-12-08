@@ -514,8 +514,8 @@ int panel_set_gpio_irq(struct panel_gpio *gpio, bool enable);
 
 #define PANEL_IOC_PANEL_DUMP			_IO(PANEL_IOC_BASE, 10)
 
-#define PANEL_IOC_EVT_FRAME_DONE		_IOW(PANEL_IOC_BASE, 11, struct timespec *)
-#define PANEL_IOC_EVT_VSYNC				_IOW(PANEL_IOC_BASE, 12, struct timespec *)
+#define PANEL_IOC_EVT_FRAME_DONE		_IOW(PANEL_IOC_BASE, 11, struct timespec64 *)
+#define PANEL_IOC_EVT_VSYNC				_IOW(PANEL_IOC_BASE, 12, struct timespec64 *)
 
 #define PANEL_IOC_SET_RESET				_IO(PANEL_IOC_BASE, 13)
 

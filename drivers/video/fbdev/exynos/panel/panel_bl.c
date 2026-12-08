@@ -508,7 +508,7 @@ int panel_bl_set_subdev(struct panel_bl_device *panel_bl, int id)
 
 int panel_bl_update_average(struct panel_bl_device *panel_bl, size_t index)
 {
-	struct timespec cur_ts;
+	struct timespec64 cur_ts;
 	int cur_brt;
 
 	if (index >= ARRAY_SIZE(panel_bl->tnv))

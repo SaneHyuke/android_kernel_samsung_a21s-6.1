@@ -1251,7 +1251,7 @@ int set_panel_poc(struct panel_poc_device *poc_dev, u32 cmd, void *arg)
 	struct panel_poc_info *poc_info = &poc_dev->poc_info;
 	struct panel_device *panel = to_panel_device(poc_dev);
 	int ret = 0;
-	struct timespec cur_ts, last_ts, delta_ts;
+	struct timespec64 cur_ts, last_ts, delta_ts;
 	s64 elapsed_msec;
 	int addr = -1, len = -1, index;
 
@@ -1462,8 +1462,8 @@ int set_panel_poc(struct panel_poc_device *poc_dev, u32 cmd, void *arg)
 	}
 
 	ktime_get_ts(&cur_ts);
-	delta_ts = timespec_sub(cur_ts, last_ts);
-	elapsed_msec = timespec_to_ns(&delta_ts) / 1000000;
+	delta_ts = timespec64_sub(cur_ts, last_ts);
+	elapsed_msec = timespec64_to_ns(&delta_ts) / 1000000;
 	panel_info("%s %s (elapsed %lld.%03lld sec) -\n", __func__, poc_op[cmd],
 			elapsed_msec / 1000, elapsed_msec % 1000);
 

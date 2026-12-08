@@ -2242,7 +2242,7 @@ static long panel_core_ioctl(struct v4l2_subdev *sd, unsigned int cmd, void *arg
 #endif
 
 	if (cmd == PANEL_IOC_EVT_VSYNC) {
-		panel->vsync.timestamp = timespec_to_ktime(*(struct timespec *)arg);
+		panel->vsync.timestamp = timespec_to_ktime(*(struct timespec64 *)arg);
 		wake_up_interruptible_all(&panel->vsync.wait);
 		panel_info("PANEL:INFO:%s:PANEL_IOC_EVT_VSYNC\n", __func__);
 		goto ioctl_exit;
