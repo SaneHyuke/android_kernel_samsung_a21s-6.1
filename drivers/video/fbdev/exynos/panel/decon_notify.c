@@ -11,6 +11,10 @@
 #include <linux/export.h>
 #include <linux/module.h>
 #include <linux/blkdev.h>
+#include <linux/sched/clock.h>
+
+/* 6.1: registered_fb is no longer declared in <linux/fb.h> (built-in only) */
+extern struct fb_info *registered_fb[FB_MAX];
 
 #include "decon_notify.h"
 
