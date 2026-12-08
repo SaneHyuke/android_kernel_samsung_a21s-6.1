@@ -877,6 +877,7 @@ static int do_list(struct list_head *lh)
 					msleep(us_delta);
 				}
 			}
+		fallthrough;
 		case ACTION_TIMER_CLEAR:
 			action->timer->end = 0;
 			break;
