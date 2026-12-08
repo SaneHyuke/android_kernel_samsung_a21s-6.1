@@ -23,7 +23,7 @@
 #include <linux/console.h>
 #include <linux/dma-buf.h>
 #include <linux/ion_exynos.h>
-#include <linux/sched/types.h>
+#include <uapi/linux/sched/types.h>
 #include <linux/highmem.h>
 #include <linux/memblock.h>
 #include <linux/notifier.h>
@@ -4791,10 +4791,8 @@ static void decon_shutdown(struct platform_device *pdev)
 #endif
 	decon_enter_shutdown(decon);
 
-	if (!lock_fb_info(fbinfo)) {
-		decon_warn("%s: fblock is failed\n", __func__);
-		return;
-	}
+	/* 6.1: lock_fb_info() returns void */
+	lock_fb_info(fbinfo);
 
 	decon_info("%s + state:%d\n", __func__, decon->state);
 	DPU_EVENT_LOG(DPU_EVT_DECON_SHUTDOWN, &decon->sd, ktime_set(0, 0));

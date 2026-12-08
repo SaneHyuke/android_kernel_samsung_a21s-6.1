@@ -14,7 +14,7 @@
 #include <linux/clk-provider.h>
 #include <linux/pm_runtime.h>
 #include <linux/exynos_iovmm.h>
-#include <linux/sched/types.h>
+#include <uapi/linux/sched/types.h>
 #include <linux/of_address.h>
 #include <linux/pinctrl/consumer.h>
 #include <linux/irq.h>
@@ -1072,6 +1072,7 @@ int decon_check_var(struct fb_var_screeninfo *var, struct fb_info *info)
 		/* 666 with one bit alpha/transparency */
 		var->transp.offset	= 18;
 		var->transp.length	= 1;
+		fallthrough;
 	case 18:
 		var->bits_per_pixel	= 32;
 
@@ -1100,6 +1101,7 @@ int decon_check_var(struct fb_var_screeninfo *var, struct fb_info *info)
 		var->transp.length	= var->bits_per_pixel - 24;
 		var->transp.offset	= 24;
 		/* drop through */
+		fallthrough;
 	case 24:
 		/* our 24bpp is unpacked, so 32bpp */
 		var->bits_per_pixel	= 32;
