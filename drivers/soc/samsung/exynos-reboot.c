@@ -163,7 +163,7 @@ static int exynos_reboot_probe(struct platform_device *pdev)
 {
 	struct resource *res;
 
-	dev_set_socdata(&pdev->dev, "Exynos", "Reboot");
+	/* dev_set_socdata() removed in 6.1; TODO: use soc_device_register() */
 
 	exynos_reboot.dev = &pdev->dev;
 	exynos_reboot.variant = exynos_reboot_get_variant(pdev);
