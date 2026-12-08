@@ -71,6 +71,15 @@ config EXYNOS_5420_COMMON_CLK
 	  Exynos5420/Exynos5422/Exynos5800 SoCs. Choose Y here only if you
 	  build for this SoC.
 
+
+config SOC_EXYNOS3830
+	tristate "Exynos 3830 clock controller support"
+	depends on ARCH_EXYNOS || COMPILE_TEST
+	select EXYNOS_ARM64_COMMON_CLK
+	help
+	  Support for Exynos 3830 / Exynos 850 (S5E3830) SoC clock controller.
+	  This is used for Samsung Galaxy A21s (SM-A217) NonGKI bringup.
+
 config EXYNOS_ARM64_COMMON_CLK
 	bool "Samsung Exynos ARMv8-family clock controller support" if COMPILE_TEST
 	depends on COMMON_CLK_SAMSUNG

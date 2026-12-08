@@ -15,3 +15,35 @@ obj-$(CONFIG_EXYNOS_REGULATOR_COUPLER) += exynos-regulator-coupler.o
 
 obj-$(CONFIG_SAMSUNG_PM_CHECK)	+= s3c-pm-check.o
 obj-$(CONFIG_SAMSUNG_PM_DEBUG)	+= s3c-pm-debug.o
+
+# Exynos 850 / S5E3830 downstream (A21s NonGKI bringup)
+obj-$(CONFIG_ARCH_EXYNOS)		+= exynos-smc.o
+
+obj-$(CONFIG_EXYNOS_CHIPID_V2)		+= exynos-chipid_v2.o
+obj-$(CONFIG_EXYNOS_REBOOT)		+= exynos-reboot.o
+obj-$(CONFIG_EXYNOS_PMU)		+= exynos-pm.o
+obj-$(CONFIG_EXYNOS_PM_DOMAINS)		+= exynos-pd.o exynos-pd-dbg.o
+obj-$(CONFIG_EXYNOS_CPU_PM)		+= exynos-cpupm.o
+obj-$(CONFIG_EXYNOS_PM_PWRMODE)		+= exynos-powermode.o
+obj-$(CONFIG_EXYNOS_CPUPM)		+= exynos-cpuhp.o
+obj-$(CONFIG_EXYNOS_ACPM)		+= acpm/
+obj-$(CONFIG_EXYNOS_ACPM_MFD)		+= acpm/
+obj-$(CONFIG_CAL_IF)			+= cal-if/
+obj-$(CONFIG_ECT)			+= ect_parser.o
+obj-$(CONFIG_EXYNOS_DVFS_MANAGER)	+= exynos-dm.o
+obj-$(CONFIG_EXYNOS_MCINFO)		+= exynos-mcinfo.o
+obj-$(CONFIG_EXYNOS_BCM_DBG)		+= exynos-bcm_dbg.o exynos-bcm_dbg-dt.o exynos-bcm_dbg-dump.o
+obj-$(CONFIG_EXYNOS_PM_DVS)		+= exynos-pm-dvs.o
+obj-$(CONFIG_EXYNOS_CONTENT_PATH_PROTECTION) += exynos-seclog.o
+obj-$(CONFIG_EXYNOS_CPUHP)		+= exynos-cpuhp.o
+obj-$(CONFIG_EXYNOS_CPU_PERF)		+= xperf/
+obj-$(CONFIG_EXYNOS_RGT)		+= exynos-rgt.o
+obj-$(CONFIG_EXYNOS_FLEXPMU_DBG)	+= exynos-flexpmu-dbg.o
+obj-$(CONFIG_EXYNOS_PPMPU_FAIL_DETECTOR) += exynos-ppmpu.o
+obj-$(CONFIG_EXYNOS_SDM)		+= exynos-sdm.o
+obj-$(CONFIG_DEBUG_SNAPSHOT)		+= debug/
+obj-$(CONFIG_EXYNOS_DEBUG_FREQ)		+= exynos_debug_freq.o
+obj-$(CONFIG_EXYNOS_SSP)		+= exynos-ssp.o
+obj-$(CONFIG_EXYNOS_OCP)		+= exynos-ocp.o
+obj-$(CONFIG_EXYNOS_HIU)		+= exynos-hiu.o
+obj-$(CONFIG_EXYNOS_PM)			+= exynos-pm.o
