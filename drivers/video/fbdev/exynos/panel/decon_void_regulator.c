@@ -38,7 +38,7 @@ struct fixed_voltage_data {
 	unsigned int enable_counter;
 };
 
-static const char *rdev_get_name(struct regulator_dev *rdev)
+static const char *decon_void_rdev_get_name(struct regulator_dev *rdev)
 {
 	if (rdev->constraints && rdev->constraints->name)
 		return rdev->constraints->name;
@@ -52,7 +52,7 @@ static int regulator_void_enable(struct regulator_dev *rdev)
 {
 	struct fixed_voltage_data *priv = rdev_get_drvdata(rdev);
 
-	dev_info(&rdev->dev, "%s: %s\n", __func__, rdev_get_name(rdev));
+	dev_info(&rdev->dev, "%s: %s\n", __func__, decon_void_rdev_get_name(rdev));
 
 	priv->enable_counter = 1;
 
@@ -63,7 +63,7 @@ static int regulator_void_disable(struct regulator_dev *rdev)
 {
 	struct fixed_voltage_data *priv = rdev_get_drvdata(rdev);
 
-	dev_info(&rdev->dev, "%s: %s\n", __func__, rdev_get_name(rdev));
+	dev_info(&rdev->dev, "%s: %s\n", __func__, decon_void_rdev_get_name(rdev));
 
 	priv->enable_counter = 0;
 
@@ -74,7 +74,7 @@ static int regulator_void_is_enabled(struct regulator_dev *rdev)
 {
 	struct fixed_voltage_data *priv = rdev_get_drvdata(rdev);
 
-	dev_info(&rdev->dev, "%s: %s(%d)\n", __func__, rdev_get_name(rdev), priv->enable_counter);
+	dev_info(&rdev->dev, "%s: %s(%d)\n", __func__, decon_void_rdev_get_name(rdev), priv->enable_counter);
 
 	return priv->enable_counter > 0;
 }

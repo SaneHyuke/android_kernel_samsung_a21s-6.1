@@ -399,7 +399,9 @@ static int decon_vsync_thread(void *data)
 		if (!ret) {
 #if defined(CONFIG_EXYNOS_COMMON_PANEL)
 			if (decon->vsync.panel_notify) {
-				ev.timestamp = ktime_to_timespec64(decon->vsync.timestamp);
+				{ struct timespec64 __ts = ktime_to_timespec64(decon->vsync.timestamp);
+			  ev.timestamp.tv_sec = __ts.tv_sec;
+			  ev.timestamp.tv_nsec = __ts.tv_nsec; }
 				ev.type = V4L2_EVENT_DECON_VSYNC;
 				for (i = 0; i < num_dsi; i++) {
 					v4l2_subdev_call(decon->out_sd[i], core, ioctl,
@@ -492,7 +494,9 @@ static int decon_fsync_thread(void *data)
 				(timestamp != decon->fsync.timestamp) &&
 				decon->fsync.active);
 		if (!ret) {
-			ev.timestamp = ktime_to_timespec64(decon->fsync.timestamp);
+			{ struct timespec64 __ts = ktime_to_timespec64(decon->fsync.timestamp);
+			  ev.timestamp.tv_sec = __ts.tv_sec;
+			  ev.timestamp.tv_nsec = __ts.tv_nsec; }
 			ev.type = V4L2_EVENT_DECON_FRAME_DONE;
 			for (i = 0; i < num_dsi; i++) {
 				v4l2_subdev_call(decon->out_sd[i], core, ioctl,
