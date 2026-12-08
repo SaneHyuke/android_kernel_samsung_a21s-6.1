@@ -513,7 +513,7 @@ static inline struct exynos_iommu_domain *to_exynos_domain(struct iommu_domain *
 	return container_of(dom, struct exynos_iommu_domain, domain);
 }
 
-#if defined(CONFIG_EXYNOS_IOVMM)
+#if defined(CONFIG_EXYNOS_IOMMU)
 static inline struct exynos_iovmm *exynos_get_iovmm(struct device *dev)
 {
 	if (!dev->archdata.iommu) {
@@ -546,6 +546,6 @@ static inline struct exynos_iovmm *exynos_create_single_iovmm(const char *name,
 {
 	return NULL;
 }
-#endif /* CONFIG_EXYNOS_IOVMM */
+#endif /* CONFIG_EXYNOS_IOMMU */
 
 #endif /* _EXYNOS_IOMMU_H_ */

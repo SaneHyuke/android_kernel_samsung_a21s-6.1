@@ -541,13 +541,18 @@ dma_addr_t exynos_iovmm_map_userptr(struct device *dev, unsigned long vaddr,
 			goto err;
 		}
 
-		if ((vma->vm_next == NULL) ||
-				(vma->vm_end != vma->vm_next->vm_start)) {
-			dev_err(dev, "%s: invalid size %zu\n", __func__, size);
-			goto err;
-		}
+		/* 6.1: vm_next removed from struct vm_area_struct */
+		{
+			struct vm_area_struct *next = find_vma(vma->vm_mm, vma->vm_end);
 
-		vma = vma->vm_next;
+			if ((next == NULL) ||
+					(vma->vm_end != next->vm_start)) {
+				dev_err(dev, "%s: invalid size %zu\n", __func__, size);
+				goto err;
+			}
+
+			vma = next;
+		}
 	}
 
 	size = PAGE_ALIGN(size + offset);
