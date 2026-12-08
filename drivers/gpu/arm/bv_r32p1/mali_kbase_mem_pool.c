@@ -431,7 +431,7 @@ int kbase_mem_pool_init(struct kbase_mem_pool *pool,
 	 * struct shrinker does not define batch
 	 */
 	pool->reclaim.batch = 0;
-	register_shrinker(&pool->reclaim);
+	register_shrinker(&pool->reclaim, "mali_pool_reclaim");
 
 	pool_dbg(pool, "initialized\n");
 
@@ -456,7 +456,7 @@ void kbase_mem_pool_term(struct kbase_mem_pool *pool)
 
 	pool_dbg(pool, "terminate()\n");
 
-	unregister_shrinker(&pool->reclaim);
+	unregister_shrinker(&pool->reclaim, "mali_pool_reclaim");
 
 	kbase_mem_pool_lock(pool);
 	pool->max_size = 0;
