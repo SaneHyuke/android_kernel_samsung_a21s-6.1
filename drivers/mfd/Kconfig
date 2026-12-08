@@ -2265,3 +2265,11 @@ config MFD_RSMU_SPI
 
 endmenu
 endif
+
+config MFD_S2MPU12
+	tristate "Samsung S2MPU12 PMIC"
+	depends on I2C && OF
+	select MFD_CORE
+	select REGMAP_I2C
+	help
+	  Support for Samsung S2MPU12 PMIC used on Galaxy A21s (Exynos 850).

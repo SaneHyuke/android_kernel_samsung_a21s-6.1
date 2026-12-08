@@ -184,3 +184,6 @@ obj-$(CONFIG_REGULATOR_WM8400) += wm8400-regulator.o
 obj-$(CONFIG_REGULATOR_WM8994) += wm8994-regulator.o
 
 ccflags-$(CONFIG_REGULATOR_DEBUG) += -DDEBUG
+
+# Samsung S2MPU12 regulators (A21s, NonGKI bringup)
+obj-$(CONFIG_REGULATOR_S2MPU12)	+= s2mpu12-regulator.o

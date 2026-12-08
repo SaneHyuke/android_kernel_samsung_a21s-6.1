@@ -1525,3 +1525,9 @@ config REGULATOR_QCOM_LABIBB
 	  for LCD display panel.
 
 endif
+
+config REGULATOR_S2MPU12
+	tristate "Samsung S2MPU12 regulators"
+	depends on MFD_S2MPU12
+	help
+	  Regulators for Samsung S2MPU12 PMIC (Galaxy A21s).
