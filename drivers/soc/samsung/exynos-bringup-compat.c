@@ -10,8 +10,11 @@
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/soc/samsung/exynos-soc.h>
-
 #include <linux/soc/samsung/exynos-pmu.h>
+#include <linux/iommu.h>
+#include <linux/fs.h>
+
+#include "../../iommu/exynos-iommu-log.h"
 
 extern void pmu_raw_writel(u32 val, u32 offset);
 extern u32 pmu_raw_readl(u32 offset);
@@ -57,9 +60,56 @@ int __weak exynos_pd_tz_restore(unsigned int addr)
 	return 0;
 }
 
-/* Downstream Samsung memsize bookkeeping (mm/memblock.c in 4.19).
+/*
+ * Downstream Samsung memsize bookkeeping (mm/memblock.c in 4.19).
  * 6.1 bringup: no-op stub until the memsize feature is ported.
  */
 void free_memsize_reserved(phys_addr_t free_base, phys_addr_t free_size)
+{
+}
+
+/* sec_debug hook used by dsim (downstream drivers/samsung/debug). */
+int __weak secdbg_mode_enter_upload(void)
+{
+	return 0;
+}
+
+/*
+ * Downstream exynos-iommu.c helpers: the 4.19 IOMMU driver is not ported
+ * yet, so the iovmm layer gets no-op stubs for now.
+ */
+int __weak exynos_iommu_map_userptr(struct iommu_domain *dom, unsigned long addr,
+				   dma_addr_t iova, size_t size, int prot)
+{
+	return -ENOSYS;
+}
+
+void __weak exynos_iommu_unmap_userptr(struct iommu_domain *dom,
+				      dma_addr_t iova, size_t size)
+{
+}
+
+int __weak exynos_iommu_add_fault_handler(struct device *dev,
+					 iommu_fault_handler_t handler,
+					 void *token)
+{
+	return -ENOSYS;
+}
+
+int __weak exynos_iommu_init_event_log(struct exynos_iommu_event_log *log,
+				      unsigned int log_len)
+{
+	return -ENOSYS;
+}
+
+void __weak iommu_add_log_to_debugfs(struct dentry *debugfs_root,
+				    struct exynos_iommu_event_log *log,
+				    const char *name)
+{
+}
+
+void __weak iovmm_add_log_to_debugfs(struct dentry *debugfs_root,
+				    struct exynos_iommu_event_log *log,
+				    const char *name)
 {
 }
