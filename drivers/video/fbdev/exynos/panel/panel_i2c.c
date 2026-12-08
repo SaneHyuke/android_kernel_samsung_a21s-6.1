@@ -37,7 +37,7 @@ int panel_i2c_tx(struct panel_i2c_dev *i2c_dev, u8 *arr, u32 arr_len)
 	};
 
 	if (unlikely(!i2c_dev->client)) {
-		pr_err("%s: failed, i2c Client is NULL.\n");
+		pr_err("%s: failed, i2c Client is NULL.\n", __func__);
 		ret = -EINVAL;
 		return ret;
 	}
@@ -99,7 +99,7 @@ int panel_i2c_rx(struct panel_i2c_dev *i2c_dev, u8 *arr, u32 arr_len)
 	};
 
 	if (unlikely(!i2c_dev->client)) {
-		pr_err("%s: failed, i2c Client is NULL.\n");
+		pr_err("%s: failed, i2c Client is NULL.\n", __func__);
 		ret = -EINVAL;
 		return ret;
 	}

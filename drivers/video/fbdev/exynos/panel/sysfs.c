@@ -2291,33 +2291,25 @@ char *line[4096];
 static int buffer_backup(u8 *buf, int size, char *name)
 {
 	struct file *fp;
-	mm_segment_t old_fs;
 
 	if (!name)
 		return -1;
-
-	old_fs = get_fs();
-	set_fs(KERNEL_DS);
 
 	pr_info("%s filename %s size %d\n", __func__, name, size);
 	fp = filp_open(name, O_CREAT | O_TRUNC | O_WRONLY | O_SYNC, 0660);
 	if (IS_ERR(fp)) {
 		pr_err("%s, fail to open %s file\n", __func__, name);
-		goto open_err;
+		return -1;
 	}
 
-	vfs_write(fp, (u8 __user *)buf, size, &fp->f_pos);
+	/* 6.1: set_fs()/KERNEL_DS removed; kernel_write() handles uaccess */
+	kernel_write(fp, buf, size, &fp->f_pos);
 	pr_info("%s filename %s write %d bytes done!!\n",
 			__func__, name, size);
 
 	filp_close(fp, current->files);
-	set_fs(old_fs);
 
 	return 0;
-
- open_err:
-	set_fs(old_fs);
-	return -1;
 }
 
 static void show_brt_param(struct panel_info *panel_data, int id, int type)
