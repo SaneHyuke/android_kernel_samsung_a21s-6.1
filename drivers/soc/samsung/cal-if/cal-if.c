@@ -316,7 +316,7 @@ int cal_cluster_req_emulation(unsigned int cluster, bool en)
 
 extern int cal_is_lastcore_detecting(unsigned int cpu)
 {
-	return pmucal_is_lastcore_detecting(cpu);
+	return cal_is_lastcore_detecting(cpu);
 }
 
 int cal_dfs_get_asv_table(unsigned int id, unsigned int *table)

@@ -1,6 +1,10 @@
 #ifndef __VCLK_H__
 #define __VCLK_H__
 
+#ifndef EVCLKINVAL
+#define EVCLKINVAL 22
+#endif
+
 struct vclk_trans_ops {
 	void (*trans_pre)(unsigned int from, unsigned int to);
 	void (*trans_post)(unsigned int from, unsigned int to);
