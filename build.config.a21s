@@ -1,0 +1,15 @@
+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
+
+DEFCONFIG=exynos850-a21snsxx_defconfig
+
+# Samsung A21s (SM-A217 / Exynos 850 / S5E3830) - NonGKI bringup
+DEVICE_NAME=a21s
+SOC=s5e3830
+
+MAKE_GOALS="${MAKE_GOALS}
+dtbs
+"
+
+FILES="${FILES}
+arch/arm64/boot/dts/exynos/exynos3830.dtb
+"
