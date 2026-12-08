@@ -25,6 +25,9 @@
 #endif
 
 #include "decon.h"
+
+/* 6.1: registered_fb is no longer declared in <linux/fb.h> (built-in only) */
+extern struct fb_info *registered_fb[FB_MAX];
 #include "dsim.h"
 #include "dpp.h"
 #include "format.h"
@@ -396,7 +399,7 @@ static int decon_vsync_thread(void *data)
 		if (!ret) {
 #if defined(CONFIG_EXYNOS_COMMON_PANEL)
 			if (decon->vsync.panel_notify) {
-				ev.timestamp = ktime_to_timespec(decon->vsync.timestamp);
+				ev.timestamp = ktime_to_timespec64(decon->vsync.timestamp);
 				ev.type = V4L2_EVENT_DECON_VSYNC;
 				for (i = 0; i < num_dsi; i++) {
 					v4l2_subdev_call(decon->out_sd[i], core, ioctl,
@@ -489,7 +492,7 @@ static int decon_fsync_thread(void *data)
 				(timestamp != decon->fsync.timestamp) &&
 				decon->fsync.active);
 		if (!ret) {
-			ev.timestamp = ktime_to_timespec(decon->fsync.timestamp);
+			ev.timestamp = ktime_to_timespec64(decon->fsync.timestamp);
 			ev.type = V4L2_EVENT_DECON_FRAME_DONE;
 			for (i = 0; i < num_dsi; i++) {
 				v4l2_subdev_call(decon->out_sd[i], core, ioctl,
@@ -672,9 +675,8 @@ int decon_error_cb_by_fb_blank(struct decon_device *decon,
 
 	decon_info("%s +\n", __func__);
 
-	/* FB LOCK */
-	if (!lock_fb_info(fb_info))
-		goto exit;
+	/* FB LOCK (6.1: lock_fb_info() returns void) */
+	lock_fb_info(fb_info);
 
 	if (decon->state == DECON_STATE_OFF) {
 		unlock_fb_info(fb_info);

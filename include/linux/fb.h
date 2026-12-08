@@ -820,3 +820,8 @@ extern int fb_find_mode(struct fb_var_screeninfo *var,
 	pr_debug("fb%d: " fmt, (fb_info)->node, ##__VA_ARGS__)
 
 #endif /* _LINUX_FB_H */
+
+/* 6.1 compat for Samsung downstream display code */
+#ifndef FBINFO_MISC_USEREVENT
+#define FBINFO_MISC_USEREVENT		0x10000
+#endif
