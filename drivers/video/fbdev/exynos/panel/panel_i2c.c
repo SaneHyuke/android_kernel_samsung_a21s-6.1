@@ -172,9 +172,8 @@ static int panel_i2c_probe(struct i2c_client *client,
 	return ret;
 }
 
-static int panel_i2c_remove(struct i2c_client *client)
+static void panel_i2c_remove(struct i2c_client *client)
 {
-	return 0;
 }
 
 MODULE_DEVICE_TABLE(i2c, panel_i2c_id);

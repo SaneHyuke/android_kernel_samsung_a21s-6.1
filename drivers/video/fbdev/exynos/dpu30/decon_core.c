@@ -2198,6 +2198,7 @@ static int decon_set_hdr_info(struct decon_device *decon,
 		struct decon_reg_data *regs, int win_num, bool on)
 {
 	struct exynos_video_meta *video_meta;
+	struct iosys_map video_meta_map;
 #if defined(CONFIG_EXYNOS_DISPLAYPORT)
 	int ret = 0;
 #endif
@@ -2231,10 +2232,16 @@ static int decon_set_hdr_info(struct decon_device *decon,
 		decon_err("hdr metadata address is NULL\n");
 		return -EINVAL;
 	}
-	video_meta = (struct exynos_video_meta *)dma_buf_vmap(
-			regs->dma_buf_data[win_num][mp_idx].dma_buf);
-	if (IS_ERR_OR_NULL(video_meta)) {
-		decon_err("Failed to get virtual address (err %pK)\n", video_meta);
+	if (dma_buf_vmap(regs->dma_buf_data[win_num][mp_idx].dma_buf,
+				&video_meta_map)) {
+		decon_err("Failed to get virtual address\n");
+		return -ENOMEM;
+	}
+	video_meta = (struct exynos_video_meta *)video_meta_map.vaddr;
+	if (!video_meta) {
+		decon_err("Failed to get virtual address (NULL)\n");
+		dma_buf_vunmap(regs->dma_buf_data[win_num][mp_idx].dma_buf,
+				&video_meta_map);
 		return -ENOMEM;
 	}
 
@@ -2246,7 +2253,7 @@ static int decon_set_hdr_info(struct decon_device *decon,
 	 * Also current hdr_static_info is not copied.
 	 */
 	if (hdr_cmp == 0) {
-		dma_buf_vunmap(regs->dma_buf_data[win_num][mp_idx].dma_buf, video_meta);
+		dma_buf_vunmap(regs->dma_buf_data[win_num][mp_idx].dma_buf, &video_meta_map);
 		return 0;
 	}
 #if defined(CONFIG_EXYNOS_DISPLAYPORT)
@@ -2259,7 +2266,7 @@ static int decon_set_hdr_info(struct decon_device *decon,
 	memcpy(&decon->prev_hdr_info,
 			&video_meta->shdr_static_info,
 			sizeof(struct exynos_hdr_static_info));
-	dma_buf_vunmap(regs->dma_buf_data[win_num][mp_idx].dma_buf, video_meta);
+	dma_buf_vunmap(regs->dma_buf_data[win_num][mp_idx].dma_buf, &video_meta_map);
 
 	return 0;
 
@@ -2271,7 +2278,7 @@ err_hdr_io:
 	 */
 	decon_err("hdr metadata info subdev call is failed\n");
 
-	dma_buf_vunmap(regs->dma_buf_data[win_num][mp_idx].dma_buf, video_meta);
+	dma_buf_vunmap(regs->dma_buf_data[win_num][mp_idx].dma_buf, &video_meta_map);
 
 	return -EFAULT;
 }
@@ -2425,7 +2432,7 @@ static void decon_acquire_cur_bufs(struct decon_device *decon,
 static void decon_update_regs(struct decon_device *decon,
 		struct decon_reg_data *regs)
 {
-	struct decon_dma_buf_data old_dma_bufs[decon->dt.max_win][MAX_PLANE_CNT];
+	struct decon_dma_buf_data old_dma_bufs[MAX_DECON_WIN][MAX_PLANE_CNT];
 	int old_plane_cnt[MAX_DECON_WIN];
 	struct decon_mode_info psr;
 	int i, j, err;
@@ -3915,17 +3922,21 @@ static int decon_fb_alloc_memory(struct decon_device *decon, struct decon_win *w
 		goto err_share_dma_buf;
 	}
 
-	vaddr = dma_buf_vmap(buf);
-	if (IS_ERR_OR_NULL(vaddr)) {
-		dev_err(decon->dev, "dma_buf_vmap() failed\n");
-		goto err_map;
+	{
+		struct iosys_map map;
+
+		if (dma_buf_vmap(buf, &map) || !map.vaddr) {
+			dev_err(decon->dev, "dma_buf_vmap() failed\n");
+			goto err_map;
+		}
+		vaddr = map.vaddr;
+
+		memset(vaddr, 0x00, size);
+
+		fbi->screen_base = vaddr;
+
+		dma_buf_vunmap(buf, &map);
 	}
-
-	memset(vaddr, 0x00, size);
-
-	fbi->screen_base = vaddr;
-
-	dma_buf_vunmap(buf, vaddr);
 
 	fbi->screen_base = NULL;
 
@@ -3997,17 +4008,21 @@ static int decon_fb_test_alloc_memory(struct decon_device *decon, u32 size)
 		goto err_share_dma_buf;
 	}
 
-	vaddr = dma_buf_vmap(buf);
-	if (IS_ERR_OR_NULL(vaddr)) {
-		dev_err(decon->dev, "dma_buf_vmap() failed\n");
-		goto err_map;
+	{
+		struct iosys_map map;
+
+		if (dma_buf_vmap(buf, &map) || !map.vaddr) {
+			dev_err(decon->dev, "dma_buf_vmap() failed\n");
+			goto err_map;
+		}
+		vaddr = map.vaddr;
+
+		memset(vaddr, 0x00, size);
+
+		fbi->screen_base = vaddr;
+
+		dma_buf_vunmap(buf, &map);
 	}
-
-	memset(vaddr, 0x00, size);
-
-	fbi->screen_base = vaddr;
-
-	dma_buf_vunmap(buf, vaddr);
 	fbi->screen_base = NULL;
 
 	if (decon->dt.out_type == DECON_OUT_DP) {
