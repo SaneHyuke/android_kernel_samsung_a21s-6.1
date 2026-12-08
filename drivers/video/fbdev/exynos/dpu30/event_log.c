@@ -237,6 +237,7 @@ void DPU_EVENT_LOG(dpu_event_t type, struct v4l2_subdev *sd, ktime_t time)
 		/* If occurs continuously, skipped. It is a burden */
 		if (dpu_event_ignore(type, decon))
 			break;
+		fallthrough;
 	case DPU_EVT_BLANK:
 	case DPU_EVT_UNBLANK:
 	case DPU_EVT_ENTER_HIBER:
@@ -294,6 +295,7 @@ void DPU_EVENT_LOG(dpu_event_t type, struct v4l2_subdev *sd, ktime_t time)
 	case DPU_EVT_DPP_UPDATE_DONE:
 	case DPU_EVT_DPP_SHADOW_UPDATE:
 		dpu_event_log_dpp(type, sd, time);
+		fallthrough;
 	default:
 		break;
 	}
@@ -353,7 +355,7 @@ void DPU_EVENT_LOG_WINCON(struct v4l2_subdev *sd, struct decon_reg_data *regs)
 	}
 }
 
-extern void *return_address(int);
+
 
 /* Common API to log a event related with DSIM COMMAND */
 void DPU_EVENT_LOG_CMD(struct v4l2_subdev *sd, u32 cmd_id, unsigned long data, u32 size)
@@ -544,7 +546,7 @@ void DPU_EVENT_SHOW(struct seq_file *s, struct decon_device *decon)
 	int idx = atomic_read(&decon->d.event_log_idx) % DPU_EVENT_LOG_MAX;
 	struct dpu_log *log;
 	int latest = idx;
-	struct timeval tv;
+	struct timespec64 tv;
 	ktime_t prev_ktime;
 	struct dsim_device *dsim;
 
@@ -584,8 +586,8 @@ void DPU_EVENT_SHOW(struct seq_file *s, struct decon_device *decon)
 		log = &decon->d.event_log[idx];
 
 		/* TIME */
-		tv = ktime_to_timeval(log->time);
-		seq_printf(s, "[%6ld.%06ld] ", tv.tv_sec, tv.tv_usec);
+		tv = ktime_to_timespec64(log->time);
+		seq_printf(s, "[%6lld.%06ld] ", (long long)tv.tv_sec, tv.tv_nsec / NSEC_PER_USEC);
 
 		/* If there is no timestamp, then exit directly */
 		if (!tv.tv_sec)
@@ -612,8 +614,8 @@ void DPU_EVENT_SHOW(struct seq_file *s, struct decon_device *decon)
 			prev_ktime = ktime_sub(log->time, prev_ktime);
 			seq_printf(s, "%20s  ", "TE_INTERRUPT");
 			seq_printf(s, "time_diff=[%ld.%04lds]\n",
-					ktime_to_timeval(prev_ktime).tv_sec,
-					ktime_to_timeval(prev_ktime).tv_usec/100);
+					ktime_to_timespec64(prev_ktime).tv_sec,
+					ktime_to_timespec64(prev_ktime).tv_nsec / 100);
 			/* Update for latest DPU_EVT_TE time */
 			prev_ktime = log->time;
 			break;
