@@ -1313,7 +1313,7 @@ static struct clk * __init _samsung_register_comp_usermux(struct samsung_usermux
 
 	init.name = list->name;
 	init.ops = &samsung_usermux_ops;
-	init.flags = list->flag | CLK_IS_BASIC;
+	init.flags = list->flag;
 	init.parent_names = (list->parent_name ? &list->parent_name : NULL);
 	init.num_parents = (list->parent_name ? 1 : 0);
 
@@ -1704,7 +1704,7 @@ static struct clk * __init _samsung_register_vclk(struct init_vclk *list)
 		vclk->val = list->val;
 	} else
 		init.ops = &samsung_vclk_ops;
-	init.flags = list->flags | (CLK_IS_BASIC | CLK_GET_RATE_NOCACHE | CLK_IGNORE_UNUSED);
+	init.flags = list->flags | (CLK_GET_RATE_NOCACHE | CLK_IGNORE_UNUSED);
 	init.parent_names = (list->parent ? &list->parent : NULL);
 	init.num_parents = (list->parent ? 1 : 0);
 	vclk->id = list->calid;
