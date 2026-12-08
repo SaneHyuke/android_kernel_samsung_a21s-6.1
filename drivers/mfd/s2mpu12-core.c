@@ -451,16 +451,13 @@ static int s2mpu12_i2c_probe(struct i2c_client *i2c,
 		/* print rev */
 		s2mpu12->pmic_rev = reg_data;
 
-	s2mpu12->pmic = i2c_new_dummy(i2c->adapter, I2C_ADDR_PMIC);
-	s2mpu12->rtc = i2c_new_dummy(i2c->adapter, I2C_ADDR_RTC);
-	s2mpu12->close = i2c_new_dummy(i2c->adapter, I2C_ADDR_CLOSE);
+	s2mpu12->pmic = i2c_new_dummy_device(i2c->adapter, I2C_ADDR_PMIC);
+	s2mpu12->rtc = i2c_new_dummy_device(i2c->adapter, I2C_ADDR_RTC);
+	s2mpu12->close = i2c_new_dummy_device(i2c->adapter, I2C_ADDR_CLOSE);
 
-	if (pdata->use_i2c_speedy) {
-		dev_err(s2mpu12->dev, "use_i2c_speedy was true\n");
-		s2mpu12->pmic->flags |= I2C_CLIENT_SPEEDY;
-		s2mpu12->rtc->flags |= I2C_CLIENT_SPEEDY;
-		s2mpu12->close->flags |= I2C_CLIENT_SPEEDY;
-	}
+	/* 6.1: I2C_CLIENT_SPEEDY was removed with the legacy i2c-gpio interface */
+	if (pdata->use_i2c_speedy)
+		dev_err(s2mpu12->dev, "use_i2c_speedy is not supported on 6.1\n");
 
 	i2c_set_clientdata(s2mpu12->pmic, s2mpu12);
 	i2c_set_clientdata(s2mpu12->rtc, s2mpu12);
@@ -492,15 +489,13 @@ err:
 	return ret;
 }
 
-static int s2mpu12_i2c_remove(struct i2c_client *i2c)
+static void s2mpu12_i2c_remove(struct i2c_client *i2c)
 {
 	struct s2mpu12_dev *s2mpu12 = i2c_get_clientdata(i2c);
 
 	mfd_remove_devices(s2mpu12->dev);
 	i2c_unregister_device(s2mpu12->i2c);
 	kfree(s2mpu12);
-
-	return 0;
 }
 
 static const struct i2c_device_id s2mpu12_i2c_id[] = {

@@ -1022,7 +1022,7 @@ static int s2mpu12_pmic_probe(struct platform_device *pdev)
 			regulators[id].enable_mask;
 
 		s2mpu12->rdev[i] = regulator_register(
-				&regulators[id], &config);
+				config.dev, &regulators[id], &config);
 		if (IS_ERR(s2mpu12->rdev[i])) {
 			ret = PTR_ERR(s2mpu12->rdev[i]);
 			dev_err(&pdev->dev, "regulator init failed for %d\n",
