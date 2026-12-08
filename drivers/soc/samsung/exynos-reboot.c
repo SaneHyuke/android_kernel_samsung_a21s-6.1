@@ -23,6 +23,12 @@
 #include <soc/samsung/acpm_ipc_ctrl.h>
 #endif
 #include <linux/mfd/samsung/s2mpu12-regulator.h>
+/* 6.1 bringup: stub missing PMIC helper if not built */
+#ifndef CONFIG_MFD_S2MPU12
+static inline int s2mpu12_read_pwron_status(void) { return 0; }
+static inline int s2mpu12_read_pwrmeter_regs(u8 *vals) { (void)vals; return 0; }
+#endif
+
 
 #define SWRESET				(0x2)
 #define SYSTEM_CONFIGURATION		(0x3a00)

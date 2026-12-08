@@ -102,3 +102,6 @@ endif
 
 # for cleaning
 subdir- += vdso vdso32
+
+# Samsung Exynos (A21s/3830 bringup)
+obj-$(CONFIG_ARCH_EXYNOS)		+= exynos-smc.o
