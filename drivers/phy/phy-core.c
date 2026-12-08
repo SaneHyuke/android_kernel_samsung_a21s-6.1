@@ -464,6 +464,80 @@ int phy_reset(struct phy *phy)
 	return ret;
 }
 EXPORT_SYMBOL_GPL(phy_reset);
+/* Samsung downstream extensions used by the Exynos USB DRD PHY */
+int phy_tune(struct phy *phy, int phy_state)
+{
+	int ret;
+
+	if (!phy || !phy->ops->tune)
+		return 0;
+
+	ret = phy->ops->tune(phy, phy_state);
+	if (ret < 0)
+		dev_err(&phy->dev, "phy tune failed --> %d\n", ret);
+	else
+		ret = 0;
+	return ret;
+}
+EXPORT_SYMBOL_GPL(phy_tune);
+
+int phy_vendor_set(struct phy *phy, int is_enable, int is_cancel)
+{
+	int ret;
+
+	if (!phy || !phy->ops->vendor_set)
+		return 0;
+
+	ret = phy->ops->vendor_set(phy, is_enable, is_cancel);
+	if (ret < 0)
+		dev_err(&phy->dev, "phy vendor setting failed --> %d\n", ret);
+	else
+		ret = 0;
+	return ret;
+}
+EXPORT_SYMBOL_GPL(phy_vendor_set);
+
+void phy_conn(struct phy *phy, int is_conn)
+{
+	if (!phy || !phy->ops->conn)
+		return;
+
+	phy->ops->conn(phy, is_conn);
+}
+EXPORT_SYMBOL_GPL(phy_conn);
+
+int phy_ilbk(struct phy *phy)
+{
+	int ret;
+
+	if (!phy || !phy->ops->ilbk)
+		return 0;
+
+	ret = phy->ops->ilbk(phy);
+	if (ret < 0)
+		dev_err(&phy->dev, "phy ilbk failed --> %d\n", ret);
+	else
+		ret = 0;
+	return ret;
+}
+EXPORT_SYMBOL_GPL(phy_ilbk);
+
+int phy_set(struct phy *phy, int option, void *info)
+{
+	int ret;
+
+	if (!phy || !phy->ops->set)
+		return 0;
+
+	ret = phy->ops->set(phy, option, info);
+	if (ret < 0)
+		dev_err(&phy->dev, "phy set failed --> %d\n", ret);
+	else
+		ret = 0;
+	return ret;
+}
+EXPORT_SYMBOL_GPL(phy_set);
+
 
 /**
  * phy_calibrate() - Tunes the phy hw parameters for current configuration
