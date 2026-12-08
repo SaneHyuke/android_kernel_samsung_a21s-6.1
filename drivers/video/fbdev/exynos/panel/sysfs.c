@@ -774,7 +774,7 @@ static int read_mcd_resistance(struct panel_device *panel)
 	s64 elapsed_usec;
 	struct timespec64 cur_ts, last_ts, delta_ts;
 
-	ktime_get_ts(&last_ts);
+	ktime_get_ts64(&last_ts);
 	panel_set_gpio_irq(&panel->gpio[PANEL_GPIO_DISP_DET], false);
 
 	ret = panel_do_seqtbl_by_index_nolock(panel, PANEL_MCD_RS_ON_SEQ);
@@ -825,7 +825,7 @@ static int read_mcd_resistance(struct panel_device *panel)
 out:
 	panel_set_gpio_irq(&panel->gpio[PANEL_GPIO_DISP_DET], true);
 
-	ktime_get_ts(&cur_ts);
+	ktime_get_ts64(&cur_ts);
 	delta_ts = timespec64_sub(cur_ts, last_ts);
 	elapsed_usec = timespec64_to_ns(&delta_ts) / 1000;
 	pr_info("%s done (elapsed %2lld.%03lld msec)\n",

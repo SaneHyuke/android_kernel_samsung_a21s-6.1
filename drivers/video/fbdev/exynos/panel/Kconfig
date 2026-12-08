@@ -1,3 +1,10 @@
+config EXYNOS_COMMON_PANEL
+	bool
+	depends on EXYNOS_DECON_LCD
+	default y
+	help
+	  Common panel framework used by the Samsung downstream display stack.
+
 config EXYNOS_DECON_LCD
 	depends on EXYNOS_DPU30
 	bool "Select LCD panel driver"

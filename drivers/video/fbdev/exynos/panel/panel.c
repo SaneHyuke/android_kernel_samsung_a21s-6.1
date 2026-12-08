@@ -1397,7 +1397,7 @@ int excute_seqtbl_nolock(struct panel_device *panel, struct seqinfo *seqtbl, int
 skip_check_panel_active:
 	panel_data = &panel->panel_data;
 	tbl = seqtbl;
-	ktime_get_ts(&cur_ts);
+	ktime_get_ts64(&cur_ts);
 
 	if (panel_data->props.key[CMD_LEVEL_1] != 0 ||
 			panel_data->props.key[CMD_LEVEL_2] != 0 ||
@@ -1440,7 +1440,7 @@ do_exit:
 		panel_data->props.key[CMD_LEVEL_3] = 0;
 	}
 
-	ktime_get_ts(&last_ts);
+	ktime_get_ts64(&last_ts);
 	delta_ts = timespec64_sub(last_ts, cur_ts);
 	elapsed_usec = timespec64_to_ns(&delta_ts) / 1000;
 	pr_debug("seq:%s done (elapsed %2lld.%03lld msec)\n",

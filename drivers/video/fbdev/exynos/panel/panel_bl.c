@@ -514,7 +514,7 @@ int panel_bl_update_average(struct panel_bl_device *panel_bl, size_t index)
 	if (index >= ARRAY_SIZE(panel_bl->tnv))
 		return -EINVAL;
 
-	ktime_get_ts(&cur_ts);
+	ktime_get_ts64(&cur_ts);
 	cur_brt = panel_bl->props.actual_brightness_intrp / 100;
 	timenval_update_snapshot(&panel_bl->tnv[index], cur_brt, cur_ts);
 

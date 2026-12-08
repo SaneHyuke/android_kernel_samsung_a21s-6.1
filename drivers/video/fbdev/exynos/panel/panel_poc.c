@@ -1261,7 +1261,7 @@ int set_panel_poc(struct panel_poc_device *poc_dev, u32 cmd, void *arg)
 	}
 
 	panel_info("%s %s +\n", __func__, poc_op[cmd]);
-	ktime_get_ts(&last_ts);
+	ktime_get_ts64(&last_ts);
 
 	switch (cmd) {
 	case POC_OP_ERASE:
@@ -1461,7 +1461,7 @@ int set_panel_poc(struct panel_poc_device *poc_dev, u32 cmd, void *arg)
 		break;
 	}
 
-	ktime_get_ts(&cur_ts);
+	ktime_get_ts64(&cur_ts);
 	delta_ts = timespec64_sub(cur_ts, last_ts);
 	elapsed_msec = timespec64_to_ns(&delta_ts) / 1000000;
 	panel_info("%s %s (elapsed %lld.%03lld sec) -\n", __func__, poc_op[cmd],

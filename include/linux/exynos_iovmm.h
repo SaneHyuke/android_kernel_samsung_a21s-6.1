@@ -102,7 +102,7 @@ struct sysmmu_prefbuf {
 	unsigned long config;
 };
 
-#if defined(CONFIG_EXYNOS_IOVMM)
+#if defined(CONFIG_EXYNOS_IOMMU)
 int iovmm_activate(struct device *dev);
 void iovmm_deactivate(struct device *dev);
 struct iommu_domain *get_domain_from_dev(struct device *dev);
@@ -171,7 +171,7 @@ static inline dma_addr_t exynos_iovmm_map_userptr(struct device *dev,
 }
 #define exynos_iovmm_unmap_userptr(dev, iova) do { } while (0)
 
-#endif /* CONFIG_EXYNOS_IOVMM */
+#endif /* CONFIG_EXYNOS_IOMMU */
 
 #if defined(CONFIG_EXYNOS_IOMMU)
 /**
