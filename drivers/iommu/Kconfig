@@ -271,6 +271,13 @@ config EXYNOS_IOMMU
 
 	  If unsure, say N here.
 
+config EXYNOS_IOVMM
+	bool "Exynos IOMMU virtual memory manager (downstream)"
+	depends on EXYNOS_IOMMU
+	help
+	  Samsung downstream IO virtual memory manager used by the display,
+	  media and camera drivers on Exynos 850 (Galaxy A21s bringup).
+
 config EXYNOS_IOMMU_DEBUG
 	bool "Debugging log for Exynos IOMMU"
 	depends on EXYNOS_IOMMU

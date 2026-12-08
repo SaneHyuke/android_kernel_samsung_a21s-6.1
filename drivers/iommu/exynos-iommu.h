@@ -516,12 +516,10 @@ static inline struct exynos_iommu_domain *to_exynos_domain(struct iommu_domain *
 #if defined(CONFIG_EXYNOS_IOMMU)
 static inline struct exynos_iovmm *exynos_get_iovmm(struct device *dev)
 {
-	if (!dev->archdata.iommu) {
-		dev_err(dev, "%s: System MMU is not configured\n", __func__);
-		return NULL;
-	}
-
-	return ((struct exynos_iommu_owner *)dev->archdata.iommu)->vmm_data;
+	/* 6.1 WIP: dev_archdata.iommu was removed; owner wiring is set by the
+	 * downstream exynos-iommu.c which is not ported yet.
+	 */
+	return NULL;
 }
 
 struct exynos_vm_region *find_iovm_region(struct exynos_iovmm *vmm,
