@@ -18,6 +18,10 @@ static inline int pmucal_cpuinform_init(void)
 {
 	return 0;
 }
+static inline u32 pmucal_is_lastcore_detecting(unsigned int cpu)
+{
+	return 0;
+}
 
 #endif
 
