@@ -113,3 +113,17 @@ void __weak iovmm_add_log_to_debugfs(struct dentry *debugfs_root,
 				    const char *name)
 {
 }
+
+/* Downstream DWC3 OTG state machine (drivers/usb/dwc3/otg.c) is not ported
+ * yet; dwc3-exynos references these two entry points.
+ */
+struct otg_fsm;
+
+void __weak dwc3_otg_run_sm(struct otg_fsm *fsm)
+{
+}
+
+int __weak dwc3_otg_phy_enable(struct otg_fsm *fsm, int owner, bool on)
+{
+	return 0;
+}
