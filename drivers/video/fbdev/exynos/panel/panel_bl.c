@@ -558,7 +558,7 @@ int aor_interpolation(unsigned int *brt_tbl, unsigned int *lum_tbl,
 	int upper_idx, lower_idx;
 	u64 upper_lum, lower_lum;
 	u64 upper_brt, lower_brt;
-	u64 upper_aor, lower_aor, aor;
+	u64 upper_aor, lower_aor, aor = 0;
 	u64 upper_aor_ratio, lower_aor_ratio, aor_ratio = 0;
 	u64 intrp_brt = 0, vbase_lum = 0;
 	enum DIMTYPE dimtype;
@@ -621,7 +621,7 @@ int aor_interpolation_2(unsigned int *brt_tbl,
 {
 	int upper_idx, lower_idx;
 	u64 upper_brt, lower_brt;
-	u64 upper_aor, lower_aor, aor;
+	u64 upper_aor, lower_aor, aor = 0;
 	u64 upper_aor_ratio, lower_aor_ratio, aor_ratio = 0;
 
 	upper_idx = search_tbl(brt_tbl, size, SEARCH_TYPE_UPPER, brightness);
