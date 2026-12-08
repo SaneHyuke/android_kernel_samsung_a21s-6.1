@@ -102,4 +102,111 @@ config SAMSUNG_PM_CHECK_CHUNKSIZE
 config EXYNOS_REGULATOR_COUPLER
 	bool "Exynos SoC Regulator Coupler" if COMPILE_TEST
 	depends on ARCH_EXYNOS || COMPILE_TEST
+
+# --- A21s / Exynos 850 (S5E3830) NonGKI bringup (downstream) ---
+config EXYNOS_CHIPID_V2
+	bool "Exynos ChipID v2"
+	depends on ARCH_EXYNOS
+	help
+	  Exynos ChipID v2 driver (downstream).
+
+config EXYNOS_REBOOT
+	bool "Exynos Reboot driver"
+	depends on ARCH_EXYNOS
+	help
+	  Exynos reboot handler (downstream).
+
+config CAL_IF
+	bool "Exynos CMU CAL interface"
+	depends on ARCH_EXYNOS
+	help
+	  Clock Abstraction Layer interface for Exynos SoCs.
+
+config ECT
+	bool "Exynos Characteristic Table (ECT)"
+	depends on ARCH_EXYNOS
+	help
+	  Exynos Characteristic Table parser.
+
+config EXYNOS_RGT
+	bool "Exynos Regulator (RGT) support"
+	depends on ARCH_EXYNOS
+
+config EXYNOS_ACPM
+	bool "Exynos ACPM support"
+	depends on ARCH_EXYNOS
+	help
+	  Alive Clock and Power Manager interface.
+
+config EXYNOS_ACPM_MFD
+	bool "Exynos ACPM MFD"
+	depends on EXYNOS_ACPM
+
+config EXYNOS_PD
+	bool "Exynos Power Domain (downstream)"
+	depends on ARCH_EXYNOS && PM_GENERIC_DOMAINS
+
+config EXYNOS_PM_DVS
+	bool "Exynos PM DVS"
+
+config EXYNOS_CPU_PM
+	bool "Exynos CPU PM (cpupm)"
+	depends on ARCH_EXYNOS
+
+config EXYNOS_CPUPM
+	bool "Exynos CPUPM"
+	depends on ARCH_EXYNOS
+
+config EXYNOS_CPUHP
+	bool "Exynos CPU hotplug"
+	depends on ARCH_EXYNOS
+
+config EXYNOS_PM_PWRMODE
+	bool "Exynos power mode"
+	depends on ARCH_EXYNOS
+
+config EXYNOS_DVFS_MANAGER
+	bool "Exynos DVFS Manager"
+	depends on CAL_IF
+
+config EXYNOS_MCINFO
+	bool "Exynos MCINFO"
+
+config EXYNOS_BCM_DBG
+	bool "Exynos BCM DBG"
+
+config EXYNOS_DEBUG_FREQ
+	bool "Exynos debug freq"
+
+config EXYNOS_SSP
+	bool "Exynos SSP"
+
+config EXYNOS_OCP
+	bool "Exynos OCP"
+
+config EXYNOS_HIU
+	bool "Exynos HIU"
+
+config EXYNOS_FLEXPMU_DBG
+	bool "Exynos FlexPMU debug"
+
+config EXYNOS_PPMPU_FAIL_DETECTOR
+	bool "Exynos PPMPU fail detector"
+
+config EXYNOS_SDM
+	bool "Exynos SDM"
+
+config EXYNOS_CONTENT_PATH_PROTECTION
+	bool "Exynos content path protection (seclog)"
+
+config EXYNOS_CPU_PERF
+	bool "Exynos CPU perf"
+
+config DEBUG_SNAPSHOT
+	bool "Debug snapshot"
+
+config EXYNOS_PM
+	bool "Exynos PM (downstream)"
+	depends on ARCH_EXYNOS
+
 endif
