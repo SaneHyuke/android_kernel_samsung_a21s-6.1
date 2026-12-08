@@ -40,13 +40,13 @@ int bts_change_drex_config(int on);
 
 #else /* CONFIG_EXYNOS_BTS */
 
-#define bts_get_bwindex(a) do {} while (0)
-#define bts_update_bw(a, b) do {} while (0)
-#define bts_get_scenindex(a) do {} while (0)
-#define bts_add_scenario(a) do {} while (0)
-#define bts_del_scenario(a) do {} while (0)
+#define bts_get_bwindex(a) (0)
+#define bts_update_bw(a, b) (0)
+#define bts_get_scenindex(a) (0)
+#define bts_add_scenario(a) (0)
+#define bts_del_scenario(a) (0)
 #define bts_pd_sync(a, b) do {} while (0)
-#define bts_change_drex_config(a) do {} while (0)
+#define bts_change_drex_config(a) (0)
 
 #endif /* CONFIG_EXYNOS_BTS */
 
