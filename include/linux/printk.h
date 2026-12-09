@@ -541,6 +541,28 @@ struct pi_entry {
 #define pr_cont(fmt, ...) \
 	printk(KERN_CONT fmt, ##__VA_ARGS__)
 
+/*
+ * Samsung downstream "auto comment" log levels (used by exynos debug
+ * drivers). CONFIG_SEC_DEBUG_AUTO_COMMENT is not enabled here, so the
+ * levels degrade to ordinary printk levels.
+ */
+#define ASL1	KERN_DEBUG
+#define ASL2	KERN_DEBUG
+#define ASL3	KERN_DEBUG
+#define ASL4	KERN_DEBUG
+#define ASL5	KERN_DEBUG
+#define ASL6	KERN_DEBUG
+#define ASL7	KERN_DEBUG
+#define ASL8	KERN_DEBUG
+#define ASL9	KERN_DEBUG
+
+#ifndef pr_auto
+#define pr_auto(index, fmt, ...) \
+	printk(index pr_fmt(fmt), ##__VA_ARGS__)
+#define pr_auto_disable(index) do { } while (0)
+#define pr_auto_once(index) do { } while (0)
+#endif
+
 /**
  * pr_devel - Print a debug-level message conditionally
  * @fmt: format string

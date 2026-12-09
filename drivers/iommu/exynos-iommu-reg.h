@@ -288,7 +288,7 @@ static inline void dump_sysmmu_status(struct sysmmu_drvdata *drvdata,
 		return;
 	}
 
-	pud = pud_offset(pgd, (unsigned long)sfrbase);
+	pud = pud_offset(p4d_offset(pgd, (unsigned long)sfrbase), (unsigned long)sfrbase);
 	if (!pud) {
 		pr_crit("Invalid virtual address %p\n", sfrbase);
 		return;
