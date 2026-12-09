@@ -99,9 +99,8 @@ static ssize_t himax_CRC_test_read(struct file *file, char *buf,
 	return ret;
 }
 
-static struct file_operations himax_proc_CRC_test_ops = {
-	.owner = THIS_MODULE,
-	.read = himax_CRC_test_read,
+static const struct proc_ops himax_proc_CRC_test_ops = {
+	.proc_read = himax_CRC_test_read,
 };
 
 static ssize_t himax_vendor_read(struct file *file, char *buf,
@@ -194,9 +193,8 @@ static ssize_t himax_vendor_read(struct file *file, char *buf,
 	return ret;
 }
 
-static struct file_operations himax_proc_vendor_ops = {
-	.owner = THIS_MODULE,
-	.read = himax_vendor_read,
+static const struct proc_ops himax_proc_vendor_ops = {
+	.proc_read = himax_vendor_read,
 };
 
 static ssize_t himax_attn_read(struct file *file, char *buf,
@@ -225,9 +223,8 @@ static ssize_t himax_attn_read(struct file *file, char *buf,
 	return ret;
 }
 
-static struct file_operations himax_proc_attn_ops = {
-	.owner = THIS_MODULE,
-	.read = himax_attn_read,
+static const struct proc_ops himax_proc_attn_ops = {
+	.proc_read = himax_attn_read,
 };
 
 static ssize_t himax_int_en_read(struct file *file, char *buf,
@@ -295,10 +292,9 @@ static ssize_t himax_int_en_write(struct file *file, const char *buff,
 	return len;
 }
 
-static struct file_operations himax_proc_int_en_ops = {
-	.owner = THIS_MODULE,
-	.read = himax_int_en_read,
-	.write = himax_int_en_write,
+static const struct proc_ops himax_proc_int_en_ops = {
+	.proc_read = himax_int_en_read,
+	.proc_write = himax_int_en_write,
 };
 
 static ssize_t himax_layout_read(struct file *file, char *buf,
@@ -394,10 +390,9 @@ static ssize_t himax_layout_write(struct file *file, const char *buff,
 	return len;
 }
 
-static struct file_operations himax_proc_layout_ops = {
-	.owner = THIS_MODULE,
-	.read = himax_layout_read,
-	.write = himax_layout_write,
+static const struct proc_ops himax_proc_layout_ops = {
+	.proc_read = himax_layout_read,
+	.proc_write = himax_layout_write,
 };
 
 static ssize_t himax_debug_level_read(struct file *file, char *buf,
@@ -496,10 +491,9 @@ END_FUNC:
 	return len;
 }
 
-static struct file_operations himax_proc_debug_level_ops = {
-	.owner = THIS_MODULE,
-	.read = himax_debug_level_read,
-	.write = himax_debug_level_write,
+static const struct proc_ops himax_proc_debug_level_ops = {
+	.proc_read = himax_debug_level_read,
+	.proc_write = himax_debug_level_write,
 };
 
 static ssize_t himax_proc_register_read(struct file *file, char *buf,
@@ -682,10 +676,9 @@ static ssize_t himax_proc_register_write(struct file *file, const char *buff,
 	return len;
 }
 
-static struct file_operations himax_proc_register_ops = {
-	.owner = THIS_MODULE,
-	.read = himax_proc_register_read,
-	.write = himax_proc_register_write,
+static const struct proc_ops himax_proc_register_ops = {
+	.proc_read = himax_proc_register_read,
+	.proc_write = himax_proc_register_write,
 };
 
 int32_t *getMutualBuffer(void)
@@ -1004,9 +997,8 @@ void himax_get_self_edge(void)
 }
 
 /* print first step which is row */
-static struct file_operations himax_proc_diag_arrange_ops = {
-	.owner = THIS_MODULE,
-	.write = himax_diag_arrange_write,
+static const struct proc_ops himax_proc_diag_arrange_ops = {
+	.proc_write = himax_diag_arrange_write,
 };
 
 static void print_state_info(struct seq_file *s)
@@ -1748,11 +1740,10 @@ static ssize_t himax_diag_write(struct file *filp, const char __user * buff,
 	return len;
 }
 
-static struct file_operations himax_proc_diag_ops = {
-	.owner = THIS_MODULE,
-	.open = himax_diag_proc_open,
-	.read = seq_read,
-	.write = himax_diag_write,
+static const struct proc_ops himax_proc_diag_ops = {
+	.proc_open = himax_diag_proc_open,
+	.proc_read = seq_read,
+	.proc_write = himax_diag_write,
 };
 
 static ssize_t himax_reset_write(struct file *file, const char *buff,
@@ -1786,9 +1777,8 @@ static ssize_t himax_reset_write(struct file *file, const char *buff,
 	return len;
 }
 
-static struct file_operations himax_proc_reset_ops = {
-	.owner = THIS_MODULE,
-	.write = himax_reset_write,
+static const struct proc_ops himax_proc_reset_ops = {
+	.proc_write = himax_reset_write,
 };
 
 static ssize_t himax_debug_read(struct file *file, char *buf,
@@ -2258,10 +2248,9 @@ ENDFUCTION:
 	return len;
 }
 
-static struct file_operations himax_proc_debug_ops = {
-	.owner = THIS_MODULE,
-	.read = himax_debug_read,
-	.write = himax_debug_write,
+static const struct proc_ops himax_proc_debug_ops = {
+	.proc_read = himax_debug_read,
+	.proc_write = himax_debug_write,
 };
 
 static ssize_t himax_proc_FW_debug_read(struct file *file, char *buf,
@@ -2323,9 +2312,8 @@ static ssize_t himax_proc_FW_debug_read(struct file *file, char *buf,
 	return ret;
 }
 
-static struct file_operations himax_proc_fw_debug_ops = {
-	.owner = THIS_MODULE,
-	.read = himax_proc_FW_debug_read,
+static const struct proc_ops himax_proc_fw_debug_ops = {
+	.proc_read = himax_proc_FW_debug_read,
 };
 
 static ssize_t himax_proc_DD_debug_read(struct file *file, char *buf,
@@ -2416,10 +2404,9 @@ static ssize_t himax_proc_DD_debug_write(struct file *file, const char *buff,
 	return len;
 }
 
-static struct file_operations himax_proc_dd_debug_ops = {
-	.owner = THIS_MODULE,
-	.read = himax_proc_DD_debug_read,
-	.write = himax_proc_DD_debug_write,
+static const struct proc_ops himax_proc_dd_debug_ops = {
+	.proc_read = himax_proc_DD_debug_read,
+	.proc_write = himax_proc_DD_debug_write,
 };
 
 void setFlashBuffer(void)
@@ -2565,11 +2552,10 @@ static int himax_flash_dump_proc_open(struct inode *inode, struct file *file)
 	return seq_open(file, &himax_flash_dump_seq_ops);
 };
 
-static struct file_operations himax_proc_flash_ops = {
-	.owner = THIS_MODULE,
-	.open = himax_flash_dump_proc_open,
-	.read = seq_read,
-	.write = himax_proc_flash_write,
+static const struct proc_ops himax_proc_flash_ops = {
+	.proc_open = himax_flash_dump_proc_open,
+	.proc_read = seq_read,
+	.proc_write = himax_proc_flash_write,
 };
 
 void himax_ts_flash_func(void)
@@ -2654,9 +2640,8 @@ static ssize_t himax_sense_on_off_write(struct file *file, const char *buff,
 	return len;
 }
 
-static struct file_operations himax_proc_sense_on_off_ops = {
-	.owner = THIS_MODULE,
-	.write = himax_sense_on_off_write,
+static const struct proc_ops himax_proc_sense_on_off_ops = {
+	.proc_write = himax_sense_on_off_write,
 };
 
 #ifdef HX_ESD_RECOVERY
@@ -2716,10 +2701,9 @@ static ssize_t himax_esd_cnt_write(struct file *file, const char *buff,
 	return len;
 }
 
-static struct file_operations himax_proc_esd_cnt_ops = {
-	.owner = THIS_MODULE,
-	.read = himax_esd_cnt_read,
-	.write = himax_esd_cnt_write,
+static const struct proc_ops himax_proc_esd_cnt_ops = {
+	.proc_read = himax_esd_cnt_read,
+	.proc_write = himax_esd_cnt_write,
 };
 #endif
 
@@ -2862,10 +2846,9 @@ static ssize_t himax_proc_guest_info_write(struct file *file, const char *buff,
 	return len;
 }
 
-static struct file_operations himax_proc_guest_info_ops = {
-	.owner = THIS_MODULE,
-	.read = himax_proc_guest_info_read,
-	.write = himax_proc_guest_info_write,
+static const struct proc_ops himax_proc_guest_info_ops = {
+	.proc_read = himax_proc_guest_info_read,
+	.proc_write = himax_proc_guest_info_write,
 };
 #endif
 static void himax_himax_data_init(void)
