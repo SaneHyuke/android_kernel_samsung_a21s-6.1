@@ -591,3 +591,8 @@ int input_ff_create_memless(struct input_dev *dev, void *data,
 		int (*play_effect)(struct input_dev *, void *, struct ff_effect *));
 
 #endif
+
+/* Samsung downstream input feature flags */
+#ifndef INPUT_FEATURE_ENABLE_SETTINGS_AOT
+#define INPUT_FEATURE_ENABLE_SETTINGS_AOT	BIT(0)
+#endif

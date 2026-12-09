@@ -2690,7 +2690,7 @@ static int32_t nvt_ts_suspend(struct device *dev)
 
 	return 0;
 }
-static void nvt_ts_early_resume(struct device *dev)
+static void __maybe_unused nvt_ts_early_resume(struct device *dev)
 {
 	struct nvt_ts_data *ts = dev_get_drvdata(dev);
 	

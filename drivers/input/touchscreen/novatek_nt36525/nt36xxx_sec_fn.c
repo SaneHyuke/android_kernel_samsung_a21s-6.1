@@ -60,8 +60,7 @@ typedef enum {
 
 #define CMD_RESULT_WORD_LEN	10
 
-#define MIN(a, b) (((a) < (b)) ? (a) : (b))
-#define MAX(a, b) (((a) > (b)) ? (a) : (b))
+/* 6.1: MIN/MAX from <linux/minmax.h> */
 
 
 /* function bit combination code */
