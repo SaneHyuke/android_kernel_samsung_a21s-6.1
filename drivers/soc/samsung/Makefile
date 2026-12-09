@@ -48,3 +48,4 @@ obj-$(CONFIG_EXYNOS_HIU)		+= exynos-hiu.o
 
 # A21s 6.1 bringup compatibility glue
 obj-$(CONFIG_ARCH_EXYNOS)		+= exynos-bringup-compat.o
+obj-$(CONFIG_EXYNOS_EL3_MON)		+= exynos-el3_mon.o

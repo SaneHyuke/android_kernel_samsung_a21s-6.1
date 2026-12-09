@@ -142,6 +142,13 @@ config EXYNOS_ACPM_MFD
 	bool "Exynos ACPM MFD"
 	depends on EXYNOS_ACPM
 
+config EXYNOS_EL3_MON
+	bool "Exynos EL3 monitor support"
+	depends on ARCH_EXYNOS
+	help
+	  Support for the Exynos EL3 secure monitor: kernel text protection,
+	  power-domain TZ save/restore and smart exception handler.
+
 config EXYNOS_PD
 	bool "Exynos Power Domain (downstream)"
 	depends on ARCH_EXYNOS && PM_GENERIC_DOMAINS

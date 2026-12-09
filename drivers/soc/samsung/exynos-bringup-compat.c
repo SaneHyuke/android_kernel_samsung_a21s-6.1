@@ -50,15 +50,7 @@ int __weak s3c2410wdt_set_emergency_reset(unsigned int val, unsigned int mask)
 }
 
 /* Power-domain TZ helpers live in exynos-el3_mon.c (not built yet). */
-int __weak exynos_pd_tz_save(unsigned int addr)
-{
-	return 0;
-}
 
-int __weak exynos_pd_tz_restore(unsigned int addr)
-{
-	return 0;
-}
 
 /*
  * Downstream Samsung memsize bookkeeping (mm/memblock.c in 4.19).
