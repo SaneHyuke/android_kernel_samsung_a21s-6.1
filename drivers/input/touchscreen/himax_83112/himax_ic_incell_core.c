@@ -94,7 +94,7 @@ static int himax_mcu_register_read(uint8_t * read_addr, uint32_t read_length,
 	int i = 0;
 	int address = 0;
 
-/*dev_info(g_ts->dev), "%s %s,Entering \n",HIMAX_LOG_TAG, __func__);*/
+/*dev_info(g_ts->dev, "%s %s,Entering \n",HIMAX_LOG_TAG, __func__);*/
 
 	if (cfg_flag == false) {
 		if (read_length > FLASH_RW_MAX_LEN) {
@@ -175,7 +175,7 @@ static int himax_mcu_flash_write_burst(uint8_t *reg_byte, uint8_t *write_data)
 	}
 
 	if (himax_bus_write(pic_op->addr_ahb_addr_byte_0[0], data_byte, data_byte_sz, HIMAX_I2C_RETRY_TIMES) < 0) {
-		dev_err(g_ts->dev), "%s %s: i2c access fail!\n", HIMAX_LOG_TAG, __func__);
+		dev_err(g_ts->dev, "%s %s: i2c access fail!\n", HIMAX_LOG_TAG, __func__);
 		return I2C_FAIL;
 	}
 	return NO_ERR;
@@ -187,7 +187,7 @@ static int himax_mcu_flash_write_burst_lenth(uint8_t *reg_byte, uint8_t *write_d
 	int i = 0, j = 0;
 
 	/* if (length + ADDR_LEN_4 > FLASH_RW_MAX_LEN) {
-		dev_err(g_ts->dev), "%s %s: write len over %d!\n", HIMAX_LOG_TAG, __func__, FLASH_RW_MAX_LEN);
+		dev_err(g_ts->dev, "%s %s: write len over %d!\n", HIMAX_LOG_TAG, __func__, FLASH_RW_MAX_LEN);
 		return;
 	} */
 
@@ -218,7 +218,7 @@ static int himax_mcu_register_write(uint8_t * write_addr, uint32_t write_length,
 {
 	int address;
 
-/*dev_info(g_ts->dev), "%s,Entering \n", __func__);*/
+/*dev_info(g_ts->dev, "%s,Entering \n", __func__);*/
 	if (cfg_flag == 0) {
 		address = (write_addr[3] << 24) + (write_addr[2] << 16) +
 				(write_addr[1] << 8) + write_addr[0];
@@ -264,7 +264,7 @@ static int himax_write_read_reg(uint8_t * tmp_addr, uint8_t * tmp_data,
 		g_core_fp.fp_register_write(tmp_addr, DATA_LEN_4, tmp_data, 0);
 		msleep(10);
 		g_core_fp.fp_register_read(tmp_addr, 4, tmp_data, 0);
-		/* dev_info(g_ts->dev), "%s:Now tmp_data[0]=0x%02X,[1]=0x%02X,[2]=0x%02X,[3]=0x%02X\n",
+		/* dev_info(g_ts->dev, "%s:Now tmp_data[0]=0x%02X,[1]=0x%02X,[2]=0x%02X,[3]=0x%02X\n",
 		__func__, tmp_data[0], tmp_data[1], tmp_data[2], tmp_data[3]);*/
 	} while ((tmp_data[1] != hb && tmp_data[0] != lb) && cnt++ < 100);
 
@@ -382,7 +382,7 @@ static void himax_mcu_sense_on(uint8_t FlashMode)
 {
 	uint8_t tmp_data[DATA_LEN_4];
 	int retry = 0;
-	dev_info(g_ts->dev), "%s Enter %s \n",
+	dev_info(g_ts->dev, "%s Enter %s \n",
 			HIMAX_LOG_TAG, __func__);
 	g_core_fp.fp_interface_on();
 	g_core_fp.fp_register_write(pfw_op->addr_ctrl_fw_isr,
@@ -456,7 +456,7 @@ static void himax_mcu_sense_on(uint8_t FlashMode)
 	msleep(100);
 	g_core_fp.set_bending_algo_for_factory(FW_SET_FACTORY_ON);
 #endif
-	dev_info(g_ts->dev), "%s End %s\n", HIMAX_LOG_TAG, __func__);
+	dev_info(g_ts->dev, "%s End %s\n", HIMAX_LOG_TAG, __func__);
 
 }
 
@@ -540,7 +540,7 @@ static void himax_mcu_init_psl(void)
 
 static void himax_mcu_resume_ic_action(void)
 {
-	dev_info(g_ts->dev), "%s %s: resetting glove_mode,%d\n",
+	dev_info(g_ts->dev, "%s %s: resetting glove_mode,%d\n",
 		HIMAX_LOG_TAG, __func__, g_ts->glove_enabled);
 	g_core_fp.fp_set_HSEN_enable(g_ts->glove_enabled, false);
 }
@@ -552,7 +552,7 @@ static void himax_mcu_suspend_ic_action(void)
 
 static void himax_mcu_power_on_init(void)
 {
-	dev_info(g_ts->dev), "%s %s:\n", HIMAX_LOG_TAG,
+	dev_info(g_ts->dev, "%s %s:\n", HIMAX_LOG_TAG,
 			__func__);
 	g_core_fp.fp_touch_information();
 /*RawOut select initial*/
@@ -636,7 +636,7 @@ static uint32_t himax_mcu_check_CRC(uint8_t * start_addr, int reload_length)
 	ret = g_core_fp.fp_register_write(pfw_op->addr_reload_addr_from,
 					DATA_LEN_4, start_addr, 0);
 	if (ret < NO_ERR) {
-		dev_err(g_ts->dev), "%s: i2c access fail!\n", __func__);
+		dev_err(g_ts->dev, "%s: i2c access fail!\n", __func__);
 		return HW_CRC_FAIL;
 	}
 
@@ -647,7 +647,7 @@ static uint32_t himax_mcu_check_CRC(uint8_t * start_addr, int reload_length)
 	ret = g_core_fp.fp_register_write(pfw_op->addr_reload_addr_cmd_beat,
 					DATA_LEN_4, tmp_data, 0);
 	if (ret < NO_ERR) {
-		dev_err(g_ts->dev), "%s: i2c access fail!\n", __func__);
+		dev_err(g_ts->dev, "%s: i2c access fail!\n", __func__);
 		return HW_CRC_FAIL;
 	}
 	cnt = 0;
@@ -656,7 +656,7 @@ static uint32_t himax_mcu_check_CRC(uint8_t * start_addr, int reload_length)
 		ret = g_core_fp.fp_register_read(pfw_op->addr_reload_status,
 						DATA_LEN_4, tmp_data, 0);
 		if (ret < NO_ERR) {
-			dev_err(g_ts->dev), "%s: i2c access fail!\n", __func__);
+			dev_err(g_ts->dev, "%s: i2c access fail!\n", __func__);
 			return HW_CRC_FAIL;
 		}
 
@@ -666,7 +666,7 @@ static uint32_t himax_mcu_check_CRC(uint8_t * start_addr, int reload_length)
 							addr_reload_crc32_result,
 							DATA_LEN_4, tmp_data, 0);
 			if (ret < NO_ERR) {
-				dev_err(g_ts->dev), "%s: i2c access fail!\n", __func__);
+				dev_err(g_ts->dev, "%s: i2c access fail!\n", __func__);
 				return HW_CRC_FAIL;
 			}
 			dev_info(g_ts->dev),
@@ -675,7 +675,7 @@ static uint32_t himax_mcu_check_CRC(uint8_t * start_addr, int reload_length)
 			result = ((tmp_data[3] << 24) + (tmp_data[2] << 16) + (tmp_data[1] << 8) + tmp_data[0]);
 			break;
 		} else {
-			dev_info(g_ts->dev), "%s:Waiting for HW ready!\n", __func__);
+			dev_info(g_ts->dev, "%s:Waiting for HW ready!\n", __func__);
 			msleep(1);
 		}
 	} while (cnt++ < 100);
@@ -708,7 +708,7 @@ static int himax_mcu_ulpm_in(void)
 	uint8_t tmp_data[4];
 	int rtimes = 0;
 
-	dev_info(g_ts->dev), "%s %s:entering\n",
+	dev_info(g_ts->dev, "%s %s:entering\n",
 			HIMAX_LOG_TAG, __func__);
 
 /* 34 -> 11 */
@@ -921,7 +921,7 @@ static int himax_mcu_ulpm_in(void)
 	} while (tmp_data[0] != pfw_op->data_ulpm_aa[0]);
 
 	return true;
-	dev_info(g_ts->dev), "%s %s:END\n", HIMAX_LOG_TAG,
+	dev_info(g_ts->dev, "%s %s:END\n", HIMAX_LOG_TAG,
 			__func__);
 }
 
@@ -978,7 +978,7 @@ static void himax_mcu_set_SMWP_enable(uint8_t SMWP_enable, bool suspended)
 		g_core_fp.fp_register_read(pfw_op->addr_smwp_enable, DATA_LEN_4,
 						tmp_data, 0);
 
-		dev_info(g_ts->dev), "%s: tmp_data[0]=%d, SMWP_enable=%d, retry_cnt=%d\n",
+		dev_info(g_ts->dev, "%s: tmp_data[0]=%d, SMWP_enable=%d, retry_cnt=%d\n",
 					__func__, tmp_data[0], SMWP_enable, retry_cnt);
 		retry_cnt++;
 	} while ((tmp_data[3] != back_data[3] || tmp_data[2] != back_data[2]
@@ -1011,7 +1011,7 @@ static void himax_mcu_set_HSEN_enable(uint8_t HSEN_enable, bool suspended)
 
 		g_core_fp.fp_register_read(pfw_op->addr_hsen_enable, DATA_LEN_4,
 					   tmp_data, 0);
-/*dev_info(g_ts->dev), "%s: tmp_data[0]=%d, HSEN_enable=%d, retry_cnt=%d \n", __func__, tmp_data[0],HSEN_enable,retry_cnt);*/
+/*dev_info(g_ts->dev, "%s: tmp_data[0]=%d, HSEN_enable=%d, retry_cnt=%d \n", __func__, tmp_data[0],HSEN_enable,retry_cnt);*/
 		retry_cnt++;
 	} while ((tmp_data[3] != back_data[3] || tmp_data[2] != back_data[2]
 			|| tmp_data[1] != back_data[1] || tmp_data[0] != back_data[0])
@@ -1049,7 +1049,7 @@ static void himax_mcu_usb_detect_set(uint8_t * cable_config)
 
 		g_core_fp.fp_register_read(pfw_op->addr_usb_detect, DATA_LEN_4,
 						tmp_data, 0);
-/*dev_info(g_ts->dev), "%s: tmp_data[0]=%d, USB detect=%d, retry_cnt=%d \n", __func__, tmp_data[0],cable_config[1] ,retry_cnt);*/
+/*dev_info(g_ts->dev, "%s: tmp_data[0]=%d, USB detect=%d, retry_cnt=%d \n", __func__, tmp_data[0],cable_config[1] ,retry_cnt);*/
 		retry_cnt++;
 	} while ((tmp_data[3] != back_data[3] || tmp_data[2] != back_data[2]
 			|| tmp_data[1] != back_data[1] || tmp_data[0] != back_data[0])
@@ -1150,27 +1150,27 @@ static int himax_mcu_chip_self_test(void)
 	dev_info(g_ts->dev),
 			"%s%s: check test result, test_result_id=%x, test_result=%x\n",
 			HIMAX_LOG_TAG, __func__, test_result_id, self_test_info[0]);
-	dev_info(g_ts->dev), "%s raw top 1 = %d\n",
+	dev_info(g_ts->dev, "%s raw top 1 = %d\n",
 			HIMAX_LOG_TAG, self_test_info[3] * 256 + self_test_info[2]);
-	dev_info(g_ts->dev), "%s raw top 2 = %d\n",
+	dev_info(g_ts->dev, "%s raw top 2 = %d\n",
 			HIMAX_LOG_TAG, self_test_info[5] * 256 + self_test_info[4]);
-	dev_info(g_ts->dev), "%s raw top 3 = %d\n",
+	dev_info(g_ts->dev, "%s raw top 3 = %d\n",
 			HIMAX_LOG_TAG, self_test_info[7] * 256 + self_test_info[6]);
-	dev_info(g_ts->dev), "%s raw last 1 = %d\n",
+	dev_info(g_ts->dev, "%s raw last 1 = %d\n",
 			HIMAX_LOG_TAG, self_test_info[9] * 256 + self_test_info[8]);
-	dev_info(g_ts->dev), "%s raw last 2 = %d\n",
+	dev_info(g_ts->dev, "%s raw last 2 = %d\n",
 			HIMAX_LOG_TAG,
 			self_test_info[11] * 256 + self_test_info[10]);
-	dev_info(g_ts->dev), "%s raw last 3 = %d\n",
+	dev_info(g_ts->dev, "%s raw last 3 = %d\n",
 			HIMAX_LOG_TAG,
 			self_test_info[13] * 256 + self_test_info[12]);
-	dev_info(g_ts->dev), "%s raw key 1 = %d\n",
+	dev_info(g_ts->dev, "%s raw key 1 = %d\n",
 			HIMAX_LOG_TAG,
 			self_test_info[15] * 256 + self_test_info[14]);
-	dev_info(g_ts->dev), "%s raw key 2 = %d\n",
+	dev_info(g_ts->dev, "%s raw key 2 = %d\n",
 			HIMAX_LOG_TAG,
 			self_test_info[17] * 256 + self_test_info[16]);
-	dev_info(g_ts->dev), "%s raw key 3 = %d\n",
+	dev_info(g_ts->dev, "%s raw key 3 = %d\n",
 			HIMAX_LOG_TAG,
 			self_test_info[19] * 256 + self_test_info[18]);
 
@@ -1200,7 +1200,7 @@ static void himax_mcu_idle_mode(int disable)
 	int retry = 20;
 	uint8_t tmp_data[DATA_LEN_4];
 	uint8_t switch_cmd = 0x00;
-	dev_info(g_ts->dev), "%s %s:entering\n",
+	dev_info(g_ts->dev, "%s %s:entering\n",
 			HIMAX_LOG_TAG, __func__);
 
 	do {
@@ -1230,13 +1230,13 @@ static void himax_mcu_idle_mode(int disable)
 		msleep(10);
 	} while ((tmp_data[0] != switch_cmd) && retry > 0);
 
-	dev_info(g_ts->dev), "%s: setting OK!\n",
+	dev_info(g_ts->dev, "%s: setting OK!\n",
 			__func__);
 }
 
 static void himax_mcu_reload_disable(int disable)
 {
-	dev_info(g_ts->dev), "%s %s:entering\n",
+	dev_info(g_ts->dev, "%s %s:entering\n",
 			HIMAX_LOG_TAG, __func__);
 
 	if (disable) {		/*reload disable */
@@ -1249,7 +1249,7 @@ static void himax_mcu_reload_disable(int disable)
 					pdriver_op->data_fw_define_flash_reload_en, 0);
 	}
 
-	dev_info(g_ts->dev), "%s %s: setting OK!\n",
+	dev_info(g_ts->dev, "%s %s: setting OK!\n",
 			HIMAX_LOG_TAG, __func__);
 }
 
@@ -1378,7 +1378,7 @@ static void himax_mcu_read_FW_ver(void)
 			"%s %s : data[0]=0x%2.2X,data[1]=0x%2.2X,data_2[0]=0x%2.2X,data_2[1]=0x%2.2X\n",
 			HIMAX_LOG_TAG, __func__, data[0], data[1], data_2[0],
 			data_2[1]);
-	dev_info(g_ts->dev), "reload_status=%d\n",
+	dev_info(g_ts->dev, "reload_status=%d\n",
 			reload_status);
 	/*=====================================
 	Read FW version
@@ -1388,35 +1388,35 @@ static void himax_mcu_read_FW_ver(void)
 					0);
 	ic_data->vendor_panel_ver = data[0];
 	ic_data->vendor_fw_ver = data[1] << 8 | data[2];
-	dev_info(g_ts->dev), "%s PANEL_VER : %X \n",
+	dev_info(g_ts->dev, "%s PANEL_VER : %X \n",
 			HIMAX_LOG_TAG, ic_data->vendor_panel_ver);
-	dev_info(g_ts->dev), "%s FW_VER : %X \n",
+	dev_info(g_ts->dev, "%s FW_VER : %X \n",
 			HIMAX_LOG_TAG, ic_data->vendor_fw_ver);
 	g_core_fp.fp_register_read(pfw_op->addr_fw_cfg_addr, DATA_LEN_4, data,
 					0);
 	ic_data->vendor_config_ver = data[2] << 8 | data[3];
-	/*dev_info(g_ts->dev), "CFG_VER : %X \n",ic_data->vendor_config_ver);*/
+	/*dev_info(g_ts->dev, "CFG_VER : %X \n",ic_data->vendor_config_ver);*/
 	ic_data->vendor_touch_cfg_ver = data[2];
-	dev_info(g_ts->dev), "%s TOUCH_VER : %X \n",
+	dev_info(g_ts->dev, "%s TOUCH_VER : %X \n",
 			HIMAX_LOG_TAG, ic_data->vendor_touch_cfg_ver);
 	ic_data->vendor_display_cfg_ver = data[3];
-	dev_info(g_ts->dev), "%s DISPLAY_VER : %X \n",
+	dev_info(g_ts->dev, "%s DISPLAY_VER : %X \n",
 			HIMAX_LOG_TAG, ic_data->vendor_display_cfg_ver);
 	g_core_fp.fp_register_read(pfw_op->addr_fw_vendor_addr, DATA_LEN_4,
 					data, 0);
 	ic_data->vendor_cid_maj_ver = data[2];
 	ic_data->vendor_cid_min_ver = data[3];
-	dev_info(g_ts->dev), "%s CID_VER : %X \n",
+	dev_info(g_ts->dev, "%s CID_VER : %X \n",
 			HIMAX_LOG_TAG,
 			(ic_data->vendor_cid_maj_ver << 8 | ic_data->
 			vendor_cid_min_ver));
 	g_core_fp.fp_register_read(pfw_op->addr_cus_info, 12, data, 0);
 	memcpy(ic_data->vendor_cus_info, data, 12);
-	dev_info(g_ts->dev), "%s Cusomer ID = %s \n",
+	dev_info(g_ts->dev, "%s Cusomer ID = %s \n",
 			HIMAX_LOG_TAG, ic_data->vendor_cus_info);
 	g_core_fp.fp_register_read(pfw_op->addr_proj_info, 12, data, 0);
 	memcpy(ic_data->vendor_proj_info, data, 12);
-	dev_info(g_ts->dev), "%s Project ID = %s \n",
+	dev_info(g_ts->dev, "%s Project ID = %s \n",
 			HIMAX_LOG_TAG, ic_data->vendor_proj_info);
 }
 
@@ -1452,11 +1452,11 @@ static void himax_mcu_return_event_stack(void)
 {
 	int retry = 20, i;
 	uint8_t tmp_data[DATA_LEN_4];
-	dev_info(g_ts->dev), "%s %s:entering\n",
+	dev_info(g_ts->dev, "%s %s:entering\n",
 			HIMAX_LOG_TAG, __func__);
 
 	do {
-		dev_info(g_ts->dev), "%s now %d times!\n",
+		dev_info(g_ts->dev, "%s now %d times!\n",
 				HIMAX_LOG_TAG, retry);
 
 		for (i = 0; i < DATA_LEN_4; i++) {
@@ -1473,7 +1473,7 @@ static void himax_mcu_return_event_stack(void)
 			&& tmp_data[0] != psram_op->addr_rawdata_end[0])
 			&& retry > 0);
 
-	dev_info(g_ts->dev), "%s %s: End of setting!\n",
+	dev_info(g_ts->dev, "%s %s: End of setting!\n",
 			HIMAX_LOG_TAG, __func__);
 }
 
@@ -1490,7 +1490,7 @@ static bool himax_mcu_calculateChecksum(bool change_iref)
 	msleep(50);
 
 	if (CRC_result != 0) {
-		dev_info(g_ts->dev), "%s: CRC Fail=%d\n", __func__, CRC_result);
+		dev_info(g_ts->dev, "%s: CRC Fail=%d\n", __func__, CRC_result);
 	}
 	return (CRC_result == 0) ? true : false;
 }
@@ -1578,7 +1578,7 @@ static int himax_mcu_switch_mode(int mode)
 	uint8_t mode_read_cmd;
 	int result = -1;
 	int retry = 200;
-	dev_info(g_ts->dev), "%s %s: Entering\n",
+	dev_info(g_ts->dev, "%s %s: Entering\n",
 			HIMAX_LOG_TAG, __func__);
 
 	if (mode == 0) {	/* normal mode */
@@ -1623,7 +1623,7 @@ static int himax_mcu_switch_mode(int mode)
 	g_core_fp.fp_sense_on(0x01);
 
 	while (retry != 0) {
-		dev_info(g_ts->dev), "%s %s: Read [%d]\n",
+		dev_info(g_ts->dev, "%s %s: Read [%d]\n",
 				HIMAX_LOG_TAG, __func__, retry);
 		g_core_fp.fp_check_sorting_mode(tmp_data);
 		msleep(100);
@@ -1673,7 +1673,7 @@ static int himax_mcu_get_max_dc(void)
 			"%s %s: tmp_data[0]=%x,tmp_data[1]=%x\n", HIMAX_LOG_TAG,
 			__func__, tmp_data[0], tmp_data[1]);
 	dc_max = tmp_data[1] << 8 | tmp_data[0];
-	dev_info(g_ts->dev), "%s %s: dc max = %d\n",
+	dev_info(g_ts->dev, "%s %s: dc max = %d\n",
 			HIMAX_LOG_TAG, __func__, dc_max);
 	return dc_max;
 }
@@ -1722,7 +1722,7 @@ int hx_mcu_set_edge_border(int set_val)
 	int retry = 10;
 	uint8_t tmp_data[DATA_LEN_4] = { 0 };
 
-	dev_info(g_ts->dev), "%s %s:Now set_val=%d\n",
+	dev_info(g_ts->dev, "%s %s:Now set_val=%d\n",
 			HIMAX_LOG_TAG, __func__, set_val);
 	do {
 		g_core_fp.fp_register_read(pfw_op->addr_edge_border, DATA_LEN_4,
@@ -1774,7 +1774,7 @@ int hx_mcu_set_bending_algo_for_factory(int set_val)
 	int retry = 10;
 	uint8_t tmp_data[DATA_LEN_4] = { 0 };
 
-	dev_info(g_ts->dev), "%s %s:Now set_val=%d, reg=0x%02X%02X%02X%02X\n",
+	dev_info(g_ts->dev, "%s %s:Now set_val=%d, reg=0x%02X%02X%02X%02X\n",
 			HIMAX_LOG_TAG, __func__, set_val,
 			pfw_op->addr_bending_factory[0], pfw_op->addr_bending_factory[1],
 			pfw_op->addr_bending_factory[2], pfw_op->addr_bending_factory[3]);
@@ -1829,7 +1829,7 @@ int hx_mcu_set_cal_switch(int set_val)
 	int now_val = 0;
 	uint8_t tmp_data[DATA_LEN_4] = { 0 };
 
-	dev_info(g_ts->dev), "%s %s:Now set_val=%d\n",
+	dev_info(g_ts->dev, "%s %s:Now set_val=%d\n",
 		   HIMAX_LOG_TAG, __func__, set_val);
 	do {
 		g_core_fp.fp_register_read(pfw_op->addr_cal, DATA_LEN_4,
@@ -1844,7 +1844,7 @@ int hx_mcu_set_cal_switch(int set_val)
 				HIMAX_LOG_TAG, tmp_data[0]);
 		dev_info(g_ts->dev),
 				"%s Now write value\n", HIMAX_LOG_TAG);
-		dev_info(g_ts->dev), "%s Sense off\n",
+		dev_info(g_ts->dev, "%s Sense off\n",
 				HIMAX_LOG_TAG);
 		g_core_fp.fp_sense_off(true);
 		dev_info(g_ts->dev),
@@ -1872,7 +1872,7 @@ int hx_mcu_set_cal_switch(int set_val)
 				HIMAX_LOG_TAG, __func__, tmp_data[0], tmp_data[1],
 				tmp_data[2], tmp_data[3]);
 
-		dev_info(g_ts->dev), "%s Sense on\n",
+		dev_info(g_ts->dev, "%s Sense on\n",
 				HIMAX_LOG_TAG);
 		g_core_fp.fp_sense_on(0x00);
 
@@ -1894,7 +1894,7 @@ int hx_mcu_get_rport_thrsh(void)
 {
 	int ret = NO_ERR;
 	uint8_t tmp_data[DATA_LEN_4] = { 0 };
-	dev_info(g_ts->dev), "%s %s:Entering\n",
+	dev_info(g_ts->dev, "%s %s:Entering\n",
 			HIMAX_LOG_TAG, __func__);
 	g_core_fp.fp_register_read(pfw_op->addr_rport_thrsh, DATA_LEN_4,
 					tmp_data, 0);
@@ -1909,7 +1909,7 @@ int hx_mcu_get_rport_thrsh(void)
 				HIMAX_LOG_TAG, ret);
 		ret = -1;
 	}
-	dev_info(g_ts->dev), "%s %s:End\n", HIMAX_LOG_TAG,
+	dev_info(g_ts->dev, "%s %s:End\n", HIMAX_LOG_TAG,
 			__func__);
 	return ret;
 }
@@ -1933,11 +1933,11 @@ static void himax_flash_read_set_status(int setting)
 int hx_write_4k_flash_flow(uint32_t start_addr, uint8_t * write_data,
 				uint32_t write_len)
 {
-	dev_info(g_ts->dev), "%s %s:Entering\n",
+	dev_info(g_ts->dev, "%s %s:Entering\n",
 			HIMAX_LOG_TAG, __func__);
 
 	write_len = write_len > 0x1000 ? 0x1000 : write_len;
-	dev_info(g_ts->dev), "%s %s: Now write_len=%d\n",
+	dev_info(g_ts->dev, "%s %s: Now write_len=%d\n",
 			HIMAX_LOG_TAG, __func__, write_len);
 	if (!himax_flash_read_get_status()) {
 		himax_flash_read_set_status(1);
@@ -1959,7 +1959,7 @@ int hx_write_4k_flash_flow(uint32_t start_addr, uint8_t * write_data,
 				__func__);
 	}
 
-	dev_info(g_ts->dev), "%s %s:End\n", HIMAX_LOG_TAG,
+	dev_info(g_ts->dev, "%s %s:End\n", HIMAX_LOG_TAG,
 			__func__);
 	return NO_ERR;
 }
@@ -2043,7 +2043,7 @@ static bool himax_mcu_block_erase(int start_addr, int length)
 		}
 	}
 
-	dev_info(g_ts->dev), "%s %s:END\n", HIMAX_LOG_TAG,
+	dev_info(g_ts->dev, "%s %s:END\n", HIMAX_LOG_TAG,
 			__func__);
 	return true;
 }
@@ -2387,7 +2387,7 @@ static bool himax_mcu_flash_lastdata_check(void)
 
 	for (temp_addr = start_addr; temp_addr < (start_addr + flash_page_len);
 		temp_addr = temp_addr + flash_page_len) {
-		/*dev_info(g_ts->dev), "temp_addr=%d,tmp_addr[0]=0x%2X, tmp_addr[1]=0x%2X,tmp_addr[2]=0x%2X,tmp_addr[3]=0x%2X\n", temp_addr,tmp_addr[0], tmp_addr[1], tmp_addr[2],tmp_addr[3]);*/
+		/*dev_info(g_ts->dev, "temp_addr=%d,tmp_addr[0]=0x%2X, tmp_addr[1]=0x%2X,tmp_addr[2]=0x%2X,tmp_addr[3]=0x%2X\n", temp_addr,tmp_addr[0], tmp_addr[1], tmp_addr[2],tmp_addr[3]);*/
 		tmp_addr[0] = temp_addr % 0x100;
 		tmp_addr[1] = (temp_addr >> 8) % 0x100;
 		tmp_addr[2] = (temp_addr >> 16) % 0x100;
@@ -2466,7 +2466,7 @@ static bool himax_mcu_get_DSRAM_data(uint8_t * info_data, bool DSRAM_Flag)
 		kzalloc(sizeof(uint8_t) * (total_size + 8), GFP_KERNEL);
 	/*1. Read number of MKey R100070E8H to determin data size*/
 	/*m_key_num = ic_data->HX_BT_NUM;
-	dev_info(g_ts->dev), "%s,m_key_num=%d\n",__func__ ,m_key_num);
+	dev_info(g_ts->dev, "%s,m_key_num=%d\n",__func__ ,m_key_num);
 	total_size += m_key_num * 2;
 	2. Start DSRAM Rawdata and Wait Data Ready */
 	tmp_data[3] = 0x00;
@@ -2510,7 +2510,7 @@ static bool himax_mcu_get_DSRAM_data(uint8_t * info_data, bool DSRAM_Flag)
 			(psram_op->addr_rawdata_addr[2] << 16) +
 			(psram_op->addr_rawdata_addr[1] << 8) +
 			psram_op->addr_rawdata_addr[0] + i * max_i2c_size;
-		/*dev_info(g_ts->dev), "%s address = %08X \n", __func__, address);*/
+		/*dev_info(g_ts->dev, "%s address = %08X \n", __func__, address);*/
 
 		tmp_addr[3] = (uint8_t) ((address >> 24) & 0x00FF);
 		tmp_addr[2] = (uint8_t) ((address >> 16) & 0x00FF);
@@ -2522,20 +2522,20 @@ static bool himax_mcu_get_DSRAM_data(uint8_t * info_data, bool DSRAM_Flag)
 						&temp_info_data[i * max_i2c_size], 0);
 			total_size_temp = total_size_temp - max_i2c_size;
 		} else {
-			/*dev_info(g_ts->dev), "last total_size_temp=%d\n",total_size_temp);*/
+			/*dev_info(g_ts->dev, "last total_size_temp=%d\n",total_size_temp);*/
 			g_core_fp.fp_register_read(tmp_addr, total_size_temp % max_i2c_size,
 						&temp_info_data[i * max_i2c_size], 0);
 		}
 	}
 
 	/* 4. FW stop outputing */
-	/*dev_info(g_ts->dev), "DSRAM_Flag=%d\n",DSRAM_Flag);*/
+	/*dev_info(g_ts->dev, "DSRAM_Flag=%d\n",DSRAM_Flag);*/
 	if (DSRAM_Flag == false || g_ts->diag_cmd == 0) {
-	/*dev_info(g_ts->dev), "Return to Event Stack!\n");*/
+	/*dev_info(g_ts->dev, "Return to Event Stack!\n");*/
 		g_core_fp.fp_register_write(psram_op->addr_rawdata_addr,
 						DATA_LEN_4, psram_op->data_fin, 0);
 	} else {
-	/*dev_info(g_ts->dev), "Continue to SRAM!\n");*/
+	/*dev_info(g_ts->dev, "Continue to SRAM!\n");*/
 		g_core_fp.fp_register_write(psram_op->addr_rawdata_addr,
 						DATA_LEN_4, psram_op->data_conti,
 						0);
@@ -2556,7 +2556,7 @@ static bool himax_mcu_get_DSRAM_data(uint8_t * info_data, bool DSRAM_Flag)
 	} else {
 		memcpy(info_data, &temp_info_data[4],
 			total_size * sizeof(uint8_t));
-		/*dev_info(g_ts->dev), "%s checksum PASS \n", __func__);*/
+		/*dev_info(g_ts->dev, "%s checksum PASS \n", __func__);*/
 	}
 
 	kfree(temp_info_data);
@@ -2570,7 +2570,7 @@ static bool himax_mcu_get_DSRAM_data(uint8_t * info_data, bool DSRAM_Flag)
 
 static void himax_mcu_init_ic(void)
 {
-	dev_info(g_ts->dev), "%s: use default incell init.\n", __func__);
+	dev_info(g_ts->dev, "%s: use default incell init.\n", __func__);
 }
 
 #ifdef HX_AUTO_UPDATE_FW
@@ -2579,7 +2579,7 @@ static int himax_mcu_fw_ver_bin(void)
 	dev_info(g_ts->dev),
 			"%s %s: use default incell address.\n", HIMAX_LOG_TAG,
 			__func__);
-	dev_info(g_ts->dev), "%s %s:Entering!\n",
+	dev_info(g_ts->dev, "%s %s:Entering!\n",
 			HIMAX_LOG_TAG, __func__);
 	if (i_CTPM_FW != NULL) {
 		dev_info(g_ts->dev),
@@ -2633,7 +2633,7 @@ static void himax_mcu_ic_reset(uint8_t loadconfig, uint8_t int_off)
 	struct himax_ts_data *ts = g_ts;
 	HX_HW_RESET_ACTIVATE = 0;
 
-	dev_info(g_ts->dev), "%s %s,status: loadconfig=%d,int_off=%d\n",
+	dev_info(g_ts->dev, "%s %s,status: loadconfig=%d,int_off=%d\n",
 		HIMAX_LOG_TAG, __func__, loadconfig, int_off);
 
 	if (ts->rst_gpio >= 0) {
@@ -2702,11 +2702,11 @@ static void himax_mcu_touch_information(void)
 	ic_data->HX_RX_NUM = data[2];
 	ic_data->HX_TX_NUM = data[3];
 	ic_data->HX_MAX_PT = data[4];
-	/*dev_info(g_ts->dev), "%s : HX_RX_NUM=%d,ic_data->HX_TX_NUM=%d,ic_data->HX_MAX_PT=%d\n",__func__,ic_data->HX_RX_NUM,ic_data->HX_TX_NUM,ic_data->HX_MAX_PT);*/
+	/*dev_info(g_ts->dev, "%s : HX_RX_NUM=%d,ic_data->HX_TX_NUM=%d,ic_data->HX_MAX_PT=%d\n",__func__,ic_data->HX_RX_NUM,ic_data->HX_TX_NUM,ic_data->HX_MAX_PT);*/
 	g_core_fp.fp_register_read(pdriver_op->addr_fw_define_xy_res_enable,
 					DATA_LEN_4, data, 0);
 
-	/*dev_info(g_ts->dev), "%s : c_data->HX_XY_REVERSE=0x%2.2X\n",__func__,data[1]);*/
+	/*dev_info(g_ts->dev, "%s : c_data->HX_XY_REVERSE=0x%2.2X\n",__func__,data[1]);*/
 	if ((data[1] & 0x04) == 0x04) {
 		ic_data->HX_XY_REVERSE = true;
 	} else {
@@ -2717,12 +2717,12 @@ static void himax_mcu_touch_information(void)
 					DATA_LEN_4, data, 0);
 	ic_data->HX_Y_RES = data[0] * 256 + data[1];
 	ic_data->HX_X_RES = data[2] * 256 + data[3];
-	dev_info(g_ts->dev), "%s : ic_data->HX_Y_RES=%d, ic_data->HX_X_RES=%d\n",
+	dev_info(g_ts->dev, "%s : ic_data->HX_Y_RES=%d, ic_data->HX_X_RES=%d\n",
 				__func__, ic_data->HX_Y_RES, ic_data->HX_X_RES);
 
 	g_core_fp.fp_register_read(pdriver_op->addr_fw_define_int_is_edge, DATA_LEN_4, data, 0);
-	/*dev_info(g_ts->dev), "%s : data[0]=0x%2.2X,data[1]=0x%2.2X,data[2]=0x%2.2X,data[3]=0x%2.2X\n",__func__,data[0],data[1],data[2],data[3]);
-	dev_info(g_ts->dev), "data[0] & 0x01 = %d\n",(data[0] & 0x01));*/
+	/*dev_info(g_ts->dev, "%s : data[0]=0x%2.2X,data[1]=0x%2.2X,data[2]=0x%2.2X,data[3]=0x%2.2X\n",__func__,data[0],data[1],data[2],data[3]);
+	dev_info(g_ts->dev, "data[0] & 0x01 = %d\n",(data[0] & 0x01));*/
 	if ((data[1] & 0x01) == 1) {
 		ic_data->HX_INT_IS_EDGE = true;
 	} else {
@@ -2731,7 +2731,7 @@ static void himax_mcu_touch_information(void)
 
 	/*1. Read number of MKey R100070E8H to determin data size*/
 	g_core_fp.fp_register_read(psram_op->addr_mkey, DATA_LEN_4, data, 0);
-	/* dev_info(g_ts->dev), "%s: tmp_data[0] = 0x%02X,tmp_data[1] = 0x%02X,tmp_data[2] = 0x%02X,tmp_data[3] = 0x%02X\n",
+	/* dev_info(g_ts->dev, "%s: tmp_data[0] = 0x%02X,tmp_data[1] = 0x%02X,tmp_data[2] = 0x%02X,tmp_data[3] = 0x%02X\n",
 	__func__, tmp_data[0], tmp_data[1], tmp_data[2], tmp_data[3]);*/
 	ic_data->HX_BT_NUM = data[0] & 0x03;
 	err_cnt = himax_mcu_tp_info_check();
@@ -2749,11 +2749,11 @@ static void himax_mcu_touch_information(void)
 	ic_data->HX_XY_REVERSE = FIX_HX_XY_REVERSE;
 	ic_data->HX_INT_IS_EDGE = FIX_HX_INT_IS_EDGE;
 #endif
-	dev_info(g_ts->dev), "%s:HX_RX_NUM =%d,HX_TX_NUM =%d,HX_MAX_PT=%d\n",
+	dev_info(g_ts->dev, "%s:HX_RX_NUM =%d,HX_TX_NUM =%d,HX_MAX_PT=%d\n",
 				__func__, ic_data->HX_RX_NUM, ic_data->HX_TX_NUM, ic_data->HX_MAX_PT);
-	dev_info(g_ts->dev), "%s:HX_XY_REVERSE =%d,HX_Y_RES =%d,HX_X_RES=%d\n",
+	dev_info(g_ts->dev, "%s:HX_XY_REVERSE =%d,HX_Y_RES =%d,HX_X_RES=%d\n",
 				__func__, ic_data->HX_XY_REVERSE, ic_data->HX_Y_RES, ic_data->HX_X_RES);
-	dev_info(g_ts->dev), "%s:HX_INT_IS_EDGE =%d \n",
+	dev_info(g_ts->dev, "%s:HX_INT_IS_EDGE =%d \n",
 				__func__, ic_data->HX_INT_IS_EDGE);
 }
 
@@ -2820,7 +2820,7 @@ static bool himax_mcu_diag_check_sum(struct himax_report_data *hx_touch_data)
 	}
 
 	if (check_sum_cal % HX64K != 0) {
-		dev_info(g_ts->dev), "%s %s fail=%2X \n",
+		dev_info(g_ts->dev, "%s %s fail=%2X \n",
 				HIMAX_LOG_TAG, __func__, check_sum_cal);
 		return 0;
 	}
@@ -2876,7 +2876,7 @@ static void himax_mcu_esd_ic_reset(void)
 #ifdef HX_RST_PIN_FUNC
 	himax_mcu_pin_reset();
 #endif
-	dev_info(g_ts->dev), "%s %s:\n", HIMAX_LOG_TAG,
+	dev_info(g_ts->dev, "%s %s:\n", HIMAX_LOG_TAG,
 			__func__);
 }
 #endif
@@ -2928,7 +2928,7 @@ static int himax_guest_info_read(uint32_t start_addr,
 			HIMAX_LOG_TAG, __func__, tmp_addr[0], tmp_addr[1],
 			tmp_addr[2], tmp_addr[3]);
 	result = g_core_fp.fp_check_CRC(tmp_addr, flash_page_len);
-	dev_info(g_ts->dev), "%s %s: Checksum = 0x%8X\n",
+	dev_info(g_ts->dev, "%s %s: Checksum = 0x%8X\n",
 		   HIMAX_LOG_TAG, __func__, result);
 	if (result != 0)
 		goto END_FUNC;
@@ -2936,7 +2936,7 @@ static int himax_guest_info_read(uint32_t start_addr,
 	for (temp_addr = start_addr; temp_addr < (start_addr + flash_page_len);
 		temp_addr = temp_addr + 128) {
 
-		/* dev_info(g_ts->dev), "temp_addr=%d,tmp_addr[0]=0x%2X,tmp_addr[1]=0x%2X,tmp_addr[2]=0x%2X,tmp_addr[3]=0x%2X\n",temp_addr,tmp_addr[0],tmp_addr[1],tmp_addr[2],tmp_addr[3]); */
+		/* dev_info(g_ts->dev, "temp_addr=%d,tmp_addr[0]=0x%2X,tmp_addr[1]=0x%2X,tmp_addr[2]=0x%2X,tmp_addr[3]=0x%2X\n",temp_addr,tmp_addr[0],tmp_addr[1],tmp_addr[2],tmp_addr[3]); */
 		tmp_addr[0] = temp_addr % 0x100;
 		tmp_addr[1] = (temp_addr >> 8) % 0x100;
 		tmp_addr[2] = (temp_addr >> 16) % 0x100;
@@ -3070,8 +3070,8 @@ static int hx_read_guest_info(void)
 			for( i = 0; i< 256 ; i++)
 			{
 				if(i % 16 == 0 && i > 0)
-					dev_info(g_ts->dev), "\n");
-				dev_info(g_ts->dev), "%s g_guest_info_data->g_guest_str[%d][%d] = 0x%02X", HIMAX_LOG_TAG, custom_info_temp,i,g_guest_info_data->g_guest_str[custom_info_temp][i]);
+					dev_info(g_ts->dev, "\n");
+				dev_info(g_ts->dev, "%s g_guest_info_data->g_guest_str[%d][%d] = 0x%02X", HIMAX_LOG_TAG, custom_info_temp,i,g_guest_info_data->g_guest_str[custom_info_temp][i]);
 			}
 		}*/
 	}
@@ -3127,7 +3127,7 @@ void himax_mcu_clean_sram_0f(uint8_t * addr, int write_len, int type)
 	uint8_t tmp_addr[4];
 	uint8_t tmp_data[MAX_I2C_TRANS_SZ] = { 0 };
 
-	dev_info(g_ts->dev), "%s %s: Entering \n",
+	dev_info(g_ts->dev, "%s %s: Entering \n",
 			HIMAX_LOG_TAG, __func__);
 
 	total_size = write_len;
@@ -3165,7 +3165,7 @@ void himax_mcu_clean_sram_0f(uint8_t * addr, int write_len, int type)
 		tmp_data[i] = fix_data;
 	}
 
-	dev_info(g_ts->dev), "%s %s, total size=%d\n",
+	dev_info(g_ts->dev, "%s %s, total size=%d\n",
 			HIMAX_LOG_TAG, __func__, total_size);
 
 	if (total_size_temp % max_bus_size == 0) {
@@ -3196,7 +3196,7 @@ void himax_mcu_clean_sram_0f(uint8_t * addr, int write_len, int type)
 		msleep(10);
 	}
 
-	dev_info(g_ts->dev), "%s %s, END \n",
+	dev_info(g_ts->dev, "%s %s, END \n",
 			HIMAX_LOG_TAG, __func__);
 }
 
@@ -3252,9 +3252,9 @@ void himax_mcu_write_sram_0f(u8 *data, uint8_t * addr, int start_index, uint32_t
 	/*
 	for(i = 0;i<10;i++)
 	{
-		dev_info(g_ts->dev), "[%d] 0x%2.2X", i, tmp_data[i]);
+		dev_info(g_ts->dev, "[%d] 0x%2.2X", i, tmp_data[i]);
 	}
-	dev_info(g_ts->dev), "\n");
+	dev_info(g_ts->dev, "\n");
 	*/
 	if (total_size_temp % max_bus_size == 0) {
 		total_read_times = total_size_temp / max_bus_size;
@@ -3268,8 +3268,8 @@ void himax_mcu_write_sram_0f(u8 *data, uint8_t * addr, int start_index, uint32_t
 				"%s %s,It had power-off-suspended!\n", HIMAX_LOG_TAG, __func__);
 			break;
 		}
-		/*dev_info(g_ts->dev), "[log]write %d time start!\n", i);
-		dev_info(g_ts->dev), "[log]addr[3]=0x%02X, addr[2]=0x%02X, addr[1]=0x%02X, addr[0]=0x%02X!\n", tmp_addr[3], tmp_addr[2], tmp_addr[1], tmp_addr[0]);*/
+		/*dev_info(g_ts->dev, "[log]write %d time start!\n", i);
+		dev_info(g_ts->dev, "[log]addr[3]=0x%02X, addr[2]=0x%02X, addr[1]=0x%02X, addr[0]=0x%02X!\n", tmp_addr[3], tmp_addr[2], tmp_addr[1], tmp_addr[0]);*/
 
 		if (total_size_temp >= max_bus_size) {
 			memcpy(tmp_data,
@@ -3291,7 +3291,7 @@ void himax_mcu_write_sram_0f(u8 *data, uint8_t * addr, int start_index, uint32_t
 							max_bus_size, tmp_data, 0);
 		}
 
-		/*dev_info(g_ts->dev), "[log]write %d time end!\n", i);*/
+		/*dev_info(g_ts->dev, "[log]write %d time end!\n", i);*/
 		address = ((i + 1) * max_bus_size);
 		tmp_addr[0] = addr[0] + (uint8_t) ((address) & 0x00FF);
 
@@ -3305,7 +3305,7 @@ void himax_mcu_write_sram_0f(u8 *data, uint8_t * addr, int start_index, uint32_t
 
 		udelay(100);
 	}
-	dev_info(g_ts->dev), "%s %s, End \n",
+	dev_info(g_ts->dev, "%s %s, End \n",
 			HIMAX_LOG_TAG, __func__);
 	kfree(tmp_data);
 }
@@ -3423,7 +3423,7 @@ void himax_mcu_firmware_update_0f(u8 *data, int size)
 	int ret = 0;
 	uint8_t tmp_data[DATA_LEN_4] = {0x01, 0x00, 0x00, 0x00};
 
-	dev_info(g_ts->dev), "%s: Entering - total FW size=%d\n", __func__, size);
+	dev_info(g_ts->dev, "%s: Entering - total FW size=%d\n", __func__, size);
 
 	g_core_fp.fp_register_write(pzf_op->addr_system_reset, 4,
 					pzf_op->data_system_reset, 0);
@@ -3508,7 +3508,7 @@ void himax_mcu_firmware_update_0f(u8 *data, int size)
 	/* reset N frame back to default value 1 for normal mode */
 	g_core_fp.fp_register_write(pfw_op->addr_set_frame_addr, 4, tmp_data, 0);
 
-	dev_info(g_ts->dev), "%s: End \n", __func__);
+	dev_info(g_ts->dev, "%s: End \n", __func__);
 }
 
 int hx_0f_op_file_dirly(char *file_name)
@@ -3517,7 +3517,7 @@ int hx_0f_op_file_dirly(char *file_name)
 	const struct firmware *fw_entry = NULL;
 	u8 *data;
 
-	dev_info(g_ts->dev), "%s: file name = %s\n", __func__, file_name);
+	dev_info(g_ts->dev, "%s: file name = %s\n", __func__, file_name);
 
 	err = request_firmware(&fw_entry, file_name, g_ts->dev);
 	if (err < 0) {
@@ -3544,7 +3544,7 @@ int hx_0f_op_file_dirly(char *file_name)
 
 	data = kzalloc(fw_entry->size, GFP_KERNEL);
 	if (!data) {
-		dev_err(g_ts->dev), "%s: failed to alloc g_ts->fw_data_ums mem\n", __func__);
+		dev_err(g_ts->dev, "%s: failed to alloc g_ts->fw_data_ums mem\n", __func__);
 		err = -1;
 		goto err_kzalloc_fail;
 	}
@@ -3560,7 +3560,7 @@ err_kzalloc_fail:
 err_out:
 	release_firmware(fw_entry);
 
-	dev_info(g_ts->dev), "%s: END(%d)\n", __func__, err);
+	dev_info(g_ts->dev, "%s: END(%d)\n", __func__, err);
 	return err;
 }
 
@@ -3568,31 +3568,31 @@ int himax_mcu_0f_operation_dirly(void)
 {
 	int err = NO_ERR;
 
-	dev_info(g_ts->dev), "%s: fw_data_ums %s\n",
+	dev_info(g_ts->dev, "%s: fw_data_ums %s\n",
 			__func__, g_ts->fw_data_ums == NULL ? "is NULL" : "use");
 
 	himax_int_enable(0);
 
 	if (g_f_0f_updat == 1) {
-		dev_info(g_ts->dev), "%s:[Warning]Other thread is updating now!\n", __func__);
+		dev_info(g_ts->dev, "%s:[Warning]Other thread is updating now!\n", __func__);
 		err = -1;
 		return err;
 	} else {
-		dev_info(g_ts->dev), "%s:Entering Update Flow!\n", __func__);
+		dev_info(g_ts->dev, "%s:Entering Update Flow!\n", __func__);
 		g_f_0f_updat = 1;
 	}
 
 	if (g_ts->fw_data_ums == NULL) {
-		dev_info(g_ts->dev), "%s: fw_size_kernel = %d\n", __func__, g_ts->fw_size_kernel);
+		dev_info(g_ts->dev, "%s: fw_size_kernel = %d\n", __func__, g_ts->fw_size_kernel);
 		g_core_fp.fp_firmware_update_0f(g_ts->fw_data_kernel, g_ts->fw_size_kernel);
 	
 	} else {
-		dev_info(g_ts->dev), "%s: fw_size_ums = %d\n", __func__, g_ts->fw_size_ums);
+		dev_info(g_ts->dev, "%s: fw_size_ums = %d\n", __func__, g_ts->fw_size_ums);
 		g_core_fp.fp_firmware_update_0f(g_ts->fw_data_ums, g_ts->fw_size_ums);
 	}
 
 	g_f_0f_updat = 0;
-	dev_info(g_ts->dev), "%s: END\n", __func__);
+	dev_info(g_ts->dev, "%s: END\n", __func__);
 
 	return err;
 }
@@ -3606,25 +3606,25 @@ void himax_mcu_0f_operation(struct work_struct *work)
 
 	err = request_firmware(&fw_entry, g_ts->pdata->i_CTPM_firmware_name, g_ts->dev);
 	if (err < 0) {
-		dev_err(g_ts->dev), "%s: request_firmware fail(%d)\n", __func__, err);
+		dev_err(g_ts->dev, "%s: request_firmware fail(%d)\n", __func__, err);
 		return;
 	}
 
 	g_ts->fw_data_kernel = kzalloc(fw_entry->size, GFP_KERNEL);
 	if (!g_ts->fw_data_kernel) {
-		dev_err(g_ts->dev), "%s: failed to kzalloc g_ts->fw_data_kernel mem\n", __func__);
+		dev_err(g_ts->dev, "%s: failed to kzalloc g_ts->fw_data_kernel mem\n", __func__);
 		goto err_out;
 	}
 
 	memcpy(g_ts->fw_data_kernel, fw_entry->data, fw_entry->size);
 	g_ts->fw_size_kernel = (int)fw_entry->size;
-	dev_info(g_ts->dev), "%s: g_ts->fw_size_kernel = %d\n", __func__, g_ts->fw_size_kernel);
+	dev_info(g_ts->dev, "%s: g_ts->fw_size_kernel = %d\n", __func__, g_ts->fw_size_kernel);
 
 	if (g_f_0f_updat == 1) {
-		dev_info(g_ts->dev), "%s:[Warning]Other thread is updating now!\n", __func__);
+		dev_info(g_ts->dev, "%s:[Warning]Other thread is updating now!\n", __func__);
 		goto err_out;
 	} else {
-		dev_info(g_ts->dev), "%s:Entering Update Flow!\n", __func__);
+		dev_info(g_ts->dev, "%s:Entering Update Flow!\n", __func__);
 		g_f_0f_updat = 1;
 	}
 
@@ -3652,7 +3652,7 @@ err_out:
 	input_raw_data_clear();
 	himax_run_rawdata_all(g_ts);
 
-	dev_info(g_ts->dev), "%s: END\n", __func__);
+	dev_info(g_ts->dev, "%s: END\n", __func__);
 	return;
 }
 
@@ -3677,7 +3677,7 @@ void himax_mcu_read_sram_0f(const struct firmware *fw_entry, uint8_t * addr,
 	uint8_t *temp_info_data;
 	int *not_same_buff;
 
-	dev_info(g_ts->dev), "%s %s, Entering \n",
+	dev_info(g_ts->dev, "%s %s, Entering \n",
 			HIMAX_LOG_TAG, __func__);
 
 	g_core_fp.fp_burst_enable(1);
@@ -3712,7 +3712,7 @@ void himax_mcu_read_sram_0f(const struct firmware *fw_entry, uint8_t * addr,
 			HIMAX_LOG_TAG, __func__, tmp_addr[3], tmp_addr[2],
 			tmp_addr[1], tmp_addr[0]);
 
-	dev_info(g_ts->dev), "%s %s,  total size=%d\n",
+	dev_info(g_ts->dev, "%s %s,  total size=%d\n",
 			HIMAX_LOG_TAG, __func__, total_size);
 
 	g_core_fp.fp_burst_enable(1);
@@ -3748,9 +3748,9 @@ void himax_mcu_read_sram_0f(const struct firmware *fw_entry, uint8_t * addr,
 
 		msleep(10);
 	}
-	dev_info(g_ts->dev), "%s %s, READ Start \n",
+	dev_info(g_ts->dev, "%s %s, READ Start \n",
 			HIMAX_LOG_TAG, __func__);
-	dev_info(g_ts->dev), "%s %s, start_index = %d \n",
+	dev_info(g_ts->dev, "%s %s, start_index = %d \n",
 			HIMAX_LOG_TAG, __func__, start_index);
 	j = start_index;
 	for (i = 0; i < read_len; i++, j++) {
@@ -3759,16 +3759,16 @@ void himax_mcu_read_sram_0f(const struct firmware *fw_entry, uint8_t * addr,
 			not_same_buff[i] = 1;
 		}
 
-		dev_info(g_ts->dev), "0x%2.2X, ",
+		dev_info(g_ts->dev, "0x%2.2X, ",
 				temp_info_data[i]);
 
 		if (i > 0 && i % 16 == 15) {
 			printk("\n");
 		}
 	}
-	dev_info(g_ts->dev), "%s %s, READ END \n",
+	dev_info(g_ts->dev, "%s %s, READ END \n",
 			HIMAX_LOG_TAG, __func__);
-	dev_info(g_ts->dev), "%s %s, Not Same count=%d\n",
+	dev_info(g_ts->dev, "%s %s, Not Same count=%d\n",
 			HIMAX_LOG_TAG, __func__, not_same);
 	if (not_same != 0) {
 		j = start_index;
@@ -3787,11 +3787,11 @@ void himax_mcu_read_sram_0f(const struct firmware *fw_entry, uint8_t * addr,
 			}
 		}
 	}
-	dev_info(g_ts->dev), "%s %s, READ END \n",
+	dev_info(g_ts->dev, "%s %s, READ END \n",
 			HIMAX_LOG_TAG, __func__);
-	dev_info(g_ts->dev), "%s %s, Not Same count=%d\n",
+	dev_info(g_ts->dev, "%s %s, Not Same count=%d\n",
 			HIMAX_LOG_TAG, __func__, not_same);
-	dev_info(g_ts->dev), "%s %s, END \n",
+	dev_info(g_ts->dev, "%s %s, END \n",
 			HIMAX_LOG_TAG, __func__);
 
 	kfree(not_same_buff);
@@ -3814,7 +3814,7 @@ void himax_mcu_read_all_sram(uint8_t * addr, int read_len)
 	uint8_t tmp_addr[4];
 	uint8_t *temp_info_data;
 
-	dev_info(g_ts->dev), "%s %s, Entering \n",
+	dev_info(g_ts->dev, "%s %s, Entering \n",
 			HIMAX_LOG_TAG, __func__);
 
 	g_core_fp.fp_burst_enable(1);
@@ -3834,7 +3834,7 @@ void himax_mcu_read_all_sram(uint8_t * addr, int read_len)
 			HIMAX_LOG_TAG, __func__, tmp_addr[3], tmp_addr[2],
 			tmp_addr[1], tmp_addr[0]);
 
-	dev_info(g_ts->dev), "%s %s,  total size=%d\n",
+	dev_info(g_ts->dev, "%s %s,  total size=%d\n",
 			HIMAX_LOG_TAG, __func__, total_size);
 
 	if (total_size % max_bus_size == 0) {
@@ -3868,25 +3868,25 @@ void himax_mcu_read_all_sram(uint8_t * addr, int read_len)
 			tmp_addr[1], tmp_addr[0]);
 	/*for(i = 0;i<read_len;i++)
 	{
-		dev_info(g_ts->dev), "0x%2.2X, ", temp_info_data[i]);
+		dev_info(g_ts->dev, "0x%2.2X, ", temp_info_data[i]);
 
 		if (i > 0 && i%16 == 15)
 		printk("\n");
 	}*/
 
 	/* need modify
-	dev_info(g_ts->dev), "%s Now Write File start!\n", HIMAX_LOG_TAG);
+	dev_info(g_ts->dev, "%s Now Write File start!\n", HIMAX_LOG_TAG);
 	vts_name = getname_kernel("/sdcard/dump_dsram.txt");
 	fn = file_open_name(vts_name, O_CREAT | O_WRONLY, 0);
 	if (!IS_ERR (fn)) {
-		dev_info(g_ts->dev), "%s %s create file and ready to write\n", HIMAX_LOG_TAG, __func__);
+		dev_info(g_ts->dev, "%s %s create file and ready to write\n", HIMAX_LOG_TAG, __func__);
 		fn->f_op->write (fn, temp_info_data, read_len*sizeof (uint8_t), &fn->f_pos);
 		filp_close (fn, NULL);
 	}
-	dev_info(g_ts->dev), "%s Now Write File End!\n", HIMAX_LOG_TAG);
+	dev_info(g_ts->dev, "%s Now Write File End!\n", HIMAX_LOG_TAG);
 	*/
 
-	dev_info(g_ts->dev), "%s %s, END \n",
+	dev_info(g_ts->dev, "%s %s, END \n",
 			HIMAX_LOG_TAG, __func__);
 
 	kfree(temp_info_data);
@@ -3896,7 +3896,7 @@ void himax_mcu_firmware_read_0f(const struct firmware *fw_entry, int type)
 {
 	uint8_t tmp_addr[4];
 
-	dev_info(g_ts->dev), "%s %s, Entering \n",
+	dev_info(g_ts->dev, "%s %s, Entering \n",
 			HIMAX_LOG_TAG, __func__);
 	if (type == 0) {	/* first 48K */
 		g_core_fp.fp_read_sram_0f(fw_entry,
@@ -3931,7 +3931,7 @@ void himax_mcu_firmware_read_0f(const struct firmware *fw_entry, int type)
 					0xC30C, 4);
 	}
 
-	dev_info(g_ts->dev), "%s %s, END \n",
+	dev_info(g_ts->dev, "%s %s, END \n",
 			HIMAX_LOG_TAG, __func__);
 }
 
@@ -3941,12 +3941,12 @@ void himax_mcu_0f_operation_check(int type)
 	const struct firmware *fw_entry = NULL;
 	/* char *firmware_name = "himax.bin"; */
 
-	dev_info(g_ts->dev), "%s %s:file name = %s\n",
+	dev_info(g_ts->dev, "%s %s:file name = %s\n",
 			HIMAX_LOG_TAG, __func__, g_ts->pdata->i_CTPM_firmware_name);
 
 	err = request_firmware(&fw_entry, g_ts->pdata->i_CTPM_firmware_name, g_ts->dev);
 	if (err < 0) {
-		dev_err(g_ts->dev), "%s %s, fail in line%d error code=%d\n",
+		dev_err(g_ts->dev, "%s %s, fail in line%d error code=%d\n",
 				HIMAX_LOG_TAG, __func__, __LINE__, err);
 		return;
 	}
@@ -3967,7 +3967,7 @@ void himax_mcu_0f_operation_check(int type)
 	g_core_fp.fp_firmware_read_0f(fw_entry, type);
 
 	release_firmware(fw_entry);
-	dev_info(g_ts->dev), "%s %s, END \n",
+	dev_info(g_ts->dev, "%s %s, END \n",
 			HIMAX_LOG_TAG, __func__);
 	return;
 }
@@ -4106,7 +4106,7 @@ static void himax_mcu_fp_init(void)
 int himax_mcu_in_cmd_struct_init(void)
 {
 	int err = 0;
-	dev_info(g_ts->dev), "%s : Entering!\n", __func__);
+	dev_info(g_ts->dev, "%s : Entering!\n", __func__);
 	g_core_cmd_op = kzalloc(sizeof(struct himax_core_command_operation), GFP_KERNEL);
 	if (g_core_cmd_op == NULL) {
 		err = -ENOMEM;
@@ -4190,17 +4190,17 @@ static void himax_mcu_in_cmd_struct_free(void)
 
 void himax_in_parse_assign_cmd(uint32_t addr, uint8_t * cmd, int len)
 {
-	/*dev_info(g_ts->dev), "%s: Entering!\n", __func__);*/
+	/*dev_info(g_ts->dev, "%s: Entering!\n", __func__);*/
 	switch (len) {
 	case 1:
 		cmd[0] = addr;
-		/*dev_info(g_ts->dev), "%s: cmd[0] = 0x%02X\n", __func__, cmd[0]);*/
+		/*dev_info(g_ts->dev, "%s: cmd[0] = 0x%02X\n", __func__, cmd[0]);*/
 		break;
 
 	case 2:
 		cmd[0] = addr % 0x100;
 		cmd[1] = (addr >> 8) % 0x100;
-		/*dev_info(g_ts->dev), "%s: cmd[0] = 0x%02X,cmd[1] = 0x%02X\n", __func__, cmd[0], cmd[1]);*/
+		/*dev_info(g_ts->dev, "%s: cmd[0] = 0x%02X,cmd[1] = 0x%02X\n", __func__, cmd[0], cmd[1]);*/
 		break;
 
 	case 4:
@@ -4208,7 +4208,7 @@ void himax_in_parse_assign_cmd(uint32_t addr, uint8_t * cmd, int len)
 		cmd[1] = (addr >> 8) % 0x100;
 		cmd[2] = (addr >> 16) % 0x100;
 		cmd[3] = addr / 0x1000000;
-		/*  dev_info(g_ts->dev), "%s: cmd[0] = 0x%02X,cmd[1] = 0x%02X,cmd[2] = 0x%02X,cmd[3] = 0x%02X\n",
+		/*  dev_info(g_ts->dev, "%s: cmd[0] = 0x%02X,cmd[1] = 0x%02X,cmd[2] = 0x%02X,cmd[3] = 0x%02X\n",
 		__func__, cmd[0], cmd[1], cmd[2], cmd[3]);*/
 		break;
 
@@ -4221,7 +4221,7 @@ void himax_in_parse_assign_cmd(uint32_t addr, uint8_t * cmd, int len)
 
 void himax_mcu_in_cmd_init(void)
 {
-	dev_info(g_ts->dev), "%s : Entering!\n", __func__);
+	dev_info(g_ts->dev, "%s : Entering!\n", __func__);
 #ifdef CORE_IC
 	himax_in_parse_assign_cmd(ic_adr_ahb_addr_byte_0,
 				pic_op->addr_ahb_addr_byte_0,

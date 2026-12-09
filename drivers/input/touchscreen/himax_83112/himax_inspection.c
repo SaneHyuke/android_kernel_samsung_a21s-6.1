@@ -373,7 +373,7 @@ static void himax_set_N_frame(uint16_t Nframe, uint8_t checktype)
 	uint8_t tmp_addr[4];
 	uint8_t tmp_data[4];
 
-	dev_info(g_ts->dev), "%s %s: Entering\n", HIMAX_LOG_TAG, __func__);
+	dev_info(g_ts->dev, "%s %s: Entering\n", HIMAX_LOG_TAG, __func__);
 
 	/*IIR MAX*/
 	tmp_addr[3] = 0x10;
@@ -422,7 +422,7 @@ static void himax_set_N_frame(uint16_t Nframe, uint8_t checktype)
 		break;
 	}
 	g_core_fp.fp_register_write(tmp_addr, 4, tmp_data, 0);
-	dev_info(g_ts->dev), "%s %s: End\n", HIMAX_LOG_TAG, __func__);
+	dev_info(g_ts->dev, "%s %s: End\n", HIMAX_LOG_TAG, __func__);
 }
 
 static void himax_get_noise_base(void)
@@ -902,7 +902,7 @@ static uint32_t mpTestFunc(uint8_t checktype, uint32_t datalen)
 	if (!start_log)
 		goto err_alloc_start;
 
-	snprintf(start_log, 256 * sizeof(char), "\n%s%s\n",
+	snprintf(start_log, 256 * sizeof(char, "\n%s%s\n",
 		g_himax_inspection_mode[checktype], ": data as follow!\n");
 
 	/*Check Data*/
@@ -1129,13 +1129,13 @@ static uint32_t mpTestFunc(uint8_t checktype, uint32_t datalen)
 	}
 
 	ret_val = HX_INSPECT_OK;
-	snprintf(rslt_log, 256 * sizeof(char), "\n%s%s\n",
+	snprintf(rslt_log, 256 * sizeof(char, "\n%s%s\n",
 		g_himax_inspection_mode[checktype], " Test Pass!\n");
 	I("pass write log\n");
 	goto END_FUNC;
 
 FAIL_END:
-	snprintf(rslt_log, 256 * sizeof(char), "\n%s%s\n",
+	snprintf(rslt_log, 256 * sizeof(char, "\n%s%s\n",
 		g_himax_inspection_mode[checktype], " Test Fail!\n");
 	I("fail write log\n");
 END_FUNC:
@@ -1589,7 +1589,7 @@ static int himax_chip_self_test(void)
 {
 	uint32_t ret = HX_INSPECT_OK;
 
-	dev_info(g_ts->dev), "%s:IN\n", __func__);
+	dev_info(g_ts->dev, "%s:IN\n", __func__);
 
 	ret = himax_self_test_data_init();
 	if (ret != HX_INSPECT_OK) {
@@ -1600,111 +1600,111 @@ static int himax_chip_self_test(void)
 	if (g_inspt_crtra_flag[IDX_OPENMIN] == 1
 		&& g_inspt_crtra_flag[IDX_OPENMAX] == 1) {
 		/*1. Open Test*/
-		dev_info(g_ts->dev), "[MP_OPEN_TEST_RAW]\n");
+		dev_info(g_ts->dev, "[MP_OPEN_TEST_RAW]\n");
 		ret +=
 			mpTestFunc(HIMAX_INSPECTION_OPEN,
 					(ic_data->HX_TX_NUM * ic_data->HX_RX_NUM) +
 					ic_data->HX_TX_NUM + ic_data->HX_RX_NUM);
-		dev_info(g_ts->dev), "1. Open Test: End %d\n\n\n", ret);
+		dev_info(g_ts->dev, "1. Open Test: End %d\n\n\n", ret);
 	} else {
-		dev_info(g_ts->dev), "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_OPENMIN],
+		dev_info(g_ts->dev, "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_OPENMIN],
 			g_inspt_crtra_flag[IDX_OPENMIN]);
-		dev_info(g_ts->dev), "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_OPENMAX],
+		dev_info(g_ts->dev, "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_OPENMAX],
 			g_inspt_crtra_flag[IDX_OPENMAX]);
 	}
 
 	if (g_inspt_crtra_flag[IDX_M_OPENMIN] == 1
 		&& g_inspt_crtra_flag[IDX_M_OPENMAX] == 1) {
 		/*2. Micro-Open Test*/
-		dev_info(g_ts->dev), "[MP_MICRO_OPEN_TEST_RAW]\n");
+		dev_info(g_ts->dev, "[MP_MICRO_OPEN_TEST_RAW]\n");
 		ret +=
 			mpTestFunc(HIMAX_INSPECTION_MICRO_OPEN,
 					(ic_data->HX_TX_NUM * ic_data->HX_RX_NUM) +
 					ic_data->HX_TX_NUM + ic_data->HX_RX_NUM);
-		dev_info(g_ts->dev), "2. Micro Open Test: End %d\n\n\n", ret);
+		dev_info(g_ts->dev, "2. Micro Open Test: End %d\n\n\n", ret);
 	} else {
-		dev_info(g_ts->dev), "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_M_OPENMIN],
+		dev_info(g_ts->dev, "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_M_OPENMIN],
 			g_inspt_crtra_flag[IDX_M_OPENMIN]);
-		dev_info(g_ts->dev), "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_M_OPENMAX],
+		dev_info(g_ts->dev, "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_M_OPENMAX],
 			g_inspt_crtra_flag[IDX_M_OPENMAX]);
 	}
 
 	if (g_inspt_crtra_flag[IDX_SHORTMIN] == 1
 		&& g_inspt_crtra_flag[IDX_SHORTMAX] == 1) {
 		/*3. Short Test*/
-		dev_info(g_ts->dev), "[MP_SHORT_TEST_RAW]\n");
+		dev_info(g_ts->dev, "[MP_SHORT_TEST_RAW]\n");
 		ret +=
 			mpTestFunc(HIMAX_INSPECTION_SHORT,
 					(ic_data->HX_TX_NUM * ic_data->HX_RX_NUM) +
 					ic_data->HX_TX_NUM + ic_data->HX_RX_NUM);
-		dev_info(g_ts->dev), "3. Short Test: End %d\n\n\n", ret);
+		dev_info(g_ts->dev, "3. Short Test: End %d\n\n\n", ret);
 	} else {
-		dev_info(g_ts->dev), "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_SHORTMIN],
+		dev_info(g_ts->dev, "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_SHORTMIN],
 			g_inspt_crtra_flag[IDX_SHORTMIN]);
-		dev_info(g_ts->dev), "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_SHORTMAX],
+		dev_info(g_ts->dev, "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_SHORTMAX],
 			g_inspt_crtra_flag[IDX_SHORTMAX]);
 	}
 
 	if (g_inspt_crtra_flag[IDX_RAWMIN] == 1
 		&& g_inspt_crtra_flag[IDX_RAWMAX] == 1) {
 		/*4. RawData Test*/
-		dev_info(g_ts->dev), "==========================================\n");
-		dev_info(g_ts->dev), "[MP_RAW_TEST_RAW]\n");
+		dev_info(g_ts->dev, "==========================================\n");
+		dev_info(g_ts->dev, "[MP_RAW_TEST_RAW]\n");
 		ret +=
 			mpTestFunc(HIMAX_INSPECTION_RAWDATA,
 					(ic_data->HX_TX_NUM * ic_data->HX_RX_NUM) +
 					ic_data->HX_TX_NUM + ic_data->HX_RX_NUM);
-		dev_info(g_ts->dev), "%d. %s: End %d\n\n\n", HIMAX_INSPECTION_RAWDATA,
+		dev_info(g_ts->dev, "%d. %s: End %d\n\n\n", HIMAX_INSPECTION_RAWDATA,
 			g_himax_inspection_mode[HIMAX_INSPECTION_RAWDATA], ret);
 	} else {
-		dev_info(g_ts->dev), "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_RAWMIN],
+		dev_info(g_ts->dev, "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_RAWMIN],
 			g_inspt_crtra_flag[IDX_RAWMIN]);
-		dev_info(g_ts->dev), "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_RAWMAX],
+		dev_info(g_ts->dev, "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_RAWMAX],
 			g_inspt_crtra_flag[IDX_RAWMAX]);
 	}
 
 	if (g_inspt_crtra_flag[IDX_BPN_RAWMIN] == 1
 		&& g_inspt_crtra_flag[IDX_BPN_RAWMAX] == 1) {
-		dev_info(g_ts->dev), "==========================================\n");
-		dev_info(g_ts->dev), "[MP_BPN_RAW_TEST_RAW]\n");
+		dev_info(g_ts->dev, "==========================================\n");
+		dev_info(g_ts->dev, "[MP_BPN_RAW_TEST_RAW]\n");
 		ret +=
 			mpTestFunc(HIMAX_INSPECTION_BPN_RAWDATA,
 					(ic_data->HX_TX_NUM * ic_data->HX_RX_NUM) +
 					ic_data->HX_TX_NUM + ic_data->HX_RX_NUM);
-		dev_info(g_ts->dev), "%d. %s: End %d\n\n\n", HIMAX_INSPECTION_BPN_RAWDATA,
+		dev_info(g_ts->dev, "%d. %s: End %d\n\n\n", HIMAX_INSPECTION_BPN_RAWDATA,
 			g_himax_inspection_mode[HIMAX_INSPECTION_BPN_RAWDATA], ret);
 	} else {
-		dev_info(g_ts->dev), "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_BPN_RAWMIN],
+		dev_info(g_ts->dev, "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_BPN_RAWMIN],
 			g_inspt_crtra_flag[IDX_BPN_RAWMIN]);
-		dev_info(g_ts->dev), "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_BPN_RAWMAX],
+		dev_info(g_ts->dev, "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_BPN_RAWMAX],
 			g_inspt_crtra_flag[IDX_BPN_RAWMAX]);
 	}
 	if (g_inspt_crtra_flag[IDX_NOISEMAX] == 1) {
 		/*5. Noise Test*/
-		dev_info(g_ts->dev), "[MP_NOISE_TEST_RAW]\n");
+		dev_info(g_ts->dev, "[MP_NOISE_TEST_RAW]\n");
 		ret +=
 			mpTestFunc(HIMAX_INSPECTION_NOISE,
 					(ic_data->HX_TX_NUM * ic_data->HX_RX_NUM) +
 					ic_data->HX_TX_NUM + ic_data->HX_RX_NUM);
-		dev_info(g_ts->dev), "5. Noise Test: End %d\n\n\n", ret);
+		dev_info(g_ts->dev, "5. Noise Test: End %d\n\n\n", ret);
 	} else {
-		dev_info(g_ts->dev), "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_NOISEMAX],
+		dev_info(g_ts->dev, "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_NOISEMAX],
 			g_inspt_crtra_flag[IDX_NOISEMAX]);
 	}
 
 	if (g_inspt_crtra_flag[IDX_SORTMIN] == 1
 		&& g_inspt_crtra_flag[IDX_SORTMAX] == 1) {
 		/*6. Sorting Test*/
-		dev_info(g_ts->dev), "[SORTING TEST]\n");
+		dev_info(g_ts->dev, "[SORTING TEST]\n");
 		ret +=
 			mpTestFunc(HIMAX_INSPECTION_SORTING,
 					(ic_data->HX_TX_NUM * ic_data->HX_RX_NUM) +
 					ic_data->HX_TX_NUM + ic_data->HX_RX_NUM);
-		dev_info(g_ts->dev), "6. SORTING TEST: End %d\n\n\n", ret);
+		dev_info(g_ts->dev, "6. SORTING TEST: End %d\n\n\n", ret);
 	} else {
-		dev_info(g_ts->dev), "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_SORTMIN],
+		dev_info(g_ts->dev, "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_SORTMIN],
 			g_inspt_crtra_flag[IDX_SORTMIN]);
-		dev_info(g_ts->dev), "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_SORTMAX],
+		dev_info(g_ts->dev, "Now %s :flag=%d\n", g_hx_inspt_crtra_name[IDX_SORTMAX],
 			g_inspt_crtra_flag[IDX_SORTMAX]);
 	}
 
@@ -1713,23 +1713,23 @@ static int himax_chip_self_test(void)
 		&& (g_inspt_crtra_flag[IDX_GAP_VER_RAWMAX] == 1
 		&& g_inspt_crtra_flag[IDX_GAP_VER_RAWMIN] == 1)) {
 		/*6. GAP Test*/
-		dev_info(g_ts->dev), "[MP_GAP_TEST_RAW]\n");
+		dev_info(g_ts->dev, "[MP_GAP_TEST_RAW]\n");
 		ret +=
 			mpTestFunc(HIMAX_INSPECTION_GAPTEST_RAW,
 					(ic_data->HX_TX_NUM * ic_data->HX_RX_NUM) +
 					ic_data->HX_TX_NUM + ic_data->HX_RX_NUM);
-		dev_info(g_ts->dev), "6. MP_GAP_TEST_RAW: End %d\n\n\n", ret);
+		dev_info(g_ts->dev, "6. MP_GAP_TEST_RAW: End %d\n\n\n", ret);
 	} else {
-		dev_info(g_ts->dev), "Now %s : HOR flag=%d\n",
+		dev_info(g_ts->dev, "Now %s : HOR flag=%d\n",
 			g_hx_inspt_crtra_name[IDX_GAP_HOR_RAWMAX],
 			g_inspt_crtra_flag[IDX_GAP_HOR_RAWMAX]);
-		dev_info(g_ts->dev), "Now %s : HOR flag=%d\n",
+		dev_info(g_ts->dev, "Now %s : HOR flag=%d\n",
 			g_hx_inspt_crtra_name[IDX_GAP_HOR_RAWMIN],
 			g_inspt_crtra_flag[IDX_GAP_HOR_RAWMIN]);
-		dev_info(g_ts->dev), "Now %s : VERTICAL flag=%d\n",
+		dev_info(g_ts->dev, "Now %s : VERTICAL flag=%d\n",
 			g_hx_inspt_crtra_name[IDX_GAP_VER_RAWMAX],
 			g_inspt_crtra_flag[IDX_GAP_VER_RAWMAX]);
-		dev_info(g_ts->dev), "Now %s : VERTICAL flag=%d\n",
+		dev_info(g_ts->dev, "Now %s : VERTICAL flag=%d\n",
 			g_hx_inspt_crtra_name[IDX_GAP_VER_RAWMIN],
 			g_inspt_crtra_flag[IDX_GAP_VER_RAWMIN]);
 	}
@@ -1737,17 +1737,17 @@ static int himax_chip_self_test(void)
 	if (g_inspt_crtra_flag[IDX_ACT_IDLE_RAWDATA_MIN] == 1
 		&& g_inspt_crtra_flag[IDX_ACT_IDLE_RAWDATA_MAX] == 1) {
 		/*7. ACT_IDLE RAWDATA*/
-		dev_info(g_ts->dev), "[MP_ACT_IDLE_TEST_RAW]\n");
+		dev_info(g_ts->dev, "[MP_ACT_IDLE_TEST_RAW]\n");
 		ret +=
 			mpTestFunc(HIMAX_INSPECTION_ACT_IDLE_RAWDATA,
 					(ic_data->HX_TX_NUM * ic_data->HX_RX_NUM) +
 					ic_data->HX_TX_NUM + ic_data->HX_RX_NUM);
-		dev_info(g_ts->dev), "7. MP_ACT_IDLE_TEST_RAW: End %d\n\n\n", ret);
+		dev_info(g_ts->dev, "7. MP_ACT_IDLE_TEST_RAW: End %d\n\n\n", ret);
 	} else {
-		dev_info(g_ts->dev), "Now %s :flag=%d\n",
+		dev_info(g_ts->dev, "Now %s :flag=%d\n",
 			g_hx_inspt_crtra_name[IDX_ACT_IDLE_RAWDATA_MAX],
 			g_inspt_crtra_flag[IDX_ACT_IDLE_RAWDATA_MAX]);
-		dev_info(g_ts->dev), "Now %s :flag=%d\n",
+		dev_info(g_ts->dev, "Now %s :flag=%d\n",
 			g_hx_inspt_crtra_name[IDX_ACT_IDLE_RAWDATA_MIN],
 			g_inspt_crtra_flag[IDX_ACT_IDLE_RAWDATA_MIN]);
 	}
@@ -1755,17 +1755,17 @@ static int himax_chip_self_test(void)
 	if (g_inspt_crtra_flag[IDX_ACT_IDLE_NOISE_MIN] == 1
 		&& g_inspt_crtra_flag[IDX_ACT_IDLE_NOISE_MAX] == 1) {
 		/*8. ACT_IDLE NOISE*/
-		dev_info(g_ts->dev), "[MP_ACT_IDLE_TEST_NOISE]\n");
+		dev_info(g_ts->dev, "[MP_ACT_IDLE_TEST_NOISE]\n");
 		ret +=
 			mpTestFunc(HIMAX_INSPECTION_ACT_IDLE_NOISE,
 					(ic_data->HX_TX_NUM * ic_data->HX_RX_NUM) +
 					ic_data->HX_TX_NUM + ic_data->HX_RX_NUM);
-		dev_info(g_ts->dev), "8. MP_ACT_IDLE_TEST_NOISE: End %d\n\n\n", ret);
+		dev_info(g_ts->dev, "8. MP_ACT_IDLE_TEST_NOISE: End %d\n\n\n", ret);
 	} else {
-		dev_info(g_ts->dev), "Now %s :flag=%d\n",
+		dev_info(g_ts->dev, "Now %s :flag=%d\n",
 			g_hx_inspt_crtra_name[IDX_ACT_IDLE_NOISE_MAX],
 			g_inspt_crtra_flag[IDX_ACT_IDLE_NOISE_MAX]);
-		dev_info(g_ts->dev), "Now %s :flag=%d\n",
+		dev_info(g_ts->dev, "Now %s :flag=%d\n",
 			g_hx_inspt_crtra_name[IDX_ACT_IDLE_NOISE_MIN],
 			g_inspt_crtra_flag[IDX_ACT_IDLE_NOISE_MIN]);
 	}
@@ -1785,17 +1785,17 @@ static int himax_chip_self_test(void)
 	if (g_inspt_crtra_flag[IDX_LPWUG_RAWDATA_MIN] == 1
 		&& g_inspt_crtra_flag[IDX_LPWUG_RAWDATA_MAX] == 1) {
 		/*9. LPWUG RAWDATA*/
-		dev_info(g_ts->dev), "[MP_LPWUG_TEST_RAW]\n");
+		dev_info(g_ts->dev, "[MP_LPWUG_TEST_RAW]\n");
 		ret +=
 			mpTestFunc(HIMAX_INSPECTION_LPWUG_RAWDATA,
 					(ic_data->HX_TX_NUM * ic_data->HX_RX_NUM) +
 					ic_data->HX_TX_NUM + ic_data->HX_RX_NUM);
-		dev_info(g_ts->dev), "9. MP_LPWUG_TEST_RAW: End %d\n\n\n", ret);
+		dev_info(g_ts->dev, "9. MP_LPWUG_TEST_RAW: End %d\n\n\n", ret);
 	} else {
-		dev_info(g_ts->dev), "Now %s :flag=%d\n",
+		dev_info(g_ts->dev, "Now %s :flag=%d\n",
 			g_hx_inspt_crtra_name[IDX_LPWUG_RAWDATA_MIN],
 			g_inspt_crtra_flag[IDX_LPWUG_RAWDATA_MIN]);
-		dev_info(g_ts->dev), "Now %s :flag=%d\n",
+		dev_info(g_ts->dev, "Now %s :flag=%d\n",
 			g_hx_inspt_crtra_name[IDX_LPWUG_RAWDATA_MAX],
 			g_inspt_crtra_flag[IDX_LPWUG_RAWDATA_MAX]);
 	}
@@ -1804,17 +1804,17 @@ static int himax_chip_self_test(void)
 		&& g_inspt_crtra_flag[IDX_LPWUG_NOISE_MIN] == 1) {
 
 		/*10. LPWUG NOISE*/
-		dev_info(g_ts->dev), "[MP_LPWUG_TEST_NOISE]\n");
+		dev_info(g_ts->dev, "[MP_LPWUG_TEST_NOISE]\n");
 		ret +=
 			mpTestFunc(HIMAX_INSPECTION_LPWUG_NOISE,
 					(ic_data->HX_TX_NUM * ic_data->HX_RX_NUM) +
 					ic_data->HX_TX_NUM + ic_data->HX_RX_NUM);
-		dev_info(g_ts->dev), "10. MP_LPWUG_TEST_NOISE: End %d\n\n\n", ret);
+		dev_info(g_ts->dev, "10. MP_LPWUG_TEST_NOISE: End %d\n\n\n", ret);
 	} else {
-		dev_info(g_ts->dev), "Now %s :flag=%d\n",
+		dev_info(g_ts->dev, "Now %s :flag=%d\n",
 			g_hx_inspt_crtra_name[IDX_LPWUG_NOISE_MAX],
 			g_inspt_crtra_flag[IDX_LPWUG_NOISE_MAX]);
-		dev_info(g_ts->dev), "Now %s :flag=%d\n",
+		dev_info(g_ts->dev, "Now %s :flag=%d\n",
 			g_hx_inspt_crtra_name[IDX_LPWUG_NOISE_MIN],
 			g_inspt_crtra_flag[IDX_LPWUG_NOISE_MIN]);
 	}
@@ -1822,17 +1822,17 @@ static int himax_chip_self_test(void)
 	if (g_inspt_crtra_flag[IDX_LPWUG_IDLE_RAWDATA_MIN] == 1
 		&& g_inspt_crtra_flag[IDX_LPWUG_IDLE_RAWDATA_MAX] == 1) {
 		/*11. LPWUG IDLE RAWDATA*/
-		dev_info(g_ts->dev), "[MP_LPWUG_IDLE_TEST_RAW]\n");
+		dev_info(g_ts->dev, "[MP_LPWUG_IDLE_TEST_RAW]\n");
 		ret +=
 			mpTestFunc(HIMAX_INSPECTION_LPWUG_IDLE_RAWDATA,
 					(ic_data->HX_TX_NUM * ic_data->HX_RX_NUM) +
 					ic_data->HX_TX_NUM + ic_data->HX_RX_NUM);
-		dev_info(g_ts->dev), "11. MP_LPWUG_IDLE_TEST_RAW: End %d\n\n\n", ret);
+		dev_info(g_ts->dev, "11. MP_LPWUG_IDLE_TEST_RAW: End %d\n\n\n", ret);
 	} else {
-		dev_info(g_ts->dev), "Now %s :flag=%d\n",
+		dev_info(g_ts->dev, "Now %s :flag=%d\n",
 			g_hx_inspt_crtra_name[IDX_LPWUG_IDLE_RAWDATA_MIN],
 			g_inspt_crtra_flag[IDX_LPWUG_IDLE_RAWDATA_MIN]);
-		dev_info(g_ts->dev), "Now %s :flag=%d\n",
+		dev_info(g_ts->dev, "Now %s :flag=%d\n",
 			g_hx_inspt_crtra_name[IDX_LPWUG_IDLE_RAWDATA_MAX],
 			g_inspt_crtra_flag[IDX_LPWUG_IDLE_RAWDATA_MAX]);
 	}
@@ -1840,17 +1840,17 @@ static int himax_chip_self_test(void)
 	if (g_inspt_crtra_flag[IDX_LPWUG_IDLE_NOISE_MIN] == 1
 		&& g_inspt_crtra_flag[IDX_LPWUG_IDLE_NOISE_MAX] == 1) {
 		/*12. LPWUG IDLE RAWDATA*/
-		dev_info(g_ts->dev), "[MP_LPWUG_IDLE_TEST_NOISE]\n");
+		dev_info(g_ts->dev, "[MP_LPWUG_IDLE_TEST_NOISE]\n");
 		ret +=
 			mpTestFunc(HIMAX_INSPECTION_LPWUG_IDLE_NOISE,
 					(ic_data->HX_TX_NUM * ic_data->HX_RX_NUM) +
 					ic_data->HX_TX_NUM + ic_data->HX_RX_NUM);
-		dev_info(g_ts->dev), "12. MP_LPWUG_IDLE_TEST_NOISE: End %d\n\n\n", ret);
+		dev_info(g_ts->dev, "12. MP_LPWUG_IDLE_TEST_NOISE: End %d\n\n\n", ret);
 	} else {
-		dev_info(g_ts->dev), "Now %s :flag=%d\n",
+		dev_info(g_ts->dev, "Now %s :flag=%d\n",
 			g_hx_inspt_crtra_name[IDX_LPWUG_IDLE_NOISE_MIN],
 			g_inspt_crtra_flag[IDX_LPWUG_IDLE_NOISE_MIN]);
-		dev_info(g_ts->dev), "Now %s :flag=%d\n",
+		dev_info(g_ts->dev, "Now %s :flag=%d\n",
 			g_hx_inspt_crtra_name[IDX_LPWUG_IDLE_NOISE_MAX],
 			g_inspt_crtra_flag[IDX_LPWUG_IDLE_NOISE_MAX]);
 	}
@@ -1879,12 +1879,12 @@ static int himax_chip_self_test(void)
 END_FUNC:
 	himax_self_test_data_deinit();
 
-	dev_info(g_ts->dev), "running status = %d \n", ret);
+	dev_info(g_ts->dev, "running status = %d \n", ret);
 
 	if (ret != 0)
 		ret = 1;
 
-	dev_info(g_ts->dev), "%s:OUT\n", __func__);
+	dev_info(g_ts->dev, "%s:OUT\n", __func__);
 	return ret;
 }
 
@@ -1914,7 +1914,7 @@ static void himax_osr_ctrl(bool enable)
 	uint8_t back_byte = 0;
 	uint8_t retry = 10;
 
-	dev_info(g_ts->dev), "%s %s: Entering\n", HIMAX_LOG_TAG, __func__);
+	dev_info(g_ts->dev, "%s %s: Entering\n", HIMAX_LOG_TAG, __func__);
 
 	tmp_addr[3] = 0x10; tmp_addr[2] = 0x00; tmp_addr[1] = 0x71; tmp_addr[0] = 0xC4;
 
@@ -1932,10 +1932,10 @@ static void himax_osr_ctrl(bool enable)
 		g_core_fp.fp_register_read(tmp_addr, 4, tmp_data, false);
 		back_byte = tmp_data[1];
 		if (w_byte != back_byte)
-			dev_info(g_ts->dev), "%s %s: Write osr_ctrl failed, w_byte = %02X, back_byte = %02X\n",
+			dev_info(g_ts->dev, "%s %s: Write osr_ctrl failed, w_byte = %02X, back_byte = %02X\n",
 				HIMAX_LOG_TAG, __func__, w_byte, back_byte);
 		else {
-			dev_info(g_ts->dev), "%s %s: Write osr_ctrl correctly, w_byte = %02X, back_byte = %02X\n",
+			dev_info(g_ts->dev, "%s %s: Write osr_ctrl correctly, w_byte = %02X, back_byte = %02X\n",
 				HIMAX_LOG_TAG, __func__, w_byte, back_byte);
 			break;
 		}
@@ -1951,7 +1951,7 @@ static int hx_get_one_raw(int32_t	*RAW, uint8_t checktype, uint32_t datalen)
 #endif
 
 	if (himax_check_mode(checktype)) {
-		dev_info(g_ts->dev), "%s Need Change Mode ,target=%s\n",
+		dev_info(g_ts->dev, "%s Need Change Mode ,target=%s\n",
 			HIMAX_LOG_TAG, g_himax_inspection_mode[checktype]);
 		g_core_fp.fp_sense_off(true);
 #ifndef HX_ZERO_FLASH
@@ -1979,12 +1979,12 @@ static int hx_get_one_raw(int32_t	*RAW, uint8_t checktype, uint32_t datalen)
 		g_core_fp.fp_sense_on(1);
 		ret = himax_wait_sorting_mode(checktype);
 		if (ret) {
-			dev_err(g_ts->dev), "%s %s: himax_wait_sorting_mode FAIL\n",
+			dev_err(g_ts->dev, "%s %s: himax_wait_sorting_mode FAIL\n",
 				HIMAX_LOG_TAG, __func__);
 			return ret;
 		}
 	} else if (checktype == HIMAX_INSPECTION_NOISE) {
-		dev_info(g_ts->dev), "%s %s: Need to switch mode, but noise cmd\n",
+		dev_info(g_ts->dev, "%s %s: Need to switch mode, but noise cmd\n",
 			HIMAX_LOG_TAG, __func__);
 		g_core_fp.fp_sense_off(true);
 #ifndef HX_ZERO_FLASH
@@ -2002,7 +2002,7 @@ static int hx_get_one_raw(int32_t	*RAW, uint8_t checktype, uint32_t datalen)
 				return ret;
 			}
 	} else {
-		dev_info(g_ts->dev), "%s %s: Need to switch mode\n",
+		dev_info(g_ts->dev, "%s %s: Need to switch mode\n",
 			HIMAX_LOG_TAG, __func__);
 		/* force to active status */
 		g_core_fp.fp_sense_off(true);
@@ -2022,13 +2022,13 @@ static int hx_get_one_raw(int32_t	*RAW, uint8_t checktype, uint32_t datalen)
 	himax_switch_data_type(checktype);
 	ret = himax_get_rawdata(RAW, datalen, checktype);
 	if (ret) {
-		dev_err(g_ts->dev), "%s %s: himax_get_rawdata FAIL\n",
+		dev_err(g_ts->dev, "%s %s: himax_get_rawdata FAIL\n",
 			HIMAX_LOG_TAG, __func__);
 		return ret;
 	}
 	g_dc_max = g_core_fp.fp_get_max_dc();
 
-	dev_info(g_ts->dev), "%s %s:return normal status!\n",
+	dev_info(g_ts->dev, "%s %s:return normal status!\n",
 		HIMAX_LOG_TAG, __func__);
 	g_core_fp.fp_sense_off(true);
 
@@ -2172,7 +2172,7 @@ int hx_sensity_test(int *result)
 		}
 	}
 	for (i = 0; i < 9; i++) {
-		dev_info(g_ts->dev), "now:%d,x=%d,y=%d\n",
+		dev_info(g_ts->dev, "now:%d,x=%d,y=%d\n",
 					i, sens_pt_grp[i][0], sens_pt_grp[i][1]);
 		result[i] = hx_get_3x3_noise(RAW, sens_pt_grp[i][0], sens_pt_grp[i][1]);
 	}
@@ -2218,13 +2218,13 @@ static void not_support_cmd(void *dev_data)
 		container_of(sec, struct himax_ts_data, sec);
 
 	sec_cmd_set_default_result(sec);
-	snprintf(buf, sizeof(buf), "%s", "NA");
+	snprintf(buf, sizeof(buf, "%s", "NA");
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	sec->cmd_state = SEC_CMD_STATUS_NOT_APPLICABLE;
 	sec_cmd_set_cmd_exit(sec);
 
-	dev_info(data->dev), "%s %s: \"%s(%d)\"\n",
+	dev_info(data->dev, "%s %s: \"%s(%d)\"\n",
 			HIMAX_LOG_TAG, __func__, buf, (int)strnlen(buf,
 								sizeof(buf)));
 	return;
@@ -2247,16 +2247,16 @@ static void check_connection(void *dev_data)
 	if (ret_val == NO_ERR) {
 		I("R900000A8 : [3]=0x%02X,[2]=0x%02X,[1]=0x%02X,[0]=0x%02X\n",
 			tmp_data[3], tmp_data[2], tmp_data[1], tmp_data[0]);
-		snprintf(buf, sizeof(buf), "OK");
+		snprintf(buf, sizeof(buf, "OK");
 		sec->cmd_state = SEC_CMD_STATUS_OK;
 	} else {
-		snprintf(buf, sizeof(buf), "NG");
+		snprintf(buf, sizeof(buf, "NG");
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 	}
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 }
 
@@ -2268,14 +2268,14 @@ static void get_chip_vendor(void *dev_data)
 		container_of(sec, struct himax_ts_data, sec);
 
 	sec_cmd_set_default_result(sec);
-	snprintf(buf, sizeof(buf), "%s", "HIMAX");
+	snprintf(buf, sizeof(buf, "%s", "HIMAX");
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
-		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf)), "IC_VENDOR");
+		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf), "IC_VENDOR");
 	sec->cmd_state = SEC_CMD_STATUS_OK;
 
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 }
 
@@ -2288,14 +2288,14 @@ static void get_chip_name(void *dev_data)
 
 	sec_cmd_set_default_result(sec);
 
-	snprintf(buf, sizeof(buf), "%s", g_ts->chip_name);
+	snprintf(buf, sizeof(buf, "%s", g_ts->chip_name);
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
-		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf)), "IC_NAME");
+		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf), "IC_NAME");
 	sec->cmd_state = SEC_CMD_STATUS_OK;
 
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 }
 
@@ -2308,12 +2308,12 @@ static void get_chip_id(void *dev_data)
 
 	sec_cmd_set_default_result(sec);
 
-	snprintf(buf, sizeof(buf), "%#02x", ic_data->vendor_sensor_id);
+	snprintf(buf, sizeof(buf, "%#02x", ic_data->vendor_sensor_id);
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	sec->cmd_state = SEC_CMD_STATUS_OK;
 
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 }
 
@@ -2338,15 +2338,15 @@ static void fw_update(void *dev_data)
 	sec_cmd_set_default_result(sec);
 	sec->cmd_state = SEC_CMD_STATUS_OK;
 
-	dev_info(data->dev), "%s : parm:%d\n", __func__, sec->cmd_param[0]);
+	dev_info(data->dev, "%s : parm:%d\n", __func__, sec->cmd_param[0]);
 
 	switch (sec->cmd_param[0]) {
 	case BUILT_IN:
-		dev_info(g_ts->dev), "%s: file name = %s\n",
+		dev_info(g_ts->dev, "%s: file name = %s\n",
 				__func__, g_ts->pdata->i_CTPM_firmware_name);
 
 		if (g_ts->fw_data_ums) {
-			dev_err(g_ts->dev), "%s: g_ts->fw_data_ums is not NULL(%d)\n",	
+			dev_err(g_ts->dev, "%s: g_ts->fw_data_ums is not NULL(%d)\n",	
 						__func__, g_ts->fw_size_ums);
 			vfree(g_ts->fw_data_ums);
 			g_ts->fw_size_ums = 0;
@@ -2364,14 +2364,14 @@ static void fw_update(void *dev_data)
 
 		break;
 	case UMS:
-		dev_info(g_ts->dev), "%s: file name = %s\n", __func__, file_path);
+		dev_info(g_ts->dev, "%s: file name = %s\n", __func__, file_path);
 
 		oldfs = get_fs();
 		set_fs(KERNEL_DS);
 		
 		fp = filp_open(file_path, O_RDONLY, S_IRUSR);
 		if (IS_ERR(fp)) {
-			dev_err(g_ts->dev), "%s: failed to open %s\n", __func__, file_path);
+			dev_err(g_ts->dev, "%s: failed to open %s\n", __func__, file_path);
 			goto fail_file_open;
 		}
 
@@ -2380,16 +2380,16 @@ static void fw_update(void *dev_data)
 		if (fw_size > 0) {
 			fw_data = vzalloc(fw_size);
 			if (!fw_data) {
-				dev_err(g_ts->dev), "%s: failed to alloc mem\n", __func__);
+				dev_err(g_ts->dev, "%s: failed to alloc mem\n", __func__);
 				goto fail_fw_mem_alloc;
 			}
 			nread = vfs_read(fp, (char __user *)fw_data, fw_size, &fp->f_pos);
 		
-			dev_info(g_ts->dev), "%s: start, file path %s, size %ld Bytes\n",
+			dev_info(g_ts->dev, "%s: start, file path %s, size %ld Bytes\n",
 					__func__, file_path, fw_size);
 
 			if (nread != fw_size) {
-				dev_err(g_ts->dev), "%s: failed to read firmware file, nread %u Bytes\n",
+				dev_err(g_ts->dev, "%s: failed to read firmware file, nread %u Bytes\n",
 							__func__, nread);
 				goto fail_vfs_read;
 			}
@@ -2399,17 +2399,17 @@ static void fw_update(void *dev_data)
 
 			spu_ret = spu_firmware_signature_verify("TSP", fw_data, fw_size);
 			if (spu_ret != ori_size) {
-				dev_err(g_ts->dev), "%s: signature verify failed, spu_ret:%ld, ori_size:%ld\n",
+				dev_err(g_ts->dev, "%s: signature verify failed, spu_ret:%ld, ori_size:%ld\n",
 					__func__, spu_ret, ori_size);
 				goto fail_vfs_read;
 			}
 			fw_size = ori_size;
-			dev_info(g_ts->dev), "%s: signature verify success, spu_ret:%ld, ori_size:%ld\n",
+			dev_info(g_ts->dev, "%s: signature verify success, spu_ret:%ld, ori_size:%ld\n",
 				__func__, spu_ret, ori_size);
 #endif
 
 			if (g_ts->fw_data_ums) {
-				dev_err(g_ts->dev), "%s: g_ts->fw_data_ums is not NULL(%d)\n",	
+				dev_err(g_ts->dev, "%s: g_ts->fw_data_ums is not NULL(%d)\n",	
 							__func__, g_ts->fw_size_ums);
 				vfree(g_ts->fw_data_ums);
 				g_ts->fw_size_ums = 0;
@@ -2418,7 +2418,7 @@ static void fw_update(void *dev_data)
 
 			g_ts->fw_data_ums = vzalloc(fw_size);
 			if (!g_ts->fw_data_ums) {
-				dev_err(g_ts->dev), "%s: failed to alloc g_ts->fw_data_ums mem\n", __func__);
+				dev_err(g_ts->dev, "%s: failed to alloc g_ts->fw_data_ums mem\n", __func__);
 				goto fail_ums_mem_alloc;
 			}
 
@@ -2442,13 +2442,13 @@ static void fw_update(void *dev_data)
 
 		break;
 	default:
-		dev_err(data->dev), "%s: Invalid fw file type!\n", __func__);
+		dev_err(data->dev, "%s: Invalid fw file type!\n", __func__);
 		goto fail_abnomal_parm;
 	}
 
-	snprintf(buf, sizeof(buf), "%s", "OK");
+	snprintf(buf, sizeof(buf, "%s", "OK");
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
-	dev_info(data->dev), "%s: %s(%d)\n",
+	dev_info(data->dev, "%s: %s(%d)\n",
 				__func__, buf, (int)strnlen(buf, sizeof(buf)));
 	return;
 
@@ -2462,9 +2462,9 @@ fail_file_open:
 fail_abnomal_parm:
 	sec->cmd_state = SEC_CMD_STATUS_FAIL;
 
-	snprintf(buf, sizeof(buf), "%s", "NG");
+	snprintf(buf, sizeof(buf, "%s", "NG");
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
-	dev_info(data->dev), "%s: %s(%d)\n",
+	dev_info(data->dev, "%s: %s(%d)\n",
 				__func__, buf, (int)strnlen(buf, sizeof(buf)));
 	return;
 }
@@ -2485,7 +2485,7 @@ static void fw_update(void *dev_data)
 
 	sec_cmd_set_default_result(sec);
 
-	dev_info(data->dev), "%s %s(), %d\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s(), %d\n", HIMAX_LOG_TAG,
 			__func__, sec->cmd_param[0]);
 
 	switch (sec->cmd_param[0]) {
@@ -2570,12 +2570,12 @@ static void fw_update(void *dev_data)
 #endif
 FAIL_END:
 	if (sec->cmd_state == SEC_CMD_STATUS_OK)
-		snprintf(buf, sizeof(buf), "%s", "OK");
+		snprintf(buf, sizeof(buf, "%s", "OK");
 	else
-		snprintf(buf, sizeof(buf), "%s", "NG");
+		snprintf(buf, sizeof(buf, "%s", "NG");
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	himax_int_enable(1);
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 }
 #endif
@@ -2596,7 +2596,7 @@ static void get_fw_ver_bin(void *dev_data)
 
 	snprintf(fw_path, MAX_FW_PATH, "%s",
 		g_ts->pdata->i_CTPM_firmware_name);
-	dev_info(data->dev), "%s fw_path=%s\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s fw_path=%s\n", HIMAX_LOG_TAG,
 			fw_path);
 
 	ret = request_firmware(&firmware, fw_path, g_ts->dev);
@@ -2615,7 +2615,7 @@ static void get_fw_ver_bin(void *dev_data)
 			(firmware->data[CID_VER_MAJ_FLASH_ADDR] << 8) |
 			firmware->data[CID_VER_MIN_FLASH_ADDR];
 
-		snprintf(buf, sizeof(buf), "HX%04X%04X", bin_fw_ver, bin_cid_ver);
+		snprintf(buf, sizeof(buf, "HX%04X%04X", bin_fw_ver, bin_cid_ver);
 	}
 	if (firmware) {
 		release_firmware(firmware);
@@ -2623,9 +2623,9 @@ static void get_fw_ver_bin(void *dev_data)
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
-		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf)), "FW_VER_BIN");
+		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf), "FW_VER_BIN");
 	sec->cmd_state = SEC_CMD_STATUS_OK;
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 }
 
@@ -2639,14 +2639,14 @@ static void get_config_ver(void *dev_data)
 
 	sec_cmd_set_default_result(sec);
 
-	snprintf(buf, sizeof(buf), "%s_%02X%02X", "HX",
+	snprintf(buf, sizeof(buf, "%s_%02X%02X", "HX",
 		ic_data->vendor_touch_cfg_ver,
 		ic_data->vendor_display_cfg_ver);
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	sec->cmd_state = SEC_CMD_STATUS_OK;
 
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 }
 #if 0	// not support a21s
@@ -2667,15 +2667,15 @@ static void get_checksum_data(void *dev_data)
 	*/
 
 	if (chksum == 0) {
-		snprintf(buf, sizeof(buf), "OK:0x%06X", chksum);
+		snprintf(buf, sizeof(buf, "OK:0x%06X", chksum);
 		sec->cmd_state = SEC_CMD_STATUS_OK;
 	} else {
-		snprintf(buf, sizeof(buf), "NG:0x%06X", chksum);
+		snprintf(buf, sizeof(buf, "NG:0x%06X", chksum);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 	}
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 }
 #endif
@@ -2693,18 +2693,18 @@ static void get_fw_ver_ic(void *dev_data)
 	g_core_fp.fp_read_FW_ver();
 	g_core_fp.fp_sense_on(0);
 
-	snprintf(buf, sizeof(buf), "HX%04X%04X", ic_data->vendor_fw_ver,
+	snprintf(buf, sizeof(buf, "HX%04X%04X", ic_data->vendor_fw_ver,
 		(ic_data->vendor_cid_maj_ver << 8 | ic_data->vendor_cid_min_ver));
-	snprintf(model_buf, sizeof(model_buf), "HX%04X", ic_data->vendor_fw_ver);
+	snprintf(model_buf, sizeof(model_buf, "HX%04X", ic_data->vendor_fw_ver);
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING) {
-		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf)), "FW_VER_IC");
-		sec_cmd_set_cmd_result_all(sec, model_buf, strnlen(model_buf, sizeof(model_buf)), "FW_MODEL");
+		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf), "FW_VER_IC");
+		sec_cmd_set_cmd_result_all(sec, model_buf, strnlen(model_buf, sizeof(model_buf), "FW_MODEL");
 	}
 	sec->cmd_state = SEC_CMD_STATUS_OK;
 
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 }
 
@@ -2719,7 +2719,7 @@ static void set_edge_mode(void *dev_data)
 
 	sec_cmd_set_default_result(sec);
 
-	dev_info(data->dev), "%s %s(), %d\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s(), %d\n", HIMAX_LOG_TAG,
 			__func__, sec->cmd_param[0]);
 
 	switch (sec->cmd_param[0]) {
@@ -2750,14 +2750,14 @@ static void set_edge_mode(void *dev_data)
 
 	if (ret) {
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
-		snprintf(buf, sizeof(buf), "%s", "NG");
+		snprintf(buf, sizeof(buf, "%s", "NG");
 	} else {
 		sec->cmd_state = SEC_CMD_STATUS_OK;
-		snprintf(buf, sizeof(buf), "%s", "OK");
+		snprintf(buf, sizeof(buf, "%s", "OK");
 	}
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 }
 #endif
@@ -2780,7 +2780,7 @@ static void set_grip_data(void *dev_data)
 		dev_err(data->dev),
 			"%s: now IC status is not STATE_POWER_ON\n", __func__);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
-		snprintf(buf, sizeof(buf), "%s", "NG");
+		snprintf(buf, sizeof(buf, "%s", "NG");
 		goto out;
 	}
 
@@ -2794,12 +2794,12 @@ static void set_grip_data(void *dev_data)
 			write_data[3] = 0x11; write_data[2] = sec->cmd_param[4];
 			write_data[1] = sec->cmd_param[5];
 		} else {
-			dev_err(g_ts->dev), "%s %s: cmd1 is abnormal, %d\n",
+			dev_err(g_ts->dev, "%s %s: cmd1 is abnormal, %d\n",
 					HIMAX_LOG_TAG, __func__, sec->cmd_param[1]);
 			goto err_grip_data;
 		}
 	} else {
-		dev_err(g_ts->dev), "%s %s: cmd0 is abnormal, %d\n",
+		dev_err(g_ts->dev, "%s %s: cmd0 is abnormal, %d\n",
 			HIMAX_LOG_TAG, __func__, sec->cmd_param[0]);
 		goto err_grip_data;
 	}
@@ -2814,7 +2814,7 @@ static void set_grip_data(void *dev_data)
 			ret = 1;
 		} else {
 			retry--;
-			dev_err(g_ts->dev), "%s %s: write register retry(%d)\n",
+			dev_err(g_ts->dev, "%s %s: write register retry(%d)\n",
 					HIMAX_LOG_TAG, __func__, retry);
 		}
 	} while (retry > 0 && ret == 0);
@@ -2822,18 +2822,18 @@ static void set_grip_data(void *dev_data)
 err_grip_data:
 	if (ret == 1) {
 		sec->cmd_state = SEC_CMD_STATUS_OK;
-		snprintf(buf, sizeof(buf), "%s", "OK");
+		snprintf(buf, sizeof(buf, "%s", "OK");
 	}
 	else {
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
-		snprintf(buf, sizeof(buf), "%s", "NG");
+		snprintf(buf, sizeof(buf, "%s", "NG");
 	}
 
 out:
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	sec_cmd_set_cmd_exit(sec);
 
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 }
 
@@ -2850,15 +2850,15 @@ static void get_threshold(void *dev_data)
 	threshold = g_core_fp.get_rport_thrsh();
 
 	if (threshold > 0) {
-		snprintf(buf, sizeof(buf), "0x%02X", threshold);
+		snprintf(buf, sizeof(buf, "0x%02X", threshold);
 		sec->cmd_state = SEC_CMD_STATUS_OK;
 	} else {
-		snprintf(buf, sizeof(buf), "NG");
+		snprintf(buf, sizeof(buf, "NG");
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 	}
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 }
 
@@ -2874,15 +2874,15 @@ static void get_scr_x_num(void *dev_data)
 
 	val = ic_data->HX_X_RES;
 	if (val >= 0) {
-		snprintf(buf, sizeof(buf), "%u", val);
+		snprintf(buf, sizeof(buf, "%u", val);
 		sec->cmd_state = SEC_CMD_STATUS_OK;
 	} else {
-		snprintf(buf, sizeof(buf), "%s", "NG");
+		snprintf(buf, sizeof(buf, "%s", "NG");
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 	}
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 }
 
@@ -2898,15 +2898,15 @@ static void get_scr_y_num(void *dev_data)
 
 	val = ic_data->HX_Y_RES;
 	if (val >= 0) {
-		snprintf(buf, sizeof(buf), "%u", val);
+		snprintf(buf, sizeof(buf, "%u", val);
 		sec->cmd_state = SEC_CMD_STATUS_OK;
 	} else {
-		snprintf(buf, sizeof(buf), "%s", "NG");
+		snprintf(buf, sizeof(buf, "%s", "NG");
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 	}
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 }
 
@@ -2922,15 +2922,15 @@ static void get_all_x_num(void *dev_data)
 
 	val = ic_data->HX_TX_NUM;	/* device direction, long side is length */
 	if (val >= 0) {
-		snprintf(buf, sizeof(buf), "%u", val);
+		snprintf(buf, sizeof(buf, "%u", val);
 		sec->cmd_state = SEC_CMD_STATUS_OK;
 	} else {
-		snprintf(buf, sizeof(buf), "%s", "NG");
+		snprintf(buf, sizeof(buf, "%s", "NG");
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 	}
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 }
 
@@ -2946,15 +2946,15 @@ static void get_all_y_num(void *dev_data)
 
 	val = ic_data->HX_RX_NUM;	/* device direction, short side is width */
 	if (val >= 0) {
-		snprintf(buf, sizeof(buf), "%u", val);
+		snprintf(buf, sizeof(buf, "%u", val);
 		sec->cmd_state = SEC_CMD_STATUS_OK;
 	} else {
-		snprintf(buf, sizeof(buf), "%s", "NG");
+		snprintf(buf, sizeof(buf, "%s", "NG");
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 	}
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 }
 
@@ -3018,14 +3018,14 @@ static void get_rawcap(void *dev_data)
 	RAW = kzalloc(sizeof(uint32_t) * datalen, GFP_KERNEL);
 	if (!RAW) {
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
-		snprintf(buf, sizeof(buf), "%s:failed to allocate memory", __func__);
+		snprintf(buf, sizeof(buf, "%s:failed to allocate memory", __func__);
 		sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 		return;
 	}
 	flash_data = kzalloc(sizeof(uint8_t) * flash_size, GFP_KERNEL);	
 	if (!flash_data) {
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
-		snprintf(buf, sizeof(buf), "%s:failed to allocate memory", __func__);
+		snprintf(buf, sizeof(buf, "%s:failed to allocate memory", __func__);
 		sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 		kfree(RAW);
 		return;
@@ -3038,7 +3038,7 @@ static void get_rawcap(void *dev_data)
 		dev_err(data->dev),
 				"%s %s: get rawdata fail!\n", HIMAX_LOG_TAG,
 				__func__);
-		snprintf(buf, sizeof(buf), "%s:get fail", __func__);
+		snprintf(buf, sizeof(buf, "%s:get fail", __func__);
 		goto END_OUPUT;
 	}
 
@@ -3088,15 +3088,15 @@ static void get_rawcap(void *dev_data)
 END_OUPUT:
 	if (val >= 0) {
 		g_sec_raw_buff->f_ready_rawdata = HX_RAWDATA_READY;
-		dev_info(data->dev), "%s %s: ret val is ok!\n",
+		dev_info(data->dev, "%s %s: ret val is ok!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%d,%d", limit_val[1], limit_val[0]);	/*min,max */
+		snprintf(buf, sizeof(buf, "%d,%d", limit_val[1], limit_val[0]);	/*min,max */
 		sec->cmd_state = SEC_CMD_STATUS_OK;
 	} else {
 		g_sec_raw_buff->f_ready_rawdata = HX_RAWDATA_NOT_READY;
-		dev_err(data->dev), "%s %s: ret val is fail!\n",
+		dev_err(data->dev, "%s %s: ret val is fail!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%s,error_code=%d", "NG", val);
+		snprintf(buf, sizeof(buf, "%s,error_code=%d", "NG", val);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 	}
 
@@ -3104,9 +3104,9 @@ END_OUPUT:
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
-		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf)), "RAWCAP");
+		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf), "RAWCAP");
 
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 	kfree(RAW);
 	kfree(flash_data);
@@ -3137,7 +3137,7 @@ static void get_rawcap_all(void *dev_data)
 		dev_err(data->dev),
 				"%s failed to allocate buf memory!\n", HIMAX_LOG_TAG);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
-		snprintf(temp, sizeof(temp), "NG");
+		snprintf(temp, sizeof(temp, "NG");
 		sec_cmd_set_cmd_result(sec, temp, strnlen(temp, sizeof(temp)));
 		return;
 	}
@@ -3209,7 +3209,7 @@ static void get_open(void *dev_data)
 	RAW = kzalloc(sizeof(uint32_t) * datalen, GFP_KERNEL);
 	if (!RAW) {
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
-		snprintf(buf, sizeof(buf), "%s:failed to allocate memory", __func__);
+		snprintf(buf, sizeof(buf, "%s:failed to allocate memory", __func__);
 		sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 		return;
 	}
@@ -3218,9 +3218,9 @@ static void get_open(void *dev_data)
 	val = hx_get_one_raw(RAW, HIMAX_INSPECTION_OPEN, datalen);
 
 	if (val < 0) {
-		dev_err(data->dev), "%s %s: get open fail!\n",
+		dev_err(data->dev, "%s %s: get open fail!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%s:get fail\n", __func__);
+		snprintf(buf, sizeof(buf, "%s:get fail\n", __func__);
 		goto END_OUPUT;
 	}
 
@@ -3236,15 +3236,15 @@ static void get_open(void *dev_data)
 END_OUPUT:
 	if (val >= 0) {
 		g_sec_raw_buff->f_ready_open = HX_RAWDATA_READY;
-		dev_info(data->dev), "%s %s: ret val is ok!\n",
+		dev_info(data->dev, "%s %s: ret val is ok!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%d,%d", limit_val[1], limit_val[0]);	/*min,max */
+		snprintf(buf, sizeof(buf, "%d,%d", limit_val[1], limit_val[0]);	/*min,max */
 		sec->cmd_state = SEC_CMD_STATUS_OK;
 	} else {
 		g_sec_raw_buff->f_ready_open = HX_RAWDATA_NOT_READY;
-		dev_err(data->dev), "%s %s: ret val is fail!\n",
+		dev_err(data->dev, "%s %s: ret val is fail!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%s,error_code=%d", "NG", val);
+		snprintf(buf, sizeof(buf, "%s,error_code=%d", "NG", val);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 	}
 
@@ -3252,7 +3252,7 @@ END_OUPUT:
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
-		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf)), "OPEN");
+		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf), "OPEN");
 
 	input_raw_info(true, data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
@@ -3283,7 +3283,7 @@ static void get_open_all(void *dev_data)
 		dev_err(data->dev),
 				"%s failed to allocate buf memory!\n", HIMAX_LOG_TAG);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
-		snprintf(temp, sizeof(temp), "NG");
+		snprintf(temp, sizeof(temp, "NG");
 		sec_cmd_set_cmd_result(sec, temp, strnlen(temp, sizeof(temp)));
 		return;
 	}
@@ -3299,7 +3299,7 @@ static void get_open_all(void *dev_data)
 	val = hx_get_one_raw(RAW, HIMAX_INSPECTION_OPEN, datalen);
 
 	if (val < 0) {
-		dev_err(data->dev), "%s %s: get open fail!\n",
+		dev_err(data->dev, "%s %s: get open fail!\n",
 				HIMAX_LOG_TAG, __func__);
 		himax_int_enable(1);
 		kfree(RAW);
@@ -3355,7 +3355,7 @@ static void get_short(void *dev_data)
 	RAW = kzalloc(sizeof(uint32_t) * datalen, GFP_KERNEL);
 	if (!RAW) {
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
-		snprintf(buf, sizeof(buf), "%s:failed to allocate memory", __func__);
+		snprintf(buf, sizeof(buf, "%s:failed to allocate memory", __func__);
 		sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 		return;
 	}
@@ -3364,9 +3364,9 @@ static void get_short(void *dev_data)
 	val = hx_get_one_raw(RAW, HIMAX_INSPECTION_SHORT, datalen);
 
 	if (val < 0) {
-		dev_err(data->dev), "%s %s: get short fail!\n",
+		dev_err(data->dev, "%s %s: get short fail!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%s:get fail\n", __func__);
+		snprintf(buf, sizeof(buf, "%s:get fail\n", __func__);
 		goto END_OUPUT;
 	}
 
@@ -3382,15 +3382,15 @@ static void get_short(void *dev_data)
 END_OUPUT:
 	if (val >= 0) {
 		g_sec_raw_buff->f_ready_short = HX_RAWDATA_READY;
-		dev_info(data->dev), "%s %s: ret val is ok!\n",
+		dev_info(data->dev, "%s %s: ret val is ok!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%d,%d", limit_val[1], limit_val[0]);	/*min,max */
+		snprintf(buf, sizeof(buf, "%d,%d", limit_val[1], limit_val[0]);	/*min,max */
 		sec->cmd_state = SEC_CMD_STATUS_OK;
 	} else {
 		g_sec_raw_buff->f_ready_short = HX_RAWDATA_NOT_READY;
-		dev_err(data->dev), "%s %s: ret val is fail!\n",
+		dev_err(data->dev, "%s %s: ret val is fail!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%s,error_code=%d", "NG", val);
+		snprintf(buf, sizeof(buf, "%s,error_code=%d", "NG", val);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 	}
 
@@ -3398,7 +3398,7 @@ END_OUPUT:
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
-		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf)), "SHORT");
+		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf), "SHORT");
 
 	input_raw_info(true, data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
@@ -3429,7 +3429,7 @@ static void get_short_all(void *dev_data)
 		dev_err(data->dev),
 				"%s failed to allocate buf memory!\n", HIMAX_LOG_TAG);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
-		snprintf(temp, sizeof(temp), "NG");
+		snprintf(temp, sizeof(temp, "NG");
 		sec_cmd_set_cmd_result(sec, temp, strnlen(temp, sizeof(temp)));
 		return;
 	}
@@ -3445,9 +3445,9 @@ static void get_short_all(void *dev_data)
 	val = hx_get_one_raw(RAW, HIMAX_INSPECTION_SHORT, datalen);
 
 	if (val < 0) {
-		dev_err(data->dev), "%s %s: get short fail!\n",
+		dev_err(data->dev, "%s %s: get short fail!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%s:get fail\n", __func__);
+		snprintf(buf, sizeof(buf, "%s:get fail\n", __func__);
 		himax_int_enable(1);
 		kfree(RAW);
 		goto END_OUPUT;
@@ -3502,7 +3502,7 @@ static void get_mic_open(void *dev_data)
 	RAW = kzalloc(sizeof(uint32_t) * datalen, GFP_KERNEL);
 	if (!RAW) {
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
-		snprintf(buf, sizeof(buf), "%s:failed to allocate memory", __func__);
+		snprintf(buf, sizeof(buf, "%s:failed to allocate memory", __func__);
 		sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 		return;
 	}
@@ -3514,7 +3514,7 @@ static void get_mic_open(void *dev_data)
 		dev_err(data->dev),
 				"%s %s: get rawdata fail!\n", HIMAX_LOG_TAG,
 				__func__);
-		snprintf(buf, sizeof(buf), "%s:get fail\n", __func__);
+		snprintf(buf, sizeof(buf, "%s:get fail\n", __func__);
 		goto END_OUPUT;
 	}
 
@@ -3530,15 +3530,15 @@ static void get_mic_open(void *dev_data)
 END_OUPUT:
 	if (val >= 0) {
 		g_sec_raw_buff->f_ready_mopen = HX_RAWDATA_READY;
-		dev_info(data->dev), "%s %s: ret val is ok!\n",
+		dev_info(data->dev, "%s %s: ret val is ok!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%d,%d", limit_val[1], limit_val[0]);	/*min,max */
+		snprintf(buf, sizeof(buf, "%d,%d", limit_val[1], limit_val[0]);	/*min,max */
 		sec->cmd_state = SEC_CMD_STATUS_OK;
 	} else {
 		g_sec_raw_buff->f_ready_mopen = HX_RAWDATA_NOT_READY;
-		dev_err(data->dev), "%s %s: ret val is fail!\n",
+		dev_err(data->dev, "%s %s: ret val is fail!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%s,error_code=%d", "NG", val);
+		snprintf(buf, sizeof(buf, "%s,error_code=%d", "NG", val);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 	}
 
@@ -3546,7 +3546,7 @@ END_OUPUT:
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
-		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf)), "MICRO_OPEN");
+		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf), "MICRO_OPEN");
 
 	input_raw_info(true, data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
@@ -3577,7 +3577,7 @@ static void get_mic_open_all(void *dev_data)
 		dev_err(data->dev),
 				"%s failed to allocate buf memory!\n", HIMAX_LOG_TAG);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
-		snprintf(temp, sizeof(temp), "NG");
+		snprintf(temp, sizeof(temp, "NG");
 		sec_cmd_set_cmd_result(sec, temp, strnlen(temp, sizeof(temp)));
 		return;
 	}
@@ -3648,7 +3648,7 @@ static void get_noise(void *dev_data)
 	RAW = kzalloc(sizeof(int32_t) * datalen, GFP_KERNEL);
 	if (!RAW) {
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
-		snprintf(buf, sizeof(buf), "%s:failed to allocate memory", __func__);
+		snprintf(buf, sizeof(buf, "%s:failed to allocate memory", __func__);
 		sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 		return;
 	}
@@ -3660,7 +3660,7 @@ static void get_noise(void *dev_data)
 		dev_err(data->dev),
 				"%s %s: get rawdata fail!\n", HIMAX_LOG_TAG,
 				__func__);
-		snprintf(buf, sizeof(buf), "%s:get fail\n", __func__);
+		snprintf(buf, sizeof(buf, "%s:get fail\n", __func__);
 		goto END_OUPUT;
 	}
 
@@ -3675,15 +3675,15 @@ static void get_noise(void *dev_data)
 END_OUPUT:
 	if (val >= 0) {
 		g_sec_raw_buff->f_ready_noise = HX_RAWDATA_READY;
-		dev_info(data->dev), "%s %s: ret val is ok!\n",
+		dev_info(data->dev, "%s %s: ret val is ok!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%d,%d", limit_val[1], limit_val[0]);	/*min,max */
+		snprintf(buf, sizeof(buf, "%d,%d", limit_val[1], limit_val[0]);	/*min,max */
 		sec->cmd_state = SEC_CMD_STATUS_OK;
 	} else {
 		g_sec_raw_buff->f_ready_noise = HX_RAWDATA_NOT_READY;
-		dev_err(data->dev), "%s %s: ret val is fail!\n",
+		dev_err(data->dev, "%s %s: ret val is fail!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%s,error_code=%d", "NG", val);
+		snprintf(buf, sizeof(buf, "%s,error_code=%d", "NG", val);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 	}
 
@@ -3691,9 +3691,9 @@ END_OUPUT:
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
-		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf)), "NOISE");
+		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf), "NOISE");
 
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 	kfree(RAW);
 	himax_int_enable(1);
@@ -3722,7 +3722,7 @@ static void get_noise_all(void *dev_data)
 		dev_err(data->dev),
 				"%s failed to allocate buf memory!\n", HIMAX_LOG_TAG);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
-		snprintf(temp, sizeof(temp), "NG");
+		snprintf(temp, sizeof(temp, "NG");
 		sec_cmd_set_cmd_result(sec, temp, strnlen(temp, sizeof(temp)));
 		return;
 	}
@@ -3792,7 +3792,7 @@ static void get_lp_rawcap(void *dev_data)
 	RAW = kzalloc(sizeof(uint32_t) * datalen, GFP_KERNEL);
 	if (!RAW) {
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
-		snprintf(buf, sizeof(buf), "%s:failed to allocate memory", __func__);
+		snprintf(buf, sizeof(buf, "%s:failed to allocate memory", __func__);
 		sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 		return;
 	}
@@ -3804,7 +3804,7 @@ static void get_lp_rawcap(void *dev_data)
 		dev_err(data->dev),
 				"%s %s: get rawdata fail!\n", HIMAX_LOG_TAG,
 				__func__);
-		snprintf(buf, sizeof(buf), "%s:get fail\n", __func__);
+		snprintf(buf, sizeof(buf, "%s:get fail\n", __func__);
 		goto END_OUPUT;
 	}
 
@@ -3820,15 +3820,15 @@ static void get_lp_rawcap(void *dev_data)
 END_OUPUT:
 	if (val >= 0) {
 		g_sec_raw_buff->f_ready_lp_rawdata = HX_RAWDATA_READY;
-		dev_info(data->dev), "%s %s: ret val is ok!\n",
+		dev_info(data->dev, "%s %s: ret val is ok!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%d,%d", limit_val[1], limit_val[0]);	/*min,max */
+		snprintf(buf, sizeof(buf, "%d,%d", limit_val[1], limit_val[0]);	/*min,max */
 		sec->cmd_state = SEC_CMD_STATUS_OK;
 	} else {
 		g_sec_raw_buff->f_ready_lp_rawdata = HX_RAWDATA_NOT_READY;
-		dev_err(data->dev), "%s %s: ret val is fail!\n",
+		dev_err(data->dev, "%s %s: ret val is fail!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%s,error_code=%d", "NG", val);
+		snprintf(buf, sizeof(buf, "%s,error_code=%d", "NG", val);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 	}
 
@@ -3836,9 +3836,9 @@ END_OUPUT:
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
-		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf)), "LP_RAW");
+		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf), "LP_RAW");
 
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 	kfree(RAW);
 	himax_int_enable(1);
@@ -3863,7 +3863,7 @@ static void get_lp_noise(void *dev_data)
 	RAW = kzalloc(sizeof(uint32_t) * datalen, GFP_KERNEL);
 	if (!RAW) {
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
-		snprintf(buf, sizeof(buf), "%s:failed to allocate memory", __func__);
+		snprintf(buf, sizeof(buf, "%s:failed to allocate memory", __func__);
 		sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 		return;
 	}
@@ -3875,7 +3875,7 @@ static void get_lp_noise(void *dev_data)
 		dev_err(data->dev),
 				"%s %s: get rawdata fail!\n", HIMAX_LOG_TAG,
 				__func__);
-		snprintf(buf, sizeof(buf), "%s:get fail\n", __func__);
+		snprintf(buf, sizeof(buf, "%s:get fail\n", __func__);
 		goto END_OUPUT;
 	}
 
@@ -3891,15 +3891,15 @@ static void get_lp_noise(void *dev_data)
 END_OUPUT:
 	if (val >= 0) {
 		g_sec_raw_buff->f_ready_lp_noise = HX_RAWDATA_READY;
-		dev_info(data->dev), "%s %s: ret val is ok!\n",
+		dev_info(data->dev, "%s %s: ret val is ok!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%d,%d", limit_val[1], limit_val[0]);	/*min,max */
+		snprintf(buf, sizeof(buf, "%d,%d", limit_val[1], limit_val[0]);	/*min,max */
 		sec->cmd_state = SEC_CMD_STATUS_OK;
 	} else {
 		g_sec_raw_buff->f_ready_lp_noise = HX_RAWDATA_NOT_READY;
-		dev_err(data->dev), "%s %s: ret val is fail!\n",
+		dev_err(data->dev, "%s %s: ret val is fail!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%s,error_code=%d", "NG", val);
+		snprintf(buf, sizeof(buf, "%s,error_code=%d", "NG", val);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 	}
 
@@ -3907,9 +3907,9 @@ END_OUPUT:
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
-		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf)), "LP_NOISE");
+		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf), "LP_NOISE");
 
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 	kfree(RAW);
 	himax_int_enable(1);
@@ -4018,7 +4018,7 @@ static void get_gap_data_y(void *dev_data)
 	if (g_sec_raw_buff->f_ready_rawdata != HX_RAWDATA_READY) {
 		dev_err(data->dev),
 				"%s %s: need get rawcap firstly\n", HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%s:need get rawcap firstly", __func__);
+		snprintf(buf, sizeof(buf, "%s:need get rawcap firstly", __func__);
 		val = HX_RAW_NOT_READY;
 		goto END_OUPUT;
 	}
@@ -4026,9 +4026,9 @@ static void get_gap_data_y(void *dev_data)
 	val = hx_gap_hor_raw(HIMAX_INSPECTION_GAPTEST_RAW, g_sec_raw_buff->_rawdata,
 				g_sec_raw_buff->_gap_hor);
 	if (val < 0) {
-		dev_err(g_ts->dev), "%s %s: failed to get gap Y\n",
+		dev_err(g_ts->dev, "%s %s: failed to get gap Y\n",
 			HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "failed to get gap Y");
+		snprintf(buf, sizeof(buf, "failed to get gap Y");
 		goto END_OUPUT;
 	}
 
@@ -4039,15 +4039,15 @@ static void get_gap_data_y(void *dev_data)
 END_OUPUT:
 	if (val >= 0) {
 		g_sec_raw_buff->f_ready_gap_hor = HX_RAWDATA_READY;
-		dev_info(data->dev), "%s %s: ret val is ok!\n",
+		dev_info(data->dev, "%s %s: ret val is ok!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%d,%d", limit_val[1], limit_val[0]);	/*min,max */
+		snprintf(buf, sizeof(buf, "%d,%d", limit_val[1], limit_val[0]);	/*min,max */
 		sec->cmd_state = SEC_CMD_STATUS_OK;
 	} else {
 		g_sec_raw_buff->f_ready_gap_hor = HX_RAWDATA_NOT_READY;
-		dev_err(data->dev), "%s %s: ret val is fail!\n",
+		dev_err(data->dev, "%s %s: ret val is fail!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%s,error_code=%d", "NG", val);
+		snprintf(buf, sizeof(buf, "%s,error_code=%d", "NG", val);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 	}
 
@@ -4055,9 +4055,9 @@ END_OUPUT:
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
-		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf)), "RAW_GAP_Y");
+		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf), "RAW_GAP_Y");
 
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 	himax_int_enable(1);
 }
@@ -4216,7 +4216,7 @@ static void get_gap_data_x(void *dev_data)
 	if (g_sec_raw_buff->f_ready_rawdata != HX_RAWDATA_READY) {
 		dev_err(data->dev),
 				"%s %s: need get rawcap firstly\n", HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%s:need get rawcap firstly", __func__);
+		snprintf(buf, sizeof(buf, "%s:need get rawcap firstly", __func__);
 		val = HX_RAW_NOT_READY;
 		goto END_OUPUT;
 	}
@@ -4224,9 +4224,9 @@ static void get_gap_data_x(void *dev_data)
 	val = hx_gap_ver_raw(HIMAX_INSPECTION_GAPTEST_RAW, g_sec_raw_buff->_rawdata,
 				g_sec_raw_buff->_gap_ver);
 	if (val < 0) {
-		dev_err(g_ts->dev), "%s %s: failed to get gap X\n",
+		dev_err(g_ts->dev, "%s %s: failed to get gap X\n",
 			HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "failed to get gap X");
+		snprintf(buf, sizeof(buf, "failed to get gap X");
 		goto END_OUPUT;
 	}
 
@@ -4237,15 +4237,15 @@ static void get_gap_data_x(void *dev_data)
 END_OUPUT:
 	if (val >= 0) {
 		g_sec_raw_buff->f_ready_gap_ver = HX_RAWDATA_READY;
-		dev_info(data->dev), "%s %s: ret val is ok!\n",
+		dev_info(data->dev, "%s %s: ret val is ok!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%d,%d", limit_val[1], limit_val[0]);	/*min,max */
+		snprintf(buf, sizeof(buf, "%d,%d", limit_val[1], limit_val[0]);	/*min,max */
 		sec->cmd_state = SEC_CMD_STATUS_OK;
 	} else {
 		g_sec_raw_buff->f_ready_gap_ver = HX_RAWDATA_NOT_READY;
-		dev_err(data->dev), "%s %s: ret val is fail!\n",
+		dev_err(data->dev, "%s %s: ret val is fail!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%s,error_code=%d", "NG", val);
+		snprintf(buf, sizeof(buf, "%s,error_code=%d", "NG", val);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 	}
 
@@ -4253,9 +4253,9 @@ END_OUPUT:
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
-		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf)), "RAW_GAP_X");
+		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf), "RAW_GAP_X");
 
-	dev_info(data->dev), "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 	himax_int_enable(1);
 }
@@ -4317,7 +4317,7 @@ static void glove_mode(void *dev_data)
 		container_of(sec, struct himax_ts_data, sec);
 
 	sec_cmd_set_default_result(sec);
-	dev_info(data->dev), "%s %s,%d\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s,%d\n", HIMAX_LOG_TAG,
 			__func__, sec->cmd_param[0]);
 
 	data->glove_enabled = sec->cmd_param[0];
@@ -4325,7 +4325,7 @@ static void glove_mode(void *dev_data)
 	if (data->suspended) {
 		dev_err(data->dev),
 			"%s: now IC status is not STATE_POWER_ON\n", __func__);
-		snprintf(buf, sizeof(buf), "%s", "TSP_turned_off");
+		snprintf(buf, sizeof(buf, "%s", "TSP_turned_off");
 		sec->cmd_state = SEC_CMD_STATUS_NOT_APPLICABLE;
 		goto out;
 	}
@@ -4333,29 +4333,29 @@ static void glove_mode(void *dev_data)
 	switch (sec->cmd_param[0]) {
 	case 0:
 		sec->cmd_state = SEC_CMD_STATUS_OK;
- 		dev_info(data->dev), "%s: Unset Glove Mode\n", __func__);
+ 		dev_info(data->dev, "%s: Unset Glove Mode\n", __func__);
 		g_core_fp.fp_set_HSEN_enable(0, false);
 		break;
 	case 1:
 		sec->cmd_state = SEC_CMD_STATUS_OK;
-		dev_info(data->dev), "%s: Set Glove Mode\n", __func__);
+		dev_info(data->dev, "%s: Set Glove Mode\n", __func__);
 		g_core_fp.fp_set_HSEN_enable(1, false);
 		break;
 	default:
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
-		dev_err(data->dev), "%s: Invalid Argument\n", __func__);
+		dev_err(data->dev, "%s: Invalid Argument\n", __func__);
 		break;
 	}
 
 	if (sec->cmd_state == SEC_CMD_STATUS_OK)
-		snprintf(buf, sizeof(buf), "%s", "OK");
+		snprintf(buf, sizeof(buf, "%s", "OK");
 	else
-		snprintf(buf, sizeof(buf), "%s", "NG");
+		snprintf(buf, sizeof(buf, "%s", "NG");
 out:
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	sec_cmd_set_cmd_exit(sec);
 
-	dev_info(data->dev), "%s: %s(%d)\n",
+	dev_info(data->dev, "%s: %s(%d)\n",
 				__func__, buf, (int)strnlen(buf, sizeof(buf)));
 }
 #endif
@@ -4389,7 +4389,7 @@ static void aot_enable(void *dev_data)
 	switch (sec->cmd_param[0]) {
 	case 0:
 		sec->cmd_state = SEC_CMD_STATUS_OK;
-		dev_info(ts->dev), "%s: Unset AOT Mode\n", __func__);
+		dev_info(ts->dev, "%s: Unset AOT Mode\n", __func__);
 		ts->gesture_cust_en[0] = 0;
 		ts->SMWP_enable = 0;
 		ts->aot_enabled = 0;
@@ -4397,7 +4397,7 @@ static void aot_enable(void *dev_data)
 		break;
 	case 1:
 		sec->cmd_state = SEC_CMD_STATUS_OK;
-		dev_info(ts->dev), "%s: Set AOT Mode\n", __func__);
+		dev_info(ts->dev, "%s: Set AOT Mode\n", __func__);
 		ts->gesture_cust_en[0] = 1;
 		ts->SMWP_enable = 1;
 		ts->aot_enabled = 1;
@@ -4405,20 +4405,20 @@ static void aot_enable(void *dev_data)
 		break;
 	default:
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
-		dev_err(ts->dev), "%s: Invalid Argument\n", __func__);
+		dev_err(ts->dev, "%s: Invalid Argument\n", __func__);
 		break;
 	}
 
 out:
 	if (sec->cmd_state == SEC_CMD_STATUS_OK)
-		snprintf(buf, sizeof(buf), "OK");
+		snprintf(buf, sizeof(buf, "OK");
 	else
-		snprintf(buf, sizeof(buf), "NG");
+		snprintf(buf, sizeof(buf, "NG");
 
 	sec_cmd_set_cmd_result(sec, buf, strnlen(buf, sizeof(buf)));
 	sec_cmd_set_cmd_exit(sec);
 
-	dev_info(ts->dev), "%s: %s\n", __func__, buf);
+	dev_info(ts->dev, "%s: %s\n", __func__, buf);
 }
 #endif
 
@@ -4449,7 +4449,7 @@ static void factory_cmd_result_all(void *dev_data)
 	/*get_lp_noise(sec);*/
 
 	sec->cmd_all_factory_state = SEC_CMD_STATUS_OK;
-	dev_info(data->dev), "%s %s: %d%s\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %d%s\n", HIMAX_LOG_TAG,
 			__func__, sec->item_count, sec->cmd_result_all);
 }
 
@@ -4522,7 +4522,7 @@ static ssize_t read_support_feature(struct device *dev,
 	if (g_ts->pdata->enable_settings_aot)
 		feature |= INPUT_FEATURE_ENABLE_SETTINGS_AOT;
 
-	dev_info(g_ts->dev), "%s: %d%s\n",
+	dev_info(g_ts->dev, "%s: %d%s\n",
 				__func__, feature,
 				feature & INPUT_FEATURE_ENABLE_SETTINGS_AOT ? " aot" : "");
 
@@ -4534,7 +4534,7 @@ static ssize_t sensitivity_mode_show(struct device *dev,
 {
 	int result[9] = { 0 };
 	hx_sensity_test(result);
-	dev_info(g_ts->dev), "%s: %d,%d,%d,%d,%d,%d,%d,%d,%d",
+	dev_info(g_ts->dev, "%s: %d,%d,%d,%d,%d,%d,%d,%d,%d",
 			__func__, result[0], result[1], result[2],
 			result[3], result[4], result[5],
 			result[6], result[7], result[8]);
@@ -4583,7 +4583,7 @@ static ssize_t sensitivity_mode_store(struct device *dev,
 static ssize_t prox_power_off_show(struct device *dev,
 		struct device_attribute *attr, char *buf)
 {
-	dev_info(g_ts->dev), "%s: %d\n", __func__, g_ts->prox_power_off);
+	dev_info(g_ts->dev, "%s: %d\n", __func__, g_ts->prox_power_off);
 
 	return snprintf(buf, SEC_CMD_BUF_SIZE, "%ld", g_ts->prox_power_off);
 }
@@ -4601,7 +4601,7 @@ static ssize_t prox_power_off_store(struct device *dev,
 
 	g_ts->prox_power_off = data;
 
-	dev_info(g_ts->dev), "%s: %ld\n", __func__, g_ts->prox_power_off);
+	dev_info(g_ts->dev, "%s: %ld\n", __func__, g_ts->prox_power_off);
 
 	return count;
 }
@@ -4702,7 +4702,7 @@ EXPORT_SYMBOL(sec_touch_sysfs);
 
 void sec_touch_sysfs_remove(struct himax_ts_data *data)
 {
-	dev_err(data->dev), "%s %s: Entering!\n", HIMAX_LOG_TAG,
+	dev_err(data->dev, "%s %s: Entering!\n", HIMAX_LOG_TAG,
 			__func__);
 	sysfs_remove_link(&data->sec.fac_dev->kobj, "input");
 	sysfs_remove_group(&data->sec.fac_dev->kobj,
@@ -4730,7 +4730,7 @@ void sec_touch_sysfs_remove(struct himax_ts_data *data)
 	g_sec_raw_buff->f_ready_gap_hor = HX_RAWDATA_NOT_READY;
 
 	kfree(g_sec_raw_buff);
-	dev_err(data->dev), "%s %s: End!\n", HIMAX_LOG_TAG,
+	dev_err(data->dev, "%s %s: End!\n", HIMAX_LOG_TAG,
 			__func__);
 }
 

@@ -213,7 +213,7 @@ static ssize_t himax_self_test_read(struct file *file, char *buf,
 	int val = 0x00;
 	size_t ret = 0;
 	char *temp_buf;
-	dev_info(g_ts->dev), "%s %s: enter, %d \n",
+	dev_info(g_ts->dev, "%s %s: enter, %d \n",
 			HIMAX_LOG_TAG, __func__, __LINE__);
 
 	if (!HX_PROC_SEND_FLAG) {
@@ -268,7 +268,7 @@ static ssize_t himax_HSEN_read(struct file *file, char *buf,
 		count = snprintf(temp_buf, PAGE_SIZE, "%d\n", ts->HSEN_enable);
 
 		if (copy_to_user(buf, temp_buf, len))
-			dev_info(ts->dev), "%s %s,here:%d\n",
+			dev_info(ts->dev, "%s %s,here:%d\n",
 					HIMAX_LOG_TAG, __func__, __LINE__);
 
 		kfree(temp_buf);
@@ -306,7 +306,7 @@ static ssize_t himax_HSEN_write(struct file *file, const char *buff,
 		return -EINVAL;
 
 	g_core_fp.fp_set_HSEN_enable(ts->HSEN_enable, ts->suspended);
-	dev_info(ts->dev), "%s %s: HSEN_enable = %d.\n",
+	dev_info(ts->dev, "%s %s: HSEN_enable = %d.\n",
 			HIMAX_LOG_TAG, __func__, ts->HSEN_enable);
 	return len;
 }
@@ -331,7 +331,7 @@ static ssize_t himax_SMWP_read(struct file *file, char *buf,
 		count = snprintf(temp_buf, PAGE_SIZE, "%d\n", ts->SMWP_enable);
 
 		if (copy_to_user(buf, temp_buf, len))
-			dev_info(ts->dev), "%s %s,here:%d\n",
+			dev_info(ts->dev, "%s %s,here:%d\n",
 					HIMAX_LOG_TAG, __func__, __LINE__);
 
 		kfree(temp_buf);
@@ -369,7 +369,7 @@ static ssize_t himax_SMWP_write(struct file *file, const char *buff,
 
 	g_core_fp.fp_set_SMWP_enable(ts->SMWP_enable, ts->suspended);
 	HX_SMWP_EN = ts->SMWP_enable;
-	dev_info(ts->dev), "%s %s: SMART_WAKEUP_enable = %d.\n",
+	dev_info(ts->dev, "%s %s: SMART_WAKEUP_enable = %d.\n",
 			HIMAX_LOG_TAG, __func__, HX_SMWP_EN);
 	return len;
 }
@@ -397,7 +397,7 @@ static ssize_t himax_GESTURE_read(struct file *file, char *buf,
 					ts->gesture_cust_en[i]);
 
 		if (copy_to_user(buf, temp_buf, len))
-			dev_info(ts->dev), "%s %s,here:%d\n",
+			dev_info(ts->dev, "%s %s,here:%d\n",
 					HIMAX_LOG_TAG, __func__, __LINE__);
 
 		kfree(temp_buf);
@@ -477,7 +477,7 @@ static ssize_t himax_psensor_read(struct file *file, char *buf,
 				ts->psensor_flag);
 
 		if (copy_to_user(buf, temp_buf, len))
-			dev_info(ts->dev), "%s %s,here:%d\n",
+			dev_info(ts->dev, "%s %s,here:%d\n",
 					HIMAX_LOG_TAG, __func__, __LINE__);
 
 		kfree(temp_buf);
@@ -520,7 +520,7 @@ static ssize_t himax_psensor_write(struct file *file, const char *buff,
 	} else
 		return -EINVAL;
 
-	dev_info(ts->dev), "%s %s: psensor_flag = %d.\n",
+	dev_info(ts->dev, "%s %s: psensor_flag = %d.\n",
 			HIMAX_LOG_TAG, __func__, ts->psensor_flag);
 	return len;
 }
@@ -777,7 +777,7 @@ static void calculate_point_number(void)
 #if defined(HX_AUTO_UPDATE_FW)
 static int himax_auto_update_check(void)
 {
-	dev_info(g_ts->dev), "%s %s:Entering!\n",
+	dev_info(g_ts->dev, "%s %s:Entering!\n",
 			HIMAX_LOG_TAG, __func__);
 	if (g_core_fp.fp_fw_ver_bin() == 0) {
 		if ((ic_data->vendor_fw_ver < g_i_FW_VER)
@@ -806,7 +806,7 @@ static int i_get_FW(void)
 	int ret = 0;
 	const struct firmware *image = NULL;
 
-	dev_info(g_ts->dev), "%s file name = %s\n",
+	dev_info(g_ts->dev, "%s file name = %s\n",
 			HIMAX_LOG_TAG, g_ts->pdata->i_CTPM_firmware_name);
 	ret =
 		request_firmware(&image, g_ts->pdata->i_CTPM_firmware_name,
@@ -911,7 +911,7 @@ static void himax_esd_hw_reset(void)
 	int result = 0;
 #endif
 	if (g_ts_dbg != 0)
-		dev_info(g_ts->dev), "%s %s: Entering \n",
+		dev_info(g_ts->dev, "%s %s: Entering \n",
 				HIMAX_LOG_TAG, __func__);
 
 	dev_info(g_ts->dev),
@@ -1022,7 +1022,7 @@ static int himax_wake_event_parse(struct himax_ts_data *ts, int ts_status)
 	if (buf[GEST_PTLG_ID_LEN] == GEST_PTLG_HDR_ID1 &&
 		buf[GEST_PTLG_ID_LEN + 1] == GEST_PTLG_HDR_ID2) {
 		gest_len = buf[GEST_PTLG_ID_LEN + 2];
-		dev_info(ts->dev), "%s gest_len = %d \n",
+		dev_info(ts->dev, "%s gest_len = %d \n",
 				HIMAX_LOG_TAG, gest_len);
 		i = 0;
 		gest_pt_cnt = 0;
@@ -1114,10 +1114,10 @@ static void himax_wake_event_report(void)
 		input_sync(g_ts->input_dev);
 
 #if !defined(CONFIG_SAMSUNG_PRODUCT_SHIP)
-		dev_info(g_ts->dev), "%s : SMART WAKEUP KEY event %d : press & release\n",
+		dev_info(g_ts->dev, "%s : SMART WAKEUP KEY event %d : press & release\n",
 						__func__, KEY_EVENT);
 #else
-		dev_info(g_ts->dev), "%s : SMART WAKEUP KEY press & release\n",
+		dev_info(g_ts->dev, "%s : SMART WAKEUP KEY press & release\n",
 						__func__);
 #endif
 
@@ -1201,9 +1201,9 @@ int himax_report_data_init(void)
 		hx_touch_data->rawdata_frame_size = (ic_data->HX_TX_NUM * ic_data->HX_RX_NUM + ic_data->HX_TX_NUM + ic_data->HX_RX_NUM) / rawdata_size + 1;
 	}
 
-	dev_info(g_ts->dev), "%s: rawdata_frame_size = %d, rawdata_size = %d\n",
+	dev_info(g_ts->dev, "%s: rawdata_frame_size = %d, rawdata_size = %d\n",
 				__func__, hx_touch_data->rawdata_frame_size, rawdata_size);
-	dev_info(g_ts->dev), "%s: ic_data->HX_MAX_PT:%d, hx_raw_cnt_max:%d, hx_raw_cnt_rmd:%d, g_hx_rawdata_size:%d, hx_touch_data->touch_info_size:%d\n",
+	dev_info(g_ts->dev, "%s: ic_data->HX_MAX_PT:%d, hx_raw_cnt_max:%d, hx_raw_cnt_rmd:%d, g_hx_rawdata_size:%d, hx_touch_data->touch_info_size:%d\n",
 			__func__, ic_data->HX_MAX_PT, hx_touch_data->raw_cnt_max, hx_touch_data->raw_cnt_rmd,
 			hx_touch_data->rawdata_size, hx_touch_data->touch_info_size);
 	hx_touch_data->hx_coord_buf = kzalloc(sizeof(uint8_t) * (hx_touch_data->touch_info_size), GFP_KERNEL);
@@ -1267,7 +1267,7 @@ int himax_report_data_init(void)
 			goto info_mem_alloc_fail;
 		}
 	} else {
-		dev_err(g_ts->dev), "%s:Now Special data size is %d, it over than rule...\n", __func__, HX_SP_INFO_SZ);
+		dev_err(g_ts->dev, "%s:Now Special data size is %d, it over than rule...\n", __func__, HX_SP_INFO_SZ);
 		goto mem_alloc_fail;
 	}
 #endif
@@ -1311,7 +1311,7 @@ mem_alloc_fail_x:
 mem_alloc_fail:
 	kfree(hx_touch_data->hx_coord_buf);
 mem_alloc_fail_hx_coor_buf:
-	dev_info(g_ts->dev), "%s %s: Memory allocate fail!\n", HIMAX_LOG_TAG, __func__);
+	dev_info(g_ts->dev, "%s %s: Memory allocate fail!\n", HIMAX_LOG_TAG, __func__);
 	return MEM_ALLOC_FAIL;
 }
 
@@ -1341,7 +1341,7 @@ void himax_cable_detect_func(bool force_renew)
 		}
 
 /* else */
-/* 	dev_info(ts->dev), "%s: Cable status is the same as previous one, ignore.\n", __func__); */
+/* 	dev_info(ts->dev, "%s: Cable status is the same as previous one, ignore.\n", __func__); */
 	}
 }
 #endif
@@ -1456,7 +1456,7 @@ static int himax_ts_work_status(struct himax_ts_data *ts)
 		&& (ts->SMWP_enable) && (!hx_touch_data->diag_cmd))
 		result = HX_REPORT_SMWP_EVENT;
 #endif
-/* dev_info(ts->dev), "Now Status is %d\n", result); */
+/* dev_info(ts->dev, "Now Status is %d\n", result); */
 	return result;
 }
 
@@ -1602,7 +1602,7 @@ static int himax_checksum_cal(struct himax_ts_data *ts, uint8_t * buf,
 
 END_FUNCTION:
 	if (g_ts_dbg != 0)
-		dev_info(ts->dev), "%s %s: END, ret_val=%d! \n",
+		dev_info(ts->dev, "%s %s: END, ret_val=%d! \n",
 				HIMAX_LOG_TAG, __func__, ret_val);
 	return ret_val;
 }
@@ -1751,7 +1751,7 @@ static int himax_ts_event_check(struct himax_ts_data *ts, uint8_t * buf,
 
 END_FUNCTION:
 	if (g_ts_dbg != 0)
-		dev_info(ts->dev), "%s %s: END, ret_val=%d! \n",
+		dev_info(ts->dev, "%s %s: END, ret_val=%d! \n",
 				HIMAX_LOG_TAG, __func__, ret_val);
 
 	return ret_val;
@@ -1861,7 +1861,7 @@ static int himax_distribute_touch_data(uint8_t * buf, int ts_path,
 				hx_touch_data->event_size);
 #endif
 	} else {
-		dev_err(g_ts->dev), "%s %s, Fail Path!\n",
+		dev_err(g_ts->dev, "%s %s, Fail Path!\n",
 				HIMAX_LOG_TAG, __func__);
 		ts_status = HX_PATH_FAIL;
 	}
@@ -1870,22 +1870,22 @@ static int himax_distribute_touch_data(uint8_t * buf, int ts_path,
 	if (buf[hx_state_info_pos] != 0xFF && buf[hx_state_info_pos + 1] != 0xFF) {
 		if (g_last_fw_irq_flag != hx_touch_data->hx_state_info[0]) {
 			if ((g_last_fw_irq_flag & 0x01) != (hx_touch_data->hx_state_info[0] & 0x01))
-				dev_info(g_ts->dev), "%s ReCal change to %d\n",
+				dev_info(g_ts->dev, "%s ReCal change to %d\n",
 					HIMAX_LOG_TAG, hx_touch_data->hx_state_info[0] & 0x01);
 			if ((g_last_fw_irq_flag >> 1 & 0x01) != (hx_touch_data->hx_state_info[0] >> 1 & 0x01))
-				dev_info(g_ts->dev), "%s Palm change to %d\n",
+				dev_info(g_ts->dev, "%s Palm change to %d\n",
 					HIMAX_LOG_TAG, hx_touch_data->hx_state_info[0] >> 1 & 0x01);
 			if ((g_last_fw_irq_flag >> 2 & 0x01) != (hx_touch_data->hx_state_info[0] >> 2 & 0x01))
-				dev_info(g_ts->dev), "%s AC mode change to %d\n",
+				dev_info(g_ts->dev, "%s AC mode change to %d\n",
 					HIMAX_LOG_TAG, hx_touch_data->hx_state_info[0] >> 2 & 0x01);
 			if ((g_last_fw_irq_flag >> 3 & 0x01) != (hx_touch_data->hx_state_info[0] >> 3 & 0x01))
-				dev_info(g_ts->dev), "%s Water change to %d\n",
+				dev_info(g_ts->dev, "%s Water change to %d\n",
 					HIMAX_LOG_TAG, hx_touch_data->hx_state_info[0] >> 3 & 0x01);
 			if ((g_last_fw_irq_flag >> 4 & 0x01) != (hx_touch_data->hx_state_info[0] >> 4 & 0x01))
-				dev_info(g_ts->dev), "%s Glove change to %d\n",
+				dev_info(g_ts->dev, "%s Glove change to %d\n",
 					HIMAX_LOG_TAG, hx_touch_data->hx_state_info[0] >> 4 & 0x01);
 			if ((g_last_fw_irq_flag >> 5 & 0x01) != (hx_touch_data->hx_state_info[0] >> 5 & 0x01))
-				dev_info(g_ts->dev), "%s TX Hop change to %d\n",
+				dev_info(g_ts->dev, "%s TX Hop change to %d\n",
 					HIMAX_LOG_TAG, hx_touch_data->hx_state_info[0] >> 5 & 0x01);
 		}
 		g_last_fw_irq_flag = hx_touch_data->hx_state_info[0];
@@ -1912,12 +1912,12 @@ int himax_parse_report_points(struct himax_ts_data *ts, int ts_path,
 	int32_t loop_i = 0;
 
 	if (g_ts_dbg != 0)
-		dev_info(ts->dev), "%s %s: start! \n",
+		dev_info(ts->dev, "%s %s: start! \n",
 				HIMAX_LOG_TAG, __func__);
 
 	ts->old_finger = ts->pre_finger_mask;
 	if (ts->hx_point_num == 0) {
-	/*dev_info(ts->dev), "%s: hx_point_num = 0!\n", __func__);*/
+	/*dev_info(ts->dev, "%s: hx_point_num = 0!\n", __func__);*/
 		for (loop_i = 0; loop_i < ts->nFinger_support; loop_i++) {
 			if (g_target_report_data->finger_id[loop_i] != 0) {
 				g_target_report_data->finger_id[loop_i] = 0;
@@ -2026,7 +2026,7 @@ int himax_parse_report_points(struct himax_ts_data *ts, int ts_path,
 	}
 
 	if (g_ts_dbg != 0)
-		dev_info(ts->dev), "%s %s: end! \n",
+		dev_info(ts->dev, "%s %s: end! \n",
 				HIMAX_LOG_TAG, __func__);
 	return ts_status;
 }
@@ -2041,9 +2041,9 @@ static int himax_parse_report_data(struct himax_ts_data *ts, int ts_path,
 
 	EN_NoiseFilter =
 		(hx_touch_data->hx_coord_buf[HX_TOUCH_INFO_POINT_CNT + 2] >> 3);
-/* dev_info(ts->dev), "EN_NoiseFilter=%d\n", EN_NoiseFilter); */
+/* dev_info(ts->dev, "EN_NoiseFilter=%d\n", EN_NoiseFilter); */
 	EN_NoiseFilter = EN_NoiseFilter & 0x01;
-/* dev_info(ts->dev), "EN_NoiseFilter2=%d\n", EN_NoiseFilter); */
+/* dev_info(ts->dev, "EN_NoiseFilter2=%d\n", EN_NoiseFilter); */
 #if defined(HX_EN_SEL_BUTTON) || defined(HX_EN_MUT_BUTTON)
 	tpd_key =
 		(hx_touch_data->hx_coord_buf[HX_TOUCH_INFO_POINT_CNT + 2] >> 4);
@@ -2085,7 +2085,7 @@ static int himax_parse_report_data(struct himax_ts_data *ts, int ts_path,
 		break;
 #endif
 	default:
-		dev_err(ts->dev), "%s %s:Fail Path!\n",
+		dev_err(ts->dev, "%s %s:Fail Path!\n",
 			HIMAX_LOG_TAG, __func__);
 		ts_status = HX_PATH_FAIL;
 		break;
@@ -2149,11 +2149,11 @@ static void himax_key_report_operation(int tp_key_index,
 	uint16_t x_position = 0, y_position = 0;
 
 	if (g_ts_dbg != 0)
-		dev_info(ts->dev), "%s %s: Entering \n",
+		dev_info(ts->dev, "%s %s: Entering \n",
 				HIMAX_LOG_TAG, __func__);
 
 	if (tp_key_index != 0x00) {
-		dev_info(ts->dev), "%s virtual key index =%x\n",
+		dev_info(ts->dev, "%s virtual key index =%x\n",
 				HIMAX_LOG_TAG, tp_key_index);
 
 		if (tp_key_index == 0x01) {
@@ -2279,7 +2279,7 @@ static void himax_key_report_operation(int tp_key_index,
 		}
 		input_sync(ts->input_dev);
 	} else {		/*tp_key_index =0x00 */
-		dev_info(ts->dev), "%s virtual key released\n",
+		dev_info(ts->dev, "%s virtual key released\n",
 				HIMAX_LOG_TAG);
 		vk_press = 0;
 #ifndef	HX_PROTOCOL_A
@@ -2364,7 +2364,7 @@ static void himax_finger_report(struct himax_ts_data *ts)
 	bool valid = false;
 
 	if (g_ts_dbg != 0) {
-		dev_info(ts->dev), "%s %s:start\n",
+		dev_info(ts->dev, "%s %s:start\n",
 				HIMAX_LOG_TAG, __func__);
 		dev_info(ts->dev),
 				"%s hx_touch_data->finger_num=%d\n", HIMAX_LOG_TAG,
@@ -2379,7 +2379,7 @@ static void himax_finger_report(struct himax_ts_data *ts)
 		else
 			valid = false;
 		if (g_ts_dbg != 0)
-			dev_info(ts->dev), "%s valid=%d\n",
+			dev_info(ts->dev, "%s valid=%d\n",
 					HIMAX_LOG_TAG, valid);
 		if (valid) {
 			if (g_ts_dbg != 0)
@@ -2441,7 +2441,7 @@ static void himax_finger_report(struct himax_ts_data *ts)
 	input_sync(ts->input_dev);
 
 	if (g_ts_dbg != 0)
-		dev_info(ts->dev), "%s %s:end\n", HIMAX_LOG_TAG,
+		dev_info(ts->dev, "%s %s:end\n", HIMAX_LOG_TAG,
 			__func__);
 }
 
@@ -2450,7 +2450,7 @@ static void himax_finger_leave(struct himax_ts_data *ts)
 	int32_t loop_i = 0;
 
 	if (g_ts_dbg != 0)
-		dev_info(ts->dev), "%s %s: start! \n",
+		dev_info(ts->dev, "%s %s: start! \n",
 				HIMAX_LOG_TAG, __func__);
 #if defined(HX_PALM_REPORT)
 	if (himax_palm_detect(hx_touch_data->hx_coord_buf) == PALM_REPORT) {
@@ -2495,7 +2495,7 @@ static void himax_finger_leave(struct himax_ts_data *ts)
 
 	if (ts->first_pressed == 1) {
 		ts->first_pressed = 2;
-		dev_info(ts->dev), "%s: E1@%d, %d\n",
+		dev_info(ts->dev, "%s: E1@%d, %d\n",
 				HIMAX_LOG_TAG, ts->pre_finger_data[0][0],
 				ts->pre_finger_data[0][1]);
 	}
@@ -2507,7 +2507,7 @@ static void himax_finger_leave(struct himax_ts_data *ts)
 	input_sync(ts->input_dev);
 
 	if (g_ts_dbg != 0)
-		dev_info(ts->dev), "%s %s: end! \n",
+		dev_info(ts->dev, "%s %s: end! \n",
 				HIMAX_LOG_TAG, __func__);
 	return;
 }
@@ -2515,7 +2515,7 @@ static void himax_finger_leave(struct himax_ts_data *ts)
 static void himax_report_points(struct himax_ts_data *ts)
 {
 	if (g_ts_dbg != 0)
-		dev_info(ts->dev), "%s %s: start! \n",
+		dev_info(ts->dev, "%s %s: start! \n",
 				HIMAX_LOG_TAG, __func__);
 
 	if (ts->hx_point_num != 0) {
@@ -2533,7 +2533,7 @@ static void himax_report_points(struct himax_ts_data *ts)
 	Last_EN_NoiseFilter = EN_NoiseFilter;
 
 	if (g_ts_dbg != 0)
-		dev_info(ts->dev), "%s %s: end! \n",
+		dev_info(ts->dev, "%s %s: end! \n",
 				HIMAX_LOG_TAG, __func__);
 }
 
@@ -2563,7 +2563,7 @@ int himax_report_data(struct himax_ts_data *ts, int ts_path, int ts_status)
 		himax_wake_event_report();
 #endif
 	} else {
-		dev_err(ts->dev), "%s %s:Fail Path!\n",
+		dev_err(ts->dev, "%s %s:Fail Path!\n",
 				HIMAX_LOG_TAG, __func__);
 		ts_status = HX_PATH_FAIL;
 	}
@@ -2611,7 +2611,7 @@ void himax_ts_work(struct himax_ts_data *ts)
 	int ret = 0;
 
 	if (atomic_read(&ts->suspend_mode) == HIMAX_STATE_POWER_OFF) {
-		dev_err(ts->dev), "%s: POWER_OFF & not handled\n", __func__);
+		dev_err(ts->dev, "%s: POWER_OFF & not handled\n", __func__);
 		return;
 	}
 
@@ -2621,16 +2621,16 @@ void himax_ts_work(struct himax_ts_data *ts)
 		/* waiting for blsp block resuming, if not occurs spi error */
 		ret = wait_for_completion_interruptible_timeout(&ts->resume_done, msecs_to_jiffies(500));
 		if (ret == 0) {
-			dev_err(ts->dev), "%s: LPM: pm resume is not handled\n", __func__);
+			dev_err(ts->dev, "%s: LPM: pm resume is not handled\n", __func__);
 			return;
 		}
 
 		if (ret < 0) {
-			dev_err(ts->dev), "%s: LPM: -ERESTARTSYS if interrupted, %d\n", __func__, ret);
+			dev_err(ts->dev, "%s: LPM: -ERESTARTSYS if interrupted, %d\n", __func__, ret);
 			return;
 		}
 
-		dev_info(ts->dev), "%s: run LPM interrupt handler, %d\n", __func__, ret);
+		dev_info(ts->dev, "%s: run LPM interrupt handler, %d\n", __func__, ret);
 		/* run lpm interrupt handler */
 	}
 
@@ -2666,7 +2666,7 @@ void himax_ts_work(struct himax_ts_data *ts)
 		goto END_FUNCTION;
 
 GET_TOUCH_FAIL:
-	dev_info(ts->dev), "%s %s: Now reset the Touch chip.\n",
+	dev_info(ts->dev, "%s %s: Now reset the Touch chip.\n",
 			HIMAX_LOG_TAG, __func__);
 #ifdef HX_RST_PIN_FUNC
 	g_core_fp.fp_ic_reset(false, true);
@@ -2693,7 +2693,7 @@ static void himax_cable_tp_status_handler_func(int connect_status)
 	struct himax_ts_data *ts;
 	ts = g_ts;
 
-	dev_info(ts->dev), "%s Touch: cable change to %d\n",
+	dev_info(ts->dev, "%s Touch: cable change to %d\n",
 			HIMAX_LOG_TAG, connect_status);
 
 	if (ts->cable_config) {
@@ -2742,7 +2742,7 @@ static struct t_cable_status_notifier himax_cable_status_handler = {
 #ifdef HX_AUTO_UPDATE_FW
 static void himax_update_register(struct work_struct *work)
 {
-	dev_info(g_ts->dev), "%s %s: in\n", HIMAX_LOG_TAG,
+	dev_info(g_ts->dev, "%s %s: in\n", HIMAX_LOG_TAG,
 			__func__);
 
 	if (i_get_FW() != 0)
@@ -2781,7 +2781,7 @@ static void himax_fb_register(struct work_struct *work)
 	int ret = 0;
 	struct himax_ts_data *ts =
 		container_of(work, struct himax_ts_data, work_att.work);
-	dev_info(ts->dev), "%s %s in\n", HIMAX_LOG_TAG,
+	dev_info(ts->dev, "%s %s in\n", HIMAX_LOG_TAG,
 			__func__);
 	ts->fb_notif.notifier_call = fb_notifier_callback;
 	ret = fb_register_client(&ts->fb_notif);
@@ -2803,11 +2803,11 @@ static int himax_pinctrl_configure(struct himax_ts_data *ts, bool enable)
 	if (enable) {
 		state = pinctrl_lookup_state(ts->pdata->pinctrl, "on_state");
 		if (IS_ERR(ts->pdata->pinctrl))
-			dev_err(ts->dev), "%s: could not get active pinstate\n", __func__);
+			dev_err(ts->dev, "%s: could not get active pinstate\n", __func__);
 	} else {
 		state = pinctrl_lookup_state(ts->pdata->pinctrl, "off_state");
 		if (IS_ERR(ts->pdata->pinctrl))
-			dev_err(ts->dev), "%s: could not get suspend pinstate\n", __func__);
+			dev_err(ts->dev, "%s: could not get suspend pinstate\n", __func__);
 	}
 
 	if (!IS_ERR_OR_NULL(state))
@@ -2832,7 +2832,7 @@ int himax_chip_common_init(void)
 	struct himax_ts_data *ts = g_ts;
 	struct himax_i2c_platform_data *pdata;
 
-	dev_info(ts->dev), "%s: PDATA START\n", HIMAX_LOG_TAG);
+	dev_info(ts->dev, "%s: PDATA START\n", HIMAX_LOG_TAG);
 	pdata = kzalloc(sizeof(struct himax_i2c_platform_data), GFP_KERNEL);
 
 	if (pdata == NULL) {	/*Allocate Platform data space */
@@ -2840,7 +2840,7 @@ int himax_chip_common_init(void)
 		goto err_dt_platform_data_fail;
 	}
 
-	dev_info(ts->dev), "%s ic_data START\n", HIMAX_LOG_TAG);
+	dev_info(ts->dev, "%s ic_data START\n", HIMAX_LOG_TAG);
 	ic_data = kzalloc(sizeof(struct himax_ic_data), GFP_KERNEL);
 	if (ic_data == NULL) {	/*Allocate IC data space */
 		err = -ENOMEM;
@@ -2855,7 +2855,7 @@ int himax_chip_common_init(void)
 	}
 
 	if (himax_parse_dt(ts, pdata) < 0) {
-		dev_err(ts->dev), "%s pdata is NULL for DT\n", HIMAX_LOG_TAG);
+		dev_err(ts->dev, "%s pdata is NULL for DT\n", HIMAX_LOG_TAG);
 		err = -EACCES;
 		goto err_alloc_dt_pdata_failed;
 	}
@@ -2870,7 +2870,7 @@ int himax_chip_common_init(void)
 		ret = pdata->power(1);
 
 		if (ret < 0) {
-			dev_err(ts->dev), "%s: power on failed\n", __func__);
+			dev_err(ts->dev, "%s: power on failed\n", __func__);
 			goto err_power_failed;
 		}
 	}
@@ -2897,7 +2897,7 @@ int himax_chip_common_init(void)
 	}
 
 	if (i == g_hx_ic_dt_num) {
-		dev_err(ts->dev), "%s %s: chip detect failed!\n", HIMAX_LOG_TAG, __func__);
+		dev_err(ts->dev, "%s %s: chip detect failed!\n", HIMAX_LOG_TAG, __func__);
 		err = -ENXIO;
 		goto error_ic_detect_failed;
 	}
@@ -2906,7 +2906,7 @@ found_hx_chip:
 	if (g_core_fp.fp_chip_init != NULL) {
 		g_core_fp.fp_chip_init();
 	} else {
-		dev_err(ts->dev), "%s: function point of chip_init is NULL!\n", __func__);
+		dev_err(ts->dev, "%s: function point of chip_init is NULL!\n", __func__);
 		err = -ENXIO;
 		goto error_ic_detect_failed;
 	}
@@ -2967,7 +2967,7 @@ FW_force_upgrade:
 	ts->pdata = pdata;
 /*calculate the i2c data size*/
 	calcDataSize();
-	dev_info(ts->dev), "%s: calcDataSize complete\n", __func__);
+	dev_info(ts->dev, "%s: calcDataSize complete\n", __func__);
 #ifdef CONFIG_OF
 	ts->pdata->abs_pressure_min = 0;
 	ts->pdata->abs_pressure_max = 200;
@@ -2986,7 +2986,7 @@ FW_force_upgrade:
 #else
 	ts->protocol_type = PROTOCOL_TYPE_B;
 #endif
-	dev_info(ts->dev), "%s: Use Protocol Type %c\n",
+	dev_info(ts->dev, "%s: Use Protocol Type %c\n",
 			__func__, ts->protocol_type == PROTOCOL_TYPE_A ? 'A' : 'B');
 
 	ret = himax_input_register(ts);
@@ -3000,7 +3000,7 @@ FW_force_upgrade:
 #ifdef CONFIG_FB
 	ts->himax_att_wq = create_singlethread_workqueue("HMX_ATT_reuqest");
 	if (!ts->himax_att_wq) {
-		dev_err(ts->dev), "%s: allocate syn_att_wq failed\n", __func__);
+		dev_err(ts->dev, "%s: allocate syn_att_wq failed\n", __func__);
 		err = -ENOMEM;
 		goto err_get_intr_bit_failed;
 	}
@@ -3191,7 +3191,7 @@ int himax_ctrl_lcd_regulators(struct himax_ts_data *ts, bool on)
 	static bool enabled;
 	int ret = 0;
 
-	dev_info(ts->dev), "%s: called! on(%d) enabled(%d)\n",
+	dev_info(ts->dev, "%s: called! on(%d) enabled(%d)\n",
 					__func__, on, enabled);
 
 	if (enabled == on)
@@ -3199,7 +3199,7 @@ int himax_ctrl_lcd_regulators(struct himax_ts_data *ts, bool on)
 
 	regulator_lcd_pwr1 = regulator_get(NULL, ts->pdata->regulator_lcd_pwr1);
 	if (IS_ERR_OR_NULL(regulator_lcd_pwr1)) {
-		dev_err(ts->dev), "%s: Failed to get %s regulator.\n",
+		dev_err(ts->dev, "%s: Failed to get %s regulator.\n",
 				__func__, ts->pdata->regulator_lcd_pwr1);
 		ret = PTR_ERR(regulator_lcd_pwr1);
 		goto error;
@@ -3207,14 +3207,14 @@ int himax_ctrl_lcd_regulators(struct himax_ts_data *ts, bool on)
 
 	regulator_lcd_pwr2 = regulator_get(NULL, ts->pdata->regulator_lcd_pwr2);
 	if (IS_ERR_OR_NULL(regulator_lcd_pwr1)) {
-		dev_err(ts->dev), "%s: Failed to get %s regulator.\n",
+		dev_err(ts->dev, "%s: Failed to get %s regulator.\n",
 				__func__, ts->pdata->regulator_lcd_pwr2);
 		ret = PTR_ERR(regulator_lcd_pwr2);
 		goto error;
 	}
 	regulator_lcd_reset = regulator_get(NULL, ts->pdata->regulator_lcd_reset);
 	if (IS_ERR_OR_NULL(regulator_lcd_reset)) {
-		dev_err(ts->dev), "%s: Failed to get %s regulator.\n",
+		dev_err(ts->dev, "%s: Failed to get %s regulator.\n",
 				__func__, ts->pdata->regulator_lcd_reset);
 		ret = PTR_ERR(regulator_lcd_reset);
 		goto error;
@@ -3223,17 +3223,17 @@ int himax_ctrl_lcd_regulators(struct himax_ts_data *ts, bool on)
 	if (on) {
 		ret = regulator_enable(regulator_lcd_pwr1);
 		if (ret) {
-			dev_err(ts->dev), "%s: Failed to enable regulator_lcd_pwr1: %d\n", __func__, ret);
+			dev_err(ts->dev, "%s: Failed to enable regulator_lcd_pwr1: %d\n", __func__, ret);
 			goto out;
 		}
 		ret = regulator_enable(regulator_lcd_pwr2);
 		if (ret) {
-			dev_err(ts->dev), "%s: Failed to enable regulator_lcd_pwr2: %d\n", __func__, ret);
+			dev_err(ts->dev, "%s: Failed to enable regulator_lcd_pwr2: %d\n", __func__, ret);
 			goto out;
 		}
 		ret = regulator_enable(regulator_lcd_reset);
 		if (ret) {
-			dev_err(ts->dev), "%s: Failed to enable regulator_lcd_reset: %d\n", __func__, ret);
+			dev_err(ts->dev, "%s: Failed to enable regulator_lcd_reset: %d\n", __func__, ret);
 			goto out;
 		}
 	} else {
@@ -3245,7 +3245,7 @@ int himax_ctrl_lcd_regulators(struct himax_ts_data *ts, bool on)
 	enabled = on;
 
 out:
-	dev_info(ts->dev), "%s: %s: lcd_pwr1:(%d),lcd_pwr2:(%d),lcd_reset:(%d)\n",
+	dev_info(ts->dev, "%s: %s: lcd_pwr1:(%d),lcd_pwr2:(%d),lcd_reset:(%d)\n",
 			__func__, on ? "on" : "off",
 			regulator_is_enabled(regulator_lcd_pwr1),
 			regulator_is_enabled(regulator_lcd_pwr2),
@@ -3264,14 +3264,14 @@ int himax_chip_common_suspend(struct himax_ts_data *ts)
 {
 	int ret;
 
-	dev_info(ts->dev), "%s %s: START(%d)\n", HIMAX_LOG_TAG, __func__, ts->SMWP_enable);
+	dev_info(ts->dev, "%s %s: START(%d)\n", HIMAX_LOG_TAG, __func__, ts->SMWP_enable);
 
 	if (ts->suspended) {
-		dev_info(ts->dev), "%s %s: Already suspended. Skipped. \n", HIMAX_LOG_TAG, __func__);
+		dev_info(ts->dev, "%s %s: Already suspended. Skipped. \n", HIMAX_LOG_TAG, __func__);
 		return 0;
 	} else {
 		ts->suspended = true;
-		dev_info(ts->dev), "%s %s: enter \n", HIMAX_LOG_TAG, __func__);
+		dev_info(ts->dev, "%s %s: enter \n", HIMAX_LOG_TAG, __func__);
 	}
 
 	if (debug_data != NULL && debug_data->flash_dump_going == true) {
@@ -3283,7 +3283,7 @@ int himax_chip_common_suspend(struct himax_ts_data *ts)
 
 	if (ts->prox_power_off == 1 && ts->aot_enabled) {
 		ts->SMWP_enable = 0;
-		dev_info(ts->dev), "%s: prox_power_off & disable aot\n", __func__);
+		dev_info(ts->dev, "%s: prox_power_off & disable aot\n", __func__);
 	}
 
 #if defined(HX_SMART_WAKEUP) || defined(HX_HIGH_SENSE) || defined(HX_USB_DETECT_GLOBAL)
@@ -3304,7 +3304,7 @@ int himax_chip_common_suspend(struct himax_ts_data *ts)
 		ts->pre_finger_mask = 0;
 		FAKE_POWER_KEY_SEND = false;
 
-		dev_info(ts->dev), "%s: SMART_WAKEUP enable\n", __func__);
+		dev_info(ts->dev, "%s: SMART_WAKEUP enable\n", __func__);
 	} else
 #endif
 	{
@@ -3340,7 +3340,7 @@ int himax_chip_common_suspend(struct himax_ts_data *ts)
 	}
 
 	himax_report_all_leave_event(ts);
-	dev_info(ts->dev), "%s: END\n", __func__);
+	dev_info(ts->dev, "%s: END\n", __func__);
 
 	return 0;
 }
@@ -3351,7 +3351,7 @@ int himax_chip_common_resume(struct himax_ts_data *ts)
 #if defined(HX_RESUME_SET_FW)
 	int result = 0;
 #endif
-	dev_info(ts->dev), "%s %s: START(%d)\n", HIMAX_LOG_TAG, __func__, ts->SMWP_enable);
+	dev_info(ts->dev, "%s %s: START(%d)\n", HIMAX_LOG_TAG, __func__, ts->SMWP_enable);
 
 	if (ts->suspended == false) {
 		dev_info(ts->dev),
@@ -3378,15 +3378,15 @@ int himax_chip_common_resume(struct himax_ts_data *ts)
 	}
 
 #if defined(HX_RST_PIN_FUNC) && defined(HX_RESUME_HW_RESET)
-	dev_info(ts->dev), "%s %s: START g_core_fp.fp_ic_reset\n", HIMAX_LOG_TAG, __func__);
+	dev_info(ts->dev, "%s %s: START g_core_fp.fp_ic_reset\n", HIMAX_LOG_TAG, __func__);
 	g_core_fp.fp_ic_reset(false, false);
 #endif
 
 #if defined(HX_RESUME_SET_FW)
-	dev_info(ts->dev), "%s %s: It will update fw after esd event in zero flash mode!\n", HIMAX_LOG_TAG, __func__);
+	dev_info(ts->dev, "%s %s: It will update fw after esd event in zero flash mode!\n", HIMAX_LOG_TAG, __func__);
 	result = g_core_fp.fp_0f_operation_dirly();
 	if (result) {
-		dev_err(ts->dev), "%s %s: Something is wrong! Skip Update with zero flash!\n", HIMAX_LOG_TAG, __func__);
+		dev_err(ts->dev, "%s %s: Something is wrong! Skip Update with zero flash!\n", HIMAX_LOG_TAG, __func__);
 		goto ESCAPE_0F_UPDATE;
 	}
 	g_core_fp.fp_reload_disable(0);
@@ -3399,7 +3399,7 @@ int himax_chip_common_resume(struct himax_ts_data *ts)
 #endif
 
 	if (ts->prox_power_off && ts->aot_enabled) {
-		dev_info(ts->dev), "%s: clear prox_power_off & enable aot\n", __func__);
+		dev_info(ts->dev, "%s: clear prox_power_off & enable aot\n", __func__);
 		ts->SMWP_enable = 1;
 	}
 	ts->prox_power_off = 0;
@@ -3413,13 +3413,13 @@ int himax_chip_common_resume(struct himax_ts_data *ts)
 	g_core_fp.fp_resend_cmd_func(ts->suspended);
 
 #elif defined(HX_RST_PIN_FUNC) && defined(HX_RESUME_HW_RESET)
-	dev_info(ts->dev), "%s %s: START g_core_fp.fp_ic_reset\n", HIMAX_LOG_TAG, __func__);
+	dev_info(ts->dev, "%s %s: START g_core_fp.fp_ic_reset\n", HIMAX_LOG_TAG, __func__);
 	g_core_fp.fp_ic_reset(false, false);
 #ifdef HX_ZERO_FLASH
-	dev_info(ts->dev), "%s %s: It will update fw after esd event in zero flash mode!\n", HIMAX_LOG_TAG, __func__);
+	dev_info(ts->dev, "%s %s: It will update fw after esd event in zero flash mode!\n", HIMAX_LOG_TAG, __func__);
 	result = g_core_fp.fp_0f_operation_dirly();
 	if (result) {
-		dev_err(ts->dev), "%s %s: Something is wrong! Skip Update with zero flash!\n", HIMAX_LOG_TAG, __func__);
+		dev_err(ts->dev, "%s %s: Something is wrong! Skip Update with zero flash!\n", HIMAX_LOG_TAG, __func__);
 		goto ESCAPE_0F_UPDATE;
 	}
 	g_core_fp.fp_reload_disable(0);
@@ -3431,10 +3431,10 @@ int himax_chip_common_resume(struct himax_ts_data *ts)
 #endif
 #else
 #ifdef HX_ZERO_FLASH
-	dev_info(ts->dev), "%s %s: It will update fw after esd event in zero flash mode!\n", HIMAX_LOG_TAG, __func__);
+	dev_info(ts->dev, "%s %s: It will update fw after esd event in zero flash mode!\n", HIMAX_LOG_TAG, __func__);
 	result = g_core_fp.fp_0f_operation_dirly();
 	if (result) {
-		dev_err(ts->dev), "%s %s: Something is wrong! Skip Update with zero flash!\n", HIMAX_LOG_TAG, __func__);
+		dev_err(ts->dev, "%s %s: Something is wrong! Skip Update with zero flash!\n", HIMAX_LOG_TAG, __func__);
 		goto ESCAPE_0F_UPDATE;
 	}
 	g_core_fp.fp_reload_disable(0);
@@ -3461,6 +3461,6 @@ ESCAPE_0F_UPDATE:
 	ts->print_info_cnt_release = 0;
 	schedule_work(&ts->work_print_info.work);
 
-	dev_info(ts->dev), "%s %s: END \n", HIMAX_LOG_TAG, __func__);
+	dev_info(ts->dev, "%s %s: END \n", HIMAX_LOG_TAG, __func__);
 	return 0;
 }
