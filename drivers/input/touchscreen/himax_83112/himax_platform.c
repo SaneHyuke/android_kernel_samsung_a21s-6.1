@@ -66,7 +66,7 @@ void himax_vk_parser(struct device_node *dt,
 	node = of_parse_phandle(dt, "virtualkey", 0);
 
 	if (node == NULL) {
-		dev_info(&(g_ts->dev)->dev, "DT-No vk info in DT\n");
+		dev_info(g_ts->dev)->dev, "DT-No vk info in DT\n");
 		return;
 	} else {
 		while ((pp = of_get_next_child(node, pp)))
@@ -86,7 +86,7 @@ void himax_vk_parser(struct device_node *dt,
 				vk[i].x_range_min = coords[0], vk[i].x_range_max = coords[1];
 				vk[i].y_range_min = coords[2], vk[i].y_range_max = coords[3];
 			} else {
-				dev_info(&(g_ts->dev)->dev, "range faile\n");
+				dev_info(g_ts->dev)->dev, "range faile\n");
 			}
 
 			i++;
@@ -95,7 +95,7 @@ void himax_vk_parser(struct device_node *dt,
 		pdata->virtual_key = vk;
 
 		for (i = 0; i < cnt; i++)
-			dev_info(&(g_ts->dev)->dev, "vk[%d] idx:%d x_min:%d, y_max:%d\n",
+			dev_info(g_ts->dev)->dev, "vk[%d] idx:%d x_min:%d, y_max:%d\n",
 					i, pdata->virtual_key[i].index,
 					pdata->virtual_key[i].x_range_min, pdata->virtual_key[i].y_range_max);
 	}
@@ -119,32 +119,32 @@ int himax_parse_dt(struct himax_ts_data *ts, struct himax_i2c_platform_data *pda
 	/* only for a20s */
 	rc = of_property_read_u32(dt, "himax,panel_type", &paneltype);
 	if (rc < 0) {
-		dev_err(&(ts->dev)->dev, "%s: fail to get himax,panel_type value(0x0X)\n", __func__, paneltype);
+		dev_err(ts->dev)->dev, "%s: fail to get himax,panel_type value(0x0X)\n", __func__, paneltype);
 	}
 #if defined(CONFIG_EXYNOS_DPU30)
 
 	connected = get_lcd_info("connected");
 	if (connected < 0) {
-		dev_err(&(ts->dev)->dev, "%s: Failed to get lcd info\n", __func__);
+		dev_err(ts->dev)->dev, "%s: Failed to get lcd info\n", __func__);
 		return -EINVAL;
 	}
 
 	if (!connected) {
-		dev_err(&(ts->dev)->dev, "%s: lcd is disconnected\n", __func__);
+		dev_err(ts->dev)->dev, "%s: lcd is disconnected\n", __func__);
 		return -ENODEV;
 	}
 
-	dev_info(&(ts->dev)->dev, "%s: lcd is connected\n", __func__);
+	dev_info(ts->dev)->dev, "%s: lcd is connected\n", __func__);
 
 	lcdtype = get_lcd_info("id");
 	if (lcdtype < 0) {
-		dev_err(&(ts->dev)->dev, "%s: Failed to get lcd info\n", __func__);
+		dev_err(ts->dev)->dev, "%s: Failed to get lcd info\n", __func__);
 		return -EINVAL;
 	}
-	dev_info(&(ts->dev)->dev, "%s: lcdtype : 0x%08X, panel type : 0x%08X\n", __func__, lcdtype, paneltype);
+	dev_info(ts->dev)->dev, "%s: lcdtype : 0x%08X, panel type : 0x%08X\n", __func__, lcdtype, paneltype);
 
 	if (paneltype != 0x00 && (paneltype != (lcdtype & 0x0000FF00))) {
-		dev_err(&(ts->dev)->dev, "%s: panel mismatched, unload driver\n", __func__);
+		dev_err(ts->dev)->dev, "%s: panel mismatched, unload driver\n", __func__);
 		return -EINVAL;
 	}
 #endif
@@ -154,13 +154,13 @@ int himax_parse_dt(struct himax_ts_data *ts, struct himax_i2c_platform_data *pda
 		coords_size = prop->length / sizeof(u32);
 
 		if (coords_size != 4)
-			dev_info(&(ts->dev)->dev, "%s:Invalid panel coords size %d\n", __func__, coords_size);
+			dev_info(ts->dev)->dev, "%s:Invalid panel coords size %d\n", __func__, coords_size);
 	}
 
 	if (of_property_read_u32_array(dt, "himax,panel-coords", coords, coords_size) == 0) {
 		pdata->abs_x_min = coords[0], pdata->abs_x_max = (coords[1] - 1);
 		pdata->abs_y_min = coords[2], pdata->abs_y_max = (coords[3] - 1);
-		dev_info(&(ts->dev)->dev, "DT-%s:panel-coords = %d, %d, %d, %d\n",
+		dev_info(ts->dev)->dev, "DT-%s:panel-coords = %d, %d, %d, %d\n",
 					__func__, pdata->abs_x_min, pdata->abs_x_max, pdata->abs_y_min, pdata->abs_y_max);
 	}
 
@@ -170,23 +170,23 @@ int himax_parse_dt(struct himax_ts_data *ts, struct himax_i2c_platform_data *pda
 		coords_size = prop->length / sizeof(u32);
 
 		if (coords_size != 4)
-			dev_info(&(ts->dev)->dev, "%s:Invalid display coords size %d\n", __func__, coords_size);
+			dev_info(ts->dev)->dev, "%s:Invalid display coords size %d\n", __func__, coords_size);
 	}
 
 	rc = of_property_read_u32_array(dt, "himax,display-coords", coords, coords_size);
 
 	if (rc && (rc != -EINVAL)) {
-		dev_err(&(ts->dev)->dev, "%s:Fail to read display-coords %d\n", __func__, rc);
+		dev_err(ts->dev)->dev, "%s:Fail to read display-coords %d\n", __func__, rc);
 		return rc;
 	}
 
 	pdata->screenWidth  = coords[1];
 	pdata->screenHeight = coords[3];
-	dev_info(&(ts->dev)->dev, "DT-%s:display-coords = (%d, %d)\n", __func__, pdata->screenWidth, pdata->screenHeight);
+	dev_info(ts->dev)->dev, "DT-%s:display-coords = (%d, %d)\n", __func__, pdata->screenWidth, pdata->screenHeight);
 	pdata->gpio_irq = of_get_named_gpio(dt, "himax,irq-gpio", 0);
 
 	if (of_property_read_u32_array(dt, "himax,area-size", px_zone, 3)) {
-		dev_info(&(ts->dev)->dev, "Failed to get zone's size\n");
+		dev_info(ts->dev)->dev, "Failed to get zone's size\n");
 		pdata->area_indicator = 48;
 		pdata->area_navigation = 96;
 		pdata->area_edge = 60;
@@ -195,45 +195,45 @@ int himax_parse_dt(struct himax_ts_data *ts, struct himax_i2c_platform_data *pda
 		pdata->area_navigation = px_zone[1];
 		pdata->area_edge = px_zone[2];
 	}
-	dev_info(&(ts->dev)->dev, "%s : zone's size - indicator:%d, navigation:%d, edge:%d\n",
+	dev_info(ts->dev)->dev, "%s : zone's size - indicator:%d, navigation:%d, edge:%d\n",
 		__func__, pdata->area_indicator, pdata->area_navigation ,pdata->area_edge);
 
 	if (!gpio_is_valid(pdata->gpio_irq)) {
-		dev_info(&(ts->dev)->dev, "DT:gpio_irq value is not valid\n");
+		dev_info(ts->dev)->dev, "DT:gpio_irq value is not valid\n");
 	}
 	pdata->lcd_gpio_reset = of_get_named_gpio(dt, "himax,lcd-rst-gpio", 0);
 
 	if (!gpio_is_valid(pdata->lcd_gpio_reset))
-		dev_info(&(ts->dev)->dev, "DT:gpio_rst value is not valid\n");
+		dev_info(ts->dev)->dev, "DT:gpio_rst value is not valid\n");
 	else
-		dev_info(&(ts->dev)->dev, "lcd_gpio_reset=%d\n", pdata->lcd_gpio_reset);
+		dev_info(ts->dev)->dev, "lcd_gpio_reset=%d\n", pdata->lcd_gpio_reset);
 
 	pdata->gpio_reset = of_get_named_gpio(dt, "himax,rst-gpio", 0);
 
 	if (!gpio_is_valid(pdata->gpio_reset)) {
-		dev_info(&(ts->dev)->dev, "DT:gpio_rst value is not valid\n");
+		dev_info(ts->dev)->dev, "DT:gpio_rst value is not valid\n");
 	}
 
 	pdata->gpio_3v3_en = of_get_named_gpio(dt, "himax,3v3-gpio", 0);
 
 	if (!gpio_is_valid(pdata->gpio_3v3_en)) {
-		dev_info(&(ts->dev)->dev, "DT:gpio_3v3_en value is not valid\n");
+		dev_info(ts->dev)->dev, "DT:gpio_3v3_en value is not valid\n");
 	}
 
-	dev_info(&(ts->dev)->dev, "DT:gpio_irq=%d, gpio_rst=%d, gpio_3v3_en=%d\n", pdata->gpio_irq, pdata->gpio_reset, pdata->gpio_3v3_en);
+	dev_info(ts->dev)->dev, "DT:gpio_irq=%d, gpio_rst=%d, gpio_3v3_en=%d\n", pdata->gpio_irq, pdata->gpio_reset, pdata->gpio_3v3_en);
 
 	pdata->gpio_cs = of_get_named_gpio(dt, "himax,cs-gpio", 0);
 
 	if (!gpio_is_valid(pdata->gpio_cs)) {
-		dev_info(&(ts->dev)->dev, "DT:gpio_cs value is not valid\n");
+		dev_info(ts->dev)->dev, "DT:gpio_cs value is not valid\n");
 
 	} else {
 		int error;
-		dev_info(&(ts->dev)->dev, "DT:gpio_cs=%d\n", pdata->gpio_cs);
+		dev_info(ts->dev)->dev, "DT:gpio_cs=%d\n", pdata->gpio_cs);
 		error = gpio_request(pdata->gpio_cs, "himax-gpio_cs");
 
 		if (error < 0) {
-			dev_err(&(ts->dev)->dev, "%s: request gpio_cs pin failed\n", __func__);
+			dev_err(ts->dev)->dev, "%s: request gpio_cs pin failed\n", __func__);
 		} else {
 			gpio_direction_output(pdata->gpio_cs, 1);
 		}
@@ -241,7 +241,7 @@ int himax_parse_dt(struct himax_ts_data *ts, struct himax_i2c_platform_data *pda
 
 	if (of_property_read_u32(dt, "report_type", &data) == 0) {
 		pdata->protocol_type = data;
-		dev_info(&(ts->dev)->dev, "DT:protocol_type=%d\n", pdata->protocol_type);
+		dev_info(ts->dev)->dev, "DT:protocol_type=%d\n", pdata->protocol_type);
 	}
 
 	count = of_property_count_strings(dt, "himax,firmware_name");
@@ -250,31 +250,31 @@ int himax_parse_dt(struct himax_ts_data *ts, struct himax_i2c_platform_data *pda
 	} else {
 		of_property_read_string(dt, "himax,firmware_name", &pdata->i_CTPM_firmware_name);
 	}
-	dev_info(&(ts->dev)->dev, "DT:firmware_name=%s\n", pdata->i_CTPM_firmware_name);
+	dev_info(ts->dev)->dev, "DT:firmware_name=%s\n", pdata->i_CTPM_firmware_name);
 
 	pdata->enable_settings_aot = of_property_read_bool(dt, "himax,enable_settings_aot");
-	dev_info(&(ts->dev)->dev, "%s : supprot: %s\n",
+	dev_info(ts->dev)->dev, "%s : supprot: %s\n",
 				__func__, pdata->enable_settings_aot ? " AOT" : "");
 
 	if (of_property_read_string(dt, "himax,lcd_regulators_pwr1", &pdata->regulator_lcd_pwr1)) {
-		dev_err(&(ts->dev)->dev, "%s: Failed to get regulator_lcd_pwr1 name property\n", __func__);
+		dev_err(ts->dev)->dev, "%s: Failed to get regulator_lcd_pwr1 name property\n", __func__);
 	} else {
-		dev_info(&(ts->dev)->dev, "%s: regulator_lcd_pwr1(%s) \n", __func__, pdata->regulator_lcd_pwr1);
+		dev_info(ts->dev)->dev, "%s: regulator_lcd_pwr1(%s) \n", __func__, pdata->regulator_lcd_pwr1);
 	}
 	if (of_property_read_string(dt, "himax,lcd_regulators_pwr2", &pdata->regulator_lcd_pwr2)) {
-		dev_err(&(ts->dev)->dev, "%s: Failed to get regulator_lcd_pwr2 name property\n", __func__);
+		dev_err(ts->dev)->dev, "%s: Failed to get regulator_lcd_pwr2 name property\n", __func__);
 	} else {
-		dev_info(&(ts->dev)->dev, "%s: regulator_lcd_pwr2(%s) \n", __func__, pdata->regulator_lcd_pwr2);
+		dev_info(ts->dev)->dev, "%s: regulator_lcd_pwr2(%s) \n", __func__, pdata->regulator_lcd_pwr2);
 	}
 	if (of_property_read_string(dt, "himax,lcd_regulators_reset", &pdata->regulator_lcd_reset)) {
-		dev_err(&(ts->dev)->dev, "%s: Failed to get regulator_lcd_reset name property\n", __func__);
+		dev_err(ts->dev)->dev, "%s: Failed to get regulator_lcd_reset name property\n", __func__);
 	} else {
-		dev_info(&(ts->dev)->dev, "%s: regulator_lcd_reset(%s) \n", __func__, pdata->regulator_lcd_reset);
+		dev_info(ts->dev)->dev, "%s: regulator_lcd_reset(%s) \n", __func__, pdata->regulator_lcd_reset);
 	}
 
 	pdata->pinctrl = devm_pinctrl_get(ts->dev);
 	if (IS_ERR(pdata->pinctrl))
-		dev_err(&(ts->dev)->dev, "%s: could not get pinctrl\n", __func__);
+		dev_err(ts->dev)->dev, "%s: could not get pinctrl\n", __func__);
 
 	himax_vk_parser(dt, pdata);
 	ts->pdata = pdata;
@@ -443,7 +443,7 @@ void himax_int_enable(int enable)
 		g_ts->irq_enabled = 0;
 	}
 
-	dev_info(&(g_ts->dev)->dev, "irq_enable_count = %d\n", irq_enable_count);
+	dev_info(g_ts->dev)->dev, "irq_enable_count = %d\n", irq_enable_count);
 }
 
 #ifdef HX_RST_PIN_FUNC
@@ -756,10 +756,10 @@ int himax_int_register_trigger(void)
 	struct himax_ts_data *ts = g_ts;
 
 	if (ic_data->HX_INT_IS_EDGE) {
-		dev_info(&(g_ts->dev)->dev, "%s edge triiger falling\n ", __func__);
+		dev_info(g_ts->dev)->dev, "%s edge triiger falling\n ", __func__);
 		ret = request_threaded_irq(ts->hx_irq, NULL, himax_ts_thread, IRQF_TRIGGER_FALLING | IRQF_ONESHOT, HIMAX_common_NAME, ts);
 	} else {
-		dev_info(&(g_ts->dev)->dev, "%s level trigger low\n ", __func__);
+		dev_info(g_ts->dev)->dev, "%s level trigger low\n ", __func__);
 		ret = request_threaded_irq(ts->hx_irq, NULL, himax_ts_thread, IRQF_TRIGGER_LOW | IRQF_ONESHOT, HIMAX_common_NAME, ts);
 	}
 
@@ -788,16 +788,16 @@ int himax_ts_register_interrupt(void)
 		if (ret == 0) {
 			ts->irq_enabled = 1;
 			irq_enable_count = 1;
-			dev_info(&(g_ts->dev)->dev, "%s: irq enabled at qpio: %d\n", __func__, g_ts->hx_irq);
+			dev_info(g_ts->dev)->dev, "%s: irq enabled at qpio: %d\n", __func__, g_ts->hx_irq);
 #ifdef HX_SMART_WAKEUP
 			irq_set_irq_wake(g_ts->hx_irq , 1);
 #endif
 		} else {
 			ts->use_irq = 0;
-			dev_err(&(g_ts->dev)->dev, "%s: request_irq failed\n", __func__);
+			dev_err(g_ts->dev)->dev, "%s: request_irq failed\n", __func__);
 		}
 	} else {
-		dev_info(&(g_ts->dev)->dev, "%s: g_ts->hx_irq is empty, use polling mode.\n", __func__);
+		dev_info(g_ts->dev)->dev, "%s: g_ts->hx_irq is empty, use polling mode.\n", __func__);
 	}
 
 	if (!ts->use_irq) {/*if use polling mode need to disable HX_ESD_RECOVERY function*/
@@ -806,7 +806,7 @@ int himax_ts_register_interrupt(void)
 		hrtimer_init(&ts->timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
 		ts->timer.function = himax_ts_timer_func;
 		hrtimer_start(&ts->timer, ktime_set(1, 0), HRTIMER_MODE_REL);
-		dev_info(&(g_ts->dev)->dev, "%s: polling mode enabled\n", __func__);
+		dev_info(g_ts->dev)->dev, "%s: polling mode enabled\n", __func__);
 	}
 
 	return ret;
@@ -832,7 +832,7 @@ static int himax_pm_suspend(struct device *dev)
 {
 	struct himax_ts_data *ts = dev_get_drvdata(dev);
 
-	dev_info(&(ts->dev)->dev, "%s: called!\n", __func__);
+	dev_info(ts->dev)->dev, "%s: called!\n", __func__);
 	reinit_completion(&ts->resume_done);
 
 	return 0;
@@ -842,7 +842,7 @@ static int himax_pm_resume(struct device *dev)
 {
 	struct himax_ts_data *ts = dev_get_drvdata(dev);
 
-	dev_info(&(ts->dev)->dev, "%s: called!\n", __func__);
+	dev_info(ts->dev)->dev, "%s: called!\n", __func__);
 	complete_all(&ts->resume_done);
 
 	return 0;
@@ -916,10 +916,10 @@ int himax_chip_common_probe(struct spi_device *spi)
 
 	ret = himax_chip_common_init();
 	if (ret < 0) {
-		dev_err(&(g_ts->dev)->dev, "%s Done\n", __func__);
+		dev_err(g_ts->dev)->dev, "%s Done\n", __func__);
 		goto err_init_failed;
 	}
-	dev_info(&(g_ts->dev)->dev, "%s Done\n", __func__);
+	dev_info(g_ts->dev)->dev, "%s Done\n", __func__);
 
 err_alloc_data_failed:
 	return ret;
@@ -935,7 +935,7 @@ int himax_chip_common_remove(struct spi_device *spi)
 {
 	struct himax_ts_data *ts = spi_get_drvdata(spi);
 
-	dev_info(&(g_ts->dev)->dev, "%s Start\n", __func__);
+	dev_info(g_ts->dev)->dev, "%s Start\n", __func__);
 
 	ts->spi = NULL;
 	/* spin_unlock_irq(&ts->spi_lock); */
@@ -950,7 +950,7 @@ void himax_chip_common_shutdown(struct spi_device *spi)
 {
 	struct himax_ts_data *ts = spi_get_drvdata(spi);
 
-	dev_info(&(g_ts->dev)->dev, "%s Start\n", __func__);
+	dev_info(g_ts->dev)->dev, "%s Start\n", __func__);
 
 	himax_chip_common_suspend(ts);
 

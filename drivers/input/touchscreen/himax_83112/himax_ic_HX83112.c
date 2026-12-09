@@ -69,7 +69,7 @@ static void hx83112_chip_init(void)
 {
 
 	g_ts->chip_cell_type = CHIP_IS_IN_CELL;
-	dev_info(&(g_ts->dev)->dev, "%s: IC cell type = %d\n", __func__, g_ts->chip_cell_type);
+	dev_info(g_ts->dev)->dev, "%s: IC cell type = %d\n", __func__, g_ts->chip_cell_type);
 	IC_CHECKSUM = HX_TP_BIN_CHECKSUM_CRC;
 /*Himax: Set FW and CFG Flash Address*/
 	FW_VER_MAJ_FLASH_ADDR = 49157;	/*0x00C005 */
@@ -93,7 +93,7 @@ static bool hx83112_sense_off(bool check_en)
 
 	do {
 		if (atomic_read(&g_ts->suspend_mode) == HIMAX_STATE_POWER_OFF) {
-				dev_info(&(g_ts->dev)->dev,
+				dev_info(g_ts->dev)->dev,
 					"%s %s,It had power-off-suspended!\n", HIMAX_LOG_TAG, __func__);
 				break;
 		}
@@ -108,14 +108,14 @@ static bool hx83112_sense_off(bool check_en)
 		g_core_fp.fp_register_read(pic_op->addr_cs_central_state, ADDR_LEN_4, tmp_data, 0);
 
 		if (tmp_data[0] != 0x05) {
-			dev_info(&(g_ts->dev)->dev, "%s %s: Do not need wait FW, Status = 0x%02X!\n",
+			dev_info(g_ts->dev)->dev, "%s %s: Do not need wait FW, Status = 0x%02X!\n",
 					HIMAX_LOG_TAG, __func__, tmp_data[0]);
 			break;
 		}
 
 		g_core_fp.fp_register_read(pfw_op->addr_ctrl_fw_isr, 4,
 						tmp_data, false);
-		dev_info(&(g_ts->dev)->dev, "%s %s: cnt = %d, data[0] = 0x%02X!\n",
+		dev_info(g_ts->dev)->dev, "%s %s: cnt = %d, data[0] = 0x%02X!\n",
 				HIMAX_LOG_TAG, __func__, cnt, tmp_data[0]);
 	} while (tmp_data[0] != 0x87 && (++cnt < 10) && check_en == true);
 
@@ -123,7 +123,7 @@ static bool hx83112_sense_off(bool check_en)
 
 	do {
 		if (atomic_read(&g_ts->suspend_mode) == HIMAX_STATE_POWER_OFF) {
-			dev_info(&(g_ts->dev)->dev,
+			dev_info(g_ts->dev)->dev,
 				"%s %s,It had power-off-suspended!\n", HIMAX_LOG_TAG, __func__);
 			break;
 		}
@@ -135,7 +135,7 @@ static bool hx83112_sense_off(bool check_en)
 		if (himax_bus_write
 			(pic_op->adr_i2c_psw_lb[0], tmp_data, 1,
 			HIMAX_I2C_RETRY_TIMES) < 0) {
-			dev_err(&(g_ts->dev)->dev, "%s %s: i2c access fail!\n", HIMAX_LOG_TAG, __func__);
+			dev_err(g_ts->dev)->dev, "%s %s: i2c access fail!\n", HIMAX_LOG_TAG, __func__);
 			return false;
 		}
 
@@ -146,7 +146,7 @@ static bool hx83112_sense_off(bool check_en)
 
 		if (himax_bus_write(pic_op->adr_i2c_psw_ub[0], tmp_data, 1,
 			HIMAX_I2C_RETRY_TIMES) < 0) {
-			dev_err(&(g_ts->dev)->dev, "%s %s: i2c access fail!\n", HIMAX_LOG_TAG, __func__);
+			dev_err(g_ts->dev)->dev, "%s %s: i2c access fail!\n", HIMAX_LOG_TAG, __func__);
 			return false;
 		}
 
@@ -157,7 +157,7 @@ static bool hx83112_sense_off(bool check_en)
 
 		if (himax_bus_write(pic_op->adr_i2c_psw_lb[0], tmp_data, 1,
 			HIMAX_I2C_RETRY_TIMES) < 0) {
-			dev_err(&(g_ts->dev)->dev, "%s %s: i2c access fail!\n", HIMAX_LOG_TAG, __func__);
+			dev_err(g_ts->dev)->dev, "%s %s: i2c access fail!\n", HIMAX_LOG_TAG, __func__);
 			return false;
 		}
 
@@ -168,7 +168,7 @@ static bool hx83112_sense_off(bool check_en)
 
 		if (himax_bus_write(pic_op->adr_i2c_psw_lb[0], tmp_data, 1,
 			HIMAX_I2C_RETRY_TIMES) < 0) {
-			dev_err(&(g_ts->dev)->dev, "%s %s: i2c access fail!\n", HIMAX_LOG_TAG, __func__);
+			dev_err(g_ts->dev)->dev, "%s %s: i2c access fail!\n", HIMAX_LOG_TAG, __func__);
 			return false;
 		}
 
@@ -179,7 +179,7 @@ static bool hx83112_sense_off(bool check_en)
 
 		if (himax_bus_write(pic_op->adr_i2c_psw_ub[0], tmp_data, 1,
 			HIMAX_I2C_RETRY_TIMES) < 0) {
-			dev_err(&(g_ts->dev)->dev, "%s %s: i2c access fail!\n", HIMAX_LOG_TAG, __func__);
+			dev_err(g_ts->dev)->dev, "%s %s: i2c access fail!\n", HIMAX_LOG_TAG, __func__);
 			return false;
 		}
 
@@ -188,7 +188,7 @@ static bool hx83112_sense_off(bool check_en)
 		======================*/
 		g_core_fp.fp_register_read(pic_op->addr_cs_central_state,
 						ADDR_LEN_4, tmp_data, 0);
-		dev_info(&(g_ts->dev)->dev, "%s %s: Check enter_save_mode data[0]=%X \n",
+		dev_info(g_ts->dev)->dev, "%s %s: Check enter_save_mode data[0]=%X \n",
 				HIMAX_LOG_TAG, __func__, tmp_data[0]);
 
 		if (tmp_data[0] == 0x0C) {
@@ -267,13 +267,13 @@ static void hx83112a_read_ic_ver(void)
 	/* Read DD data */
 	himax_in_parse_assign_cmd(hx83112_cb_ic_fw, tmp_addr, sizeof(tmp_addr));
 	g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp_data, 0);
-	dev_info(&(g_ts->dev)->dev, "%s %s: CB=%X\n",
+	dev_info(g_ts->dev)->dev, "%s %s: CB=%X\n",
 			HIMAX_LOG_TAG, __func__, tmp_data[0]);
 	ic_data->vendor_old_ic_ver = tmp_data[0];
 
 	himax_in_parse_assign_cmd(hx83112_e8_ic_fw, tmp_addr, sizeof(tmp_addr));
 	g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp_data, 0);
-	dev_info(&(g_ts->dev)->dev, "%s %s: E8=%X\n",
+	dev_info(g_ts->dev)->dev, "%s %s: E8=%X\n",
 			HIMAX_LOG_TAG, __func__, tmp_data[0]);
 	ic_data->vendor_ic_ver = tmp_data[0];
 
@@ -307,13 +307,13 @@ static void hx83112b_read_ic_ver(void)
 	/* Read DD data */
 	himax_in_parse_assign_cmd(hx83112_cb_ic_fw, tmp_addr, sizeof(tmp_addr));
 	g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp_data, 0);
-	dev_info(&(g_ts->dev)->dev, "%s %s: CB=%X\n",
+	dev_info(g_ts->dev)->dev, "%s %s: CB=%X\n",
 			HIMAX_LOG_TAG, __func__, tmp_data[0]);
 	ic_data->vendor_old_ic_ver = tmp_data[0];
 
 	himax_in_parse_assign_cmd(hx83112_e8_ic_fw, tmp_addr, sizeof(tmp_addr));
 	g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp_data, 0);
-	dev_info(&(g_ts->dev)->dev, "%s %s: E8=%X\n",
+	dev_info(g_ts->dev)->dev, "%s %s: E8=%X\n",
 			HIMAX_LOG_TAG, __func__, tmp_data[0]);
 	ic_data->vendor_ic_ver = tmp_data[0];
 }
@@ -340,13 +340,13 @@ static void hx83112e_read_ic_ver(void)
 	/* Read DD data */
 	himax_in_parse_assign_cmd(hx83112_cb_ic_fw, tmp_addr, sizeof(tmp_addr));
 	g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp_data, 0);
-	dev_info(&(g_ts->dev)->dev, "%s %s: CB=%X\n",
+	dev_info(g_ts->dev)->dev, "%s %s: CB=%X\n",
 			HIMAX_LOG_TAG, __func__, tmp_data[0]);
 	ic_data->vendor_old_ic_ver = tmp_data[0];
 
 	himax_in_parse_assign_cmd(hx83112_e8_ic_fw, tmp_addr, sizeof(tmp_addr));
 	g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp_data, 0);
-	dev_info(&(g_ts->dev)->dev, "%s %s: E8=%X\n",
+	dev_info(g_ts->dev)->dev, "%s %s: E8=%X\n",
 			HIMAX_LOG_TAG, __func__, tmp_data[0]);
 	ic_data->vendor_ic_ver = tmp_data[0];
 }
@@ -391,7 +391,7 @@ static void hx83112_dynamic_fw_name(uint8_t ic_name)
 		memcpy(g_ts->pdata->i_CTPM_firmware_name, firmware_name,
 				(sizeof(char) * (strlen(firmware_name) + 1)));
 	}
-	dev_info(&(g_ts->dev)->dev,
+	dev_info(g_ts->dev)->dev,
 			"%s %s: i_CTPM_firmware_name : %s \n", HIMAX_LOG_TAG,
 			__func__, g_ts->pdata->i_CTPM_firmware_name);
 }
@@ -549,7 +549,7 @@ static bool hx83112_chip_detect(void)
 	ret = himax_mcu_in_cmd_struct_init();
 	if (ret < 0) {
 		ret_data = false;
-		dev_err(&(g_ts->dev)->dev, "%s %s:cmd_struct_init Fail:\n", HIMAX_LOG_TAG, __func__);
+		dev_err(g_ts->dev)->dev, "%s %s:cmd_struct_init Fail:\n", HIMAX_LOG_TAG, __func__);
 		return ret_data;
 	}
 	himax_mcu_in_cmd_init();
@@ -562,7 +562,7 @@ static bool hx83112_chip_detect(void)
 	for (i = 0; i < 5; i++) {
 		g_core_fp.fp_register_read(pfw_op->addr_icid_addr, DATA_LEN_4,
 						tmp_data, false);
-		dev_info(&(g_ts->dev)->dev, "%s:Read driver IC ID = %X, %X, %X\n",
+		dev_info(g_ts->dev)->dev, "%s:Read driver IC ID = %X, %X, %X\n",
 				__func__, tmp_data[3], tmp_data[2], tmp_data[1]);
 
 		if ((tmp_data[3] == 0x83) && (tmp_data[2] == 0x11)
@@ -583,28 +583,28 @@ static bool hx83112_chip_detect(void)
 				hx83112f_func_re_init();
 			}
 
-			dev_info(&(g_ts->dev)->dev, "%s:IC name = %s\n",
+			dev_info(g_ts->dev)->dev, "%s:IC name = %s\n",
 						__func__, g_ts->chip_name);
 
-			dev_info(&(g_ts->dev)->dev, "%s: Himax IC package %x%x%x in\n",
+			dev_info(g_ts->dev)->dev, "%s: Himax IC package %x%x%x in\n",
 						__func__, tmp_data[3], tmp_data[2], tmp_data[1]);
 			ret_data = true;
 			break;
 		} else {
 			ret_data = false;
-			dev_err(&(g_ts->dev)->dev,
+			dev_err(g_ts->dev)->dev,
 					"%s %s:Read driver ID register Fail:\n",
 					HIMAX_LOG_TAG, __func__);
-			dev_err(&(g_ts->dev)->dev,
+			dev_err(g_ts->dev)->dev,
 					"%s %s: Could NOT find Himax Chipset \n",
 					HIMAX_LOG_TAG, __func__);
-			dev_err(&(g_ts->dev)->dev,
+			dev_err(g_ts->dev)->dev,
 					"%s %s Please check 1.VCCD,VCCA,VSP,VSN \n",
 					HIMAX_LOG_TAG, __func__);
-			dev_err(&(g_ts->dev)->dev,
+			dev_err(g_ts->dev)->dev,
 					"%s %s 2. LCM_RST,TP_RST \n",
 					HIMAX_LOG_TAG, __func__);
-			dev_err(&(g_ts->dev)->dev,
+			dev_err(g_ts->dev)->dev,
 					"%s %s 3. Power On Sequence \n",
 					HIMAX_LOG_TAG, __func__);
 		}
