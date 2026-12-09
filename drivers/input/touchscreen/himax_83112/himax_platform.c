@@ -875,7 +875,7 @@ int fb_notifier_callback(struct notifier_block *self,
 				himax_common_suspend(ts->dev);
 				break;
 			}
-	
+		}
 	}
 
 	return 0;

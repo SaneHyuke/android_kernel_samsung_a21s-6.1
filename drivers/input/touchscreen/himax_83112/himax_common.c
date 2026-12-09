@@ -272,7 +272,7 @@ static ssize_t himax_HSEN_read(struct file *file, char *buf,
 		kfree(temp_buf);
 		HX_PROC_SEND_FLAG = 1;
 	
-}; else {
+} else {
 		HX_PROC_SEND_FLAG = 0;
 	}
 
@@ -957,7 +957,7 @@ static int himax_wake_event_parse(struct himax_ts_data *ts, int ts_status)
 				break;
 			}
 		}
-		input_dbg(false, ts->dev, "0x%2.2X ", buf[i]);
+		dev_dbg(ts->dev, "0x%2.2X ", buf[i]);
 		if (buf[i] == gesture_flag) {
 			check_FC++;
 		} else {
@@ -1525,8 +1525,7 @@ static int himax_checksum_cal(struct himax_ts_data *ts, uint8_t * buf,
 				check_sum_cal);
 		ret_val = HX_CHKSUM_FAIL;
 	} else if (zero_cnt == length) {
-		dev_err(ts->dev),
-				"[HXTP TP MSG] All Zero event\n");
+		dev_err(ts->dev, "[HXTP TP MSG] All Zero event\n");
 		ret_val = HX_CHKSUM_FAIL;
 	}
 #ifdef HX_SP_INFO
@@ -1552,8 +1551,7 @@ END_FUNCTION:
 #ifdef HX_ZERO_FLASH
 void hx_update_dirly_0f(void)
 {
-	dev_info(g_ts->dev),
-			"HXTP:It will update fw after esd event in zero flash mode!\n");
+	dev_info(g_ts->dev, "HXTP:It will update fw after esd event in zero flash mode!\n");
 	g_core_fp.fp_0f_operation_dirly();
 #if defined(CONFIG_SEC_FACTORY)
 	g_core_fp.set_bending_algo_for_factory(FW_SET_FACTORY_ON);
