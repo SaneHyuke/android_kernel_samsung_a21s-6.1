@@ -43,14 +43,6 @@ int exynos_pmu_update(unsigned int offset, unsigned int mask, unsigned int val)
 	return 0;
 }
 
-/* Watchdog emergency-reset hook is downstream-only; no-op for now. */
-int __weak s3c2410wdt_set_emergency_reset(unsigned int val, unsigned int mask)
-{
-	return 0;
-}
-
-/* Power-domain TZ helpers live in exynos-el3_mon.c (not built yet). */
-
 
 /*
  * Downstream Samsung memsize bookkeeping (mm/memblock.c in 4.19).

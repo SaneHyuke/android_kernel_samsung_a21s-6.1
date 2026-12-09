@@ -178,6 +178,40 @@ struct s3c2410_wdt {
 	struct regmap *pmureg;
 };
 
+/* Downstream Exynos emergency-reset support: the CAL/PMU code needs a
+ * handle to the watchdog to force a reset during power-down sequences.
+ */
+static struct s3c2410_wdt *s3c_wdt[1];
+
+int __s3c2410wdt_set_emergency_reset(unsigned int timeout_cnt, int index,
+				    unsigned long addr)
+{
+	struct s3c2410_wdt *wdt = (index >= 0 && index < ARRAY_SIZE(s3c_wdt)) ?
+				  s3c_wdt[index] : NULL;
+	unsigned int wtdat = 0;
+	unsigned int wtcnt = wtdat + timeout_cnt;
+	unsigned long wtcon;
+
+	if (!wdt)
+		return -ENODEV;
+
+	wtcon = readl(wdt->reg_base + S3C2410_WTCON);
+	wtcon |= S3C2410_WTCON_RSTEN | S3C2410_WTCON_ENABLE;
+
+	writel(wtdat, wdt->reg_base + S3C2410_WTDAT);
+	writel(wtcnt, wdt->reg_base + S3C2410_WTCNT);
+	writel(wtcon, wdt->reg_base + S3C2410_WTCON);
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(__s3c2410wdt_set_emergency_reset);
+
+int s3c2410wdt_set_emergency_reset(unsigned int timeout_cnt, int index)
+{
+	return __s3c2410wdt_set_emergency_reset(timeout_cnt, index, _RET_IP_);
+}
+EXPORT_SYMBOL_GPL(s3c2410wdt_set_emergency_reset);
+
 static const struct s3c2410_wdt_variant drv_data_s3c2410 = {
 	.quirks = 0
 };
@@ -830,6 +864,7 @@ static int s3c2410wdt_probe(struct platform_device *pdev)
 		goto err_unregister;
 
 	platform_set_drvdata(pdev, wdt);
+	s3c_wdt[0] = wdt;
 
 	/* print out a statement of readiness */
 
