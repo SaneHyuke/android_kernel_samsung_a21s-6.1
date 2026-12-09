@@ -32,3 +32,4 @@ obj-$(CONFIG_INPUT_APMPOWER)	+= apm-power.o
 obj-$(CONFIG_RMI4_CORE)		+= rmi4/
 
 obj-$(CONFIG_SEC_CMD) += sec_cmd.o
+obj-$(CONFIG_SEC_TSP_LOG) += sec_tsp_log.o

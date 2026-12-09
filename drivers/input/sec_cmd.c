@@ -11,6 +11,8 @@
 
 #include <linux/input/sec_cmd.h>
 
+#define SECLOG "[sec_input]"
+
 #if defined USE_SEC_CMD_QUEUE
 static void sec_cmd_store_function(struct sec_cmd_data *data);
 #endif

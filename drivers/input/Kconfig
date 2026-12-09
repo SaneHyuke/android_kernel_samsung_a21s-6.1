@@ -212,3 +212,9 @@ config SEC_CMD
 	default y
 	help
 	  Samsung factory command interface used by touchscreen drivers.
+
+config SEC_TSP_LOG
+	bool "Samsung TSP log interface"
+	default y
+	help
+	  Samsung touchscreen log buffer (tsp_msg / tsp_raw_data / tsp_cmd_hist).
