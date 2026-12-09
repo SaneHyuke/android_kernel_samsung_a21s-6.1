@@ -176,7 +176,7 @@ static void nvt_irq_enable(bool enable)
 	}
 
 	desc = irq_to_desc(ts->client->irq);
-	input_info(true, &ts->client->dev,"enable=%d, desc->depth=%d\n", enable, desc->depth);
+	dev_info(&ts->client->dev,"enable=%d, desc->depth=%d\n", enable, desc->depth);
 }
 
 /*******************************************************
@@ -195,7 +195,7 @@ static inline int32_t spi_read_write(struct spi_device *client, uint8_t *buf, si
 	int ret;
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev, "%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev, "%s: POWER_STATUS : OFF!\n", __func__);
 		return -EIO;
 	}
 
@@ -241,7 +241,7 @@ int32_t CTP_SPI_READ(struct spi_device *client, uint8_t *buf, uint16_t len)
 	int32_t retries = 0;
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		return -EIO;
 	}
 
@@ -255,14 +255,14 @@ int32_t CTP_SPI_READ(struct spi_device *client, uint8_t *buf, uint16_t len)
 		retries++;
 
 		if (ts->power_status == POWER_OFF_STATUS) {
-			input_err(true, &client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+			dev_err(&client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 			mutex_unlock(&ts->xbuf_lock);
 			return -EIO;
 		}
 	}
 
 	if (unlikely(retries == 5)) {
-		input_err(true, &client->dev,"read error, ret=%d\n", ret);
+		dev_err(&client->dev,"read error, ret=%d\n", ret);
 		ret = -EIO;
 	} else {
 		memcpy((buf+1), (ts->rbuf+2), (len-1));
@@ -286,7 +286,7 @@ int32_t CTP_SPI_WRITE(struct spi_device *client, uint8_t *buf, uint16_t len)
 	int32_t retries = 0;
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		return -EIO;
 	}
 
@@ -300,14 +300,14 @@ int32_t CTP_SPI_WRITE(struct spi_device *client, uint8_t *buf, uint16_t len)
 		retries++;
 
 		if (ts->power_status == POWER_OFF_STATUS) {
-			input_err(true, &client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+			dev_err(&client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 			mutex_unlock(&ts->xbuf_lock);
 			return -EIO;
 		}
 	}
 
 	if (unlikely(retries == 5)) {
-		input_err(true, &client->dev,"error, ret=%d\n", ret);
+		dev_err(&client->dev,"error, ret=%d\n", ret);
 		ret = -EIO;
 	}
 
@@ -352,7 +352,7 @@ int32_t nvt_write_addr(uint32_t addr, uint8_t data)
 	buf[2] = (addr >> 7) & 0xFF;
 	ret = CTP_SPI_WRITE(ts->client, buf, 3);
 	if (ret) {
-		input_err(true, &ts->client->dev,"set page 0x%06X failed, ret = %d\n", addr, ret);
+		dev_err(&ts->client->dev,"set page 0x%06X failed, ret = %d\n", addr, ret);
 		return ret;
 	}
 
@@ -361,7 +361,7 @@ int32_t nvt_write_addr(uint32_t addr, uint8_t data)
 	buf[1] = data;
 	ret = CTP_SPI_WRITE(ts->client, buf, 2);
 	if (ret) {
-		input_err(true, &ts->client->dev,"write data to 0x%06X failed, ret = %d\n", addr, ret);
+		dev_err(&ts->client->dev,"write data to 0x%06X failed, ret = %d\n", addr, ret);
 		return ret;
 	}
 
@@ -546,7 +546,7 @@ int32_t nvt_clear_fw_status(void)
 	}
 
 	if (i >= retry) {
-		input_err(true, &ts->client->dev,"failed, i=%d, buf[1]=0x%02X\n", i, buf[1]);
+		dev_err(&ts->client->dev,"failed, i=%d, buf[1]=0x%02X\n", i, buf[1]);
 		return -1;
 	} else {
 		return 0;
@@ -582,7 +582,7 @@ int32_t nvt_check_fw_status(void)
 	}
 
 	if (i >= retry) {
-		input_err(true, &ts->client->dev,"failed, i=%d, buf[1]=0x%02X\n", i, buf[1]);
+		dev_err(&ts->client->dev,"failed, i=%d, buf[1]=0x%02X\n", i, buf[1]);
 		return -1;
 	} else {
 		return 0;
@@ -619,7 +619,7 @@ int32_t nvt_check_fw_reset_state(RST_COMPLETE_STATE check_reset_state)
 
 		retry++;
 		if(unlikely(retry > retry_max)) {
-			input_err(true, &ts->client->dev,"error, retry=%d, buf[1]=0x%02X, 0x%02X, 0x%02X, 0x%02X, 0x%02X\n",
+			dev_err(&ts->client->dev,"error, retry=%d, buf[1]=0x%02X, 0x%02X, 0x%02X, 0x%02X, 0x%02X\n",
 				retry, buf[1], buf[2], buf[3], buf[4], buf[5]);
 			ret = -1;
 			break;
@@ -659,7 +659,7 @@ int32_t nvt_read_pid(void)
 	//---set xdata index to EVENT BUF ADDR---
 	nvt_set_page(ts->mmap->EVENT_BUF_ADDR);
 
-	input_info(true, &ts->client->dev,"PID=%04X\n", ts->nvt_pid);
+	dev_info(&ts->client->dev,"PID=%04X\n", ts->nvt_pid);
 
 	return ret;
 }
@@ -694,7 +694,7 @@ info_retry:
 
 	//---clear x_num, y_num if fw info is broken---
 	if ((buf[1] + buf[2]) != 0xFF) {
-		input_err(true, &ts->client->dev,"FW info is broken! fw_ver=0x%02X, ~fw_ver=0x%02X\n", buf[1], buf[2]);
+		dev_err(&ts->client->dev,"FW info is broken! fw_ver=0x%02X, ~fw_ver=0x%02X\n", buf[1], buf[2]);
 		ts->fw_ver = 0;
 		ts->platdata->x_num = 18;
 		ts->platdata->y_num = 32;
@@ -704,10 +704,10 @@ info_retry:
 
 		if(retry_count < 3) {
 			retry_count++;
-			input_err(true, &ts->client->dev,"retry_count=%d\n", retry_count);
+			dev_err(&ts->client->dev,"retry_count=%d\n", retry_count);
 			goto info_retry;
 		} else {
-			input_err(true, &ts->client->dev,"Set default fw_ver=%d, x_num=%d, y_num=%d, "
+			dev_err(&ts->client->dev,"Set default fw_ver=%d, x_num=%d, y_num=%d, "
 					"abs_x_max=%d, abs_y_max=%d, max_button_num=%d!\n",
 					ts->fw_ver, ts->platdata->x_num, ts->platdata->y_num,
 					ts->platdata->abs_x_max, ts->platdata->abs_y_max, ts->max_button_num);
@@ -717,7 +717,7 @@ info_retry:
 		ret = 0;
 	}
 
-	input_info(true, &ts->client->dev,"fw_ver = 0x%02X, fw_type = 0x%02X\n", ts->fw_ver, buf[14]);
+	dev_info(&ts->client->dev,"fw_ver = 0x%02X, fw_type = 0x%02X\n", ts->fw_ver, buf[14]);
 
 	ts->fw_ver_ic[0] = buf[15];
 
@@ -730,7 +730,7 @@ info_retry:
 	buf[0] = EVENT_MAP_PANEL;
 	ret = CTP_SPI_READ(ts->client, buf, 2);
 	if (ret < 0) {
-		input_err(true, &ts->client->dev,"nvt_ts_i2c_read error(%d)\n", ret);
+		dev_err(&ts->client->dev,"nvt_ts_i2c_read error(%d)\n", ret);
 		return ret;
 	}
 	ts->fw_ver_ic[2] = buf[1];
@@ -741,7 +741,7 @@ info_retry:
 	buf[0] = EVENT_MAP_FWINFO;
 	ret = CTP_SPI_READ(ts->client, buf, 2);
 	if (ret < 0) {
-		input_err(true, &ts->client->dev,"nvt_ts_i2c_read error(%d)\n", ret);
+		dev_err(&ts->client->dev,"nvt_ts_i2c_read error(%d)\n", ret);
 		return ret;
 	}
 	ts->fw_ver_ic[3] = buf[1];
@@ -749,7 +749,7 @@ info_retry:
 	//---set xdata index to EVENT BUF ADDR---
 	nvt_set_page(ts->mmap->EVENT_BUF_ADDR);
 
-	input_info(true, &ts->client->dev,"fw_ver_ic = %02X%02X%02X%02X\n",
+	dev_info(&ts->client->dev,"fw_ver_ic = %02X%02X%02X%02X\n",
 		ts->fw_ver_ic[0], ts->fw_ver_ic[1], ts->fw_ver_ic[2], ts->fw_ver_ic[3]);
 
 	return ret;
@@ -778,21 +778,21 @@ static ssize_t nvt_flash_read(struct file *file, char __user *buff, size_t count
 	uint8_t *buf;
 
 	if ((count > NVT_TRANSFER_LEN + 3) || (count < 3)) {
-		input_err(true, &ts->client->dev,"invalid transfer len!\n");
+		dev_err(&ts->client->dev,"invalid transfer len!\n");
 		return -EFAULT;
 	}
 
 	/* allocate buffer for spi transfer */
 	str = (uint8_t *)kzalloc((count), GFP_KERNEL);
 	if(str == NULL) {
-		input_err(true, &ts->client->dev,"kzalloc for buf failed!\n");
+		dev_err(&ts->client->dev,"kzalloc for buf failed!\n");
 		ret = -ENOMEM;
 		goto kzalloc_failed;
 	}
 
 	buf = (uint8_t *)kzalloc((count), GFP_KERNEL | GFP_DMA);
 	if(buf == NULL) {
-		input_err(true, &ts->client->dev,"kzalloc for buf failed!\n");
+		dev_err(&ts->client->dev,"kzalloc for buf failed!\n");
 		ret = -ENOMEM;
 		kfree(str);
 		str = NULL;
@@ -800,7 +800,7 @@ static ssize_t nvt_flash_read(struct file *file, char __user *buff, size_t count
 	}
 
 	if (copy_from_user(str, buff, count)) {
-		input_err(true, &ts->client->dev,"copy from user error\n");
+		dev_err(&ts->client->dev,"copy from user error\n");
 		ret = -EFAULT;
 		goto out;
 	}
@@ -823,13 +823,13 @@ static ssize_t nvt_flash_read(struct file *file, char __user *buff, size_t count
 			if (!ret)
 				break;
 			else
-				input_err(true, &ts->client->dev,"error, retries=%d, ret=%d\n", retries, ret);
+				dev_err(&ts->client->dev,"error, retries=%d, ret=%d\n", retries, ret);
 
 			retries++;
 		}
 
 		if (unlikely(retries == 20)) {
-			input_err(true, &ts->client->dev,"error, ret = %d\n", ret);
+			dev_err(&ts->client->dev,"error, ret = %d\n", ret);
 			ret = -EIO;
 			goto out;
 		}
@@ -839,7 +839,7 @@ static ssize_t nvt_flash_read(struct file *file, char __user *buff, size_t count
 			if (!ret)
 				break;
 			else
-				input_err(true, &ts->client->dev,"error, retries=%d, ret=%d\n", retries, ret);
+				dev_err(&ts->client->dev,"error, retries=%d, ret=%d\n", retries, ret);
 
 			retries++;
 		}
@@ -854,12 +854,12 @@ static ssize_t nvt_flash_read(struct file *file, char __user *buff, size_t count
 		}
 
 		if (unlikely(retries == 20)) {
-			input_err(true, &ts->client->dev,"error, ret = %d\n", ret);
+			dev_err(&ts->client->dev,"error, ret = %d\n", ret);
 			ret = -EIO;
 			goto out;
 		}
 	} else {
-		input_err(true, &ts->client->dev,"Call error, str[0]=%d\n", str[0]);
+		dev_err(&ts->client->dev,"Call error, str[0]=%d\n", str[0]);
 		ret = -EFAULT;
 		goto out;
 	}
@@ -911,11 +911,11 @@ static int32_t nvt_flash_close(struct inode *inode, struct file *file)
 	return 0;
 }
 
-static const struct file_operations nvt_flash_fops = {
-	.owner = THIS_MODULE,
-	.open = nvt_flash_open,
-	.release = nvt_flash_close,
-	.read = nvt_flash_read,
+static const struct proc_ops nvt_flash_fops = {
+	
+	.proc_open = nvt_flash_open,
+	.proc_release = nvt_flash_close,
+	.proc_read = nvt_flash_read,
 };
 
 /*******************************************************
@@ -929,15 +929,15 @@ static int32_t nvt_flash_proc_init(void)
 {
 	NVT_proc_entry = proc_create(DEVICE_NAME, 0444, NULL,&nvt_flash_fops);
 	if (NVT_proc_entry == NULL) {
-		input_err(true, &ts->client->dev, "%s: Failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: Failed!\n", __func__);
 		return -ENOMEM;
 	} else {
-		input_info(true, &ts->client->dev, "%s: Succeeded!\n", __func__);
+		dev_info(&ts->client->dev, "%s: Succeeded!\n", __func__);
 	}
 
-	input_info(true, &ts->client->dev, "%s: ============================================================\n", __func__);
-	input_info(true, &ts->client->dev, "%s: Create /proc/%s\n", __func__, DEVICE_NAME);
-	input_info(true, &ts->client->dev, "%s: ============================================================\n", __func__);
+	dev_info(&ts->client->dev, "%s: ============================================================\n", __func__);
+	dev_info(&ts->client->dev, "%s: Create /proc/%s\n", __func__, DEVICE_NAME);
+	dev_info(&ts->client->dev, "%s: ============================================================\n", __func__);
 
 	return 0;
 }
@@ -954,7 +954,7 @@ static void nvt_flash_proc_deinit(void)
 	if (NVT_proc_entry != NULL) {
 		remove_proc_entry(DEVICE_NAME, NULL);
 		NVT_proc_entry = NULL;
-		input_info(true, &ts->client->dev, "%s: Removed /proc/%s\n", __func__, DEVICE_NAME);
+		dev_info(&ts->client->dev, "%s: Removed /proc/%s\n", __func__, DEVICE_NAME);
 	}
 }
 #endif
@@ -982,64 +982,64 @@ void nvt_ts_wakeup_gesture_report(uint8_t gesture_id, uint8_t *data)
 	if ((gesture_id == DATA_PROTOCOL) && (func_type == FUNCPAGE_GESTURE)) {
 		gesture_id = func_id;
 	} else if (gesture_id > DATA_PROTOCOL) {
-		input_info(true, &ts->client->dev,"gesture_id %d is invalid, func_type=%d, func_id=%d\n",
+		dev_info(&ts->client->dev,"gesture_id %d is invalid, func_type=%d, func_id=%d\n",
 						gesture_id, func_type, func_id);
 		return;
 	}
 
-	input_info(true, &ts->client->dev,"gesture_id = %d\n", gesture_id);
+	dev_info(&ts->client->dev,"gesture_id = %d\n", gesture_id);
 
 	switch (gesture_id) {
 		case GESTURE_WORD_C:
-			input_info(true, &ts->client->dev,"Gesture : Word-C.\n");
+			dev_info(&ts->client->dev,"Gesture : Word-C.\n");
 			keycode = gesture_key_array[0];
 			break;
 		case GESTURE_WORD_W:
-			input_info(true, &ts->client->dev,"Gesture : Word-W.\n");
+			dev_info(&ts->client->dev,"Gesture : Word-W.\n");
 			keycode = gesture_key_array[1];
 			break;
 		case GESTURE_WORD_V:
-			input_info(true, &ts->client->dev,"Gesture : Word-V.\n");
+			dev_info(&ts->client->dev,"Gesture : Word-V.\n");
 			keycode = gesture_key_array[2];
 			break;
 		case GESTURE_DOUBLE_CLICK:
-			input_info(true, &ts->client->dev,"Gesture : Double Click.\n");
+			dev_info(&ts->client->dev,"Gesture : Double Click.\n");
 			keycode = gesture_key_array[3];
 			break;
 		case GESTURE_WORD_Z:
-			input_info(true, &ts->client->dev,"Gesture : Word-Z.\n");
+			dev_info(&ts->client->dev,"Gesture : Word-Z.\n");
 			keycode = gesture_key_array[4];
 			break;
 		case GESTURE_WORD_M:
-			input_info(true, &ts->client->dev,"Gesture : Word-M.\n");
+			dev_info(&ts->client->dev,"Gesture : Word-M.\n");
 			keycode = gesture_key_array[5];
 			break;
 		case GESTURE_WORD_O:
-			input_info(true, &ts->client->dev,"Gesture : Word-O.\n");
+			dev_info(&ts->client->dev,"Gesture : Word-O.\n");
 			keycode = gesture_key_array[6];
 			break;
 		case GESTURE_WORD_e:
-			input_info(true, &ts->client->dev,"Gesture : Word-e.\n");
+			dev_info(&ts->client->dev,"Gesture : Word-e.\n");
 			keycode = gesture_key_array[7];
 			break;
 		case GESTURE_WORD_S:
-			input_info(true, &ts->client->dev,"Gesture : Word-S.\n");
+			dev_info(&ts->client->dev,"Gesture : Word-S.\n");
 			keycode = gesture_key_array[8];
 			break;
 		case GESTURE_SLIDE_UP:
-			input_info(true, &ts->client->dev,"Gesture : Slide UP.\n");
+			dev_info(&ts->client->dev,"Gesture : Slide UP.\n");
 			keycode = gesture_key_array[9];
 			break;
 		case GESTURE_SLIDE_DOWN:
-			input_info(true, &ts->client->dev,"Gesture : Slide DOWN.\n");
+			dev_info(&ts->client->dev,"Gesture : Slide DOWN.\n");
 			keycode = gesture_key_array[10];
 			break;
 		case GESTURE_SLIDE_LEFT:
-			input_info(true, &ts->client->dev,"Gesture : Slide LEFT.\n");
+			dev_info(&ts->client->dev,"Gesture : Slide LEFT.\n");
 			keycode = gesture_key_array[11];
 			break;
 		case GESTURE_SLIDE_RIGHT:
-			input_info(true, &ts->client->dev,"Gesture : Slide RIGHT.\n");
+			dev_info(&ts->client->dev,"Gesture : Slide RIGHT.\n");
 			keycode = gesture_key_array[12];
 			break;
 		default:
@@ -1058,16 +1058,16 @@ static int pinctrl_configure(struct nvt_ts_data *ts, bool enable)
 {
 	struct pinctrl_state *state;
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, enable ? "ACTIVE" : "SUSPEND");
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, enable ? "ACTIVE" : "SUSPEND");
 
 	if (enable) {
 		state = pinctrl_lookup_state(ts->platdata->pinctrl, "on_state");
 		if (IS_ERR(ts->platdata->pinctrl))
-			input_info(true, &ts->client->dev,"%s: could not get active pinstate\n", __func__);
+			dev_info(&ts->client->dev,"%s: could not get active pinstate\n", __func__);
 	} else {
 		state = pinctrl_lookup_state(ts->platdata->pinctrl, "off_state");
 		if (IS_ERR(ts->platdata->pinctrl))
-			input_info(true, &ts->client->dev,"%s: could not get suspend pinstate\n", __func__);
+			dev_info(&ts->client->dev,"%s: could not get suspend pinstate\n", __func__);
 	}
 
 	if (!IS_ERR_OR_NULL(state))
@@ -1099,30 +1099,30 @@ static int nvt_parse_dt(struct device *dev)
 	int connected = 0;
 #endif
 
-	input_info(true, dev, "%s: start!\n", __func__);
+	dev_info(dev, "%s: start!\n", __func__);
 
 #if defined(CONFIG_EXYNOS_DPU30)
 	connected = get_lcd_info("connected");
 	if (connected < 0) {
-		input_err(true, dev, "%s: Failed to get lcd info\n", __func__);
+		dev_err(dev, "%s: Failed to get lcd info\n", __func__);
 		return -EINVAL;
 	}
 
 	if (!connected) {
-		input_err(true, dev, "%s: lcd is disconnected\n", __func__);
+		dev_err(dev, "%s: lcd is disconnected\n", __func__);
 		return -ENODEV;
 	}
 
-	input_info(true, dev, "%s: lcd is connected\n", __func__);
+	dev_info(dev, "%s: lcd is connected\n", __func__);
 
 	lcdtype = get_lcd_info("id");
 	if (lcdtype < 0) {
-		input_err(true, dev, "%s: Failed to get lcd info\n", __func__);
+		dev_err(dev, "%s: Failed to get lcd info\n", __func__);
 		return -EINVAL;
 	}
 #else
 	if (lcdtype == 0) {
-		input_err(true, dev, "%s: panel is not conneted\n", __func__);
+		dev_err(dev, "%s: panel is not conneted\n", __func__);
 		return -EINVAL;
 	}
 #endif
@@ -1130,14 +1130,14 @@ static int nvt_parse_dt(struct device *dev)
 	fw_name_cnt = of_property_count_strings(np, "novatek,fw_name");
 
 	if (fw_name_cnt == 0) {
-		input_err(true, dev, "%s: no fw_name in DT\n", __func__);
+		dev_err(dev, "%s: no fw_name in DT\n", __func__);
 		return -EINVAL;
 
 	} else if (fw_name_cnt == 1) {
 		of_property_read_u32(np, "novatek,lcdtype", &dt_lcdtype);
 		/* only for a21s - mask 0xFFFF00 */
 		if ((lcdtype & 0x00FF00) != (dt_lcdtype & 0x00FF00)) {
-			input_err(true, dev, "%s: panel mismatched(%x != %x), unload driver\n",
+			dev_err(dev, "%s: panel mismatched(%x != %x), unload driver\n",
 						__func__, lcdtype, dt_lcdtype);
 			return -EINVAL;
 		}
@@ -1147,75 +1147,75 @@ static int nvt_parse_dt(struct device *dev)
 
 		lcd_id1_gpio = of_get_named_gpio(np, "novatek,lcdid1-gpio", 0);
 		if (gpio_is_valid(lcd_id1_gpio))
-			input_info(true, dev, "%s: lcd id1_gpio %d(%d)\n", __func__, lcd_id1_gpio, gpio_get_value(lcd_id1_gpio));
+			dev_info(dev, "%s: lcd id1_gpio %d(%d)\n", __func__, lcd_id1_gpio, gpio_get_value(lcd_id1_gpio));
 		else {
-			input_err(true, dev, "%s: Failed to get novatek,lcdid1-gpio\n", __func__);
+			dev_err(dev, "%s: Failed to get novatek,lcdid1-gpio\n", __func__);
 			return -EINVAL;
 		}
 
 		lcd_id2_gpio = of_get_named_gpio(np, "novatek,lcdid2-gpio", 0);
 		if (gpio_is_valid(lcd_id2_gpio))
-			input_info(true, dev, "%s: lcd id2_gpio %d(%d)\n", __func__, lcd_id2_gpio, gpio_get_value(lcd_id2_gpio));
+			dev_info(dev, "%s: lcd id2_gpio %d(%d)\n", __func__, lcd_id2_gpio, gpio_get_value(lcd_id2_gpio));
 		else {
-			input_err(true, dev, "%s: Failed to get novatek,lcdid2-gpio\n", __func__);
+			dev_err(dev, "%s: Failed to get novatek,lcdid2-gpio\n", __func__);
 			return -EINVAL;
 		}
 		fw_sel_idx = (gpio_get_value(lcd_id2_gpio) << 1) | gpio_get_value(lcd_id1_gpio);
 
 		lcdtype_cnt = of_property_count_u32_elems(np, "novatek,lcdtype");
-		input_info(true, dev, "%s: fw_name_cnt(%d) & lcdtype_cnt(%d) & fw_sel_idx(%d)\n",
+		dev_info(dev, "%s: fw_name_cnt(%d) & lcdtype_cnt(%d) & fw_sel_idx(%d)\n",
 					__func__, fw_name_cnt, lcdtype_cnt, fw_sel_idx);
 
 		if (lcdtype_cnt <= 0 || fw_name_cnt <= 0 || lcdtype_cnt <= fw_sel_idx || fw_name_cnt <= fw_sel_idx ) {
-			input_err(true, dev, "%s: abnormal lcdtype & fw name count, fw_sel_idx(%d)\n", __func__, fw_sel_idx);
+			dev_err(dev, "%s: abnormal lcdtype & fw name count, fw_sel_idx(%d)\n", __func__, fw_sel_idx);
 			return -EINVAL;
 		}
 		of_property_read_u32_index(np, "novatek,lcdtype", fw_sel_idx, &dt_lcdtype);
-		input_info(true, dev, "%s: lcd id(%d), ap lcdtype=0x%06X & dt lcdtype=0x%06X\n",
+		dev_info(dev, "%s: lcd id(%d), ap lcdtype=0x%06X & dt lcdtype=0x%06X\n",
 						__func__, fw_sel_idx, lcdtype, dt_lcdtype);
 
 #if 0 //defined(CONFIG_EXYNOS_DPU30)
 		if (lcdtype != dt_lcdtype) {
-			input_err(true, dev, "%s: panel mismatched, unload driver\n", __func__);
+			dev_err(dev, "%s: panel mismatched, unload driver\n", __func__);
 			return -EINVAL;
 		}
 #endif
 	}
 
 	if (of_property_read_string(np, "novatek,regulator_lcd_vdd", &platdata->regulator_lcd_vdd)) {
-		input_err(true, dev, "%s: Failed to get regulator_dvdd name property\n", __func__);
+		dev_err(dev, "%s: Failed to get regulator_dvdd name property\n", __func__);
 		return -EINVAL;
 	}
 
 	if (of_property_read_string(np, "novatek,regulator_lcd_reset", &platdata->regulator_lcd_reset)) {
-		input_err(true, dev, "%s: Failed to get regulator_dvdd name property\n", __func__);
+		dev_err(dev, "%s: Failed to get regulator_dvdd name property\n", __func__);
 		return -EINVAL;
 	}
 
 	if (of_property_read_string(np, "novatek,regulator_lcd_bl", &platdata->regulator_lcd_bl)) {
-		input_err(true, dev, "%s: Failed to get regulator_dvdd name property\n", __func__);
+		dev_err(dev, "%s: Failed to get regulator_dvdd name property\n", __func__);
 		return -EINVAL;
 	}
 
 	of_property_read_string_index(np, "novatek,fw_name", fw_sel_idx, &platdata->firmware_name);
 	if (platdata->firmware_name == NULL || strlen(platdata->firmware_name) == 0) {
-		input_err(true, dev, "%s: Failed to get fw name\n", __func__);
+		dev_err(dev, "%s: Failed to get fw name\n", __func__);
 		return -EINVAL;
 	} else {
-		input_info(true, dev, "%s: fw name(%s)\n", __func__, platdata->firmware_name);
+		dev_info(dev, "%s: fw name(%s)\n", __func__, platdata->firmware_name);
 	}
 
 	of_property_read_string_index(np, "novatek,fw_name_mp", fw_sel_idx, &platdata->firmware_name_mp);
 	if (platdata->firmware_name_mp == NULL || strlen(platdata->firmware_name_mp) == 0) {
-		input_err(true, dev, "%s: Failed to get mp fw name\n", __func__);
+		dev_err(dev, "%s: Failed to get mp fw name\n", __func__);
 		return -EINVAL;
 	} else {
-		input_info(true, dev, "%s: fw name(%s)\n", __func__, platdata->firmware_name_mp);
+		dev_info(dev, "%s: fw name(%s)\n", __func__, platdata->firmware_name_mp);
 	}
 
 #if NVT_TOUCH_SUPPORT_HW_RST
 	ts->reset_gpio = of_get_named_gpio_flags(np, "novatek,reset-gpio", 0, &ts->reset_flags);
-	input_info(true, dev, "%s: novatek,reset-gpio=%d\n", __func__, ts->reset_gpio);
+	dev_info(dev, "%s: novatek,reset-gpio=%d\n", __func__, ts->reset_gpio);
 #endif
 	platdata->irq_gpio = of_get_named_gpio_flags(np, "novatek,irq-gpio", 0, &platdata->irq_flags);
 	if (!gpio_is_valid(platdata->irq_gpio)) {
@@ -1224,21 +1224,21 @@ static int nvt_parse_dt(struct device *dev)
 	} else if (!platdata->irq_flags) {
 		platdata->irq_flags = IRQ_TYPE_EDGE_RISING | IRQF_ONESHOT;
 	}
-	input_info(true, dev, "%s: novatek,irq-gpio=%d\n", __func__, platdata->irq_gpio);
+	dev_info(dev, "%s: novatek,irq-gpio=%d\n", __func__, platdata->irq_gpio);
 
 	platdata->cs_gpio = of_get_named_gpio(np, "novatek,cs-gpio", 0);
 
 	if (!gpio_is_valid(platdata->cs_gpio)) {
 		platdata->cs_gpio = -1;
-		input_info(true, dev, "%s: gpio_cs value is not valid\n", __func__);
+		dev_info(dev, "%s: gpio_cs value is not valid\n", __func__);
 
 	} else {
 		int error;
-		input_info(true, dev, "%s: cs_gpio=%d\n", __func__, platdata->cs_gpio);
+		dev_info(dev, "%s: cs_gpio=%d\n", __func__, platdata->cs_gpio);
 		error = gpio_request(platdata->cs_gpio, "novatek,cs-gpio");
 
 		if (error < 0) {
-			input_err(true, dev, "%s: request gpio_cs pin failed\n", __func__);
+			dev_err(dev, "%s: request gpio_cs pin failed\n", __func__);
 		} else {
 			gpio_direction_output(platdata->cs_gpio, 1);
 		}
@@ -1246,19 +1246,19 @@ static int nvt_parse_dt(struct device *dev)
 
 	ret = of_property_read_u32(np, "novatek,swrst-n8-addr", &SWRST_N8_ADDR);
 	if (ret) {
-		input_err(true, dev, "%s: error reading novatek,swrst-n8-addr. ret=%d\n", __func__, ret);
+		dev_err(dev, "%s: error reading novatek,swrst-n8-addr. ret=%d\n", __func__, ret);
 		return -ENXIO;
 	} else {
-		input_info(true, dev, "%s: SWRST_N8_ADDR=0x%06X\n", __func__, SWRST_N8_ADDR);
+		dev_info(dev, "%s: SWRST_N8_ADDR=0x%06X\n", __func__, SWRST_N8_ADDR);
 	}
 
 	ret = of_property_read_u32(np, "novatek,spi-rd-fast-addr", &SPI_RD_FAST_ADDR);
 	if (ret) {
-		input_info(true, dev, "%s: not support novatek,spi-rd-fast-addr\n", __func__);
+		dev_info(dev, "%s: not support novatek,spi-rd-fast-addr\n", __func__);
 		SPI_RD_FAST_ADDR = 0;
 //		ret = ERR_PTR(-ENXIO);
 	} else {
-		input_info(true, dev, "%s: SPI_RD_FAST_ADDR=0x%06X\n", __func__, SPI_RD_FAST_ADDR);
+		dev_info(dev, "%s: SPI_RD_FAST_ADDR=0x%06X\n", __func__, SPI_RD_FAST_ADDR);
 	}
 
 	ret = of_property_read_u32_array(np, "novatek,resolution", tmp, 2);
@@ -1286,23 +1286,23 @@ static int nvt_parse_dt(struct device *dev)
 		platdata->area_edge = tmp[2];
 	}
 
-	input_info(true, dev, "%s: zone's size - indicator:%d, navigation:%d, edge:%d\n",
+	dev_info(dev, "%s: zone's size - indicator:%d, navigation:%d, edge:%d\n",
 		__func__, platdata->area_indicator, platdata->area_navigation, platdata->area_edge);
 
-	input_info(true, dev, "%s: irq_flags: 0x%X, resolution: (%d, %d), max_touch_num: %d\n",
+	dev_info(dev, "%s: irq_flags: 0x%X, resolution: (%d, %d), max_touch_num: %d\n",
 		__func__, platdata->irq_flags,// platdata->firmware_name,
 		platdata->abs_x_max, platdata->abs_y_max,
 		platdata->max_touch_num);
 		
 	platdata->support_ear_detect = of_property_read_bool(np, "novatek,support_ear_detect_mode");
-	input_info(true, dev, "%s: ED mode %s\n",
+	dev_info(dev, "%s: ED mode %s\n",
 				__func__, platdata->support_ear_detect ? "ON" : "OFF");
 
 	platdata->enable_settings_aot = of_property_read_bool(np, "novatek,enable_settings_aot");
-	input_info(true, dev, "%s: AOT mode %s\n",
+	dev_info(dev, "%s: AOT mode %s\n",
 				__func__, platdata->enable_settings_aot ? "ON" : "OFF");
 
-	input_info(true, dev, "%s: end!\n", __func__);
+	dev_info(dev, "%s: end!\n", __func__);
 
 	return 0;
 }
@@ -1311,7 +1311,7 @@ static int nvt_parse_dt(struct device *dev)
 {
 	struct nvt_ts_platdata *platdata = dev->platform_data;
 
-	input_err(true, &dev, "no platform data specified\n");
+	dev_err(&dev, "no platform data specified\n");
 
 #if NVT_TOUCH_SUPPORT_HW_RST
 	ts->reset_gpio = NVTTOUCH_RST_PIN;
@@ -1325,21 +1325,21 @@ static int nvt_regulator_init(struct nvt_ts_data *ts)
 {
 	ts->regulator_vdd = regulator_get(NULL, ts->platdata->regulator_lcd_vdd);
 	if (IS_ERR(ts->regulator_vdd)) {
-		input_err(true, &ts->client->dev, "%s: Failed to get %s regulator.\n",
+		dev_err(&ts->client->dev, "%s: Failed to get %s regulator.\n",
 			 __func__, "vdd_ldo28");
 		return PTR_ERR(ts->regulator_vdd);
 	}
 
 	ts->regulator_lcd_reset = regulator_get(NULL, ts->platdata->regulator_lcd_reset);
 	if (IS_ERR(ts->regulator_lcd_reset)) {
-		input_err(true, &ts->client->dev, "%s: Failed to get %s regulator.\n",
+		dev_err(&ts->client->dev, "%s: Failed to get %s regulator.\n",
 			 __func__, "gpio_lcd_rst");
 		return PTR_ERR(ts->regulator_lcd_reset);
 	}
 
 	ts->regulator_lcd_bl_en = regulator_get(NULL, ts->platdata->regulator_lcd_bl);
 	if (IS_ERR(ts->regulator_lcd_bl_en)) {
-		input_err(true, &ts->client->dev, "%s: Failed to get %s regulator.\n",
+		dev_err(&ts->client->dev, "%s: Failed to get %s regulator.\n",
 			 __func__, "gpio_lcd_bl_en");
 		return PTR_ERR(ts->regulator_lcd_bl_en);
 	}
@@ -1362,7 +1362,7 @@ static int nvt_gpio_config(struct device *dev, struct nvt_ts_platdata *platdata)
 	if (gpio_is_valid(ts->reset_gpio)) {
 		ret = gpio_request_one(ts->reset_gpio, GPIOF_OUT_INIT_LOW, "NVT-tp-rst");
 		if (ret) {
-			input_err(true, &ts->client->dev,"Failed to request NVT-tp-rst GPIO\n");
+			dev_err(&ts->client->dev,"Failed to request NVT-tp-rst GPIO\n");
 			goto err_request_reset_gpio;
 		}
 	}
@@ -1372,7 +1372,7 @@ static int nvt_gpio_config(struct device *dev, struct nvt_ts_platdata *platdata)
 	if (gpio_is_valid(platdata->irq_gpio)) {
 		ret = gpio_request_one(platdata->irq_gpio, GPIOF_IN, "NVT-int");
 		if (ret) {
-			input_err(true, &ts->client->dev,"Failed to request NVT-int GPIO\n");
+			dev_err(&ts->client->dev,"Failed to request NVT-int GPIO\n");
 			goto err_request_irq_gpio;
 		}
 	}
@@ -1439,7 +1439,7 @@ static void nvt_esd_check_func(struct work_struct *work)
 
 	if ((timer > NVT_TOUCH_ESD_CHECK_PERIOD) && esd_check) {
 		mutex_lock(&ts->lock);
-		input_err(true, &ts->client->dev, "%s: do ESD recovery, timer = %d, retry = %d\n",
+		dev_err(&ts->client->dev, "%s: do ESD recovery, timer = %d, retry = %d\n",
 					__func__, timer, esd_retry);
 		/* do esd recovery, reload fw */
 		nvt_update_firmware(ts->platdata->firmware_name);
@@ -1495,7 +1495,7 @@ void nvt_print_info(void)
 	if (ts->touch_count == 0)
 		ts->print_info_cnt_release++;
 
-		input_info(true, &ts->client->dev,
+		dev_info(&ts->client->dev,
 				"tc:%d ver:%02d%02d%02d%02d// #%d %d\n",
 				ts->touch_count, ts->fw_ver_bin[0], ts->fw_ver_bin[1],
 				ts->fw_ver_bin[2], ts->fw_ver_bin[3],
@@ -1525,15 +1525,15 @@ static int32_t nvt_ts_point_data_checksum(uint8_t *buf, uint8_t length)
 
    // Compare ckecksum and dump fail data
    if (checksum != buf[length]) {
-       input_info(true, &ts->client->dev,"i2c/spi packet checksum not match. (point_data[%d]=0x%02X, checksum=0x%02X)\n",
+       dev_info(&ts->client->dev,"i2c/spi packet checksum not match. (point_data[%d]=0x%02X, checksum=0x%02X)\n",
                length, buf[length], checksum);
 
        for (i = 0; i < 10; i++) {
-           input_info(true, &ts->client->dev,"%02X %02X %02X %02X %02X %02X\n",
+           dev_info(&ts->client->dev,"%02X %02X %02X %02X %02X %02X\n",
                    buf[1 + i*6], buf[2 + i*6], buf[3 + i*6], buf[4 + i*6], buf[5 + i*6], buf[6 + i*6]);
        }
 
-       input_info(true, &ts->client->dev,"%02X %02X %02X %02X %02X\n", buf[61], buf[62], buf[63], buf[64], buf[65]);
+       dev_info(&ts->client->dev,"%02X %02X %02X %02X %02X\n", buf[61], buf[62], buf[63], buf[64], buf[65]);
 
        return -1;
    }
@@ -1582,12 +1582,12 @@ static void nvt_ts_print_coord(struct nvt_ts_data *ts)
 //			ts->all_finger_count++;
 
 #if !defined(CONFIG_SAMSUNG_PRODUCT_SHIP)
-			input_info(true, &ts->client->dev,"[P] tId:%d.%d x:%d y:%d z:%d loc:%s tc:%d type:%X\n",
+			dev_info(&ts->client->dev,"[P] tId:%d.%d x:%d y:%d z:%d loc:%s tc:%d type:%X\n",
 				i, (ts->input_dev->mt->trkid - 1) & TRKID_MAX,
 				ts->coords[i].x, ts->coords[i].y, ts->coords[i].area,
 				location, ts->touch_count, ts->coords[i].status);
 #else
-			input_info(true, &ts->client->dev,"[P] tId:%d.%d z:%d loc:%s tc:%d type:%X\n",
+			dev_info(&ts->client->dev,"[P] tId:%d.%d z:%d loc:%s tc:%d type:%X\n",
 				i, (ts->input_dev->mt->trkid - 1) & TRKID_MAX,
 				ts->coords[i].area, location, ts->touch_count,
 				ts->coords[i].status);
@@ -1606,13 +1606,13 @@ static void nvt_ts_print_coord(struct nvt_ts_data *ts)
 //				ts->print_info_cnt_release = 0;
 
 #if !defined(CONFIG_SAMSUNG_PRODUCT_SHIP)
-			input_info(true, &ts->client->dev,"[R] tId:%d loc:%s dd:%d,%d mc:%d tc:%d lx:%d ly:%d\n",
+			dev_info(&ts->client->dev,"[R] tId:%d loc:%s dd:%d,%d mc:%d tc:%d lx:%d ly:%d\n",
 				i, location, ts->coords[i].p_x - ts->coords[i].x,
 				ts->coords[i].p_y - ts->coords[i].y,
 				ts->coords[i].move_count, ts->touch_count,
 				ts->coords[i].x, ts->coords[i].y);
 #else
-			input_info(true, &ts->client->dev,"[R] tId:%d loc:%s dd:%d,%d mc:%d tc:%d\n",
+			dev_info(&ts->client->dev,"[R] tId:%d loc:%s dd:%d,%d mc:%d tc:%d\n",
 				i, location, ts->coords[i].p_x - ts->coords[i].x,
 				ts->coords[i].p_y - ts->coords[i].y,
 				ts->coords[i].move_count, ts->touch_count);
@@ -1621,11 +1621,11 @@ static void nvt_ts_print_coord(struct nvt_ts_data *ts)
 		} else if (ts->coords[i].press) {
 			if (ts->coords[i].p_status && (ts->coords[i].status != ts->coords[i].p_status)) {
 #if !defined(CONFIG_SAMSUNG_PRODUCT_SHIP)
-				input_info(true, &ts->client->dev,"[C] tId:%d x:%d y:%d z:%d tc:%d type:%X\n",
+				dev_info(&ts->client->dev,"[C] tId:%d x:%d y:%d z:%d tc:%d type:%X\n",
 					i, ts->coords[i].x, ts->coords[i].y, ts->coords[i].area,
 					ts->touch_count, ts->coords[i].status);
 #else
-				input_info(true, &ts->client->dev,"[C] tId:%d z:%d tc:%d type:%X\n",
+				dev_info(&ts->client->dev,"[C] tId:%d z:%d tc:%d type:%X\n",
 					i, ts->coords[i].area, ts->touch_count, ts->coords[i].status);
 #endif
 			}
@@ -1653,15 +1653,15 @@ void nvt_ts_proximity_report(uint8_t *data)
 
 	/* check data page */
 	if (p_event_proximity->data_page != PROXIMITY_DATA_PAGE) {
-		input_info(true, &ts->client->dev,"proximity data page %d is invalid\n", p_event_proximity->data_page);
+		dev_info(&ts->client->dev,"proximity data page %d is invalid\n", p_event_proximity->data_page);
 		return;
 	}
 
 	status = p_event_proximity->status;
 
-	input_info(true, &ts->client->dev,"proximity->status = %d\n", status);
+	dev_info(&ts->client->dev,"proximity->status = %d\n", status);
 
-	input_info(true, &ts->client->dev,"%s hover : %d\n", __func__, status);
+	dev_info(&ts->client->dev,"%s hover : %d\n", __func__, status);
 	ts->hover_event = status;
 	input_report_abs(ts->input_dev_proximity, ABS_MT_CUSTOM, status);
 	input_sync(ts->input_dev_proximity);
@@ -1730,7 +1730,7 @@ static irqreturn_t nvt_ts_work_func(int irq, void *data)
 
 	ret = CTP_SPI_READ(ts->client, point_data, POINT_DATA_LEN + 1);
 	if (ret < 0) {
-		input_err(true, &ts->client->dev, "%s:  CTP_SPI_READ failed.(%d)\n", __func__, ret);
+		dev_err(&ts->client->dev, "%s:  CTP_SPI_READ failed.(%d)\n", __func__, ret);
 		goto XFER_ERROR;
 	}
 /*
@@ -1745,7 +1745,7 @@ static irqreturn_t nvt_ts_work_func(int irq, void *data)
 #if NVT_TOUCH_WDT_RECOVERY
    /* ESD protect by WDT */
    if (nvt_wdt_fw_recovery(point_data)) {
-       input_err(true, &ts->client->dev,"Recover for fw reset, %02X\n", point_data[1]);
+       dev_err(&ts->client->dev,"Recover for fw reset, %02X\n", point_data[1]);
        nvt_update_firmware(ts->platdata->firmware_name);
        goto XFER_ERROR;
    }
@@ -1800,7 +1800,7 @@ static irqreturn_t nvt_ts_work_func(int irq, void *data)
 			x = ts->coords[id].x = (u32)(p_event_coord->x_11_4 << 4) + (u32)(p_event_coord->x_3_0);
 			y = ts->coords[id].y = (u32)(p_event_coord->y_11_4 << 4) + (u32)(p_event_coord->y_3_0);
 			if ((x < 0) || (y < 0) || (x > platdata->abs_x_max) || (y > platdata->abs_y_max)) {
-				input_err(true, &ts->client->dev,"%s: invaild coordinate (%d, %d)\n",
+				dev_err(&ts->client->dev,"%s: invaild coordinate (%d, %d)\n",
 					__func__, x, y);
 				continue;
 			}
@@ -1925,7 +1925,7 @@ static int8_t nvt_ts_check_chip_ver_trim(void)
 		buf[5] = 0x00;
 		buf[6] = 0x00;
 		CTP_SPI_READ(ts->client, buf, 7);
-		input_info(true, &ts->client->dev,"buf[1]=0x%02X, buf[2]=0x%02X, buf[3]=0x%02X, buf[4]=0x%02X, buf[5]=0x%02X, buf[6]=0x%02X\n",
+		dev_info(&ts->client->dev,"buf[1]=0x%02X, buf[2]=0x%02X, buf[3]=0x%02X, buf[4]=0x%02X, buf[5]=0x%02X, buf[6]=0x%02X\n",
 			buf[1], buf[2], buf[3], buf[4], buf[5], buf[6]);
 
 		// compare read chip id on supported list
@@ -1945,7 +1945,7 @@ static int8_t nvt_ts_check_chip_ver_trim(void)
 			}
 
 			if (found_nvt_chip) {
-				input_info(true, &ts->client->dev,"This is NVT touch IC\n");
+				dev_info(&ts->client->dev,"This is NVT touch IC\n");
 				ts->mmap = trim_id_table[list].mmap;
 				ts->carrier_system = trim_id_table[list].hwinfo->carrier_system;
 				ts->hw_crc = trim_id_table[list].hwinfo->hw_crc;
@@ -1991,17 +1991,17 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 
 	struct nvt_ts_platdata *platdata;
 
-	input_info(true, &client->dev, "%s : start\n", __func__);
+	dev_info(&client->dev, "%s : start\n", __func__);
 
 	ts = kzalloc(sizeof(struct nvt_ts_data), GFP_KERNEL);
 	if (ts == NULL) {
-		input_err(true, &client->dev,"failed to allocated memory for nvt ts data\n");
+		dev_err(&client->dev,"failed to allocated memory for nvt ts data\n");
 		return -ENOMEM;
 	}
 
 	ts->xbuf = (uint8_t *)kzalloc((NVT_TRANSFER_LEN+1+DUMMY_BYTES), GFP_KERNEL);
 	if(ts->xbuf == NULL) {
-		input_err(true, &client->dev,"kzalloc for xbuf failed!\n");
+		dev_err(&client->dev,"kzalloc for xbuf failed!\n");
 		if (ts) {
 			kfree(ts);
 			ts = NULL;
@@ -2012,14 +2012,14 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	if (client->dev.of_node) {
 		platdata = devm_kzalloc(&client->dev,sizeof(struct nvt_ts_platdata), GFP_KERNEL);
 		if (!platdata) {
-			input_err(true, &client->dev,"%s: Failed to allocate platform data\n", __func__);
+			dev_err(&client->dev,"%s: Failed to allocate platform data\n", __func__);
 			goto err_parse_dt_failed;
 		}
 
 		client->dev.platform_data = platdata;
 		ret = nvt_parse_dt(&client->dev);
 		if (ret < 0) {
-			input_err(true, &client->dev,"%s: Failed to parse dt(%d)\n", __func__, ret);
+			dev_err(&client->dev,"%s: Failed to parse dt(%d)\n", __func__, ret);
 			goto err_parse_dt_failed;
 		}
 	}
@@ -2027,7 +2027,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	//---request and config GPIOs---
 	ret = nvt_gpio_config(&client->dev, platdata);
 	if (ret) {
-		input_err(true, &client->dev,"gpio config error!\n");
+		dev_err(&client->dev,"gpio config error!\n");
 		goto err_gpio_config_failed;
 	}
 
@@ -2037,7 +2037,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	
 	ts->platdata->pinctrl = devm_pinctrl_get(&client->dev);
 	if (IS_ERR(ts->platdata->pinctrl))
-		input_info(true, &ts->client->dev,"%s: could not get pinctrl\n", __func__);
+		dev_info(&ts->client->dev,"%s: could not get pinctrl\n", __func__);
 	
 	pinctrl_configure(ts, true);
 
@@ -2045,7 +2045,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 
 	//---prepare for spi parameter---
 	if (ts->client->master->flags & SPI_MASTER_HALF_DUPLEX) {
-		input_err(true, &client->dev,"Full duplex not supported by master\n");
+		dev_err(&client->dev,"Full duplex not supported by master\n");
 		ret = -EIO;
 		goto err_ckeck_full_duplex;
 	}
@@ -2054,7 +2054,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 
 	ret = spi_setup(ts->client);
 	if (ret < 0) {
-		input_err(true, &client->dev,"Failed to perform SPI setup\n");
+		dev_err(&client->dev,"Failed to perform SPI setup\n");
 		goto err_spi_setup;
 	}
 
@@ -2070,19 +2070,19 @@ static int32_t nvt_ts_probe(struct spi_device *client)
     ts->client->controller_data = (void *)&ts->spi_ctrl;
 #endif
 
-	input_info(true, &client->dev,"mode=%d, max_speed_hz=%d\n", ts->client->mode, ts->client->max_speed_hz);
+	dev_info(&client->dev,"mode=%d, max_speed_hz=%d\n", ts->client->mode, ts->client->max_speed_hz);
 /*
 	//---parse dts---
 	ret = nvt_parse_dt(&client->dev);
 	if (ret) {
-		input_err(true, &client->dev,"parse dt error\n");
+		dev_err(&client->dev,"parse dt error\n");
 		goto err_spi_setup;
 	}
 
 	//---request and config GPIOs---
 	ret = nvt_gpio_config(ts);
 	if (ret) {
-		input_err(true, &client->dev,"gpio config error!\n");
+		dev_err(&client->dev,"gpio config error!\n");
 		goto err_gpio_config_failed;
 	}
 	*/
@@ -2105,7 +2105,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	//---check chip version trim---
 	ret = nvt_ts_check_chip_ver_trim();
 	if (ret) {
-		input_err(true, &client->dev,"chip is not identified\n");
+		dev_err(&client->dev,"chip is not identified\n");
 		ret = -EINVAL;
 		goto err_chipvertrim_failed;
 	}
@@ -2113,7 +2113,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	//---allocate input device---
 	ts->input_dev = input_allocate_device();
 	if (ts->input_dev == NULL) {
-		input_err(true, &client->dev,"allocate input device failed\n");
+		dev_err(&client->dev,"allocate input device failed\n");
 		ret = -ENOMEM;
 		goto err_input_dev_alloc_failed;
 	}
@@ -2121,7 +2121,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	//---allocate input proximity device---
 	ts->input_dev_proximity = input_allocate_device();
 	if (ts->input_dev == NULL) {
-		input_err(true, &ts->client->dev, "%s: allocate input proximity device failed\n", __func__);
+		dev_err(&ts->client->dev, "%s: allocate input proximity device failed\n", __func__);
 		ret = -ENOMEM;
 		goto err_input_dev_alloc_failed;
 	}
@@ -2185,30 +2185,30 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	//---register input device---
 	ret = input_register_device(ts->input_dev);
 	if (ret) {
-		input_err(true, &client->dev,"register input device (%s) failed. ret=%d\n", ts->input_dev->name, ret);
+		dev_err(&client->dev,"register input device (%s) failed. ret=%d\n", ts->input_dev->name, ret);
 		goto err_input_register_device_failed;
 	}
 	
 	//---register input proximity device---
 	ret = input_register_device(ts->input_dev_proximity);
 	if (ret) {
-		input_err(true, &client->dev,"register input proximity device (%s) failed. ret=%d\n", ts->input_dev_proximity->name, ret);
+		dev_err(&client->dev,"register input proximity device (%s) failed. ret=%d\n", ts->input_dev_proximity->name, ret);
 		goto err_input_register_proximity_device_failed;
 	}
 
 	//---set int-pin & request irq---
 	client->irq = gpio_to_irq(platdata->irq_gpio);
 	if (client->irq) {
-		input_info(true, &client->dev,"irq_flags=0x%X\n", ts->platdata->irq_flags);
+		dev_info(&client->dev,"irq_flags=0x%X\n", ts->platdata->irq_flags);
 		ts->irq_enabled = true;
 		ret = request_threaded_irq(client->irq, NULL, nvt_ts_work_func,
 						ts->platdata->irq_flags, NVT_SPI_NAME, ts);
 		if (ret != 0) {
-			input_err(true, &client->dev,"request irq failed. ret=%d\n", ret);
+			dev_err(&client->dev,"request irq failed. ret=%d\n", ret);
 			goto err_int_request_failed;
 		} else {
 			nvt_irq_enable(false);
-			input_err(true, &client->dev,"request irq %d succeed\n", client->irq);
+			dev_err(&client->dev,"request irq %d succeed\n", client->irq);
 		}
 	}
 
@@ -2218,7 +2218,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 #if BOOT_UPDATE_FIRMWARE
 	nvt_fwu_wq = alloc_workqueue("nvt_fwu_wq", WQ_UNBOUND | WQ_MEM_RECLAIM, 1);
 	if (!nvt_fwu_wq) {
-		input_err(true, &client->dev,"nvt_fwu_wq create workqueue failed\n");
+		dev_err(&client->dev,"nvt_fwu_wq create workqueue failed\n");
 		ret = -ENOMEM;
 		goto err_create_nvt_fwu_wq_failed;
 	}
@@ -2227,12 +2227,12 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	queue_delayed_work(nvt_fwu_wq, &ts->nvt_fwu_work, msecs_to_jiffies(14000));
 #endif
 
-	input_info(true, &client->dev,"NVT_TOUCH_ESD_PROTECT is %d\n", NVT_TOUCH_ESD_PROTECT);
+	dev_info(&client->dev,"NVT_TOUCH_ESD_PROTECT is %d\n", NVT_TOUCH_ESD_PROTECT);
 #if NVT_TOUCH_ESD_PROTECT
 	INIT_DELAYED_WORK(&nvt_esd_check_work, nvt_esd_check_func);
 	nvt_esd_check_wq = alloc_workqueue("nvt_esd_check_wq", WQ_MEM_RECLAIM, 1);
 	if (!nvt_esd_check_wq) {
-		input_err(true, &client->dev,"nvt_esd_check_wq create workqueue failed\n");
+		dev_err(&client->dev,"nvt_esd_check_wq create workqueue failed\n");
 		ret = -ENOMEM;
 		goto err_create_nvt_esd_check_wq_failed;
 	}
@@ -2246,7 +2246,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 #if NVT_TOUCH_PROC
 	ret = nvt_flash_proc_init();
 	if (ret != 0) {
-		input_err(true, &client->dev,"nvt flash proc init failed. ret=%d\n", ret);
+		dev_err(&client->dev,"nvt flash proc init failed. ret=%d\n", ret);
 		goto err_flash_proc_init_failed;
 	}
 #endif
@@ -2254,7 +2254,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 #if NVT_TOUCH_EXT_PROC
 	ret = nvt_extra_proc_init();
 	if (ret != 0) {
-		input_err(true, &client->dev,"nvt extra proc init failed. ret=%d\n", ret);
+		dev_err(&client->dev,"nvt extra proc init failed. ret=%d\n", ret);
 		goto err_extra_proc_init_failed;
 	}
 #endif
@@ -2262,14 +2262,14 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 #if NVT_TOUCH_MP
 	ret = nvt_mp_proc_init();
 	if (ret != 0) {
-		input_err(true, &client->dev,"nvt mp proc init failed. ret=%d\n", ret);
+		dev_err(&client->dev,"nvt mp proc init failed. ret=%d\n", ret);
 		goto err_mp_proc_init_failed;
 	}
 #endif
 
 	ret = nvt_ts_sec_fn_init(ts);
 	if (ret) {
-		input_err(true, &client->dev,"failed to init for factory function\n");
+		dev_err(&client->dev,"failed to init for factory function\n");
 		goto err_init_sec_fn;
 	}
 
@@ -2278,14 +2278,14 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	ts->drm_notif.notifier_call = nvt_drm_notifier_callback;
 	ret = msm_drm_register_client(&ts->drm_notif);
 	if(ret) {
-		input_err(true, &client->dev,"register drm_notifier failed. ret=%d\n", ret);
+		dev_err(&client->dev,"register drm_notifier failed. ret=%d\n", ret);
 		goto err_register_drm_notif_failed;
 	}
 #else
 	ts->fb_notif.notifier_call = nvt_fb_notifier_callback;
 	ret = fb_register_client(&ts->fb_notif);
 	if(ret) {
-		input_err(true, &client->dev,"register fb_notifier failed. ret=%d\n", ret);
+		dev_err(&client->dev,"register fb_notifier failed. ret=%d\n", ret);
 		goto err_register_fb_notif_failed;
 	}
 #endif
@@ -2295,24 +2295,24 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	ts->early_suspend.resume = nvt_ts_late_resume;
 	ret = register_early_suspend(&ts->early_suspend);
 	if(ret) {
-		input_err(true, &client->dev,"register early suspend failed. ret=%d\n", ret);
+		dev_err(&client->dev,"register early suspend failed. ret=%d\n", ret);
 		goto err_register_early_suspend_failed;
 	}
 #endif
 
 	nvt_irq_enable(true);
-	input_err(true, &client->dev,"%s : end\n", __func__);
+	dev_err(&client->dev,"%s : end\n", __func__);
 
 	return 0;
 
 #if defined(CONFIG_FB)
 #ifdef _MSM_DRM_NOTIFY_H_
 	if (msm_drm_unregister_client(&ts->drm_notif))
-		input_err(true, &client->dev,"Error occurred while unregistering drm_notifier.\n");
+		dev_err(&client->dev,"Error occurred while unregistering drm_notifier.\n");
 err_register_drm_notif_failed:
 #else
 	if (fb_unregister_client(&ts->fb_notif))
-		input_err(true, &client->dev,"Error occurred while unregistering fb_notifier.\n");
+		dev_err(&client->dev,"Error occurred while unregistering fb_notifier.\n");
 err_register_fb_notif_failed:
 #endif
 #elif defined(CONFIG_HAS_EARLYSUSPEND)
@@ -2391,7 +2391,7 @@ err_parse_dt_failed:
 		kfree(ts);
 		ts = NULL;
 	}
-	input_err(true, &client->dev,"%s : end - fail unload driver\n", __func__);
+	dev_err(&client->dev,"%s : end - fail unload driver\n", __func__);
 
 	return ret;
 }
@@ -2405,17 +2405,17 @@ return:
 *******************************************************/
 static int32_t nvt_ts_remove(struct spi_device *client)
 {
-	input_info(true, &client->dev,"Removing driver...\n");
+	dev_info(&client->dev,"Removing driver...\n");
 
 	cancel_delayed_work_sync(&ts->work_print_info);
 
 #if defined(CONFIG_FB)
 #ifdef _MSM_DRM_NOTIFY_H_
 	if (msm_drm_unregister_client(&ts->drm_notif))
-		input_err(true, &client->dev,"Error occurred while unregistering drm_notifier.\n");
+		dev_err(&client->dev,"Error occurred while unregistering drm_notifier.\n");
 #else
 	if (fb_unregister_client(&ts->fb_notif))
-		input_err(true, &client->dev,"Error occurred while unregistering fb_notifier.\n");
+		dev_err(&client->dev,"Error occurred while unregistering fb_notifier.\n");
 #endif
 #elif defined(CONFIG_HAS_EARLYSUSPEND)
 	unregister_early_suspend(&ts->early_suspend);
@@ -2497,7 +2497,7 @@ static int32_t nvt_ts_remove(struct spi_device *client)
 
 static void nvt_ts_shutdown(struct spi_device *client)
 {
-	input_info(true, &client->dev,"Shutdown driver...\n");
+	dev_info(&client->dev,"Shutdown driver...\n");
 
 	cancel_delayed_work_sync(&ts->work_print_info);
 
@@ -2507,10 +2507,10 @@ static void nvt_ts_shutdown(struct spi_device *client)
 #if defined(CONFIG_FB)
 #ifdef _MSM_DRM_NOTIFY_H_
 	if (msm_drm_unregister_client(&ts->drm_notif))
-		input_err(true, &client->dev,"Error occurred while unregistering drm_notifier.\n");
+		dev_err(&client->dev,"Error occurred while unregistering drm_notifier.\n");
 #else
 	if (fb_unregister_client(&ts->fb_notif))
-		input_err(true, &client->dev,"Error occurred while unregistering fb_notifier.\n");
+		dev_err(&client->dev,"Error occurred while unregistering fb_notifier.\n");
 #endif
 #elif defined(CONFIG_HAS_EARLYSUSPEND)
 	unregister_early_suspend(&ts->early_suspend);
@@ -2560,17 +2560,17 @@ int nvt_ts_lcd_power_ctrl(bool on)
 	if (on) {
 		retval = regulator_enable(ts->regulator_vdd);
 		if (retval) {
-			input_err(true, &ts->client->dev, "%s: Failed to enable regulator_vdd: %d\n", __func__, retval);
+			dev_err(&ts->client->dev, "%s: Failed to enable regulator_vdd: %d\n", __func__, retval);
 			return retval;
 		}
 		retval = regulator_enable(ts->regulator_lcd_reset);
 		if (retval) {
-			input_err(true, &ts->client->dev, "%s: Failed to enable regulator_lcd_reset: %d\n", __func__, retval);
+			dev_err(&ts->client->dev, "%s: Failed to enable regulator_lcd_reset: %d\n", __func__, retval);
 			return retval;
 		}
 		retval = regulator_enable(ts->regulator_lcd_bl_en);
 		if (retval) {
-			input_err(true, &ts->client->dev, "%s: Failed to enable regulator_lcd_bl_en: %d\n", __func__, retval);
+			dev_err(&ts->client->dev, "%s: Failed to enable regulator_lcd_bl_en: %d\n", __func__, retval);
 			return retval;
 		}
 	} else {
@@ -2582,7 +2582,7 @@ int nvt_ts_lcd_power_ctrl(bool on)
 
 	enabled = on;
 
-	input_info(true, &ts->client->dev, "%s %d done\n", __func__, on);
+	dev_info(&ts->client->dev, "%s %d done\n", __func__, on);
 
 	return 0;
 }
@@ -2603,17 +2603,17 @@ static int32_t nvt_ts_suspend(struct device *dev)
 #endif
 
 	if (ts->power_status == POWER_OFF_STATUS || ts->power_status == LP_MODE_STATUS) {
-		input_info(true, &ts->client->dev, "Touch is already suspend(%d)\n", ts->power_status);
+		dev_info(&ts->client->dev, "Touch is already suspend(%d)\n", ts->power_status);
 		return 0;
 	}
 
 #if NVT_TOUCH_ESD_PROTECT
-	input_info(true, &ts->client->dev,"cancel delayed work sync\n");
+	dev_info(&ts->client->dev,"cancel delayed work sync\n");
 	cancel_delayed_work_sync(&nvt_esd_check_work);
 	nvt_esd_check_enable(false);
 #endif /* #if NVT_TOUCH_ESD_PROTECT */
 
-	input_info(true, &ts->client->dev, "%s : start ear_detect:%d, aot:%d\n", __func__, ts->ear_detect_enable, ts->aot_enable);
+	dev_info(&ts->client->dev, "%s : start ear_detect:%d, aot:%d\n", __func__, ts->ear_detect_enable, ts->aot_enable);
 
 	if (ts->prox_power_off && ts->aot_enable)
 		ts->lowpower_mode = 0;
@@ -2641,7 +2641,7 @@ static int32_t nvt_ts_suspend(struct device *dev)
 		nvt_irq_enable(true);
 		enable_irq_wake(ts->client->irq);
 
-		input_info(true, &ts->client->dev, "%s: lpm mode\n", __func__);
+		dev_info(&ts->client->dev, "%s: lpm mode\n", __func__);
 	} else {
 		nvt_irq_enable(false);
 		mutex_lock(&ts->lock);
@@ -2654,11 +2654,11 @@ static int32_t nvt_ts_suspend(struct device *dev)
 		pinctrl_configure(ts, false);
 		ts->power_status = POWER_OFF_STATUS;
 		mutex_unlock(&ts->lock);
-		input_info(true, &ts->client->dev, "%s: power off %d\n", __func__, ts->power_status);
+		dev_info(&ts->client->dev, "%s: power off %d\n", __func__, ts->power_status);
 	}
 
 	if (ts->prox_power_off) {
-		input_info(true, &ts->client->dev,"%s : cancel touch\n", __func__);
+		dev_info(&ts->client->dev,"%s : cancel touch\n", __func__);
 		input_report_key(ts->input_dev, KEY_INT_CANCEL, 1);
 		input_sync(ts->input_dev);
 		input_report_key(ts->input_dev, KEY_INT_CANCEL, 0);
@@ -2688,7 +2688,7 @@ static int32_t nvt_ts_suspend(struct device *dev)
 	cancel_delayed_work(&ts->work_print_info);
 	nvt_print_info();
 
-	input_info(true, &ts->client->dev,"%s : end\n",__func__);
+	dev_info(&ts->client->dev,"%s : end\n",__func__);
 
 	return 0;
 }
@@ -2696,7 +2696,7 @@ static void nvt_ts_early_resume(struct device *dev)
 {
 	struct nvt_ts_data *ts = dev_get_drvdata(dev);
 	
-	input_info(true, &ts->client->dev, "%s : start(%d)\n", __func__, ts->power_status);
+	dev_info(&ts->client->dev, "%s : start(%d)\n", __func__, ts->power_status);
 
 	if (ts->power_status == LP_MODE_STATUS) {
 		if (device_may_wakeup(&ts->client->dev))
@@ -2729,11 +2729,11 @@ static int32_t nvt_ts_resume(struct device *dev)
 #endif
 
 	if (ts->power_status == POWER_ON_STATUS) {
-		input_info(true, &ts->client->dev, "%s: Touch is already resume\n", __func__);
+		dev_info(&ts->client->dev, "%s: Touch is already resume\n", __func__);
 		return 0;
 	}
 	
-	input_info(true, &ts->client->dev,"%s : start\n",__func__);
+	dev_info(&ts->client->dev,"%s : start\n",__func__);
 
 	mutex_lock(&ts->lock);
 
@@ -2752,18 +2752,18 @@ static int32_t nvt_ts_resume(struct device *dev)
 #endif
 
 	if (nvt_update_firmware(ts->platdata->firmware_name)) {
-		input_err(true, &ts->client->dev,"download firmware failed, ignore check fw state\n");
+		dev_err(&ts->client->dev,"download firmware failed, ignore check fw state\n");
 	} else {
 		nvt_check_fw_reset_state(RESET_STATE_REK);
 	}
 
 #ifdef PROXIMITY_FUNCTION
 	if (ts->ear_detect_enable) {
-		input_info(true, &ts->client->dev,"%s ear_detect_enable write start : ear_detect_enable = %d\n", __func__,ts->ear_detect_enable);
+		dev_info(&ts->client->dev,"%s ear_detect_enable write start : ear_detect_enable = %d\n", __func__,ts->ear_detect_enable);
 		buf[0] = EVENT_MAP_HOST_CMD;
 		buf[1] = PROXIMITY_ENTER;
 		CTP_SPI_WRITE(ts->client, buf, 2);
-		input_info(true, &ts->client->dev,"%s ear_detect_enable write done\n", __func__);
+		dev_info(&ts->client->dev,"%s ear_detect_enable write done\n", __func__);
 	}
 #endif
 #if NVT_TOUCH_ESD_PROTECT
@@ -2781,7 +2781,7 @@ static int32_t nvt_ts_resume(struct device *dev)
 	ts->print_info_cnt_release = 0;
 	schedule_work(&ts->work_print_info.work);
 
-	input_info(true, &ts->client->dev,"%s : end\n",__func__);
+	dev_info(&ts->client->dev,"%s : end\n",__func__);
 
 	return 0;
 }
@@ -2803,12 +2803,12 @@ static int nvt_drm_notifier_callback(struct notifier_block *self, unsigned long 
 		blank = evdata->data;
 		if (event == MSM_DRM_EARLY_EVENT_BLANK) {
 			if (*blank == MSM_DRM_BLANK_POWERDOWN) {
-				input_info(true, &ts->client->dev,"event=%lu, *blank=%d\n", event, *blank);
+				dev_info(&ts->client->dev,"event=%lu, *blank=%d\n", event, *blank);
 				nvt_ts_suspend(&ts->client->dev);
 			}
 		} else if (event == MSM_DRM_EVENT_BLANK) {
 			if (*blank == MSM_DRM_BLANK_UNBLANK) {
-				input_info(true, &ts->client->dev,"event=%lu, *blank=%d\n", event, *blank);
+				dev_info(&ts->client->dev,"event=%lu, *blank=%d\n", event, *blank);
 				nvt_ts_resume(&ts->client->dev);
 			}
 		}
@@ -2827,16 +2827,16 @@ static int nvt_fb_notifier_callback(struct notifier_block *self, unsigned long e
 	if (evdata && evdata->data && event == FB_EARLY_EVENT_BLANK) {
 		blank = evdata->data;
 		if (*blank == FB_BLANK_POWERDOWN) {
-			input_info(true, &ts->client->dev,"event=%lu, *blank=%d\n", event, *blank);
+			dev_info(&ts->client->dev,"event=%lu, *blank=%d\n", event, *blank);
 			nvt_ts_suspend(&ts->client->dev);
 		} else if (*blank == FB_BLANK_UNBLANK) {
-			input_info(true, &ts->client->dev,"event=%lu, *blank=%d\n", event, *blank);
+			dev_info(&ts->client->dev,"event=%lu, *blank=%d\n", event, *blank);
 			nvt_ts_early_resume(&ts->client->dev);
 		}
 	} else if (evdata && evdata->data && event == FB_EVENT_BLANK) {
 		blank = evdata->data;
 		if (*blank == FB_BLANK_UNBLANK) {
-			input_info(true, &ts->client->dev,"event=%lu, *blank=%d\n", event, *blank);
+			dev_info(&ts->client->dev,"event=%lu, *blank=%d\n", event, *blank);
 			nvt_ts_resume(&ts->client->dev);
 		}
 	}

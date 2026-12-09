@@ -92,79 +92,79 @@ static int nvt_mp_buffer_init(void)
 
 	RecordResult_Short = (uint8_t *)kzalloc(RecordResult_BufSize, GFP_KERNEL);
 	if (!RecordResult_Short) {
-		input_err(true, &ts->client->dev, "%s: kzalloc for RecordResult_Short failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: kzalloc for RecordResult_Short failed!\n", __func__);
 		return -ENOMEM;
 	}
 
 	RecordResult_Open = (uint8_t *)kzalloc(RecordResult_BufSize, GFP_KERNEL);
 	if (!RecordResult_Open) {
-		input_err(true, &ts->client->dev, "%s: kzalloc for RecordResult_Open failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: kzalloc for RecordResult_Open failed!\n", __func__);
 		return -ENOMEM;
 	}
 
 	RecordResult_FWMutual = (uint8_t *)kzalloc(RecordResult_BufSize, GFP_KERNEL);
 	if (!RecordResult_FWMutual) {
-		input_err(true, &ts->client->dev, "%s: kzalloc for RecordResult_FWMutual failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: kzalloc for RecordResult_FWMutual failed!\n", __func__);
 		return -ENOMEM;
 	}
 
 	RecordResult_FW_CC = (uint8_t *)kzalloc(RecordResult_BufSize, GFP_KERNEL);
 	if (!RecordResult_FW_CC) {
-		input_err(true, &ts->client->dev, "%s: kzalloc for RecordResult_FW_CC failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: kzalloc for RecordResult_FW_CC failed!\n", __func__);
 		return -ENOMEM;
 	}
 
 	RecordResult_FW_DiffMax = (uint8_t *)kzalloc(RecordResult_BufSize, GFP_KERNEL);
 	if (!RecordResult_FW_DiffMax) {
-		input_err(true, &ts->client->dev, "%s: kzalloc for RecordResult_FW_DiffMax failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: kzalloc for RecordResult_FW_DiffMax failed!\n", __func__);
 		return -ENOMEM;
 	}
 
 	RecordResult_FW_DiffMin = (uint8_t *)kzalloc(RecordResult_BufSize, GFP_KERNEL);
 	if (!RecordResult_FW_DiffMin) {
-		input_err(true, &ts->client->dev, "%s: kzalloc for RecordResult_FW_DiffMin failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: kzalloc for RecordResult_FW_DiffMin failed!\n", __func__);
 		return -ENOMEM;
 	}
 
 	RawData_Short = (int32_t *)kzalloc(RawData_BufSize, GFP_KERNEL);
 	if (!RawData_Short) {
-		input_err(true, &ts->client->dev, "%s: kzalloc for RawData_Short failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: kzalloc for RawData_Short failed!\n", __func__);
 		return -ENOMEM;
 	}
 
 	RawData_Open = (int32_t *)kzalloc(RawData_BufSize, GFP_KERNEL);
 	if (!RawData_Open) {
-		input_err(true, &ts->client->dev, "%s: kzalloc for RawData_Open failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: kzalloc for RawData_Open failed!\n", __func__);
 		return -ENOMEM;
 	}
 
 	RawData_Diff = (int32_t *)kzalloc(RawData_BufSize, GFP_KERNEL);
 	if (!RawData_Diff) {
-		input_err(true, &ts->client->dev, "%s: kzalloc for RawData_Diff failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: kzalloc for RawData_Diff failed!\n", __func__);
 		return -ENOMEM;
 	}
 
 	RawData_Diff_Min = (int32_t *)kzalloc(RawData_BufSize, GFP_KERNEL);
 	if (!RawData_Diff_Min) {
-		input_err(true, &ts->client->dev, "%s: kzalloc for RawData_Diff_Min failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: kzalloc for RawData_Diff_Min failed!\n", __func__);
 		return -ENOMEM;
 	}
 
 	RawData_Diff_Max = (int32_t *)kzalloc(RawData_BufSize, GFP_KERNEL);
 	if (!RawData_Diff_Max) {
-		input_err(true, &ts->client->dev, "%s: kzalloc for RawData_Diff_Max failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: kzalloc for RawData_Diff_Max failed!\n", __func__);
 		return -ENOMEM;
 	}
 
 	RawData_FWMutual = (int32_t *)kzalloc(RawData_BufSize, GFP_KERNEL);
 	if (!RawData_FWMutual) {
-		input_err(true, &ts->client->dev, "%s: kzalloc for RawData_FWMutual failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: kzalloc for RawData_FWMutual failed!\n", __func__);
 		return -ENOMEM;
 	}
 
 	RawData_FW_CC = (int32_t *)kzalloc(RawData_BufSize, GFP_KERNEL);
 	if (!RawData_FW_CC) {
-		input_err(true, &ts->client->dev, "%s: kzalloc for RawData_FW_CC failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: kzalloc for RawData_FW_CC failed!\n", __func__);
 		return -ENOMEM;
 	}
 
@@ -253,7 +253,7 @@ static void nvt_print_data_log_in_one_line(int32_t *data, int32_t data_num)
 
 	tmp_log = (char *)kzalloc(data_num * 7 + 1, GFP_KERNEL);
 	if (!tmp_log) {
-		input_err(true, &ts->client->dev, "%s: kzalloc for tmp_log failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: kzalloc for tmp_log failed!\n", __func__);
 		return;
 	}
 
@@ -277,7 +277,7 @@ static void nvt_print_result_log_in_one_line(uint8_t *result, int32_t result_num
 
 	tmp_log = (char *)kzalloc(result_num * 6 + 1, GFP_KERNEL);
 	if (!tmp_log) {
-		input_err(true, &ts->client->dev, "%s: kzalloc for tmp_log failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: kzalloc for tmp_log failed!\n", __func__);
 		return;
 	}
 
@@ -317,7 +317,7 @@ static void nvt_print_lmt_array(int32_t *array, int32_t x_ch, int32_t y_ch)
 
 static void nvt_print_criteria(void)
 {
-	input_info(true, &ts->client->dev, "%s: ++\n", __func__);
+	dev_info(&ts->client->dev, "%s: ++\n", __func__);
 
 	//---PS_Config_Lmt_Short_Rawdata---
 	printk("PS_Config_Lmt_Short_Rawdata_P:\n");
@@ -349,7 +349,7 @@ static void nvt_print_criteria(void)
 	printk("PS_Config_Lmt_FW_Diff_N:\n");
 	nvt_print_lmt_array(PS_Config_Lmt_FW_Diff_N, X_Channel, Y_Channel);
 
-	input_info(true, &ts->client->dev, "%s: --\n", __func__);
+	dev_info(&ts->client->dev, "%s: --\n", __func__);
 }
 
 static int32_t nvt_save_rawdata_to_csv(int32_t *rawdata, uint8_t x_ch, uint8_t y_ch, const char *file_path, uint32_t offset)
@@ -368,10 +368,10 @@ static int32_t nvt_save_rawdata_to_csv(int32_t *rawdata, uint8_t x_ch, uint8_t y
 	int32_t keydata_output_offset = 0;
 #endif /* #if TOUCH_KEY_NUM > 0 */
 
-	input_info(true, &ts->client->dev, "%s: ++\n", __func__);
+	dev_info(&ts->client->dev, "%s: ++\n", __func__);
 	fbufp = (char *)kzalloc(8192, GFP_KERNEL);
 	if (!fbufp) {
-		input_err(true, &ts->client->dev, "%s: kzalloc for fbufp failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: kzalloc for fbufp failed!\n", __func__);
 		return -ENOMEM;
 	}
 
@@ -399,7 +399,7 @@ static int32_t nvt_save_rawdata_to_csv(int32_t *rawdata, uint8_t x_ch, uint8_t y
 	set_fs(KERNEL_DS);
 	fp = filp_open(file_path, O_RDWR | O_CREAT, 0644);
 	if (fp == NULL || IS_ERR(fp)) {
-		input_err(true, &ts->client->dev, "%s: open %s failed\n", __func__, file_path);
+		dev_err(&ts->client->dev, "%s: open %s failed\n", __func__, file_path);
 		set_fs(org_fs);
 		if (fbufp) {
 			kfree(fbufp);
@@ -416,7 +416,7 @@ static int32_t nvt_save_rawdata_to_csv(int32_t *rawdata, uint8_t x_ch, uint8_t y
 	pos = offset;
 	write_ret = vfs_write(fp, (char __user *)fbufp, output_len, &pos);
 	if (write_ret <= 0) {
-		input_err(true, &ts->client->dev, "%s: write %s failed\n", __func__, file_path);
+		dev_err(&ts->client->dev, "%s: write %s failed\n", __func__, file_path);
 		set_fs(org_fs);
 		if (fp) {
 			filp_close(fp, NULL);
@@ -439,7 +439,7 @@ static int32_t nvt_save_rawdata_to_csv(int32_t *rawdata, uint8_t x_ch, uint8_t y
 		fbufp = NULL;
 	}
 
-	input_info(true, &ts->client->dev, "%s: --\n", __func__);
+	dev_info(&ts->client->dev, "%s: --\n", __func__);
 
 	return 0;
 }
@@ -466,7 +466,7 @@ static int32_t nvt_polling_hand_shake_status(void)
 	}
 
 	if (i >= retry) {
-		input_info(true, &ts->client->dev,"polling hand shake status failed, buf[1]=0x%02X\n", buf[1]);
+		dev_info(&ts->client->dev,"polling hand shake status failed, buf[1]=0x%02X\n", buf[1]);
 
 		// Read back 5 bytes from offset EVENT_MAP_HOST_CMD for debug check
 		nvt_set_page(ts->mmap->EVENT_BUF_ADDR | EVENT_MAP_HOST_CMD);
@@ -478,7 +478,7 @@ static int32_t nvt_polling_hand_shake_status(void)
 		buf[4] = 0x00;
 		buf[5] = 0x00;
 		CTP_SPI_READ(ts->client, buf, 6);
-		input_err(true, &ts->client->dev,"Read back 5 bytes from offset EVENT_MAP_HOST_CMD: 0x%02X, 0x%02X, 0x%02X, 0x%02X, 0x%02X\n", buf[1], buf[2], buf[3], buf[4], buf[5]);
+		dev_err(&ts->client->dev,"Read back 5 bytes from offset EVENT_MAP_HOST_CMD: 0x%02X, 0x%02X, 0x%02X, 0x%02X, 0x%02X\n", buf[1], buf[2], buf[3], buf[4], buf[5]);
 
 		return -1;
 	} else {
@@ -492,7 +492,7 @@ static int8_t nvt_switch_FreqHopEnDis(uint8_t FreqHopEnDis)
 	uint8_t retry = 0;
 	int8_t ret = 0;
 
-	input_info(true, &ts->client->dev,"%s  ++\n", __func__);
+	dev_info(&ts->client->dev,"%s  ++\n", __func__);
 
 	for (retry = 0; retry < 20; retry++) {
 		//---set xdata index to EVENT BUF ADDR---
@@ -514,11 +514,11 @@ static int8_t nvt_switch_FreqHopEnDis(uint8_t FreqHopEnDis)
 	}
 
 	if (unlikely(retry == 20)) {
-		input_err(true, &ts->client->dev,"switch FreqHopEnDis 0x%02X failed, buf[1]=0x%02X\n", FreqHopEnDis, buf[1]);
+		dev_err(&ts->client->dev,"switch FreqHopEnDis 0x%02X failed, buf[1]=0x%02X\n", FreqHopEnDis, buf[1]);
 		ret = -1;
 	}
 
-	input_info(true, &ts->client->dev,"%s  --\n", __func__);
+	dev_info(&ts->client->dev,"%s  --\n", __func__);
 
 	return ret;
 }
@@ -534,7 +534,7 @@ static int32_t nvt_read_baseline(int32_t *xdata)
 	int32_t k = 0;
 #endif /* #if TOUCH_KEY_NUM > 0 */
 
-	input_info(true, &ts->client->dev, "%s: ++\n", __func__);
+	dev_info(&ts->client->dev, "%s: ++\n", __func__);
 
 	nvt_read_mdata(ts->mmap->BASELINE_ADDR, ts->mmap->BASELINE_BTN_ADDR);
 
@@ -556,11 +556,11 @@ static int32_t nvt_read_baseline(int32_t *xdata)
 	printk("[sec_input] %s:\n", __func__);
 	// Save Rawdata to CSV file
 	if (nvt_save_rawdata_to_csv(xdata, X_Channel, Y_Channel, FW_RAWDATA_CSV_FILE, 0) < 0) {
-		input_err(true, &ts->client->dev, "%s: save rawdata to CSV file failed\n", __func__);
+		dev_err(&ts->client->dev, "%s: save rawdata to CSV file failed\n", __func__);
 		return -EAGAIN;
 	}
 
-	input_info(true, &ts->client->dev, "%s: --\n", __func__);
+	dev_info(&ts->client->dev, "%s: --\n", __func__);
 
 	return 0;
 }
@@ -576,7 +576,7 @@ static int32_t nvt_read_CC(int32_t *xdata)
 	int32_t k = 0;
 #endif /* #if TOUCH_KEY_NUM > 0 */
 
-	input_info(true, &ts->client->dev, "%s: ++\n", __func__);
+	dev_info(&ts->client->dev, "%s: ++\n", __func__);
 
 	if (nvt_get_fw_pipe() == 0)
 		nvt_read_mdata(ts->mmap->DIFF_PIPE1_ADDR, ts->mmap->DIFF_BTN_PIPE1_ADDR);
@@ -601,11 +601,11 @@ static int32_t nvt_read_CC(int32_t *xdata)
 	printk("[sec_input] %s:\n", __func__);
 	// Save Rawdata to CSV file
 	if (nvt_save_rawdata_to_csv(xdata, X_Channel, Y_Channel, FW_CC_CSV_FILE, 0) < 0) {
-		input_err(true, &ts->client->dev,"save rawdata to CSV file failed\n");
+		dev_err(&ts->client->dev,"save rawdata to CSV file failed\n");
 		return -EAGAIN;
 	}
 
-	input_info(true, &ts->client->dev, "%s: --\n", __func__);
+	dev_info(&ts->client->dev, "%s: --\n", __func__);
 
 	return 0;
 }
@@ -639,7 +639,7 @@ static int32_t nvt_read_fw_noise(int32_t *xdata)
 	int32_t k = 0;
 #endif /* #if TOUCH_KEY_NUM > 0 */
 
-	input_info(true, &ts->client->dev, "%s: ++\n", __func__);
+	dev_info(&ts->client->dev, "%s: ++\n", __func__);
 
 	//---Enter Test Mode---
 	if (nvt_clear_fw_status()) {
@@ -649,7 +649,7 @@ static int32_t nvt_read_fw_noise(int32_t *xdata)
 	frame_num = PS_Config_Diff_Test_Frame / 10;
 	if (frame_num <= 0)
 		frame_num = 1;
-	input_info(true, &ts->client->dev, "%s: frame_num=%d\n", __func__, frame_num);
+	dev_info(&ts->client->dev, "%s: frame_num=%d\n", __func__, frame_num);
 	nvt_enable_noise_collect(frame_num);
 	// need wait PS_Config_Diff_Test_Frame * 8.3ms
 	msleep(frame_num * 83);
@@ -687,7 +687,7 @@ static int32_t nvt_read_fw_noise(int32_t *xdata)
 	//---Leave Test Mode---
 	nvt_change_mode(NORMAL_MODE);
 
-	input_info(true, &ts->client->dev, "%s: RawData_Diff_Max:\n", __func__);
+	dev_info(&ts->client->dev, "%s: RawData_Diff_Max:\n", __func__);
 	// Save Rawdata to CSV file
 	if (nvt_save_rawdata_to_csv(RawData_Diff_Max, X_Channel, Y_Channel, NOISE_TEST_CSV_FILE, 0) < 0) {
 		pr_err("save rawdata to CSV file failed\n");
@@ -699,14 +699,14 @@ static int32_t nvt_read_fw_noise(int32_t *xdata)
 #else
 	rawdata_diff_min_offset = Y_Channel * X_Channel * 7 + Y_Channel * 2;
 #endif /* #if TOUCH_KEY_NUM > 0 */
-	input_info(true, &ts->client->dev, "%s: RawData_Diff_Min:\n", __func__);
+	dev_info(&ts->client->dev, "%s: RawData_Diff_Min:\n", __func__);
 	// Save Rawdata to CSV file
 	if (nvt_save_rawdata_to_csv(RawData_Diff_Min, X_Channel, Y_Channel, NOISE_TEST_CSV_FILE, rawdata_diff_min_offset) < 0) {
-		input_err(true, &ts->client->dev, "%s: save rawdata to CSV file failed\n", __func__);
+		dev_err(&ts->client->dev, "%s: save rawdata to CSV file failed\n", __func__);
 		return -EAGAIN;
 	}
 
-	input_info(true, &ts->client->dev, "%s: --\n", __func__);
+	dev_info(&ts->client->dev, "%s: --\n", __func__);
 
 	return 0;
 }
@@ -755,7 +755,7 @@ static int32_t nvt_read_fw_open(int32_t *xdata)
 	int32_t k = 0;
 #endif /* #if TOUCH_KEY_NUM > 0 */
 
-	input_info(true, &ts->client->dev, "%s: ++\n", __func__);
+	dev_info(&ts->client->dev, "%s: ++\n", __func__);
 
 	//---Enter Test Mode---
 	if (nvt_clear_fw_status()) {
@@ -774,7 +774,7 @@ static int32_t nvt_read_fw_open(int32_t *xdata)
 	rawdata_buf = (uint8_t *)kzalloc(IC_X_CFG_SIZE * IC_Y_CFG_SIZE * 2, GFP_KERNEL);
 #endif /* #if TOUCH_KEY_NUM > 0 */
 	if (!rawdata_buf) {
-		input_err(true, &ts->client->dev, "%s: kzalloc for rawdata_buf failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: kzalloc for rawdata_buf failed!\n", __func__);
 		return -ENOMEM;
 	}
 
@@ -826,14 +826,14 @@ static int32_t nvt_read_fw_open(int32_t *xdata)
 	nvt_change_mode(NORMAL_MODE);
 
 
-	input_info(true, &ts->client->dev, "%s: RawData_Open\n", __func__);
+	dev_info(&ts->client->dev, "%s: RawData_Open\n", __func__);
 	// Save RawData to CSV file
 	if (nvt_save_rawdata_to_csv(xdata, X_Channel, Y_Channel, OPEN_TEST_CSV_FILE, 0) < 0) {
-		input_err(true, &ts->client->dev, "%s: save rawdata to CSV file failed\n", __func__);
+		dev_err(&ts->client->dev, "%s: save rawdata to CSV file failed\n", __func__);
 		return -EAGAIN;
 	}
 
-	input_info(true, &ts->client->dev, "%s: --\n", __func__);
+	dev_info(&ts->client->dev, "%s: --\n", __func__);
 
 	return 0;
 }
@@ -851,7 +851,7 @@ static int32_t nvt_read_fw_short(int32_t *xdata)
 	int32_t k = 0;
 #endif /* #if TOUCH_KEY_NUM > 0 */
 
-	input_info(true, &ts->client->dev, "%s: ++\n", __func__);
+	dev_info(&ts->client->dev, "%s: ++\n", __func__);
 
 	//---Enter Test Mode---
 	if (nvt_clear_fw_status()) {
@@ -870,7 +870,7 @@ static int32_t nvt_read_fw_short(int32_t *xdata)
     rawdata_buf = (uint8_t *)kzalloc(X_Channel * Y_Channel * 2, GFP_KERNEL);
 #endif /* #if TOUCH_KEY_NUM > 0 */
 	if (!rawdata_buf) {
-		input_err(true, &ts->client->dev, "%s: kzalloc for rawdata_buf failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: kzalloc for rawdata_buf failed!\n", __func__);
 		return -ENOMEM;
 	}
 
@@ -920,14 +920,14 @@ static int32_t nvt_read_fw_short(int32_t *xdata)
 	//---Leave Test Mode---
 	nvt_change_mode(NORMAL_MODE);
 
-	input_info(true, &ts->client->dev, "%s: RawData_Short\n", __func__);
+	dev_info(&ts->client->dev, "%s: RawData_Short\n", __func__);
 	// Save Rawdata to CSV file
 	if (nvt_save_rawdata_to_csv(xdata, X_Channel, Y_Channel, SHORT_TEST_CSV_FILE, 0) < 0) {
 		pr_err("save rawdata to CSV file failed\n");
 		return -EAGAIN;
 	}
 
-	input_info(true, &ts->client->dev, "%s: --\n", __func__);
+	dev_info(&ts->client->dev, "%s: --\n", __func__);
 
 	return 0;
 }
@@ -1082,7 +1082,7 @@ return:
 *******************************************************/
 static int32_t c_show_selftest(struct seq_file *m, void *v)
 {
-	input_info(true, &ts->client->dev, "%s: ++\n", __func__);
+	dev_info(&ts->client->dev, "%s: ++\n", __func__);
 
 	nvt_mp_seq_printf(m, "FW Version: %d\n\n", fw_ver);
 
@@ -1125,7 +1125,7 @@ static int32_t c_show_selftest(struct seq_file *m, void *v)
 
 	nvt_mp_test_result_printed = 1;
 
-	input_info(true, &ts->client->dev, "%s: --\n", __func__);
+	dev_info(&ts->client->dev, "%s: --\n", __func__);
 
     return 0;
 }
@@ -1201,7 +1201,7 @@ static int32_t nvt_selftest_open(struct inode *inode, struct file *file)
 	TestResult_FW_DiffMax = 0;
 	TestResult_FW_DiffMin = 0;
 
-	input_info(true, &ts->client->dev, "%s: ++\n", __func__);
+	dev_info(&ts->client->dev, "%s: ++\n", __func__);
 
 	if (mutex_lock_interruptible(&ts->lock)) {
 		return -ERESTARTSYS;
@@ -1216,7 +1216,7 @@ static int32_t nvt_selftest_open(struct inode *inode, struct file *file)
 
 	if (nvt_get_fw_info()) {
 		mutex_unlock(&ts->lock);
-		input_err(true, &ts->client->dev,"get fw info failed!\n");
+		dev_err(&ts->client->dev,"get fw info failed!\n");
 		return -EAGAIN;
 	}
 
@@ -1238,24 +1238,24 @@ static int32_t nvt_selftest_open(struct inode *inode, struct file *file)
 			//---Download Normal FW---
 			nvt_update_firmware(ts->platdata->firmware_name);
 			mutex_unlock(&ts->lock);
-			input_err(true, &ts->client->dev,"mp parse device tree failed!\n");
+			dev_err(&ts->client->dev,"mp parse device tree failed!\n");
 			return -EINVAL;
 		}
 	} else {
-		input_info(true, &ts->client->dev,"Not found novatek,mp-support-dt, use default setting\n");
+		dev_info(&ts->client->dev,"Not found novatek,mp-support-dt, use default setting\n");
 		//---Print Test Criteria---
 		nvt_print_criteria();
 	}
 
 	if (nvt_switch_FreqHopEnDis(FREQ_HOP_DISABLE)) {
 		mutex_unlock(&ts->lock);
-		input_err(true, &ts->client->dev,"switch frequency hopping disable failed!\n");
+		dev_err(&ts->client->dev,"switch frequency hopping disable failed!\n");
 		return -EAGAIN;
 	}
 
 	if (nvt_check_fw_reset_state(RESET_STATE_NORMAL_RUN)) {
 		mutex_unlock(&ts->lock);
-		input_err(true, &ts->client->dev,"check fw reset state failed!\n");
+		dev_err(&ts->client->dev,"check fw reset state failed!\n");
 		return -EAGAIN;
 	}
 
@@ -1264,7 +1264,7 @@ static int32_t nvt_selftest_open(struct inode *inode, struct file *file)
 	//---Enter Test Mode---
 	if (nvt_clear_fw_status()) {
 		mutex_unlock(&ts->lock);
-		input_err(true, &ts->client->dev,"clear fw status failed!\n");
+		dev_err(&ts->client->dev,"clear fw status failed!\n");
 		return -EAGAIN;
 	}
 
@@ -1272,7 +1272,7 @@ static int32_t nvt_selftest_open(struct inode *inode, struct file *file)
 
 	if (nvt_check_fw_status()) {
 		mutex_unlock(&ts->lock);
-		input_err(true, &ts->client->dev,"check fw status failed!\n");
+		dev_err(&ts->client->dev,"check fw status failed!\n");
 		return -EAGAIN;
 	}
 
@@ -1343,19 +1343,19 @@ static int32_t nvt_selftest_open(struct inode *inode, struct file *file)
 
 	mutex_unlock(&ts->lock);
 
-	input_info(true, &ts->client->dev, "%s: --\n", __func__);
+	dev_info(&ts->client->dev, "%s: --\n", __func__);
 
 	nvt_mp_test_result_printed = 0;
 
 	return seq_open(file, &nvt_selftest_seq_ops);
 }
 
-static const struct file_operations nvt_selftest_fops = {
-	.owner = THIS_MODULE,
-	.open = nvt_selftest_open,
-	.read = seq_read,
-	.llseek = seq_lseek,
-	.release = seq_release,
+static const struct proc_ops nvt_selftest_fops = {
+	
+	.proc_open = nvt_selftest_open,
+	.proc_read = seq_read,
+	.proc_lseek = seq_lseek,
+	.proc_release = seq_release,
 };
 
 #ifdef CONFIG_OF
@@ -1376,13 +1376,13 @@ int32_t nvt_mp_parse_ain(struct device_node *np, const char *name, uint8_t *arra
 	data = of_find_property(np, name, &len);
 	len /= sizeof(u32);
 	if ((!data) || (!len) || (len != size)) {
-		input_err(true, &ts->client->dev, "%s: error find %s. len=%d\n", __func__, name, len);
+		dev_err(&ts->client->dev, "%s: error find %s. len=%d\n", __func__, name, len);
 		return -1;
 	} else {
-		input_info(true, &ts->client->dev, "%s: %s. len=%d\n", __func__, name, len);
+		dev_info(&ts->client->dev, "%s: %s. len=%d\n", __func__, name, len);
 		ret = of_property_read_u32_array(np, name, tmp, len);
 		if (ret) {
-			input_err(true, &ts->client->dev, "%s: error reading %s. ret=%d\n", __func__, name, ret);
+			dev_err(&ts->client->dev, "%s: error reading %s. ret=%d\n", __func__, name, ret);
 			return -1;
 		}
 
@@ -1412,11 +1412,11 @@ int32_t nvt_mp_parse_u32(struct device_node *np, const char *name, int32_t *para
 
 	ret = of_property_read_u32(np, name, para);
 	if (ret) {
-		input_err(true, &ts->client->dev, "%s: error reading %s. ret=%d\n", __func__, name, ret);
+		dev_err(&ts->client->dev, "%s: error reading %s. ret=%d\n", __func__, name, ret);
 		return -1;
 	} else {
 #if NVT_DEBUG
-		input_info(true, &ts->client->dev, "%s: %s=%d\n", __func__, name, *para);
+		dev_info(&ts->client->dev, "%s: %s=%d\n", __func__, name, *para);
 #endif
 	}
 
@@ -1442,13 +1442,13 @@ int32_t nvt_mp_parse_array(struct device_node *np, const char *name, int32_t *ar
 	data = of_find_property(np, name, &len);
 	len /= sizeof(u32);
 	if ((!data) || (!len) || (len < size)) {
-		input_err(true, &ts->client->dev, "%s: error find %s. len=%d\n", __func__, name, len);
+		dev_err(&ts->client->dev, "%s: error find %s. len=%d\n", __func__, name, len);
 		return -1;
 	} else {
-		input_info(true, &ts->client->dev, "%s: %s. len=%d\n", __func__, name, len);
+		dev_info(&ts->client->dev, "%s: %s. len=%d\n", __func__, name, len);
 		ret = of_property_read_u32_array(np, name, array, len);
 		if (ret) {
-			input_err(true, &ts->client->dev, "%s: error reading %s. ret=%d\n", __func__, name, ret);
+			dev_err(&ts->client->dev, "%s: error reading %s. ret=%d\n", __func__, name, ret);
 			return -1;
 		}
 
@@ -1480,19 +1480,19 @@ int32_t nvt_mp_parse_dt(struct device_node *root, const char *node_compatible)
 	struct device_node *np = root;
 	struct device_node *child = NULL;
 
-	input_info(true, &ts->client->dev, "%s: Parse mp criteria for node %s\n", __func__, node_compatible);
+	dev_info(&ts->client->dev, "%s: Parse mp criteria for node %s\n", __func__, node_compatible);
 
 	/* find each MP sub-nodes */
 	for_each_child_of_node(root, child) {
 		/* find the specified node */
 		if (of_device_is_compatible(child, node_compatible)) {
-			input_info(true, &ts->client->dev, "%s: found child node %s\n", __func__, node_compatible);
+			dev_info(&ts->client->dev, "%s: found child node %s\n", __func__, node_compatible);
 			np = child;
 			break;
 		}
 	}
 	if (child == NULL) {
-		input_err(true, &ts->client->dev, "%s: Not found compatible node %s!\n", __func__, node_compatible);
+		dev_err(&ts->client->dev, "%s: Not found compatible node %s!\n", __func__, node_compatible);
 		return -1;
 	}
 
@@ -1569,7 +1569,7 @@ int32_t nvt_mp_parse_dt(struct device_node *root, const char *node_compatible)
 	if (nvt_mp_parse_u32(np, "PS_Config_Diff_Test_Frame", &PS_Config_Diff_Test_Frame))
 		return -1;
 
-	input_info(true, &ts->client->dev, "%s: Parse mp criteria done!\n", __func__);
+	dev_info(&ts->client->dev, "%s: Parse mp criteria done!\n", __func__);
 
 	return 0;
 }
@@ -1587,15 +1587,15 @@ int32_t nvt_mp_proc_init(void)
 {
 	NVT_proc_selftest_entry = proc_create("nvt_selftest", 0444, NULL, &nvt_selftest_fops);
 	if (NVT_proc_selftest_entry == NULL) {
-		input_err(true, &ts->client->dev, "%s: create /proc/nvt_selftest Failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: create /proc/nvt_selftest Failed!\n", __func__);
 		return -1;
 	} else {
 		if(nvt_mp_buffer_init()) {
-			input_err(true, &ts->client->dev, "%s: Allocate mp memory failed\n", __func__);
+			dev_err(&ts->client->dev, "%s: Allocate mp memory failed\n", __func__);
 			return -1;
 		}
 		else {
-			input_info(true, &ts->client->dev, "%s: create /proc/nvt_selftest Succeeded!\n", __func__);
+			dev_info(&ts->client->dev, "%s: create /proc/nvt_selftest Succeeded!\n", __func__);
 		}
 		return 0;
 	}
@@ -1616,7 +1616,7 @@ void nvt_mp_proc_deinit(void)
 	if (NVT_proc_selftest_entry != NULL) {
 		remove_proc_entry("nvt_selftest", NULL);
 		NVT_proc_selftest_entry = NULL;
-		input_info(true, &ts->client->dev, "%s: Removed /proc/nvt_selftest\n", __func__);
+		dev_info(&ts->client->dev, "%s: Removed /proc/nvt_selftest\n", __func__);
 	}
 }
 #endif /* #if NVT_TOUCH_MP */

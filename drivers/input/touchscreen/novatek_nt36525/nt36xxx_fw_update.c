@@ -75,7 +75,7 @@ static int32_t nvt_get_fw_need_write_size(const struct firmware *fw_entry)
 		/* check if there is end flag "NVT" at the end of this sector */
 		if (strncmp(&fw_entry->data[i * FLASH_SECTOR_SIZE - NVT_FLASH_END_FLAG_LEN], "NVT", NVT_FLASH_END_FLAG_LEN) == 0) {
 			fw_need_write_size = i * FLASH_SECTOR_SIZE;
-			input_info(true, &ts->client->dev, "%s: fw_need_write_size = %zu(0x%zx), NVT end flag\n",
+			dev_info(&ts->client->dev, "%s: fw_need_write_size = %zu(0x%zx), NVT end flag\n",
 						__func__, fw_need_write_size, fw_need_write_size);
 			return 0;
 		}
@@ -83,13 +83,13 @@ static int32_t nvt_get_fw_need_write_size(const struct firmware *fw_entry)
 		/* check if there is end flag "MOD" at the end of this sector */
 		if (strncmp(&fw_entry->data[i * FLASH_SECTOR_SIZE - NVT_FLASH_END_FLAG_LEN], "MOD", NVT_FLASH_END_FLAG_LEN) == 0) {
 			fw_need_write_size = i * FLASH_SECTOR_SIZE;
-			input_info(true, &ts->client->dev, "%s: fw_need_write_size = %zu(0x%zx), MOD end flag\n",
+			dev_info(&ts->client->dev, "%s: fw_need_write_size = %zu(0x%zx), MOD end flag\n",
 						__func__, fw_need_write_size, fw_need_write_size);
 			return 0;
 		}
 	}
 
-	input_err(true, &ts->client->dev, "%s: end flag \"NVT\" \"MOD\" not found!\n", __func__);
+	dev_err(&ts->client->dev, "%s: end flag \"NVT\" \"MOD\" not found!\n", __func__);
 	return -1;
 }
 
@@ -109,7 +109,7 @@ static int32_t nvt_download_init(void)
 	if (fwbuf == NULL) {
 		fwbuf = (uint8_t *)kzalloc((NVT_TRANSFER_LEN + 1 + DUMMY_BYTES), GFP_KERNEL);
 		if(fwbuf == NULL) {
-			input_err(true, &ts->client->dev, "%s: kzalloc for fwbuf failed!\n", __func__);
+			dev_err(&ts->client->dev, "%s: kzalloc for fwbuf failed!\n", __func__);
 			return -ENOMEM;
 		}
 	}
@@ -183,13 +183,13 @@ static int32_t nvt_bin_header_parser(const u8 *fwdata, size_t fwsize)
 	 * ilm_dlm_num (ILM & DLM) + ovly_sec_num + info_sec_num
 	 */
 	partition = ilm_dlm_num + ovly_sec_num + info_sec_num;
-	input_info(true, &ts->client->dev, "%s: ovly_info = %d, ilm_dlm_num = %d, ovly_sec_num = %d, info_sec_num = %d, partition = %d\n",
+	dev_info(&ts->client->dev, "%s: ovly_info = %d, ilm_dlm_num = %d, ovly_sec_num = %d, info_sec_num = %d, partition = %d\n",
 					__func__, ovly_info, ilm_dlm_num, ovly_sec_num, info_sec_num, partition);
 
 	/* allocated memory for header info */
 	bin_map = (struct nvt_ts_bin_map *)kzalloc((partition+1) * sizeof(struct nvt_ts_bin_map), GFP_KERNEL);
 	if(bin_map == NULL) {
-		input_err(true, &ts->client->dev, "%s: kzalloc for bin_map failed!\n", __func__);
+		dev_err(&ts->client->dev, "%s: kzalloc for bin_map failed!\n", __func__);
 		return -ENOMEM;
 	}
 
@@ -209,7 +209,7 @@ static int32_t nvt_bin_header_parser(const u8 *fwdata, size_t fwsize)
 				if ((bin_map[list].BIN_addr + bin_map[list].size) < fwsize)
 					bin_map[list].crc = CheckSum(&fwdata[bin_map[list].BIN_addr], bin_map[list].size);
 				else {
-					input_err(true, &ts->client->dev, "%s: access range (0x%08X to 0x%08X) is larger than bin size!\n",
+					dev_err(&ts->client->dev, "%s: access range (0x%08X to 0x%08X) is larger than bin size!\n",
 							__func__, bin_map[list].BIN_addr, bin_map[list].BIN_addr + bin_map[list].size);
 					return -EINVAL;
 				}
@@ -237,7 +237,7 @@ static int32_t nvt_bin_header_parser(const u8 *fwdata, size_t fwsize)
 				if ((bin_map[list].BIN_addr + bin_map[list].size) < fwsize)
 					bin_map[list].crc = CheckSum(&fwdata[bin_map[list].BIN_addr], bin_map[list].size);
 				else {
-					input_err(true, &ts->client->dev, "%s: access range (0x%08X to 0x%08X) is larger than bin size!\n",
+					dev_err(&ts->client->dev, "%s: access range (0x%08X to 0x%08X) is larger than bin size!\n",
 							__func__, bin_map[list].BIN_addr, bin_map[list].BIN_addr + bin_map[list].size);
 					return -EINVAL;
 				}
@@ -267,7 +267,7 @@ static int32_t nvt_bin_header_parser(const u8 *fwdata, size_t fwsize)
 				if ((bin_map[list].BIN_addr + bin_map[list].size) < fwsize)
 					bin_map[list].crc = CheckSum(&fwdata[bin_map[list].BIN_addr], bin_map[list].size);
 				else {
-					input_err(true, &ts->client->dev, "%s: access range (0x%08X to 0x%08X) is larger than bin size!\n",
+					dev_err(&ts->client->dev, "%s: access range (0x%08X to 0x%08X) is larger than bin size!\n",
 							__func__, bin_map[list].BIN_addr, bin_map[list].BIN_addr + bin_map[list].size);
 					return -EINVAL;
 				}
@@ -277,12 +277,12 @@ static int32_t nvt_bin_header_parser(const u8 *fwdata, size_t fwsize)
 
 		/* BIN size error detect */
 		if ((bin_map[list].BIN_addr + bin_map[list].size) > fwsize) {
-			input_err(true, &ts->client->dev, "%s: access range (0x%08X to 0x%08X) is larger than bin size!\n",
+			dev_err(&ts->client->dev, "%s: access range (0x%08X to 0x%08X) is larger than bin size!\n",
 					__func__, bin_map[list].BIN_addr, bin_map[list].BIN_addr + bin_map[list].size);
 			return -EINVAL;
 		}
 
-		input_err(true, &ts->client->dev, "%s: [%d][%s] SRAM (0x%08X), SIZE (0x%08X), BIN (0x%08X), CRC (0x%08X)\n",
+		dev_err(&ts->client->dev, "%s: [%d][%s] SRAM (0x%08X), SIZE (0x%08X), BIN (0x%08X), CRC (0x%08X)\n",
 				__func__, list, bin_map[list].name,
 				bin_map[list].SRAM_addr, bin_map[list].size,  bin_map[list].BIN_addr, bin_map[list].crc);
 	}
@@ -323,15 +323,15 @@ static int32_t update_firmware_request(const char *filename)
 	}
 
 	while (1) {
-		input_info(true, &ts->client->dev,"filename is %s\n", filename);
+		dev_info(&ts->client->dev,"filename is %s\n", filename);
 
 		if(ts->isUMS) {
-			input_info(true, &ts->client->dev,"%s ts->isUMS\n", __func__);
+			dev_info(&ts->client->dev,"%s ts->isUMS\n", __func__);
 			if(tmp_fw_entry.data != NULL) {
-				input_info(true, &ts->client->dev,"%s UMS FW present\n", __func__);
+				dev_info(&ts->client->dev,"%s UMS FW present\n", __func__);
 				fw_entry = &tmp_fw_entry;
 			} else {
-				input_info(true, &ts->client->dev,"%s UMS FW NOT present\n", __func__);
+				dev_info(&ts->client->dev,"%s UMS FW NOT present\n", __func__);
 				ts->isUMS = false;
 			}
 		}
@@ -339,22 +339,22 @@ static int32_t update_firmware_request(const char *filename)
 		if(!ts->isUMS){
 			ret = request_firmware(&fw_entry, filename, &ts->client->dev);
 			if (ret) {
-			input_err(true, &ts->client->dev,"firmware load failed, ret=%d\n", ret);
+			dev_err(&ts->client->dev,"firmware load failed, ret=%d\n", ret);
 			goto request_fail;
 			}
 		}
 
 		// check FW need to write size
 		if (nvt_get_fw_need_write_size(fw_entry)) {
-			input_err(true, &ts->client->dev,"get fw need to write size fail!\n");
+			dev_err(&ts->client->dev,"get fw need to write size fail!\n");
 			ret = -EINVAL;
 			goto invalid;
 		}
 
 		// check if FW version add FW version bar equals 0xFF
 		if (*(fw_entry->data + FW_BIN_VER_OFFSET) + *(fw_entry->data + FW_BIN_VER_BAR_OFFSET) != 0xFF) {
-			input_err(true, &ts->client->dev,"bin file FW_VER + FW_VER_BAR should be 0xFF!\n");
-			input_err(true, &ts->client->dev,"FW_VER=0x%02X, FW_VER_BAR=0x%02X\n", *(fw_entry->data+FW_BIN_VER_OFFSET), *(fw_entry->data+FW_BIN_VER_BAR_OFFSET));
+			dev_err(&ts->client->dev,"bin file FW_VER + FW_VER_BAR should be 0xFF!\n");
+			dev_err(&ts->client->dev,"FW_VER=0x%02X, FW_VER_BAR=0x%02X\n", *(fw_entry->data+FW_BIN_VER_OFFSET), *(fw_entry->data+FW_BIN_VER_BAR_OFFSET));
 			ret = -ENOEXEC;
 			goto invalid;
 		}
@@ -362,7 +362,7 @@ static int32_t update_firmware_request(const char *filename)
 		/* BIN Header Parser */
 		ret = nvt_bin_header_parser(fw_entry->data, fw_entry->size);
 		if (ret) {
-			input_err(true, &ts->client->dev,"bin header parser failed\n");
+			dev_err(&ts->client->dev,"bin header parser failed\n");
 			goto invalid;
 		} else {
 			ts->fw_ver_bin[0] = fw_entry->data[FW_BIN_IC_ID];
@@ -371,16 +371,16 @@ static int32_t update_firmware_request(const char *filename)
 			ts->fw_ver_bin[3] = fw_entry->data[FW_BIN_VER_OFFSET];
 			ts->fw_ver_bin_bar = fw_entry->data[FW_BIN_VER_BAR_OFFSET];
 
-			input_err(true, &ts->client->dev,"%s: fw_ver_bin = %02X%02X%02X%02X\n", __func__,
+			dev_err(&ts->client->dev,"%s: fw_ver_bin = %02X%02X%02X%02X\n", __func__,
 				ts->fw_ver_bin[0], ts->fw_ver_bin[1], ts->fw_ver_bin[2], ts->fw_ver_bin[3]);
 			break;
 		}
 
 invalid:
 		if(ts->isUMS) {
-			input_info(true, &ts->client->dev,"%s UMS Update NO update_firmware_release\n", __func__);
+			dev_info(&ts->client->dev,"%s UMS Update NO update_firmware_release\n", __func__);
 		} else {
-			input_info(true, &ts->client->dev,"%s BUILT-IN Update update_firmware_release\n", __func__);
+			dev_info(&ts->client->dev,"%s BUILT-IN Update update_firmware_release\n", __func__);
 			update_firmware_release();
 		}
 		if (!IS_ERR_OR_NULL(bin_map)) {
@@ -391,7 +391,7 @@ invalid:
 request_fail:
 		retry++;
 		if(unlikely(retry > 2)) {
-			input_err(true, &ts->client->dev,"error, retry=%d\n", retry);
+			dev_err(&ts->client->dev,"error, retry=%d\n", retry);
 			break;
 		}
 	}
@@ -417,12 +417,12 @@ static int32_t nvt_read_ram_and_save_file(uint32_t addr, uint16_t len, char *nam
 	mm_segment_t org_fs;
 
 	sprintf(file, "%s/dump_%s.bin", NVT_DUMP_PARTITION_PATH, name);
-	input_info(true, &ts->client->dev, "%s: Dump [%s] from 0x%08X to 0x%08X\n",
+	dev_info(&ts->client->dev, "%s: Dump [%s] from 0x%08X to 0x%08X\n",
 				__func__, file, addr, addr+len);
 
 	fbufp = (uint8_t *)kzalloc(len+1, GFP_KERNEL);
 	if(fbufp == NULL) {
-		input_info(true, &ts->client->dev, "%s: kzalloc for fbufp failed!\n", __func__);
+		dev_info(&ts->client->dev, "%s: kzalloc for fbufp failed!\n", __func__);
 		ret = -ENOMEM;
 		goto alloc_buf_fail;
 	}
@@ -432,7 +432,7 @@ static int32_t nvt_read_ram_and_save_file(uint32_t addr, uint16_t len, char *nam
 	fp = filp_open(file, O_RDWR | O_CREAT, 0644);
 	if (fp == NULL || IS_ERR(fp)) {
 		ret = -ENOMEM;
-		input_info(true, &ts->client->dev, "%s: open file failed\n", __func__);
+		dev_info(&ts->client->dev, "%s: open file failed\n", __func__);
 		goto open_file_fail;
 	}
 
@@ -446,7 +446,7 @@ static int32_t nvt_read_ram_and_save_file(uint32_t addr, uint16_t len, char *nam
 	/* Write to file */
 	ret = vfs_write(fp, (char __user *)fbufp+1, len, &file_offset);
 	if (ret != len) {
-		input_info(true, &ts->client->dev, "%s: write file failed\n", __func__);
+		dev_info(&ts->client->dev, "%s: write file failed\n", __func__);
 		goto open_file_fail;
 	} else {
 		ret = 0;
@@ -487,17 +487,17 @@ static int32_t nvt_dump_partition(void)
 	int32_t ret = 0;
 
 	if (NVT_DUMP_PARTITION_LEN >= sizeof(ts->rbuf)) {
-		input_err(true, &ts->client->dev, "%s: dump len %d is larger than buffer size %ld\n",
+		dev_err(&ts->client->dev, "%s: dump len %d is larger than buffer size %ld\n",
 				__func__, NVT_DUMP_PARTITION_LEN, sizeof(ts->rbuf));
 		return -EINVAL;
 	} else if (NVT_DUMP_PARTITION_LEN >= NVT_TRANSFER_LEN) {
-		input_err(true, &ts->client->dev, "%s: dump len %d is larger than NVT_TRANSFER_LEN\n",
+		dev_err(&ts->client->dev, "%s: dump len %d is larger than NVT_TRANSFER_LEN\n",
 				__func__, NVT_DUMP_PARTITION_LEN);
 		return -EINVAL;
 	}
 
 	if (bin_map == NULL) {
-		input_err(true, &ts->client->dev, "%s: bin_map is NULL\n", __func__);
+		dev_err(&ts->client->dev, "%s: bin_map is NULL\n", __func__);
 		return -ENOMEM;
 	}
 
@@ -527,7 +527,7 @@ static int32_t nvt_dump_partition(void)
 			/* dump for debug download firmware */
 			ret = nvt_read_ram_and_save_file(SRAM_addr, len, name);
 			if (ret < 0) {
-				input_err(true, &ts->client->dev, "%s: nvt_read_ram_and_save_file failed, ret = %d\n", __func__, ret);
+				dev_err(&ts->client->dev, "%s: nvt_read_ram_and_save_file failed, ret = %d\n", __func__, ret);
 				goto out;
 			}
 
@@ -574,7 +574,7 @@ static int32_t nvt_write_sram(const u8 *fwdata,
 		//---set xdata index to start address of SRAM---
 		ret = nvt_set_page(SRAM_addr);
 		if (ret) {
-			input_err(true, &ts->client->dev, "%s: set page failed, ret = %d\n", __func__, ret);
+			dev_err(&ts->client->dev, "%s: set page failed, ret = %d\n", __func__, ret);
 			return ret;
 		}
 
@@ -583,7 +583,7 @@ static int32_t nvt_write_sram(const u8 *fwdata,
 		memcpy(fwbuf+1, &fwdata[BIN_addr], len);	//payload
 		ret = CTP_SPI_WRITE(ts->client, fwbuf, len+1);
 		if (ret) {
-			input_err(true, &ts->client->dev, "%s: write to sram failed, ret = %d\n", __func__, ret);
+			dev_err(&ts->client->dev, "%s: write to sram failed, ret = %d\n", __func__, ret);
 			return ret;
 		}
 
@@ -624,7 +624,7 @@ static int32_t nvt_write_firmware(const u8 *fwdata, size_t fwsize)
 
 		/* Check data size */
 		if ((BIN_addr + size) > fwsize) {
-			input_err(true, &ts->client->dev, "%s: access range (0x%08X to 0x%08X) is larger than bin size!\n",
+			dev_err(&ts->client->dev, "%s: access range (0x%08X to 0x%08X) is larger than bin size!\n",
 					__func__, BIN_addr, BIN_addr + size);
 			ret = -EINVAL;
 			goto out;
@@ -639,7 +639,7 @@ static int32_t nvt_write_firmware(const u8 *fwdata, size_t fwsize)
 		/* write data to SRAM */
 		ret = nvt_write_sram(fwdata, SRAM_addr, size, BIN_addr);
 		if (ret) {
-			input_err(true, &ts->client->dev, "%s: sram program failed, ret = %d\n", __func__, ret);
+			dev_err(&ts->client->dev, "%s: sram program failed, ret = %d\n", __func__, ret);
 			goto out;
 		}
 	}
@@ -672,7 +672,7 @@ static int32_t nvt_check_fw_checksum(void)
 	fwbuf[0] = (ts->mmap->R_ILM_CHECKSUM_ADDR) & 0x7F;
 	ret = CTP_SPI_READ(ts->client, fwbuf, len+1);
 	if (ret) {
-		input_err(true, &ts->client->dev,"Read fw checksum failed\n");
+		dev_err(&ts->client->dev,"Read fw checksum failed\n");
 		return ret;
 	}
 
@@ -689,7 +689,7 @@ static int32_t nvt_check_fw_checksum(void)
 			continue;
 
 		if (bin_map[list].crc != fw_checksum) {
-			input_err(true, &ts->client->dev,"[%d] BIN_checksum=0x%08X, FW_checksum=0x%08X\n",
+			dev_err(&ts->client->dev,"[%d] BIN_checksum=0x%08X, FW_checksum=0x%08X\n",
 					list, bin_map[list].crc, fw_checksum);
 			ret = -EIO;
 		}
@@ -707,7 +707,7 @@ int nvt_get_checksum(struct nvt_ts_data *ts, u8 *csum_result, u8 csum_size)
 	u8 temp[BLOCK_64KB_NUM * 4 + 1] = { 0 };
 
 	if ((len > csum_size) && (!ts->hw_crc)) {
-		input_err(true, &ts->client->dev,"Buffer size is too short!\n");
+		dev_err(&ts->client->dev,"Buffer size is too short!\n");
 		return -EINVAL;
 	}
 
@@ -720,7 +720,7 @@ int nvt_get_checksum(struct nvt_ts_data *ts, u8 *csum_result, u8 csum_size)
 	fwbuf[0] = (ts->mmap->R_ILM_CHECKSUM_ADDR) & 0x7F;
 	ret = CTP_SPI_READ(ts->client, fwbuf, len+1);
 	if (ret) {
-		input_err(true, &ts->client->dev,"Read fw checksum failed\n");
+		dev_err(&ts->client->dev,"Read fw checksum failed\n");
 		return ret;
 	}
 
@@ -839,7 +839,7 @@ static void nvt_read_bld_hw_crc(void)
 	buf[0] = ts->mmap->BLD_ILM_DLM_CRC_ADDR & 0x7F;
 	buf[1] = 0x00;
 	CTP_SPI_READ(ts->client, buf, 2);
-	input_info(true, &ts->client->dev,"crc_done = %d, ilm_crc_flag = %d, dlm_crc_flag = %d\n",
+	dev_info(&ts->client->dev,"crc_done = %d, ilm_crc_flag = %d, dlm_crc_flag = %d\n",
 			(buf[1] >> 2) & 0x01, (buf[1] >> 0) & 0x01, (buf[1] >> 1) & 0x01);
 
 	/* ILM CRC */
@@ -861,7 +861,7 @@ static void nvt_read_bld_hw_crc(void)
 	CTP_SPI_READ(ts->client, buf, 5);
 	r_crc = buf[1] | (buf[2] << 8) | (buf[3] << 16) | (buf[4] << 24);
 
-	input_info(true, &ts->client->dev,"ilm: bin crc = 0x%08X, golden = 0x%08X, result = 0x%08X\n",
+	dev_info(&ts->client->dev,"ilm: bin crc = 0x%08X, golden = 0x%08X, result = 0x%08X\n",
 			bin_map[0].crc, g_crc, r_crc);
 
 	/* DLM CRC */
@@ -883,7 +883,7 @@ static void nvt_read_bld_hw_crc(void)
 	CTP_SPI_READ(ts->client, buf, 5);
 	r_crc = buf[1] | (buf[2] << 8) | (buf[3] << 16) | (buf[4] << 24);
 
-	input_info(true, &ts->client->dev,"dlm: bin crc = 0x%08X, golden = 0x%08X, result = 0x%08X\n",
+	dev_info(&ts->client->dev,"dlm: bin crc = 0x%08X, golden = 0x%08X, result = 0x%08X\n",
 			bin_map[1].crc, g_crc, r_crc);
 
 	return;
@@ -911,14 +911,14 @@ static int32_t nvt_download_firmware_hw_crc(void)
 		/* Start to write firmware process */
 		ret = nvt_write_firmware(fw_entry->data, fw_entry->size);
 		if (ret) {
-			input_err(true, &ts->client->dev, "%s: Write_Firmware failed. (%d)\n", __func__, ret);
+			dev_err(&ts->client->dev, "%s: Write_Firmware failed. (%d)\n", __func__, ret);
 			goto fail;
 		}
 
 #if NVT_DUMP_PARTITION
 		ret = nvt_dump_partition();
 		if (ret) {
-			input_err(true, &ts->client->dev, "%s: nvt_dump_partition failed, ret = %d\n", __func__, ret);
+			dev_err(&ts->client->dev, "%s: nvt_dump_partition failed, ret = %d\n", __func__, ret);
 		}
 #endif
 
@@ -936,7 +936,7 @@ static int32_t nvt_download_firmware_hw_crc(void)
 
 		ret = nvt_check_fw_reset_state(RESET_STATE_INIT);
 		if (ret) {
-			input_err(true, &ts->client->dev, "%s: nvt_check_fw_reset_state failed. (%d)\n", __func__, ret);
+			dev_err(&ts->client->dev, "%s: nvt_check_fw_reset_state failed. (%d)\n", __func__, ret);
 			goto fail;
 		} else {
 			break;
@@ -945,7 +945,7 @@ static int32_t nvt_download_firmware_hw_crc(void)
 fail:
 		retry++;
 		if(unlikely(retry > 2)) {
-			input_err(true, &ts->client->dev, "%s: error, retry=%d\n", __func__, retry);
+			dev_err(&ts->client->dev, "%s: error, retry=%d\n", __func__, retry);
 			nvt_read_bld_hw_crc();
 			break;
 		}
@@ -993,14 +993,14 @@ static int32_t nvt_download_firmware(void)
 		/* Start to write firmware process */
 		ret = nvt_write_firmware(fw_entry->data, fw_entry->size);
 		if (ret) {
-			input_err(true, &ts->client->dev,"Write_Firmware failed. (%d)\n", ret);
+			dev_err(&ts->client->dev,"Write_Firmware failed. (%d)\n", ret);
 			goto fail;
 		}
 
 #if NVT_DUMP_PARTITION
 		ret = nvt_dump_partition();
 		if (ret) {
-			input_err(true, &ts->client->dev,"nvt_dump_partition failed, ret = %d\n", ret);
+			dev_err(&ts->client->dev,"nvt_dump_partition failed, ret = %d\n", ret);
 		}
 #endif
 
@@ -1009,14 +1009,14 @@ static int32_t nvt_download_firmware(void)
 
 		ret = nvt_check_fw_reset_state(RESET_STATE_INIT);
 		if (ret) {
-			input_err(true, &ts->client->dev,"nvt_check_fw_reset_state failed. (%d)\n", ret);
+			dev_err(&ts->client->dev,"nvt_check_fw_reset_state failed. (%d)\n", ret);
 			goto fail;
 		}
 
 		/* check fw checksum result */
 		ret = nvt_check_fw_checksum();
 		if (ret) {
-			input_err(true, &ts->client->dev,"firmware checksum not match, retry=%d\n", retry);
+			dev_err(&ts->client->dev,"firmware checksum not match, retry=%d\n", retry);
 			goto fail;
 		} else {
 			break;
@@ -1025,7 +1025,7 @@ static int32_t nvt_download_firmware(void)
 fail:
 		retry++;
 		if(unlikely(retry > 2)) {
-			input_err(true, &ts->client->dev,"error, retry=%d\n", retry);
+			dev_err(&ts->client->dev,"error, retry=%d\n", retry);
 			break;
 		}
 	}
@@ -1048,21 +1048,21 @@ int32_t nvt_update_firmware(const char *firmware_name)
 
 	if (firmware_name == NULL || strlen(firmware_name) == 0) {
 		ret = -EINVAL;
-		input_err(true, &ts->client->dev,"%s : firmware_name is null\n", __func__);
+		dev_err(&ts->client->dev,"%s : firmware_name is null\n", __func__);
 		goto request_firmware_fail;
 	}
 
 	// request bin file in "/etc/firmware"
 	ret = update_firmware_request(firmware_name);
 	if (ret) {
-		input_err(true, &ts->client->dev,"update_firmware_request failed. (%d)\n", ret);
+		dev_err(&ts->client->dev,"update_firmware_request failed. (%d)\n", ret);
 		goto request_firmware_fail;
 	}
 
 	/* initial buffer and variable */
 	ret = nvt_download_init();
 	if (ret) {
-		input_err(true, &ts->client->dev,"Download Init failed. (%d)\n", ret);
+		dev_err(&ts->client->dev,"Download Init failed. (%d)\n", ret);
 		goto download_fail;
 	}
 
@@ -1072,17 +1072,17 @@ int32_t nvt_update_firmware(const char *firmware_name)
 	else
 		ret = nvt_download_firmware();
 	if (ret) {
-		input_err(true, &ts->client->dev,"Download Firmware failed. (%d)\n", ret);
+		dev_err(&ts->client->dev,"Download Firmware failed. (%d)\n", ret);
 		goto download_fail;
 	}
 
-	input_info(true, &ts->client->dev, "%s: Update firmware success! <%ld us>\n",
+	dev_info(&ts->client->dev, "%s: Update firmware success! <%ld us>\n",
 			__func__, (end.tv_sec - start.tv_sec)*1000000L + (end.tv_usec - start.tv_usec));
 
 	/* Get FW Info */
 	ret = nvt_get_fw_info();
 	if (ret) {
-		input_err(true, &ts->client->dev,"nvt_get_fw_info failed. (%d)\n", ret);
+		dev_err(&ts->client->dev,"nvt_get_fw_info failed. (%d)\n", ret);
 	}
 
 download_fail:
@@ -1091,9 +1091,9 @@ download_fail:
 		bin_map = NULL;
 	}
 	if(ts->isUMS) {
-			input_info(true, &ts->client->dev,"%s UMS Update NO update_firmware_release\n", __func__);
+			dev_info(&ts->client->dev,"%s UMS Update NO update_firmware_release\n", __func__);
 	} else {
-		input_info(true, &ts->client->dev,"%s BUILT-IN Update update_firmware_release\n", __func__);
+		dev_info(&ts->client->dev,"%s BUILT-IN Update update_firmware_release\n", __func__);
 		update_firmware_release();
 	}
 request_firmware_fail:
@@ -1116,7 +1116,7 @@ int nvt_ts_fw_update_from_ums(struct nvt_ts_data *ts)
 
 	fp = filp_open(NVT_TS_DEFAULT_UMS_FW, O_RDONLY, S_IRUSR);
 	if (IS_ERR(fp)) {
-		input_err(true, &ts->client->dev,"%s: failed to open %s\n",
+		dev_err(&ts->client->dev,"%s: failed to open %s\n",
 			__func__, NVT_TS_DEFAULT_UMS_FW);
 			mutex_unlock(&ts->lock);
 			set_fs(old_fs);
@@ -1134,21 +1134,21 @@ int nvt_ts_fw_update_from_ums(struct nvt_ts_data *ts)
 
 		fw_data = vzalloc(fw_size);
 		if (!fw_data) {
-			input_err(true, &ts->client->dev,"%s: failed to alloc mem\n", __func__);
+			dev_err(&ts->client->dev,"%s: failed to alloc mem\n", __func__);
 			ret = -ENOMEM;
 			goto out;
 		}
 
 		nread = vfs_read(fp, (char __user *)fw_data, fw_size, &fp->f_pos);
 		if (nread != fw_size) {
-			input_err(true, &ts->client->dev,"%s: failed to read firmware file, nread %ld Bytes\n",
+			dev_err(&ts->client->dev,"%s: failed to read firmware file, nread %ld Bytes\n",
 				__func__, nread);
 			ret = -EIO;
 
 		} else {
-			input_info(true, &ts->client->dev,"%s: start, file path %s, size %ld Bytes\n",
+			dev_info(&ts->client->dev,"%s: start, file path %s, size %ld Bytes\n",
 				__func__, NVT_TS_DEFAULT_UMS_FW, fw_size);
-			input_info(true, &ts->client->dev,"%s: firmware version %02X\n",
+			dev_info(&ts->client->dev,"%s: firmware version %02X\n",
 				__func__, fw_data[FW_BIN_VER_OFFSET]);
 
 //			if (ts->client->irq)
@@ -1169,15 +1169,15 @@ int nvt_ts_fw_update_from_ums(struct nvt_ts_data *ts)
 //				enable_irq(ts->client->irq);
 			// check FW need to write size
 			if (nvt_get_fw_need_write_size(fw_entry)) {
-				input_err(true, &ts->client->dev,"get fw need to write size fail!\n");
+				dev_err(&ts->client->dev,"get fw need to write size fail!\n");
 				ret = -EINVAL;
 				goto download_fail;
 			}
 
 			// check if FW version add FW version bar equals 0xFF
 			if (*(fw_entry->data + FW_BIN_VER_OFFSET) + *(fw_entry->data + FW_BIN_VER_BAR_OFFSET) != 0xFF) {
-				input_err(true, &ts->client->dev,"bin file FW_VER + FW_VER_BAR should be 0xFF!\n");
-				input_err(true, &ts->client->dev,"FW_VER=0x%02X, FW_VER_BAR=0x%02X\n", *(fw_entry->data+FW_BIN_VER_OFFSET), *(fw_entry->data+FW_BIN_VER_BAR_OFFSET));
+				dev_err(&ts->client->dev,"bin file FW_VER + FW_VER_BAR should be 0xFF!\n");
+				dev_err(&ts->client->dev,"FW_VER=0x%02X, FW_VER_BAR=0x%02X\n", *(fw_entry->data+FW_BIN_VER_OFFSET), *(fw_entry->data+FW_BIN_VER_BAR_OFFSET));
 				ret = -ENOEXEC;
 				goto download_fail;
 			}
@@ -1185,7 +1185,7 @@ int nvt_ts_fw_update_from_ums(struct nvt_ts_data *ts)
 			/* BIN Header Parser */
 			ret = nvt_bin_header_parser(fw_entry->data, fw_entry->size);
 			if (ret) {
-				input_err(true, &ts->client->dev,"bin header parser failed\n");
+				dev_err(&ts->client->dev,"bin header parser failed\n");
 				goto download_fail;
 			} else {
 				ts->fw_ver_bin[0] = fw_entry->data[FW_BIN_IC_ID];
@@ -1194,7 +1194,7 @@ int nvt_ts_fw_update_from_ums(struct nvt_ts_data *ts)
 				ts->fw_ver_bin[3] = fw_entry->data[FW_BIN_VER_OFFSET];
 				ts->fw_ver_bin_bar = fw_entry->data[FW_BIN_VER_BAR_OFFSET];
 
-				input_info(true, &ts->client->dev,"%s: fw_ver_bin = %02X%02X%02X%02X\n", __func__,
+				dev_info(&ts->client->dev,"%s: fw_ver_bin = %02X%02X%02X%02X\n", __func__,
 					ts->fw_ver_bin[0], ts->fw_ver_bin[1], ts->fw_ver_bin[2], ts->fw_ver_bin[3]);
 //				break;
 			}
@@ -1202,7 +1202,7 @@ int nvt_ts_fw_update_from_ums(struct nvt_ts_data *ts)
 			/* initial buffer and variable */
 			ret = nvt_download_init();
 			if (ret) {
-				input_err(true, &ts->client->dev,"Download Init failed. (%d)\n", ret);
+				dev_err(&ts->client->dev,"Download Init failed. (%d)\n", ret);
 				goto download_fail;
 			}
 
@@ -1212,17 +1212,17 @@ int nvt_ts_fw_update_from_ums(struct nvt_ts_data *ts)
 			else
 				ret = nvt_download_firmware();
 			if (ret) {
-				input_err(true, &ts->client->dev,"Download Firmware failed. (%d)\n", ret);
+				dev_err(&ts->client->dev,"Download Firmware failed. (%d)\n", ret);
 				goto download_fail;
 			}
 
-			input_info(true, &ts->client->dev,"Update firmware success! <%ld us>\n",
+			dev_info(&ts->client->dev,"Update firmware success! <%ld us>\n",
 					(end.tv_sec - start.tv_sec)*1000000L + (end.tv_usec - start.tv_usec));
 
 			/* Get FW Info */
 			ret = nvt_get_fw_info();
 			if (ret) {
-				input_err(true, &ts->client->dev,"nvt_get_fw_info failed. (%d)\n", ret);
+				dev_err(&ts->client->dev,"nvt_get_fw_info failed. (%d)\n", ret);
 			}
 
 download_fail:
@@ -1262,7 +1262,7 @@ int nvt_ts_fw_update_from_mp_bin(struct nvt_ts_data *ts, bool is_start)
 	bool saveIsUMS;
 
 	if (is_start) {
-		input_info(true, &ts->client->dev,"isUMS = %s\n", ts->isUMS ? "true but load mp fw" : "false");
+		dev_info(&ts->client->dev,"isUMS = %s\n", ts->isUMS ? "true but load mp fw" : "false");
 		saveIsUMS = ts->isUMS ? true : false;	//save isUMS status
 		ts->isUMS = false;
 		ret = nvt_update_firmware(ts->platdata->firmware_name_mp);
@@ -1320,7 +1320,7 @@ void Boot_Update_Firmware(struct work_struct *work)
 
 			ret = nvt_sec_mp_parse_dt(ts, mpcriteria);
 			if (ret) {
-					input_err(true, &ts->client->dev, "%s: failed to parse mp device tree\n",
+					dev_err(&ts->client->dev, "%s: failed to parse mp device tree\n",
 							__func__);
 					//return ret;
 			}

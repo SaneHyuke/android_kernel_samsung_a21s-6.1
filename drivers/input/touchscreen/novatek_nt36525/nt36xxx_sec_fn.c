@@ -147,7 +147,7 @@ static int nvt_ts_set_touchable_area(struct nvt_ts_data *ts)
 	//---set xdata index to EVENT BUF ADDR---
 	ret = nvt_set_page(ts->mmap->EVENT_BUF_ADDR | EVENT_MAP_BLOCK_AREA);
 	if (ret < 0) {
-		input_err(true, &ts->client->dev,"%s: failed to set xdata index\n",
+		dev_err(&ts->client->dev,"%s: failed to set xdata index\n",
 				__func__);
 		return ret;
 	}
@@ -164,7 +164,7 @@ static int nvt_ts_set_touchable_area(struct nvt_ts_data *ts)
 	data[8] = smart_view_area[3] >> 8;
 	ret = CTP_SPI_WRITE(ts->client, data, 9);
 	if (ret < 0) {
-		input_err(true, &ts->client->dev,"%s: failed to set area\n",
+		dev_err(&ts->client->dev,"%s: failed to set area\n",
 				__func__);
 		return ret;
 	}
@@ -190,7 +190,7 @@ static int nvt_ts_set_untouchable_area(struct nvt_ts_data *ts)
 	data[2] = (ts->mmap->EVENT_BUF_ADDR>> 8) & 0xFF;
 	ret = nvt_ts_i2c_write(ts, I2C_FW_Address, data, 3);
 	if (ret < 0) {
-		input_err(true, &ts->client->dev,"%s: failed to set xdata index\n",
+		dev_err(&ts->client->dev,"%s: failed to set xdata index\n",
 				__func__);
 		return ret;
 	}
@@ -207,7 +207,7 @@ static int nvt_ts_set_untouchable_area(struct nvt_ts_data *ts)
 	data[8] = touchable_area[3] >> 8;
 	ret = nvt_ts_i2c_write(ts, I2C_FW_Address, data, 9);
 	if (ret < 0) {
-		input_err(true, &ts->client->dev,"%s: failed to set area\n",
+		dev_err(&ts->client->dev,"%s: failed to set area\n",
 				__func__);
 		return ret;
 	}
@@ -226,7 +226,7 @@ static int nvt_ts_disable_block_mode(struct nvt_ts_data *ts)
 	data[2] = (ts->mmap->EVENT_BUF_ADDR >> 8) & 0xFF;
 	ret = nvt_ts_i2c_write(ts, I2C_FW_Address, data, 3);
 	if (ret < 0) {
-		input_err(true, &ts->client->dev,"%s: failed to set xdata index\n",
+		dev_err(&ts->client->dev,"%s: failed to set xdata index\n",
 				__func__);
 		return ret;
 	}
@@ -243,7 +243,7 @@ static int nvt_ts_disable_block_mode(struct nvt_ts_data *ts)
 	data[8] = 1;
 	ret = nvt_ts_i2c_write(ts, I2C_FW_Address, data, 9);
 	if (ret < 0) {
-		input_err(true, &ts->client->dev,"%s: failed to set area\n",
+		dev_err(&ts->client->dev,"%s: failed to set area\n",
 				__func__);
 		return ret;
 	}
@@ -279,7 +279,7 @@ static int nvt_ts_clear_fw_status(struct nvt_ts_data *ts)
 	}
 
 	if (i >= retry) {
-		input_err(true, &ts->client->dev,"failed, i=%d, buf[1]=0x%02X\n", i, buf[1]);
+		dev_err(&ts->client->dev,"failed, i=%d, buf[1]=0x%02X\n", i, buf[1]);
 		return -1;
 	} else {
 		return 0;
@@ -308,7 +308,7 @@ static int nvt_ts_check_fw_status(struct nvt_ts_data *ts)
 	}
 
 	if (i >= retry) {
-		input_err(true, &ts->client->dev,"failed, i=%d, buf[1]=0x%02X\n", i, buf[1]);
+		dev_err(&ts->client->dev,"failed, i=%d, buf[1]=0x%02X\n", i, buf[1]);
 		return -1;
 	} else {
 		return 0;
@@ -335,7 +335,7 @@ static void nvt_ts_read_mdata(struct nvt_ts_data *ts, int *buff, u32 xdata_addr,
 	data_len = ts->platdata->x_num * ts->platdata->y_num * 2;
 	residual_len = (head_addr + dummy_len + data_len) % XDATA_SECTOR_SIZE;
 
-	input_info(true, &ts->client->dev,"head_addr=0x%05X, dummy_len=0x%05X, data_len=0x%05X, residual_len=0x%05X\n", head_addr, dummy_len, data_len, residual_len);
+	dev_info(&ts->client->dev,"head_addr=0x%05X, dummy_len=0x%05X, data_len=0x%05X, residual_len=0x%05X\n", head_addr, dummy_len, data_len, residual_len);
 
 	//read data : step 1
 	for (i = 0; i < ((dummy_len + data_len) / XDATA_SECTOR_SIZE); i++) {
@@ -419,7 +419,7 @@ static u8 nvt_ts_get_fw_pipe(struct nvt_ts_data *ts)
 	buf[1] = 0x00;
 	CTP_SPI_READ(ts->client, buf, 2);
 
-	//input_info(true, &ts->client->dev,"FW pipe=%d, buf[1]=0x%02X\n", (buf[1]&0x01), buf[1]);
+	//dev_info(&ts->client->dev,"FW pipe=%d, buf[1]=0x%02X\n", (buf[1]&0x01), buf[1]);
 
 	return (buf[1] & 0x01);
 }
@@ -446,7 +446,7 @@ static int nvt_ts_hand_shake_status(struct nvt_ts_data *ts)
 	}
 
 	if (i >= retry) {
-		input_err(true, &ts->client->dev,"%s: failed to hand shake status, buf[1]=0x%02X\n",
+		dev_err(&ts->client->dev,"%s: failed to hand shake status, buf[1]=0x%02X\n",
 			__func__, buf[1]);
 
 		// Read back 5 bytes from offset EVENT_MAP_HOST_CMD for debug check
@@ -459,7 +459,7 @@ static int nvt_ts_hand_shake_status(struct nvt_ts_data *ts)
 		buf[4] = 0x00;
 		buf[5] = 0x00;
 		CTP_SPI_READ(ts->client, buf, 6);
-		input_err(true, &ts->client->dev,"%s: read back 5 bytes from offset EVENT_MAP_HOST_CMD: "
+		dev_err(&ts->client->dev,"%s: read back 5 bytes from offset EVENT_MAP_HOST_CMD: "
 			"0x%02X, 0x%02X, 0x%02X, 0x%02X, 0x%02X\n",
 			__func__, buf[1], buf[2], buf[3], buf[4], buf[5]);
 
@@ -493,7 +493,7 @@ static int nvt_ts_switch_freqhops(struct nvt_ts_data *ts, u8 freqhop)
 	}
 
 	if (unlikely(retry == 20)) {
-		input_err(true, &ts->client->dev,"%s: failed to switch freq hop 0x%02X, buf[1]=0x%02X\n",
+		dev_err(&ts->client->dev,"%s: failed to switch freq hop 0x%02X, buf[1]=0x%02X\n",
 			__func__, freqhop, buf[1]);
 		return -EPERM;
 	}
@@ -521,7 +521,7 @@ static void nvt_ts_print_buff(struct nvt_ts_data *ts, int *buff, int *min, int *
 		strlcat(pStr, pTmp, lsize);
 	}
 
-	input_info(true, &ts->client->dev,"%s\n", pStr);
+	dev_info(&ts->client->dev,"%s\n", pStr);
 	memset(pStr, 0x0, lsize);
 	snprintf(pTmp, sizeof(pTmp), " +");
 	strlcat(pStr, pTmp, lsize);
@@ -531,7 +531,7 @@ static void nvt_ts_print_buff(struct nvt_ts_data *ts, int *buff, int *min, int *
 		strlcat(pStr, pTmp, lsize);
 	}
 
-	input_info(true, &ts->client->dev,"%s\n", pStr);
+	dev_info(&ts->client->dev,"%s\n", pStr);
 
 	for (i = 0; i < ts->platdata->y_num; i++) {
 		memset(pStr, 0x0, lsize);
@@ -549,7 +549,7 @@ static void nvt_ts_print_buff(struct nvt_ts_data *ts, int *buff, int *min, int *
 			strlcat(pStr, pTmp, lsize);
 		}
 
-		input_info(true, &ts->client->dev,"%s\n", pStr);
+		dev_info(&ts->client->dev,"%s\n", pStr);
 	}
 
 	kfree(pStr);
@@ -575,7 +575,7 @@ static void nvt_ts_print_gap_buff(struct nvt_ts_data *ts, int *buff, int *min, i
 		strlcat(pStr, pTmp, lsize);
 	}
 
-	input_info(true, &ts->client->dev,"%s\n", pStr);
+	dev_info(&ts->client->dev,"%s\n", pStr);
 	memset(pStr, 0x0, lsize);
 	snprintf(pTmp, sizeof(pTmp), " +");
 	strlcat(pStr, pTmp, lsize);
@@ -585,7 +585,7 @@ static void nvt_ts_print_gap_buff(struct nvt_ts_data *ts, int *buff, int *min, i
 		strlcat(pStr, pTmp, lsize);
 	}
 
-	input_info(true, &ts->client->dev,"%s\n", pStr);
+	dev_info(&ts->client->dev,"%s\n", pStr);
 
 	for (i = 0; i < ts->platdata->y_num; i++) {
 		memset(pStr, 0x0, lsize);
@@ -603,7 +603,7 @@ static void nvt_ts_print_gap_buff(struct nvt_ts_data *ts, int *buff, int *min, i
 			strlcat(pStr, pTmp, lsize);
 		}
 
-		input_info(true, &ts->client->dev,"%s\n", pStr);
+		dev_info(&ts->client->dev,"%s\n", pStr);
 	}
 
 	kfree(pStr);
@@ -641,7 +641,7 @@ static int nvt_ts_noise_read(struct nvt_ts_data *ts, int *min_buff, int *max_buf
 	if (frame_num <= 0)
 		frame_num = 1;
 
-	input_info(true, &ts->client->dev,"%s: frame_num %d\n", __func__, frame_num);
+	dev_info(&ts->client->dev,"%s: frame_num %d\n", __func__, frame_num);
 
 	//---set xdata index to EVENT BUF ADDR---
 	nvt_set_page(ts->mmap->EVENT_BUF_ADDR | EVENT_MAP_HOST_CMD);
@@ -683,7 +683,7 @@ static int nvt_ts_noise_read(struct nvt_ts_data *ts, int *min_buff, int *max_buf
 	//---Leave Test Mode---
 	nvt_ts_change_mode(ts, NORMAL_MODE);
 
-	input_info(true, &ts->client->dev,"%s\n", __func__);
+	dev_info(&ts->client->dev,"%s\n", __func__);
 
 	return 0;
 }
@@ -734,7 +734,7 @@ static int nvt_ts_ccdata_read(struct nvt_ts_data *ts, int *buff)
 	//---Leave Test Mode---
 	nvt_ts_change_mode(ts, NORMAL_MODE);
 
-	input_info(true, &ts->client->dev,"%s\n", __func__);
+	dev_info(&ts->client->dev,"%s\n", __func__);
 
 	return 0;
 }
@@ -782,7 +782,7 @@ static int nvt_ts_rawdata_read(struct nvt_ts_data *ts, int *buff)
 	//---Leave Test Mode---
 	nvt_ts_change_mode(ts, NORMAL_MODE);
 
-	input_info(true, &ts->client->dev,"%s\n", __func__);
+	dev_info(&ts->client->dev,"%s\n", __func__);
 
 	return 0;
 }
@@ -863,7 +863,7 @@ static int nvt_ts_short_read(struct nvt_ts_data *ts, int *buff)
 	//---Leave Test Mode---
 	nvt_ts_change_mode(ts, NORMAL_MODE);
 
-	input_info(true, &ts->client->dev,"%s: Raw_Data_Short\n", __func__);
+	dev_info(&ts->client->dev,"%s: Raw_Data_Short\n", __func__);
 
 	return 0;
 }
@@ -944,7 +944,7 @@ static int nvt_ts_open_read(struct nvt_ts_data *ts, int *buff)
 	//---Leave Test Mode---
 	nvt_ts_change_mode(ts, NORMAL_MODE);
 
-	input_info(true, &ts->client->dev,"%s\n", __func__);
+	dev_info(&ts->client->dev,"%s\n", __func__);
 
 	return 0;
 }
@@ -974,7 +974,7 @@ static int nvt_ts_open_test(struct nvt_ts_data *ts)
 	if (max > (int)ts->platdata->open_test_spec[1])
 		ret = -EPERM;
 
-	input_info(true, &ts->client->dev,"%s: min(%d,%d), max(%d,%d)",
+	dev_info(&ts->client->dev,"%s: min(%d,%d), max(%d,%d)",
 		__func__, min, ts->platdata->open_test_spec[0],
 		max, ts->platdata->open_test_spec[1]);
 out:
@@ -1011,7 +1011,7 @@ static int nvt_ts_short_test(struct nvt_ts_data *ts)
 	if (max > (int)ts->platdata->short_test_spec[1])
 		ret = -EPERM;
 
-	input_info(true, &ts->client->dev,"%s: min(%d,%d), max(%d,%d)",
+	dev_info(&ts->client->dev,"%s: min(%d,%d), max(%d,%d)",
 		__func__, min, ts->platdata->short_test_spec[0],
 		max, ts->platdata->short_test_spec[1]);
 out:
@@ -1078,7 +1078,7 @@ static int nvt_ts_nt36523_sram_test(struct nvt_ts_data *ts)
 		nvt_ts_i2c_read(ts, I2C_FW_Address, buf, 2);
 
 		if (buf[1] != 0x02) {
-			input_info(true, &ts->client->dev,"%s: ICM WRITE fail at pattern=0x%02X, MBT_STATUS=0x%02X\n", 
+			dev_info(&ts->client->dev,"%s: ICM WRITE fail at pattern=0x%02X, MBT_STATUS=0x%02X\n", 
 				__func__, test_pattern[i], buf[1]);
 			ret = TEST_RESULT_FAIL;
 		}
@@ -1101,7 +1101,7 @@ static int nvt_ts_nt36523_sram_test(struct nvt_ts_data *ts)
 		nvt_ts_i2c_read(ts, I2C_FW_Address, buf, 2);
 
 		if (buf[1] != 0x02) {
-			input_info(true, &ts->client->dev,"%s: ICM READ fail at pattern=0x%02X, MBT_STATUS=0x%02X\n", 
+			dev_info(&ts->client->dev,"%s: ICM READ fail at pattern=0x%02X, MBT_STATUS=0x%02X\n", 
 				__func__, test_pattern[i], buf[1]);
 			ret = TEST_RESULT_FAIL;
 		}	
@@ -1162,7 +1162,7 @@ static int nvt_ts_nt36523_sram_test(struct nvt_ts_data *ts)
 		nvt_ts_nt36523_ics_i2c_read(ts, ts->mmap->MBT_STATUS, buf, 2);
 
 		if (buf[1] != 0x02) {			
-			input_info(true, &ts->client->dev,"%s: ICS WRITE fail at pattern=0x%02X, MBT_STATUS=0x%02X\n", 
+			dev_info(&ts->client->dev,"%s: ICS WRITE fail at pattern=0x%02X, MBT_STATUS=0x%02X\n", 
 				__func__, test_pattern[i], buf[1]);
 			ret = TEST_RESULT_FAIL;
 		}
@@ -1185,14 +1185,14 @@ static int nvt_ts_nt36523_sram_test(struct nvt_ts_data *ts)
 		nvt_ts_nt36523_ics_i2c_read(ts, ts->mmap->MBT_STATUS, buf, 2);
 
 		if (buf[1] != 0x02) {
-			input_info(true, &ts->client->dev,"%s: ICS READ fail at pattern=0x%02X, MBT_STATUS=0x%02X\n", 
+			dev_info(&ts->client->dev,"%s: ICS READ fail at pattern=0x%02X, MBT_STATUS=0x%02X\n", 
 				__func__, test_pattern[i], buf[1]);
 			ret = TEST_RESULT_FAIL;
 		}	
 	}
 
 	if (ret == TEST_RESULT_PASS)
-		input_info(true, &ts->client->dev,"%s: pass.\n", __func__);
+		dev_info(&ts->client->dev,"%s: pass.\n", __func__);
 
 	//---Reset IC---
 	//nvt_bootloader_reset();
@@ -1243,7 +1243,7 @@ static int nvt_ts_mode_switch(struct nvt_ts_data *ts, u8 cmd, bool stored)
 	}
 
 	if (unlikely(i == retry)) {
-		input_err(true, &ts->client->dev,"failed to switch 0x%02X mode - 0x%02X\n", cmd, buf[1]);
+		dev_err(&ts->client->dev,"failed to switch 0x%02X mode - 0x%02X\n", cmd, buf[1]);
 		return -EIO;
 	}
 
@@ -1351,7 +1351,7 @@ int nvt_ts_mode_restore(struct nvt_ts_data *ts)
 
 			ret = nvt_ts_mode_switch(ts, cmd, false);
 			if (ret)
-				input_info(true, &ts->client->dev,"%s: failed to restore %X\n", __func__, cmd);
+				dev_info(&ts->client->dev,"%s: failed to restore %X\n", __func__, cmd);
 		}
 	}
 out:
@@ -1369,7 +1369,7 @@ static void fw_update(void *device_data)
 
 #if defined(CONFIG_SAMSUNG_PRODUCT_SHIP)
 	if (sec->cmd_param[0] == UMS) {
-		input_err(true, &ts->client->dev, "%s: user_ship, skip\n", __func__);
+		dev_err(&ts->client->dev, "%s: user_ship, skip\n", __func__);
 		snprintf(buff, sizeof(buff), "OK");
 		sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 		sec->cmd_state = SEC_CMD_STATUS_OK;
@@ -1385,12 +1385,12 @@ static void fw_update(void *device_data)
 	case UMS:
 		ret = nvt_ts_fw_update_from_ums(ts);
 		if(!ret) {
-			input_info(true, &ts->client->dev,"%s: isUMS\n", __func__);
+			dev_info(&ts->client->dev,"%s: isUMS\n", __func__);
 			ts->isUMS = true;
 		}
 		break;
 	default:
-		input_err(true, &ts->client->dev,"%s: Not support command[%d]\n",
+		dev_err(&ts->client->dev,"%s: Not support command[%d]\n",
 			__func__, sec->cmd_param[0]);
 		ret = -EINVAL;
 		break;
@@ -1407,7 +1407,7 @@ static void fw_update(void *device_data)
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec->cmd_state = SEC_CMD_STATUS_OK;
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 
 	return;
 
@@ -1433,7 +1433,7 @@ static void get_fw_ver_bin(void *device_data)
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "FW_VER_BIN");
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 }
 
 static void get_fw_ver_ic(void *device_data)
@@ -1448,14 +1448,14 @@ static void get_fw_ver_ic(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out_power_off;
 	}
 
 	/* ic_name, project_id, panel, fw info */
 	ret = nvt_get_fw_info();
 	if (ret < 0) {
-		input_err(true, &ts->client->dev,"%s: nvt_ts_get_fw_info fail!\n", __func__);
+		dev_err(&ts->client->dev,"%s: nvt_ts_get_fw_info fail!\n", __func__);
 		goto out;
 	}
 	data[0] = ts->fw_ver_ic[0];
@@ -1474,7 +1474,7 @@ static void get_fw_ver_ic(void *device_data)
 		sec_cmd_set_cmd_result_all(sec, model, strnlen(model, sizeof(model)), "FW_MODEL");
 	}
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 
 	return;
 
@@ -1485,7 +1485,7 @@ out_power_off:
 	sec->cmd_state = SEC_CMD_STATUS_FAIL;
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 }
 
 static void get_x_num(void *device_data)
@@ -1498,7 +1498,7 @@ static void get_x_num(void *device_data)
 	snprintf(buff, sizeof(buff), "%d", ts->platdata->x_num);
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec->cmd_state = SEC_CMD_STATUS_OK;
-	input_info(true,  &ts->client->dev, "%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev, "%s: %s\n", __func__, buff);
 }
 
 static void get_y_num(void *device_data)
@@ -1511,7 +1511,7 @@ static void get_y_num(void *device_data)
 	snprintf(buff, sizeof(buff), "%d", ts->platdata->y_num);
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec->cmd_state = SEC_CMD_STATUS_OK;
-	input_info(true,  &ts->client->dev, "%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev, "%s: %s\n", __func__, buff);
 }
 
 static void get_chip_vendor(void *device_data)
@@ -1529,7 +1529,7 @@ static void get_chip_vendor(void *device_data)
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "IC_VENDOR");
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 }
 
 static void get_chip_name(void *device_data)
@@ -1547,7 +1547,7 @@ static void get_chip_name(void *device_data)
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "IC_NAME");
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 }
 #if SHOW_NOT_SUPPORT_CMD
 static void get_checksum_data(void *device_data)
@@ -1560,13 +1560,13 @@ static void get_checksum_data(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
 	// get firmware data checksum in flash ic 
 	if (nvt_get_checksum(ts, csum_result, sizeof(csum_result))) {
-		input_err(true, &ts->client->dev,"%s: nvt_ts_get_checksum fail!\n", __func__);
+		dev_err(&ts->client->dev,"%s: nvt_ts_get_checksum fail!\n", __func__);
 		goto err;
 	}
 
@@ -1576,7 +1576,7 @@ static void get_checksum_data(void *device_data)
 	sec->cmd_state = SEC_CMD_STATUS_OK;
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 
 	return;
 
@@ -1587,7 +1587,7 @@ out:
 	sec->cmd_state = SEC_CMD_STATUS_FAIL;
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 }
 #endif
 static void get_threshold(void *device_data)
@@ -1602,7 +1602,7 @@ static void get_threshold(void *device_data)
 	sec->cmd_state = SEC_CMD_STATUS_OK;
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 }
 
 static void check_connection(void *device_data)
@@ -1615,12 +1615,12 @@ static void check_connection(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -1640,7 +1640,7 @@ static void check_connection(void *device_data)
 	sec->cmd_state =  ret ? SEC_CMD_STATUS_FAIL : SEC_CMD_STATUS_OK;
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 
 	return;
 
@@ -1649,7 +1649,7 @@ out:
 	sec->cmd_state = SEC_CMD_STATUS_FAIL;
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 }
 
 static void glove_mode(void *device_data)
@@ -1663,12 +1663,12 @@ static void glove_mode(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
 	if (sec->cmd_param[0] < 0 || sec->cmd_param[0] > 1) {
-		input_err(true, &ts->client->dev,"%s: invalid parameter %d\n",
+		dev_err(&ts->client->dev,"%s: invalid parameter %d\n",
 			__func__, sec->cmd_param[0]);
 		goto out;
 	} else {
@@ -1676,7 +1676,7 @@ static void glove_mode(void *device_data)
 	}
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -1694,7 +1694,7 @@ static void glove_mode(void *device_data)
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 
 	return;
 out:
@@ -1703,7 +1703,7 @@ out:
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 }
 
 #ifdef PROXIMITY_FUNCTION
@@ -1718,12 +1718,12 @@ static void ear_detect_enable(void *device_data)
 	sec_cmd_set_default_result(sec);
 #if 0
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 #endif
 	if (sec->cmd_param[0] < 0 || sec->cmd_param[0] > 1) {
-		input_err(true, &ts->client->dev,"%s: invalid parameter %d\n",
+		dev_err(&ts->client->dev,"%s: invalid parameter %d\n",
 			__func__, sec->cmd_param[0]);
 		goto out;
 	} else {
@@ -1732,7 +1732,7 @@ static void ear_detect_enable(void *device_data)
 	}
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -1750,7 +1750,7 @@ static void ear_detect_enable(void *device_data)
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s,%d: %s\n", __func__, sec->cmd_param[0], buff);
+	dev_info(&ts->client->dev,"%s,%d: %s\n", __func__, sec->cmd_param[0], buff);
 
 	return;
 out:
@@ -1759,7 +1759,7 @@ out:
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s,%d: %s\n", __func__, sec->cmd_param[0], buff);
+	dev_info(&ts->client->dev,"%s,%d: %s\n", __func__, sec->cmd_param[0], buff);
 }
 
 static void prox_lp_scan_mode(void *device_data)
@@ -1773,7 +1773,7 @@ static void prox_lp_scan_mode(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (sec->cmd_param[0] < 0 || sec->cmd_param[0] > 1) {
-		input_err(true, &ts->client->dev,"%s: invalid parameter %d\n",
+		dev_err(&ts->client->dev,"%s: invalid parameter %d\n",
 			__func__, sec->cmd_param[0]);
 		goto out;
 	} else {
@@ -1781,7 +1781,7 @@ static void prox_lp_scan_mode(void *device_data)
 	}
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -1803,7 +1803,7 @@ static void prox_lp_scan_mode(void *device_data)
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s,%d: %s\n", __func__, sec->cmd_param[0], buff);
+	dev_info(&ts->client->dev,"%s,%d: %s\n", __func__, sec->cmd_param[0], buff);
 
 	return;
 out:
@@ -1812,7 +1812,7 @@ out:
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s,%d: %s\n", __func__, sec->cmd_param[0], buff);
+	dev_info(&ts->client->dev,"%s,%d: %s\n", __func__, sec->cmd_param[0], buff);
 }
 
 #endif
@@ -1826,7 +1826,7 @@ static void aot_enable(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (sec->cmd_param[0] < 0 || sec->cmd_param[0] > 1) {
-		input_err(true, &ts->client->dev,"%s: invalid parameter %d\n",
+		dev_err(&ts->client->dev,"%s: invalid parameter %d\n",
 			__func__, sec->cmd_param[0]);
 		goto out;
 	} else {
@@ -1839,7 +1839,7 @@ static void aot_enable(void *device_data)
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 
 	return;
 out:
@@ -1848,7 +1848,7 @@ out:
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 }
 
 #if SHOW_NOT_SUPPORT_CMD
@@ -1863,12 +1863,12 @@ static void dead_zone_enable(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
 	if (sec->cmd_param[0] < 0 || sec->cmd_param[0] > 1) {
-		input_err(true, &ts->client->dev,"%s: invalid parameter %d\n",
+		dev_err(&ts->client->dev,"%s: invalid parameter %d\n",
 			__func__, sec->cmd_param[0]);
 		goto out;
 	} else {
@@ -1876,7 +1876,7 @@ static void dead_zone_enable(void *device_data)
 	}
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -1894,7 +1894,7 @@ static void dead_zone_enable(void *device_data)
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 
 	return;
 out:
@@ -1903,7 +1903,7 @@ out:
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 }
 
 static void spay_enable(void *device_data)
@@ -1917,7 +1917,7 @@ static void spay_enable(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (sec->cmd_param[0] < 0 || sec->cmd_param[0] > 1) {
-		input_err(true, &ts->client->dev,"%s: invalid parameter %d\n",
+		dev_err(&ts->client->dev,"%s: invalid parameter %d\n",
 			__func__, sec->cmd_param[0]);
 		goto out;
 	} else {
@@ -1925,7 +1925,7 @@ static void spay_enable(void *device_data)
 	}
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -1943,7 +1943,7 @@ static void spay_enable(void *device_data)
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 
 	return;
 out:
@@ -1952,7 +1952,7 @@ out:
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 }
 
 static void set_touchable_area(void *device_data)
@@ -1966,12 +1966,12 @@ static void set_touchable_area(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
 	if (sec->cmd_param[0] < 0 || sec->cmd_param[0] > 1) {
-		input_err(true, &ts->client->dev,"%s: invalid parameter %d\n",
+		dev_err(&ts->client->dev,"%s: invalid parameter %d\n",
 			__func__, sec->cmd_param[0]);
 		goto out;
 	} else {
@@ -1979,7 +1979,7 @@ static void set_touchable_area(void *device_data)
 	}
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -1994,7 +1994,7 @@ static void set_touchable_area(void *device_data)
 			goto err;
 	}
 
-	input_info(true, &ts->client->dev,"%s: %02X(%d)\n", __func__, mode, ts->untouchable_area);
+	dev_info(&ts->client->dev,"%s: %02X(%d)\n", __func__, mode, ts->untouchable_area);
 
 	ret = nvt_ts_mode_switch(ts, mode, true);
 	if (ret)
@@ -2009,7 +2009,7 @@ static void set_touchable_area(void *device_data)
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 
 	return;
 err:
@@ -2022,7 +2022,7 @@ out:
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 }
 
 static void set_untouchable_area_rect(void *device_data)
@@ -2036,7 +2036,7 @@ static void set_untouchable_area_rect(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
@@ -2053,17 +2053,17 @@ static void set_untouchable_area_rect(void *device_data)
 	if (sec->cmd_param[3] == DEFAULT_MAX_HEIGHT)
 		landscape_deadzone[1] = sec->cmd_param[3] - sec->cmd_param[1];
 
-	input_info(true, &ts->client->dev,"%s: %d,%d %d,%d %d,%d\n", __func__,
+	dev_info(&ts->client->dev,"%s: %d,%d %d,%d %d,%d\n", __func__,
 		sec->cmd_param[0], sec->cmd_param[1], sec->cmd_param[2], sec->cmd_param[3],
 		landscape_deadzone[0], landscape_deadzone[1]);
 
 	if (ts->touchable_area) {
-		input_err(true, &ts->client->dev,"%s: set_touchable_area is enabled\n", __func__);
+		dev_err(&ts->client->dev,"%s: set_touchable_area is enabled\n", __func__);
 		goto out_for_touchable;
 	}
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -2087,7 +2087,7 @@ static void set_untouchable_area_rect(void *device_data)
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 
 	return;
 err:
@@ -2100,7 +2100,7 @@ out_for_touchable:
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 }
 
 /*
@@ -2120,7 +2120,7 @@ static void nvt_ts_set_grip_exception_zone(struct sec_cmd_data *sec)
 
 	switch (sec->cmd_param[1]) {
 		case 0:	//disable
-			input_info(true, &ts->client->dev,"%s: disable\n", __func__);
+			dev_info(&ts->client->dev,"%s: disable\n", __func__);
 			buf[0] = EVENT_MAP_HOST_CMD;
 			buf[1] = EXTENDED_CUSTOMIZED_CMD;
 			buf[2] = SET_GRIP_EXECPTION_ZONE;
@@ -2132,13 +2132,13 @@ static void nvt_ts_set_grip_exception_zone(struct sec_cmd_data *sec)
 			nvt_ts_i2c_write(ts, I2C_FW_Address, buf, 8);
 			goto out;
 		case 1:	//enable left
-			input_info(true, &ts->client->dev,"%s: enable left side\n", __func__);
+			dev_info(&ts->client->dev,"%s: enable left side\n", __func__);
 			break;
 		case 2: //enable right
-			input_info(true, &ts->client->dev,"%s: enable right side\n", __func__);
+			dev_info(&ts->client->dev,"%s: enable right side\n", __func__);
 			break;
 		default:
-			input_err(true, &ts->client->dev,"%s: not support parameter, cmd_param[1]=0x02X\n", __func__, sec->cmd_param[1]);
+			dev_err(&ts->client->dev,"%s: not support parameter, cmd_param[1]=0x02X\n", __func__, sec->cmd_param[1]);
 			goto err;
 	}
 
@@ -2174,7 +2174,7 @@ static void nvt_ts_set_grip_portrait_mode(struct sec_cmd_data *sec)
 	struct nvt_ts_data *ts = container_of(sec, struct nvt_ts_data, sec);
 	u8 buf[8];
 
-	input_info(true, &ts->client->dev,"%s: set portrait mode parameters\n", __func__);
+	dev_info(&ts->client->dev,"%s: set portrait mode parameters\n", __func__);
 
 	buf[0] = EVENT_MAP_HOST_CMD;
 	buf[1] = EXTENDED_CUSTOMIZED_CMD;
@@ -2213,7 +2213,7 @@ static void nvt_ts_set_grip_landscape_mode(struct sec_cmd_data *sec)
 
 	switch (sec->cmd_param[1]) {
 		case 0: //use previous portrait setting
-			input_info(true, &ts->client->dev,"%s: use previous portrait settings\n", __func__);
+			dev_info(&ts->client->dev,"%s: use previous portrait settings\n", __func__);
 			buf[0] = EVENT_MAP_HOST_CMD;
 			buf[1] = EXTENDED_CUSTOMIZED_CMD;
 			buf[2] = SET_GRIP_LANDSCAPE_MODE;
@@ -2221,7 +2221,7 @@ static void nvt_ts_set_grip_landscape_mode(struct sec_cmd_data *sec)
 			nvt_ts_i2c_write(ts, I2C_FW_Address, buf, 4);
 			goto out;
 		case 1: //enable landscape mode
-			input_info(true, &ts->client->dev,"%s: set landscape mode parameters\n", __func__);			
+			dev_info(&ts->client->dev,"%s: set landscape mode parameters\n", __func__);			
 			buf[0] = EVENT_MAP_HOST_CMD;
 			buf[1] = EXTENDED_CUSTOMIZED_CMD;
 			buf[2] = SET_GRIP_LANDSCAPE_MODE;
@@ -2235,7 +2235,7 @@ static void nvt_ts_set_grip_landscape_mode(struct sec_cmd_data *sec)
 			nvt_ts_i2c_write(ts, I2C_FW_Address, buf, 10);
 			goto out;
 		default:
-			input_err(true, &ts->client->dev,"%s: not support parameter, cmd_param[1]=0x02X\n", __func__, sec->cmd_param[1]);
+			dev_err(&ts->client->dev,"%s: not support parameter, cmd_param[1]=0x02X\n", __func__, sec->cmd_param[1]);
 			goto err;
 	}
 
@@ -2260,36 +2260,36 @@ static void set_grip_data(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
 
 	// print parameters (debug use)
-	input_info(true, &ts->client->dev,"%s: 0x%X, 0x%X, 0x%X, 0x%X, 0x%X, 0x%X, 0x%X, 0x%X\n", 
+	dev_info(&ts->client->dev,"%s: 0x%X, 0x%X, 0x%X, 0x%X, 0x%X, 0x%X, 0x%X, 0x%X\n", 
 		__func__, sec->cmd_param[0], sec->cmd_param[1], sec->cmd_param[2], sec->cmd_param[3],
 		sec->cmd_param[4], sec->cmd_param[5], sec->cmd_param[6], sec->cmd_param[7]);
 
 	switch (sec->cmd_param[0]) {
 		case 0:
-			input_info(true, &ts->client->dev,"%s: EDGE_GRIP_EXCEPTION_ZONE\n", __func__);
+			dev_info(&ts->client->dev,"%s: EDGE_GRIP_EXCEPTION_ZONE\n", __func__);
 			nvt_ts_set_grip_exception_zone(sec);
 			break;
 		case 1:
-			input_info(true, &ts->client->dev,"%s: PORTRAIT_MODE\n", __func__);
+			dev_info(&ts->client->dev,"%s: PORTRAIT_MODE\n", __func__);
 			nvt_ts_set_grip_portrait_mode(sec);
 			break;
 		case 2:
-			input_info(true, &ts->client->dev,"%s: LANDSCAPE_MODE\n", __func__);
+			dev_info(&ts->client->dev,"%s: LANDSCAPE_MODE\n", __func__);
 			nvt_ts_set_grip_landscape_mode(sec);
 			break;
 		default:
-			input_err(true, &ts->client->dev,"%s: not support mode, cmd_param[0]=0x02X\n", __func__, sec->cmd_param[0]);
+			dev_err(&ts->client->dev,"%s: not support mode, cmd_param[0]=0x02X\n", __func__, sec->cmd_param[0]);
 			goto err;
 	}
 
@@ -2300,7 +2300,7 @@ static void set_grip_data(void *device_data)
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 
 	return;
 err:
@@ -2311,7 +2311,7 @@ out:
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 }
 
 static void lcd_orientation(void *device_data)
@@ -2325,43 +2325,43 @@ static void lcd_orientation(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
 	if (sec->cmd_param[0] < 0 && sec->cmd_param[0] > 3) {
-		input_err(true, &ts->client->dev,"%s: invalid parameter %d\n",
+		dev_err(&ts->client->dev,"%s: invalid parameter %d\n",
 			__func__, sec->cmd_param[0]);
 		goto out;
 	} else {
 		switch (sec->cmd_param[0]) {
 		case ORIENTATION_0:
 			mode = EDGE_REJ_VERTICLE_MODE;
-			input_info(true, &ts->client->dev,"%s: Get 0 degree LCD orientation.\n", __func__);
+			dev_info(&ts->client->dev,"%s: Get 0 degree LCD orientation.\n", __func__);
 			break;
 		case ORIENTATION_90:
 			mode = EDGE_REJ_RIGHT_UP_MODE;
-			input_info(true, &ts->client->dev,"%s: Get 90 degree LCD orientation.\n", __func__);
+			dev_info(&ts->client->dev,"%s: Get 90 degree LCD orientation.\n", __func__);
 			break;
 		case ORIENTATION_180:
 			mode = EDGE_REJ_VERTICLE_MODE;
-			input_info(true, &ts->client->dev,"%s: Get 180 degree LCD orientation.\n", __func__);
+			dev_info(&ts->client->dev,"%s: Get 180 degree LCD orientation.\n", __func__);
 			break;
 		case ORIENTATION_270:
 			mode = EDGE_REJ_LEFT_UP_MODE;
-			input_info(true, &ts->client->dev,"%s: Get 270 degree LCD orientation.\n", __func__);
+			dev_info(&ts->client->dev,"%s: Get 270 degree LCD orientation.\n", __func__);
 			break;
 		default:
-			input_err(true, &ts->client->dev,"%s: LCD orientation value error.\n", __func__);
+			dev_err(&ts->client->dev,"%s: LCD orientation value error.\n", __func__);
 			goto out;
 			break;
 		}
 	}
 
-	input_info(true, &ts->client->dev,"%s: %d,%02X\n", __func__, sec->cmd_param[0], mode);
+	dev_info(&ts->client->dev,"%s: %d,%02X\n", __func__, sec->cmd_param[0], mode);
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -2379,7 +2379,7 @@ static void lcd_orientation(void *device_data)
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 
 	return;
 
@@ -2389,7 +2389,7 @@ out:
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 }
 #endif	// end of #if SHOW_NOT_SUPPORT_CMD
 
@@ -2406,12 +2406,12 @@ static void run_self_open_raw_read_all(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -2456,7 +2456,7 @@ static void run_self_open_raw_read_all(void *device_data)
 	kfree(buff);
 
 	snprintf(tmp, sizeof(tmp), "%s", "OK");
-	input_info(true, &ts->client->dev,"%s: %s", __func__, tmp);
+	dev_info(&ts->client->dev,"%s: %s", __func__, tmp);
 
 	return;
 
@@ -2473,7 +2473,7 @@ out:
 	sec_cmd_set_cmd_result(sec, tmp, strnlen(tmp, sizeof(tmp)));
 	sec->cmd_state = SEC_CMD_STATUS_FAIL;
 
-	input_info(true, &ts->client->dev,"%s: %s", __func__, tmp);
+	dev_info(&ts->client->dev,"%s: %s", __func__, tmp);
 }
 
 static void run_self_open_raw_read(void *device_data)
@@ -2487,7 +2487,7 @@ static void run_self_open_raw_read(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
@@ -2495,7 +2495,7 @@ static void run_self_open_raw_read(void *device_data)
 	max = 0x80000000;
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -2528,7 +2528,7 @@ static void run_self_open_raw_read(void *device_data)
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "OPEN_RAW");
 
-	input_info(true, &ts->client->dev,"%s: %s", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s", __func__, buff);
 
 	return;
 
@@ -2547,7 +2547,7 @@ out:
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "OPEN_RAW");
 
-	input_info(true, &ts->client->dev,"%s: %s", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s", __func__, buff);
 }
 
 static void run_self_open_uni_read_all(void *device_data)
@@ -2563,12 +2563,12 @@ static void run_self_open_uni_read_all(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -2622,7 +2622,7 @@ static void run_self_open_uni_read_all(void *device_data)
 	kfree(raw_buff);
 
 	snprintf(tmp, sizeof(tmp), "%s", "OK");
-	input_info(true, &ts->client->dev,"%s: %s", __func__, tmp);
+	dev_info(&ts->client->dev,"%s: %s", __func__, tmp);
 
 	return;
 err:
@@ -2637,7 +2637,7 @@ out:
 	sec_cmd_set_cmd_result(sec, tmp, strnlen(tmp, sizeof(tmp)));
 	sec->cmd_state = SEC_CMD_STATUS_FAIL;
 
-	input_info(true, &ts->client->dev,"%s: %s", __func__, tmp);
+	dev_info(&ts->client->dev,"%s: %s", __func__, tmp);
 }
 
 static void run_self_open_uni_read(void *device_data)
@@ -2653,7 +2653,7 @@ static void run_self_open_uni_read(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
@@ -2661,7 +2661,7 @@ static void run_self_open_uni_read(void *device_data)
 	max = 0x80000000;
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -2716,7 +2716,7 @@ static void run_self_open_uni_read(void *device_data)
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "OPEN_UNIFORMITY");
 
-	input_info(true, &ts->client->dev,"%s: %s", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s", __func__, buff);
 
 	return;
 err:
@@ -2735,7 +2735,7 @@ out:
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "OPEN_UNIFORMITY");
 
-	input_info(true, &ts->client->dev,"%s: %s", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s", __func__, buff);
 }
 
 static void run_self_short_read(void *device_data)
@@ -2749,7 +2749,7 @@ static void run_self_short_read(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
@@ -2757,7 +2757,7 @@ static void run_self_short_read(void *device_data)
 	max = 0x80000000;
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -2790,7 +2790,7 @@ static void run_self_short_read(void *device_data)
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "SHORT_TEST");
 
-	input_info(true, &ts->client->dev,"%s: %s", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s", __func__, buff);
 
 	return;
 err:
@@ -2808,7 +2808,7 @@ out:
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "SHORT_TEST");
 
-	input_info(true, &ts->client->dev,"%s: %s", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s", __func__, buff);
 }
 
 static void run_self_rawdata_read(void *device_data)
@@ -2822,7 +2822,7 @@ static void run_self_rawdata_read(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
@@ -2830,7 +2830,7 @@ static void run_self_rawdata_read(void *device_data)
 	max = 0x80000000;
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -2863,7 +2863,7 @@ static void run_self_rawdata_read(void *device_data)
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "FW_RAW_DATA");
 
-	input_info(true, &ts->client->dev,"%s: %s", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s", __func__, buff);
 
 	return;
 
@@ -2882,7 +2882,7 @@ out:
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "FW_RAW_DATA");
 
-	input_info(true, &ts->client->dev,"%s: %s", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s", __func__, buff);
 }
 
 static void run_self_ccdata_read_all(void *device_data)
@@ -2898,12 +2898,12 @@ static void run_self_ccdata_read_all(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -2948,7 +2948,7 @@ static void run_self_ccdata_read_all(void *device_data)
 	kfree(raw_buff);
 
 	snprintf(tmp, sizeof(tmp), "%s", "OK");
-	input_info(true, &ts->client->dev,"%s: %s", __func__, tmp);
+	dev_info(&ts->client->dev,"%s: %s", __func__, tmp);
 
 	return;
 
@@ -2964,7 +2964,7 @@ out:
 	sec_cmd_set_cmd_result(sec, tmp, strnlen(tmp, sizeof(tmp)));
 	sec->cmd_state = SEC_CMD_STATUS_FAIL;
 
-	input_info(true, &ts->client->dev,"%s: %s", __func__, tmp);
+	dev_info(&ts->client->dev,"%s: %s", __func__, tmp);
 }
 
 static void run_self_ccdata_read(void *device_data)
@@ -2978,7 +2978,7 @@ static void run_self_ccdata_read(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
@@ -2986,7 +2986,7 @@ static void run_self_ccdata_read(void *device_data)
 	max = 0x80000000;
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -3019,7 +3019,7 @@ static void run_self_ccdata_read(void *device_data)
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "FW_CC");
 
-	input_info(true, &ts->client->dev,"%s: %s", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s", __func__, buff);
 
 	return;
 
@@ -3038,7 +3038,7 @@ out:
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "FW_CC");
 
-	input_info(true, &ts->client->dev,"%s: %s", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s", __func__, buff);
 }
 
 static void run_self_noise_max_read(void *device_data)
@@ -3052,7 +3052,7 @@ static void run_self_noise_max_read(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
@@ -3060,7 +3060,7 @@ static void run_self_noise_max_read(void *device_data)
 	max = 0x80000000;
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -3095,7 +3095,7 @@ static void run_self_noise_max_read(void *device_data)
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "NOISE_MAX");
 
-	input_info(true, &ts->client->dev,"%s: %s", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s", __func__, buff);
 
 	return;
 
@@ -3118,7 +3118,7 @@ out:
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "NOISE_MAX");
 
-	input_info(true, &ts->client->dev,"%s: %s", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s", __func__, buff);
 }
 
 static void run_self_noise_min_read(void *device_data)
@@ -3132,7 +3132,7 @@ static void run_self_noise_min_read(void *device_data)
 	sec_cmd_set_default_result(sec);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
@@ -3140,7 +3140,7 @@ static void run_self_noise_min_read(void *device_data)
 	max = 0x80000000;
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -3175,7 +3175,7 @@ static void run_self_noise_min_read(void *device_data)
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "NOISE_MIN");
 
-	input_info(true, &ts->client->dev,"%s: %s", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s", __func__, buff);
 
 	return;
 err:
@@ -3197,7 +3197,7 @@ out:
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "NOISE_MIN");
 
-	input_info(true, &ts->client->dev,"%s: %s", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s", __func__, buff);
 }
 
 static void factory_cmd_result_all(void *device_data)
@@ -3224,7 +3224,7 @@ static void factory_cmd_result_all(void *device_data)
 
 	sec->cmd_all_factory_state = SEC_CMD_STATUS_OK;
 
-	input_info(true, &ts->client->dev,"%s: %d%s\n", __func__, sec->item_count, sec->cmd_result_all);
+	dev_info(&ts->client->dev,"%s: %d%s\n", __func__, sec->item_count, sec->cmd_result_all);
 }
 
 static void run_trx_short_test(void *device_data)
@@ -3244,18 +3244,18 @@ static void run_trx_short_test(void *device_data)
 		snprintf(test, sizeof(test), "TEST=%d", sec->cmd_param[0]);
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
 	if (sec->cmd_param[0] != OPEN_SHORT_TEST) {
-		input_err(true, &ts->client->dev,"%s: invalid parameter %d\n",
+		dev_err(&ts->client->dev,"%s: invalid parameter %d\n",
 			__func__, sec->cmd_param[0]);
 		goto out;
 	}
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -3268,7 +3268,7 @@ static void run_trx_short_test(void *device_data)
 	} else if (sec->cmd_param[1] == CHECK_ONLY_SHORT_TEST) {
 		ret = nvt_ts_short_test(ts);
 	} else {
-		input_err(true, &ts->client->dev,"%s: invalid parameter option %d\n",
+		dev_err(&ts->client->dev,"%s: invalid parameter option %d\n",
 			__func__, sec->cmd_param[1]);
 		goto out;
 	}
@@ -3302,7 +3302,7 @@ out:
 	snprintf(result, sizeof(result), "RESULT=FAIL");
 	sec_cmd_send_event_to_user(&ts->sec, test, result);
 
-	input_info(true, &ts->client->dev,"%s: %s", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s", __func__, buff);
 }
 
 #if SHOW_NOT_SUPPORT_CMD
@@ -3319,12 +3319,12 @@ static void run_sram_test(void *device_data)
 	snprintf(test, sizeof(test), "SRAM TEST");
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		goto out;
 	}
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		goto out;
 	}
@@ -3333,7 +3333,7 @@ static void run_sram_test(void *device_data)
 		if (nvt_ts_nt36523_sram_test(ts))	//nvt_ts_nt36523_sram_test supports only NT36523
 			goto err;
 	} else {
-		input_info(true, &ts->client->dev,"%s: not support SRAM test.\n", __func__);
+		dev_info(&ts->client->dev,"%s: not support SRAM test.\n", __func__);
 		goto err;
 	}
 
@@ -3364,7 +3364,7 @@ out:
 	snprintf(result, sizeof(result), "RESULT=FAIL");
 	sec_cmd_send_event_to_user(&ts->sec, test, result);
 
-	input_info(true, &ts->client->dev,"%s: %s", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s", __func__, buff);
 }
 
 static void get_func_mode(void *device_data)
@@ -3381,7 +3381,7 @@ static void get_func_mode(void *device_data)
 	sec->cmd_state = SEC_CMD_STATUS_NOT_APPLICABLE;
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 }
 #endif	// end of #if SHOW_NOT_SUPPORT_CMD
 
@@ -3413,7 +3413,7 @@ static void run_prox_intensity_read_all(void *device_data)
 	sec->cmd_state = SEC_CMD_STATUS_OK;
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s: buff : %s sum : %d\n", __func__, buff, sum);
+	dev_info(&ts->client->dev,"%s: buff : %s sum : %d\n", __func__, buff, sum);
 }
 
 static void not_support_cmd(void *device_data)
@@ -3430,7 +3430,7 @@ static void not_support_cmd(void *device_data)
 	sec->cmd_state = SEC_CMD_STATUS_NOT_APPLICABLE;
 	sec_cmd_set_cmd_exit(sec);
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 }
 
 static struct sec_cmd sec_cmds[] = {
@@ -3485,7 +3485,7 @@ static ssize_t read_multi_count_show(struct device *dev,
 	struct sec_cmd_data *sec = dev_get_drvdata(dev);
 	struct nvt_ts_data *ts = container_of(sec, struct nvt_ts_data, sec);
 
-	input_info(true, &ts->client->dev,"%s: %d\n", __func__, ts->multi_count);
+	dev_info(&ts->client->dev,"%s: %d\n", __func__, ts->multi_count);
 
 	return snprintf(buf, SEC_CMD_BUF_SIZE, "%d", ts->multi_count);
 }
@@ -3499,7 +3499,7 @@ static ssize_t clear_multi_count_store(struct device *dev,
 
 	ts->multi_count = 0;
 
-	input_info(true, &ts->client->dev,"%s: clear\n", __func__);
+	dev_info(&ts->client->dev,"%s: clear\n", __func__);
 
 	return count;
 }
@@ -3510,7 +3510,7 @@ static ssize_t read_comm_err_count_show(struct device *dev,
 	struct sec_cmd_data *sec = dev_get_drvdata(dev);
 	struct nvt_ts_data *ts = container_of(sec, struct nvt_ts_data, sec);
 
-	input_info(true, &ts->client->dev,"%s: %d\n", __func__, ts->comm_err_count);
+	dev_info(&ts->client->dev,"%s: %d\n", __func__, ts->comm_err_count);
 
 	return snprintf(buf, SEC_CMD_BUF_SIZE, "%d", ts->comm_err_count);
 }
@@ -3524,7 +3524,7 @@ static ssize_t clear_comm_err_count_store(struct device *dev,
 
 	ts->comm_err_count = 0;
 
-	input_info(true, &ts->client->dev,"%s: clear\n", __func__);
+	dev_info(&ts->client->dev,"%s: clear\n", __func__);
 
 	return count;
 }
@@ -3539,7 +3539,7 @@ static ssize_t read_module_id_show(struct device *dev,
 	snprintf(buff, sizeof(buff), "NO%02X%02X%02X%02X",
 		ts->fw_ver_bin[0], ts->fw_ver_bin[1], ts->fw_ver_bin[2], ts->fw_ver_bin[3]);
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buff);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buff);
 
 	return snprintf(buf, SEC_CMD_BUF_SIZE, "%s", buff);
 }
@@ -3568,7 +3568,7 @@ static ssize_t read_vendor_show(struct device *dev,
 		kfree(str_orig);
 	}
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__, buffer);
+	dev_info(&ts->client->dev,"%s: %s\n", __func__, buffer);
 err:
 	return snprintf(buf, SEC_CMD_BUF_SIZE, "%s", buffer);
 }
@@ -3582,7 +3582,7 @@ static ssize_t clear_checksum_store(struct device *dev,
 
 	ts->checksum_result = 0;
 
-	input_info(true, &ts->client->dev,"%s: clear\n", __func__);
+	dev_info(&ts->client->dev,"%s: clear\n", __func__);
 
 	return count;
 }
@@ -3593,7 +3593,7 @@ static ssize_t read_checksum_show(struct device *dev,
 	struct sec_cmd_data *sec = dev_get_drvdata(dev);
 	struct nvt_ts_data *ts = container_of(sec, struct nvt_ts_data, sec);
 
-	input_info(true, &ts->client->dev,"%s: %d\n", __func__, ts->checksum_result);
+	dev_info(&ts->client->dev,"%s: %d\n", __func__, ts->checksum_result);
 
 	return snprintf(buf, SEC_CMD_BUF_SIZE, "%d", ts->checksum_result);
 }
@@ -3604,7 +3604,7 @@ static ssize_t read_all_touch_count_show(struct device *dev,
 	struct sec_cmd_data *sec = dev_get_drvdata(dev);
 	struct nvt_ts_data *ts = container_of(sec, struct nvt_ts_data, sec);
 
-	input_info(true, &ts->client->dev,"%s: touch:%d\n", __func__, ts->all_finger_count);
+	dev_info(&ts->client->dev,"%s: touch:%d\n", __func__, ts->all_finger_count);
 
 	return snprintf(buf, SEC_CMD_BUF_SIZE, "\"TTCN\":\"%d\"", ts->all_finger_count);
 }
@@ -3618,7 +3618,7 @@ static ssize_t clear_all_touch_count_store(struct device *dev,
 
 	ts->all_finger_count = 0;
 
-	input_info(true, &ts->client->dev,"%s: clear\n", __func__);
+	dev_info(&ts->client->dev,"%s: clear\n", __func__);
 
 	return count;
 }
@@ -3641,7 +3641,7 @@ static ssize_t sensitivity_mode_show(struct device *dev, struct device_attribute
 	data[0] = EVENT_MAP_SENSITIVITY_DIFF;
 	ret = CTP_SPI_READ(ts->client, data, 19);
 	if (ret < 0) {
-		input_err(true, &ts->client->dev,"%s: failed to read sensitivity",
+		dev_err(&ts->client->dev,"%s: failed to read sensitivity",
 			__func__);
 	}
 
@@ -3666,28 +3666,28 @@ static ssize_t sensitivity_mode_store(struct device *dev, struct device_attribut
 	u8 mode;
 
 	if (count > 2) {
-		input_err(true, &ts->client->dev,"%s: invalid parameter\n", __func__);
+		dev_err(&ts->client->dev,"%s: invalid parameter\n", __func__);
 		return count;
 	}
 
 	ret = kstrtoul(buf, 10, &val);
 	if (ret) {
-		input_err(true, &ts->client->dev,"%s: failed to get param\n", __func__);
+		dev_err(&ts->client->dev,"%s: failed to get param\n", __func__);
 		return count;
 	}
 
 	if (ts->power_status == POWER_OFF_STATUS) {
-		input_err(true, &ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
+		dev_err(&ts->client->dev,"%s: POWER_STATUS : OFF!\n", __func__);
 		return count;
 	}
 
-	input_info(true, &ts->client->dev,"%s: %s\n", __func__,
+	dev_info(&ts->client->dev,"%s: %s\n", __func__,
 			val ? "enable" : "disable");
 
 	mode = val ? SENSITIVITY_ENTER: SENSITIVITY_LEAVE;
 
 	if (mutex_lock_interruptible(&ts->lock)) {
-		input_err(true, &ts->client->dev,"%s: another task is running\n",
+		dev_err(&ts->client->dev,"%s: another task is running\n",
 			__func__);
 		return count;
 	}
@@ -3696,7 +3696,7 @@ static ssize_t sensitivity_mode_store(struct device *dev, struct device_attribut
 
 	mutex_unlock(&ts->lock);
 
-	input_info(true, &ts->client->dev,"%s: %s %s\n", __func__,
+	dev_info(&ts->client->dev,"%s: %s %s\n", __func__,
 			val ? "enable" : "disabled", ret ? "fail" : "done");
 
 	return count;
@@ -3708,7 +3708,7 @@ static ssize_t prox_power_off_show(struct device *dev,
 	struct sec_cmd_data *sec = dev_get_drvdata(dev);
 	struct nvt_ts_data *ts = container_of(sec, struct nvt_ts_data, sec);
 
-	input_info(true, &ts->client->dev, "%s: %d\n", __func__, ts->prox_power_off);
+	dev_info(&ts->client->dev, "%s: %d\n", __func__, ts->prox_power_off);
 
 	return snprintf(buf, SEC_CMD_BUF_SIZE, "%ld", ts->prox_power_off);
 }
@@ -3726,7 +3726,7 @@ static ssize_t prox_power_off_store(struct device *dev,
 	if (ret < 0)
 		return ret;
 
-	input_info(true, &ts->client->dev, "%s: %ld\n", __func__, data);
+	dev_info(&ts->client->dev, "%s: %ld\n", __func__, data);
 
 	ts->prox_power_off = data;
 
@@ -3741,7 +3741,7 @@ static ssize_t protos_event_show(struct device *dev,
 	struct sec_cmd_data *sec = dev_get_drvdata(dev);
 	struct nvt_ts_data *ts = container_of(sec, struct nvt_ts_data, sec);
 
-	input_info(true, &ts->client->dev, "%s: %d\n", __func__, ts->hover_event);
+	dev_info(&ts->client->dev, "%s: %d\n", __func__, ts->hover_event);
 
 	return snprintf(buf, SEC_CMD_BUF_SIZE, "%d", ts->hover_event != 3 ? 0 : 3);
 }
@@ -3760,10 +3760,10 @@ static ssize_t protos_event_store(struct device *dev,
 	if (ret < 0)
 		return ret;
 
-	input_info(true, &ts->client->dev, "%s: %d\n", __func__, data);
+	dev_info(&ts->client->dev, "%s: %d\n", __func__, data);
 
 	if (data != 0 && data != 1) {
-		input_err(true, &ts->client->dev, "%s: incorrect data\n", __func__);
+		dev_err(&ts->client->dev, "%s: incorrect data\n", __func__);
 		return -EINVAL;
 	}
 	
@@ -3786,7 +3786,7 @@ static ssize_t read_support_feature(struct device *dev,
 	if (ts->platdata->enable_settings_aot)
 		feature |= INPUT_FEATURE_ENABLE_SETTINGS_AOT;
 
-	input_info(true, &ts->client->dev, "%s: %d%s\n",
+	dev_info(&ts->client->dev, "%s: %d%s\n",
 				__func__, feature,
 				feature & INPUT_FEATURE_ENABLE_SETTINGS_AOT ? " aot" : "");
 
@@ -3845,7 +3845,7 @@ int nvt_sec_mp_parse_dt(struct nvt_ts_data *ts, const char *node_compatible)
 	}
 
 	if (!child) {
-		input_err(true, &ts->client->dev,"%s: do not find mp criteria for %s\n",
+		dev_err(&ts->client->dev,"%s: do not find mp criteria for %s\n",
 			  __func__, node_compatible);
 		return -EINVAL;
 	}
@@ -3860,7 +3860,7 @@ int nvt_sec_mp_parse_dt(struct nvt_ts_data *ts, const char *node_compatible)
 	if (of_property_read_u32(np, "diff_test_frame", &ts->platdata->diff_test_frame))
 		return -EINVAL;
 
-	input_info(true, &ts->client->dev,"%s: parse mp criteria for %s\n", __func__, node_compatible);
+	dev_info(&ts->client->dev,"%s: parse mp criteria for %s\n", __func__, node_compatible);
 
 	return 0;
 }
@@ -3871,27 +3871,27 @@ int nvt_ts_sec_fn_init(struct nvt_ts_data *ts)
 
 	ret = sec_cmd_init(&ts->sec, sec_cmds, ARRAY_SIZE(sec_cmds), SEC_CLASS_DEVT_TSP);
 	if (ret < 0) {
-		input_err(true, &ts->client->dev,"%s: failed to sec cmd init\n",
+		dev_err(&ts->client->dev,"%s: failed to sec cmd init\n",
 			__func__);
 		return ret;
 	}
 
 	ret = sysfs_create_group(&ts->sec.fac_dev->kobj, &cmd_attr_group);
 	if (ret) {
-		input_err(true, &ts->client->dev,"%s: failed to create sysfs attributes\n",
+		dev_err(&ts->client->dev,"%s: failed to create sysfs attributes\n",
 			__func__);
 			goto out;
 	}
 
 	ret = sysfs_create_link(&ts->sec.fac_dev->kobj, &ts->input_dev->dev.kobj, "input");
 	if (ret) {
-		input_err(true, &ts->client->dev,"%s: failed to creat sysfs link\n",
+		dev_err(&ts->client->dev,"%s: failed to creat sysfs link\n",
 			__func__);
 		sysfs_remove_group(&ts->sec.fac_dev->kobj, &cmd_attr_group);
 		goto out;
 	}
 
-	input_info(true, &ts->client->dev,"%s\n", __func__);
+	dev_info(&ts->client->dev,"%s\n", __func__);
 
 	return 0;
 

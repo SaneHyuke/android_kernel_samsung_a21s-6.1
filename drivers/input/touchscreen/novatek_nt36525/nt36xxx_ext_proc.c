@@ -315,7 +315,7 @@ static int32_t nvt_fw_version_open(struct inode *inode, struct file *file)
 		return -ERESTARTSYS;
 	}
 
-	input_info(true, &ts->client->dev,"%s  ++\n",__func__);
+	dev_info(&ts->client->dev,"%s  ++\n",__func__);
 
 #if NVT_TOUCH_ESD_PROTECT
 	nvt_esd_check_enable(false);
@@ -328,17 +328,17 @@ static int32_t nvt_fw_version_open(struct inode *inode, struct file *file)
 
 	mutex_unlock(&ts->lock);
 
-	input_info(true, &ts->client->dev,"%s  --\n",__func__);
+	dev_info(&ts->client->dev,"%s  --\n",__func__);
 
 	return seq_open(file, &nvt_fw_version_seq_ops);
 }
 
-static const struct file_operations nvt_fw_version_fops = {
-	.owner = THIS_MODULE,
-	.open = nvt_fw_version_open,
-	.read = seq_read,
-	.llseek = seq_lseek,
-	.release = seq_release,
+static const struct proc_ops nvt_fw_version_fops = {
+	
+	.proc_open = nvt_fw_version_open,
+	.proc_read = seq_read,
+	.proc_lseek = seq_lseek,
+	.proc_release = seq_release,
 };
 
 /*******************************************************
@@ -354,7 +354,7 @@ static int32_t nvt_baseline_open(struct inode *inode, struct file *file)
 		return -ERESTARTSYS;
 	}
 
-	input_info(true, &ts->client->dev,"%s  ++\n",__func__);
+	dev_info(&ts->client->dev,"%s  ++\n",__func__);
 
 #if NVT_TOUCH_ESD_PROTECT
 	nvt_esd_check_enable(false);
@@ -383,17 +383,17 @@ static int32_t nvt_baseline_open(struct inode *inode, struct file *file)
 
 	mutex_unlock(&ts->lock);
 
-	input_info(true, &ts->client->dev,"%s  --\n",__func__);
+	dev_info(&ts->client->dev,"%s  --\n",__func__);
 
 	return seq_open(file, &nvt_seq_ops);
 }
 
-static const struct file_operations nvt_baseline_fops = {
-	.owner = THIS_MODULE,
-	.open = nvt_baseline_open,
-	.read = seq_read,
-	.llseek = seq_lseek,
-	.release = seq_release,
+static const struct proc_ops nvt_baseline_fops = {
+	
+	.proc_open = nvt_baseline_open,
+	.proc_read = seq_read,
+	.proc_lseek = seq_lseek,
+	.proc_release = seq_release,
 };
 
 /*******************************************************
@@ -409,7 +409,7 @@ static int32_t nvt_raw_open(struct inode *inode, struct file *file)
 		return -ERESTARTSYS;
 	}
 
-	input_info(true, &ts->client->dev,"%s  ++\n",__func__);
+	dev_info(&ts->client->dev,"%s  ++\n",__func__);
 
 #if NVT_TOUCH_ESD_PROTECT
 	nvt_esd_check_enable(false);
@@ -441,17 +441,17 @@ static int32_t nvt_raw_open(struct inode *inode, struct file *file)
 
 	mutex_unlock(&ts->lock);
 
-	input_info(true, &ts->client->dev,"%s  --\n",__func__);
+	dev_info(&ts->client->dev,"%s  --\n",__func__);
 
 	return seq_open(file, &nvt_seq_ops);
 }
 
-static const struct file_operations nvt_raw_fops = {
-	.owner = THIS_MODULE,
-	.open = nvt_raw_open,
-	.read = seq_read,
-	.llseek = seq_lseek,
-	.release = seq_release,
+static const struct proc_ops nvt_raw_fops = {
+	
+	.proc_open = nvt_raw_open,
+	.proc_read = seq_read,
+	.proc_lseek = seq_lseek,
+	.proc_release = seq_release,
 };
 
 /*******************************************************
@@ -467,7 +467,7 @@ static int32_t nvt_diff_open(struct inode *inode, struct file *file)
 		return -ERESTARTSYS;
 	}
 
-	input_info(true, &ts->client->dev,"%s  ++\n",__func__);
+	dev_info(&ts->client->dev,"%s  ++\n",__func__);
 
 #if NVT_TOUCH_ESD_PROTECT
 	nvt_esd_check_enable(false);
@@ -499,17 +499,17 @@ static int32_t nvt_diff_open(struct inode *inode, struct file *file)
 
 	mutex_unlock(&ts->lock);
 
-	input_info(true, &ts->client->dev,"%s  --\n",__func__);
+	dev_info(&ts->client->dev,"%s  --\n",__func__);
 
 	return seq_open(file, &nvt_seq_ops);
 }
 
-static const struct file_operations nvt_diff_fops = {
-	.owner = THIS_MODULE,
-	.open = nvt_diff_open,
-	.read = seq_read,
-	.llseek = seq_lseek,
-	.release = seq_release,
+static const struct proc_ops nvt_diff_fops = {
+	
+	.proc_open = nvt_diff_open,
+	.proc_read = seq_read,
+	.proc_lseek = seq_lseek,
+	.proc_release = seq_release,
 };
 
 /*******************************************************
@@ -524,34 +524,34 @@ int32_t nvt_extra_proc_init(void)
 {
 	NVT_proc_fw_version_entry = proc_create(NVT_FW_VERSION, 0444, NULL,&nvt_fw_version_fops);
 	if (NVT_proc_fw_version_entry == NULL) {
-		input_err(true, &ts->client->dev,"%s : create proc/%s Failed!\n", __func__, NVT_FW_VERSION);
+		dev_err(&ts->client->dev,"%s : create proc/%s Failed!\n", __func__, NVT_FW_VERSION);
 		return -ENOMEM;
 	} else {
-		input_info(true, &ts->client->dev, "%s: create proc/%s Succeeded!\n", __func__, NVT_FW_VERSION);
+		dev_info(&ts->client->dev, "%s: create proc/%s Succeeded!\n", __func__, NVT_FW_VERSION);
 	}
 
 	NVT_proc_baseline_entry = proc_create(NVT_BASELINE, 0444, NULL,&nvt_baseline_fops);
 	if (NVT_proc_baseline_entry == NULL) {
-		input_err(true, &ts->client->dev,"%s : create proc/%s Failed!\n", __func__, NVT_BASELINE);
+		dev_err(&ts->client->dev,"%s : create proc/%s Failed!\n", __func__, NVT_BASELINE);
 		return -ENOMEM;
 	} else {
-		input_info(true, &ts->client->dev, "%s: create proc/%s Succeeded!\n", __func__, NVT_BASELINE);
+		dev_info(&ts->client->dev, "%s: create proc/%s Succeeded!\n", __func__, NVT_BASELINE);
 	}
 
 	NVT_proc_raw_entry = proc_create(NVT_RAW, 0444, NULL,&nvt_raw_fops);
 	if (NVT_proc_raw_entry == NULL) {
-		input_err(true, &ts->client->dev,"%s : create proc/%s Failed!\n", __func__, NVT_RAW);
+		dev_err(&ts->client->dev,"%s : create proc/%s Failed!\n", __func__, NVT_RAW);
 		return -ENOMEM;
 	} else {
-		input_info(true, &ts->client->dev, "%s: create proc/%s Succeeded!\n", __func__, NVT_RAW);
+		dev_info(&ts->client->dev, "%s: create proc/%s Succeeded!\n", __func__, NVT_RAW);
 	}
 
 	NVT_proc_diff_entry = proc_create(NVT_DIFF, 0444, NULL,&nvt_diff_fops);
 	if (NVT_proc_diff_entry == NULL) {
-		input_err(true, &ts->client->dev,"%s : create proc/%s Failed!\n", __func__, NVT_DIFF);
+		dev_err(&ts->client->dev,"%s : create proc/%s Failed!\n", __func__, NVT_DIFF);
 		return -ENOMEM;
 	} else {
-		input_info(true, &ts->client->dev, "%s: create proc/%s Succeeded!\n", __func__, NVT_DIFF);
+		dev_info(&ts->client->dev, "%s: create proc/%s Succeeded!\n", __func__, NVT_DIFF);
 	}
 
 	return 0;
@@ -570,25 +570,25 @@ void nvt_extra_proc_deinit(void)
 	if (NVT_proc_fw_version_entry != NULL) {
 		remove_proc_entry(NVT_FW_VERSION, NULL);
 		NVT_proc_fw_version_entry = NULL;
-		input_info(true, &ts->client->dev, "%s: Removed /proc/%s\n", __func__, NVT_FW_VERSION);
+		dev_info(&ts->client->dev, "%s: Removed /proc/%s\n", __func__, NVT_FW_VERSION);
 	}
 
 	if (NVT_proc_baseline_entry != NULL) {
 		remove_proc_entry(NVT_BASELINE, NULL);
 		NVT_proc_baseline_entry = NULL;
-		input_info(true, &ts->client->dev, "%s: Removed /proc/%s\n", __func__, NVT_BASELINE);
+		dev_info(&ts->client->dev, "%s: Removed /proc/%s\n", __func__, NVT_BASELINE);
 	}
 
 	if (NVT_proc_raw_entry != NULL) {
 		remove_proc_entry(NVT_RAW, NULL);
 		NVT_proc_raw_entry = NULL;
-		input_info(true, &ts->client->dev, "%s: Removed /proc/%s\n", __func__, NVT_RAW);
+		dev_info(&ts->client->dev, "%s: Removed /proc/%s\n", __func__, NVT_RAW);
 	}
 
 	if (NVT_proc_diff_entry != NULL) {
 		remove_proc_entry(NVT_DIFF, NULL);
 		NVT_proc_diff_entry = NULL;
-		input_info(true, &ts->client->dev, "%s: Removed /proc/%s\n", __func__, NVT_DIFF);
+		dev_info(&ts->client->dev, "%s: Removed /proc/%s\n", __func__, NVT_DIFF);
 	}
 }
 #endif
