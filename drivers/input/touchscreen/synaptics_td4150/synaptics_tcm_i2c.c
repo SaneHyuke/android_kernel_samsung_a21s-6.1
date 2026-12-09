@@ -53,7 +53,7 @@ static struct platform_device *syna_tcm_i2c_device;
 #ifdef CONFIG_OF
 static int parse_dt(struct device *dev, struct syna_tcm_board_data *bdata)
 {
-	int retval;
+	int retval = 0;
 	u32 value;
 	struct property *prop;
 	struct device_node *np = dev->of_node;
@@ -237,7 +237,7 @@ static int syna_tcm_i2c_alloc_mem(struct syna_tcm_hcd *tcm_hcd,
 static int syna_tcm_i2c_rmi_read(struct syna_tcm_hcd *tcm_hcd,
 		unsigned short addr, unsigned char *data, unsigned int length)
 {
-	int retval;
+	int retval = 0;
 	unsigned char address;
 	unsigned int attempt;
 	struct i2c_msg msg[2];
@@ -284,7 +284,7 @@ exit:
 static int syna_tcm_i2c_rmi_write(struct syna_tcm_hcd *tcm_hcd,
 		unsigned short addr, unsigned char *data, unsigned int length)
 {
-	int retval;
+	int retval = 0;
 	unsigned int attempt;
 	unsigned int byte_count;
 	struct i2c_msg msg;
@@ -345,7 +345,7 @@ exit:
 static int syna_tcm_i2c_read(struct syna_tcm_hcd *tcm_hcd, unsigned char *data,
 		unsigned int length)
 {
-	int retval;
+	int retval = 0;
 	unsigned int attempt;
 	struct i2c_msg msg;
 	struct i2c_client *i2c = to_i2c_client(tcm_hcd->pdev->dev.parent);
@@ -383,7 +383,7 @@ exit:
 static int syna_tcm_i2c_write(struct syna_tcm_hcd *tcm_hcd, unsigned char *data,
 		unsigned int length)
 {
-	int retval;
+	int retval = 0;
 	unsigned int attempt;
 	struct i2c_msg msg;
 	struct i2c_client *i2c = to_i2c_client(tcm_hcd->pdev->dev.parent);
@@ -421,7 +421,7 @@ exit:
 static int syna_tcm_i2c_probe(struct i2c_client *i2c,
 		const struct i2c_device_id *dev_id)
 {
-	int retval;
+	int retval = 0;
 
 	syna_tcm_i2c_device = platform_device_alloc(PLATFORM_DRIVER_NAME, 0);
 	if (!syna_tcm_i2c_device) {

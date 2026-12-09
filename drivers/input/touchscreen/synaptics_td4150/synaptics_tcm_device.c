@@ -1,3 +1,4 @@
+#define HAVE_UNLOCKED_IOCTL
 /*
  * Synaptics TCM touchscreen driver
  *
