@@ -1024,11 +1024,11 @@ static ssize_t isg5320a_direct_show(struct device *dev,
 		addr += max_len;
 
 		for (i = 0; i < max_len; i++) {
-			count += snprintf(msg, msg_len, "0x%02X ", buf8[i]);
-			strncat(buf, msg, msg_len);
+			count += snprintf(msg, 256, "0x%02X ", buf8[i]);
+			strncat(buf, msg, 256);
 		}
-		count += snprintf(msg, msg_len, "\n");
-		strncat(buf, msg, msg_len);
+		count += snprintf(msg, 256, "\n");
+		strncat(buf, msg, 256);
 
 		len -= max_len;
 	}
