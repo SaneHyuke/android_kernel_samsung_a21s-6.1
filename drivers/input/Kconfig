@@ -218,3 +218,9 @@ config SEC_TSP_LOG
 	default y
 	help
 	  Samsung touchscreen log buffer (tsp_msg / tsp_raw_data / tsp_cmd_hist).
+
+config SEC_DEBUG_TSP_LOG
+	bool "Samsung TSP debug log"
+	default y
+	help
+	  Samsung touchscreen debug log buffers used by sec_cmd.
