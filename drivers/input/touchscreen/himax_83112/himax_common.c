@@ -250,8 +250,8 @@ static ssize_t himax_self_test_read(struct file *file, char *buf,
 	return ret;
 }
 
-static struct file_operations himax_proc_self_test_ops = {
-	.owner = THIS_MODULE,
+static const struct proc_ops himax_proc_self_test_ops = {
+
 	.read = himax_self_test_read,
 };
 
@@ -273,7 +273,8 @@ static ssize_t himax_HSEN_read(struct file *file, char *buf,
 
 		kfree(temp_buf);
 		HX_PROC_SEND_FLAG = 1;
-	} else {
+	
+}; else {
 		HX_PROC_SEND_FLAG = 0;
 	}
 
@@ -373,8 +374,8 @@ static ssize_t himax_SMWP_write(struct file *file, const char *buff,
 	return len;
 }
 
-static struct file_operations himax_proc_SMWP_ops = {
-	.owner = THIS_MODULE,
+static const struct proc_ops himax_proc_SMWP_ops = {
+
 	.read = himax_SMWP_read,
 	.write = himax_SMWP_write,
 };
@@ -401,7 +402,8 @@ static ssize_t himax_GESTURE_read(struct file *file, char *buf,
 
 		kfree(temp_buf);
 		HX_PROC_SEND_FLAG = 1;
-	} else {
+	
+}; else {
 		HX_PROC_SEND_FLAG = 0;
 		ret = 0;
 	}
@@ -454,8 +456,8 @@ static ssize_t himax_GESTURE_write(struct file *file, const char *buff,
 	return len;
 }
 
-static struct file_operations himax_proc_Gesture_ops = {
-	.owner = THIS_MODULE,
+static const struct proc_ops himax_proc_Gesture_ops = {
+
 	.read = himax_GESTURE_read,
 	.write = himax_GESTURE_write,
 };
@@ -480,7 +482,8 @@ static ssize_t himax_psensor_read(struct file *file, char *buf,
 
 		kfree(temp_buf);
 		HX_PROC_SEND_FLAG = 1;
-	} else {
+	
+}; else {
 		HX_PROC_SEND_FLAG = 0;
 	}
 
