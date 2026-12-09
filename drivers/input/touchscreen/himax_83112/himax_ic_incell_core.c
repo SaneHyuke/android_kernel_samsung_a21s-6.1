@@ -3422,7 +3422,7 @@ void himax_mcu_0f_operation(struct work_struct *work)
 	int err = NO_ERR;
 	const struct firmware *fw_entry = NULL;
 
-	input_raw_info(true, g_ts->dev, "%s: file name = %s\n", __func__, g_ts->pdata->i_CTPM_firmware_name);
+	dev_info(g_ts->dev, "%s: file name = %s\n", __func__, g_ts->pdata->i_CTPM_firmware_name);
 
 	err = request_firmware(&fw_entry, g_ts->pdata->i_CTPM_firmware_name, g_ts->dev);
 	if (err < 0) {
@@ -3468,8 +3468,8 @@ void himax_mcu_0f_operation(struct work_struct *work)
 err_out:
 	release_firmware(fw_entry);
 
-	input_raw_info(true, g_ts->dev, "%s: Read raw data!!!\n", __func__);
-	input_raw_data_clear();
+	dev_info(g_ts->dev, "%s: Read raw data!!!\n", __func__);
+	/* 6.1: input_raw_data_clear() not available */
 	himax_run_rawdata_all(g_ts);
 
 	dev_info(g_ts->dev, "%s: END\n", __func__);

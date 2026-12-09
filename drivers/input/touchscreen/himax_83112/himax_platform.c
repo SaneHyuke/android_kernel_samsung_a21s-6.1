@@ -940,8 +940,6 @@ void himax_chip_common_remove(struct spi_device *spi)
 	spi_set_drvdata(spi, NULL);
 
 	himax_chip_common_deinit();
-
-	return 0;
 }
 
 void himax_chip_common_shutdown(struct spi_device *spi)

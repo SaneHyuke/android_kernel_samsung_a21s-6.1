@@ -2472,7 +2472,7 @@ int himax_report_data(struct himax_ts_data *ts, int ts_path, int ts_status)
 #endif
 #ifdef HX_SMART_WAKEUP
 	} else if (ts_path == HX_REPORT_SMWP_EVENT) {
-		__pm_wakeup_event(&ts->ts_SMWP_wake_lock, TS_WAKE_LOCK_TIMEOUT);
+		__pm_wakeup_event(ts->ts_SMWP_wake_lock, TS_WAKE_LOCK_TIMEOUT);
 		himax_wake_event_report();
 #endif
 	} else {
@@ -2701,7 +2701,7 @@ static int himax_pinctrl_configure(struct himax_ts_data *ts, bool enable)
 {
 	struct pinctrl_state *state;
 
-	input_dbg(true, ts->dev, "%s: %s\n", __func__, enable ? "ACTIVE" : "SUSPEND");
+	dev_dbg(ts->dev, "%s: %s\n", __func__, enable ? "ACTIVE" : "SUSPEND");
 
 	if (enable) {
 		state = pinctrl_lookup_state(ts->pdata->pinctrl, "on_state");
@@ -2910,7 +2910,7 @@ FW_force_upgrade:
 
 #ifdef HX_SMART_WAKEUP
 	ts->SMWP_enable = 0;
-	wakeup_source_init(&ts->ts_SMWP_wake_lock, HIMAX_common_NAME);
+	ts->ts_SMWP_wake_lock = wakeup_source_register(NULL, HIMAX_common_NAME);
 #endif
 #ifdef HX_HIGH_SENSE
 	ts->HSEN_enable = 0;
@@ -2980,7 +2980,7 @@ err_creat_proc_file_failed:
 #endif
 err_report_data_init_failed:
 #ifdef HX_SMART_WAKEUP
-	wakeup_source_trash(&ts->ts_SMWP_wake_lock);
+	wakeup_source_unregister(ts->ts_SMWP_wake_lock);
 #endif
 #ifdef CONFIG_FB
 	cancel_delayed_work_sync(&ts->work_att);
@@ -3043,7 +3043,7 @@ void himax_chip_common_deinit(void)
 		destroy_workqueue(ts->himax_wq);
 	}
 #ifdef HX_SMART_WAKEUP
-	wakeup_source_trash(&ts->ts_SMWP_wake_lock);
+	wakeup_source_unregister(ts->ts_SMWP_wake_lock);
 #endif
 #ifdef CONFIG_FB
 	if (fb_unregister_client(&ts->fb_notif))
