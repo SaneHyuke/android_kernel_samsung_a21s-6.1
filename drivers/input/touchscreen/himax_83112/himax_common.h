@@ -34,7 +34,7 @@
 #include <linux/fs.h>
 #include <linux/buffer_head.h>
 #include <linux/pm_wakeup.h>
-#include <linux/wakelock.h>
+#include <linux/pm_wakeup.h>
 #include <linux/seq_file.h>
 #include <linux/proc_fs.h>
 #include <linux/regulator/consumer.h>
@@ -390,7 +390,7 @@ struct himax_ts_data {
 	struct mutex rw_lock;
 
 	struct completion resume_done;
-	struct wake_lock wakelock;
+	struct wakeup_source *wakelock_ws;
 
 	struct delayed_work work_print_info;
 	u32 print_info_cnt_open;

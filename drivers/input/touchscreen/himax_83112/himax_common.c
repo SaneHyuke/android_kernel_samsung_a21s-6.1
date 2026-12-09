@@ -2613,7 +2613,7 @@ void himax_ts_work(struct himax_ts_data *ts)
 	}
 
 	if (atomic_read(&ts->suspend_mode) == HIMAX_STATE_LPM) {
-		wake_lock_timeout(&ts->wakelock, msecs_to_jiffies(500));
+		__pm_wakeup_event(ts->wakelock_ws, msecs_to_jiffies(500));
 
 		/* waiting for blsp block resuming, if not occurs spi error */
 		ret = wait_for_completion_interruptible_timeout(&ts->resume_done, msecs_to_jiffies(500));
@@ -2873,7 +2873,7 @@ int himax_chip_common_init(void)
 	}
 #endif
 
-	wake_lock_init(&ts->wakelock, WAKE_LOCK_SUSPEND, "tsp_wakelock");
+	ts->wakelock_ws = wakeup_source_register(NULL, "tsp_wakelock");
 	init_completion(&ts->resume_done);
 	complete_all(&ts->resume_done);
 
@@ -3099,7 +3099,7 @@ err_detect_failed:
 err_update_wq_failed:
 #endif
 error_ic_detect_failed:
-	wake_lock_destroy(&ts->wakelock);
+	wakeup_source_unregister(ts->wakelock_ws);
 	if (gpio_is_valid(pdata->gpio_irq)) {
 		gpio_free(pdata->gpio_irq);
 	}
