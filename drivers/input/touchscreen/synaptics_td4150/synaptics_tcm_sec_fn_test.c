@@ -157,7 +157,7 @@ int run_test(struct syna_tcm_hcd *tcm_hcd, struct sec_factory_test_mode *mode, e
 
 	char temp[SEC_CMD_STR_LEN] = { 0 };
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"Start testing\n");
 
 	memset(tcm_hcd->print_buf, 0, tcm_hcd->rows * tcm_hcd->cols * CMD_RESULT_WORD_LEN);
@@ -199,7 +199,7 @@ int test_sensitivity(void)
 	unsigned int idx;
 	struct syna_tcm_hcd *tcm_hcd = sec_fn_test->tcm_hcd;
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent, "Start testing\n");
+	dev_dbg(tcm_hcd->pdev->dev.parent, "Start testing\n");
 
 	retval = testing_run_prod_test_item(sec_fn_test, TEST_SENSITIVITY);
 	if (retval < 0) {
@@ -234,7 +234,7 @@ int raw_data_gap_x(struct sec_cmd_data *sec, struct sec_factory_test_mode *mode)
 	char temp[SEC_CMD_STR_LEN] = { 0 };
 	short node_gap = 0;
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent, "Start testing\n");
+	dev_dbg(tcm_hcd->pdev->dev.parent, "Start testing\n");
 
 	buff = kzalloc(tcm_hcd->rows * tcm_hcd->cols * CMD_RESULT_WORD_LEN, GFP_KERNEL);
 	if (!buff)
@@ -267,7 +267,7 @@ int raw_data_gap_y(struct sec_cmd_data *sec, struct sec_factory_test_mode *mode)
 	char temp[SEC_CMD_STR_LEN] = { 0 };
 	short node_gap = 0;
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"Start testing\n");
 
 	buff = kzalloc(tcm_hcd->rows * tcm_hcd->cols * CMD_RESULT_WORD_LEN, GFP_KERNEL);
@@ -296,7 +296,7 @@ int test_abs_cap(struct sec_cmd_data *sec, struct sec_factory_test_mode *mode)
 	int retval = 0;
 	struct syna_tcm_hcd *tcm_hcd = sec_fn_test->tcm_hcd;
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent, "Start testing\n");
+	dev_dbg(tcm_hcd->pdev->dev.parent, "Start testing\n");
 
 	retval = run_test(tcm_hcd, mode, TEST_PT7_DYNAMIC_RANGE);
 	if (retval < 0)
@@ -326,7 +326,7 @@ int test_noise(struct sec_cmd_data *sec, struct sec_factory_test_mode *mode)
 	int retval = 0;
 	struct syna_tcm_hcd *tcm_hcd = sec_fn_test->tcm_hcd;
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent, "Start testing\n");
+	dev_dbg(tcm_hcd->pdev->dev.parent, "Start testing\n");
 
 	retval = run_test(tcm_hcd, mode, TEST_PT10_DELTA_NOISE);
 	if (retval < 0)
@@ -356,7 +356,7 @@ int test_open_short(struct sec_cmd_data *sec, struct sec_factory_test_mode *mode
 	int retval = 0;
 	struct syna_tcm_hcd *tcm_hcd = sec_fn_test->tcm_hcd;
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent, "Start testing\n");
+	dev_dbg(tcm_hcd->pdev->dev.parent, "Start testing\n");
 
 	retval = run_test(tcm_hcd, mode, TEST_PT11_OPEN_DETECTION);
 	if (retval < 0)
@@ -387,7 +387,7 @@ int test_check_connection(struct sec_cmd_data *sec)
 	struct syna_tcm_hcd *tcm_hcd = sec_fn_test->tcm_hcd;
 	char buff[SEC_CMD_STR_LEN] = { 0 };
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent, "Start testing\n");
+	dev_dbg(tcm_hcd->pdev->dev.parent, "Start testing\n");
 
 	retval = testing_run_prod_test_item(sec_fn_test, TEST_CHECK_CONNECT);
 	if (retval < 0) {
@@ -420,7 +420,7 @@ int test_fw_crc(struct sec_cmd_data *sec)
 	struct syna_tcm_hcd *tcm_hcd = sec_fn_test->tcm_hcd;
 	char buff[SEC_CMD_STR_LEN] = { 0 };
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"Start testing\n");
 
 	retval = testing_run_prod_test_item(sec_fn_test, TEST_FW_CRC);

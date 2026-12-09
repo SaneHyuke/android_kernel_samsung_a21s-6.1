@@ -99,7 +99,7 @@
 #define HOST_DOWNLOAD_WAIT_MS 100
 #define HOST_DOWNLOAD_TIMEOUT_MS 500
 
-#if 0
+#if 1
 #define LOGx(func, dev, log, ...) \
 	func(dev, "%s info: " log, __func__, ##__VA_ARGS__)
 
@@ -789,4 +789,10 @@ static inline unsigned int ceil_div(unsigned int dividend, unsigned divisor)
 int get_lcd_info(char *arg);
 #endif
 
+#endif
+
+/* 6.1: FB_EARLY_EVENT_BLANK was removed; map to the regular blank event */
+#include <linux/fb.h>
+#ifndef FB_EARLY_EVENT_BLANK
+#define FB_EARLY_EVENT_BLANK FB_EVENT_BLANK
 #endif

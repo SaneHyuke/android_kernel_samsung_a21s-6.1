@@ -294,7 +294,7 @@ re_check:
 		return retval;
 	}
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent, "Found F$%02x\n", fn_number);
+	dev_dbg(tcm_hcd->pdev->dev.parent, "Found F$%02x\n", fn_number);
 
 	if (fn_number != UBL_FN_NUMBER) {
 		if (retry--)
@@ -1112,7 +1112,7 @@ exit:
 					"Failed to disable interrupt\n");
 		}
 
-		input_dbg(true, tcm_hcd->pdev->dev.parent, "Interrupt is disabled\n");
+		dev_dbg(tcm_hcd->pdev->dev.parent, "Interrupt is disabled\n");
 	} else {
 		retval = tcm_hcd->enable_irq(tcm_hcd, true, NULL);
 		if (retval < 0) {
@@ -1167,7 +1167,7 @@ static void zeroflash_do_romboot_firmware_download(void)
 
 	image_size = (unsigned int)zeroflash_hcd->image_info.app_firmware.size;
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent, "image_size = %d\n", image_size);
+	dev_dbg(tcm_hcd->pdev->dev.parent, "image_size = %d\n", image_size);
 
 	data_size_blocks = image_size / 16;
 
@@ -1192,7 +1192,7 @@ static void zeroflash_do_romboot_firmware_download(void)
 		goto error_secure_memcpy;
 	}
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"data_size_blocks: %d\n", data_size_blocks);
 
 	retval = tcm_hcd->write_message(tcm_hcd, CMD_ROMBOOT_DOWNLOAD,

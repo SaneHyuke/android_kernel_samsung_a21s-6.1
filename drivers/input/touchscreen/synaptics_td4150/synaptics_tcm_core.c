@@ -861,10 +861,10 @@ retry:
 		dev_info(tcm_hcd->pdev->dev.parent,
 				"Status report code = 0x%02x\n", tcm_hcd->status_report_code);
 	else
-		input_dbg(false, tcm_hcd->pdev->dev.parent,
+		dev_dbg(tcm_hcd->pdev->dev.parent,
 				"Status report code = 0x%02x\n", tcm_hcd->status_report_code);
 
-	input_dbg(false, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 				"Payload length = %d\n", tcm_hcd->payload_length);
 
 	if (tcm_hcd->status_report_code <= STATUS_ERROR ||
@@ -873,7 +873,7 @@ retry:
 		case STATUS_OK:
 			break;
 		case STATUS_CONTINUED_READ:
-			input_dbg(true, tcm_hcd->pdev->dev.parent, "Out-of-sync continued read\n");
+			dev_dbg(tcm_hcd->pdev->dev.parent, "Out-of-sync continued read\n");
 		case STATUS_IDLE:
 		case STATUS_BUSY:
 			tcm_hcd->payload_length = 0;
@@ -1395,7 +1395,7 @@ queue_polling_work:
 			msleep(ENABLE_IRQ_DELAY_MS);
 	} else {
 		if (!tcm_hcd->irq_enabled) {
-			input_dbg(true, tcm_hcd->pdev->dev.parent, "Interrupt already disabled\n");
+			dev_dbg(tcm_hcd->pdev->dev.parent, "Interrupt already disabled\n");
 			retval = 0;
 			goto exit;
 		}
@@ -1731,25 +1731,25 @@ static int syna_tcm_get_romboot_info(struct syna_tcm_hcd *tcm_hcd)
 		goto exit;
 	}
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 		"version = %d\n", tcm_hcd->romboot_info.version);
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 		 "status = 0x%02x\n", tcm_hcd->romboot_info.status);
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 		"version = 0x%02x 0x%02x\n", tcm_hcd->romboot_info.asic_id[0],
 		tcm_hcd->romboot_info.asic_id[1]);
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 		"write_block_size_words = %d\n", tcm_hcd->romboot_info.write_block_size_words);
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 		"max_write_payload_size = %d\n",
 		tcm_hcd->romboot_info.max_write_payload_size[0] |
 		tcm_hcd->romboot_info.max_write_payload_size[1] << 8);
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 		"last_reset_reason = 0x%02x\n", tcm_hcd->romboot_info.last_reset_reason);
 
 	retval = 0;
@@ -1816,7 +1816,7 @@ get_info:
 	case MODE_BOOTLOADER:
 	case MODE_TDDI_BOOTLOADER:
 
-		input_dbg(true, tcm_hcd->pdev->dev.parent, "In bootloader mode\n");
+		dev_dbg(tcm_hcd->pdev->dev.parent, "In bootloader mode\n");
 
 		retval = syna_tcm_get_boot_info(tcm_hcd);
 		if (retval < 0) {
@@ -1826,7 +1826,7 @@ get_info:
 		break;
 	case MODE_ROMBOOTLOADER:
 
-		input_dbg(true, tcm_hcd->pdev->dev.parent, "In rombootloader mode\n");
+		dev_dbg(tcm_hcd->pdev->dev.parent, "In rombootloader mode\n");
 
 		retval = syna_tcm_get_romboot_info(tcm_hcd);
 		if (retval < 0) {
@@ -2839,7 +2839,7 @@ f35_boot_recheck:
 				return -ENODEV;
 			}
 
-			input_dbg(true, tcm_hcd->pdev->dev.parent, "Found F$%02x\n", fn_number);
+			dev_dbg(tcm_hcd->pdev->dev.parent, "Found F$%02x\n", fn_number);
 
 			if (fn_number != RMI_UBL_FN_NUMBER) {
 					dev_err(tcm_hcd->pdev->dev.parent,
@@ -3134,7 +3134,7 @@ static int syna_tcm_probe(struct platform_device *pdev)
 		dev_err(tcm_hcd->pdev->dev.parent, "Failed to enable interrupt\n");
 		goto err_enable_irq;
 	}
-	input_dbg(true, tcm_hcd->pdev->dev.parent, "Interrupt is registered\n");
+	dev_dbg(tcm_hcd->pdev->dev.parent, "Interrupt is registered\n");
 
 	/* ensure the app firmware is running */
 	retval = syna_tcm_identify(tcm_hcd, false);

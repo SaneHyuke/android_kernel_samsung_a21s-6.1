@@ -489,7 +489,7 @@ static int touch_parse_report(void)
 				return retval;
 			}
 			touch_data->fingerprint_area_meet = data;
-			input_dbg(true, tcm_hcd->pdev->dev.parent,
+			dev_dbg(tcm_hcd->pdev->dev.parent,
 					"fingerprint_area_meet = %x\n",
 					touch_data->fingerprint_area_meet);
 			offset += bits;
@@ -709,7 +709,7 @@ static void touch_report(void)
 			return;
 		}
 
-		input_dbg(true, tcm_hcd->pdev->dev.parent, "%s: run LPM interrupt handler, %d\n", __func__, retval);
+		dev_dbg(tcm_hcd->pdev->dev.parent, "%s: run LPM interrupt handler, %d\n", __func__, retval);
 		/* run lpm interrupt handler */
 	}
 
@@ -1060,7 +1060,7 @@ static int touch_set_report_config(void)
 	UNLOCK_BUFFER(touch_hcd->resp);
 	UNLOCK_BUFFER(touch_hcd->out);
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent, "Set touch config done\n");
+	dev_dbg(tcm_hcd->pdev->dev.parent, "Set touch config done\n");
 
 	return 0;
 }
@@ -1114,7 +1114,7 @@ static int touch_set_input_reporting(void)
 	struct syna_tcm_hcd *tcm_hcd = touch_hcd->tcm_hcd;
 
 	if (IS_NOT_FW_MODE(tcm_hcd->id_info.mode) || tcm_hcd->app_status != APP_STATUS_OK) {
-		input_dbg(true, tcm_hcd->pdev->dev.parent,
+		dev_dbg(tcm_hcd->pdev->dev.parent,
 				"Identifying mode = 0x%02x\n", tcm_hcd->id_info.mode);
 		return 0;
 	}
@@ -1142,7 +1142,7 @@ static int touch_set_input_reporting(void)
 		dev_err(tcm_hcd->pdev->dev.parent, "Failed to check input parameters\n");
 		goto exit;
 	} else if (retval == 0) {
-		input_dbg(true, tcm_hcd->pdev->dev.parent, "Input parameters unchanged\n");
+		dev_dbg(tcm_hcd->pdev->dev.parent, "Input parameters unchanged\n");
 		goto exit;
 	}
 

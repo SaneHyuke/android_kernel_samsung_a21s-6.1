@@ -414,7 +414,7 @@ static int testing_device_id(void)
 	struct syna_tcm_identification *id_info;
 	char *strptr = NULL;
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"Start testing\n");
 	testing_hcd->result = false;
 
@@ -430,7 +430,7 @@ static int testing_device_id(void)
 				"Device ID is mismatching, FW: %s (%s)\n",
 				id_info->part_number, device_id_limit);
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"Result = %s\n", (testing_hcd->result)?"pass":"fail");
 	return 0;
 }
@@ -441,7 +441,7 @@ static int testing_config_id(void)
 	struct syna_tcm_app_info *app_info;
 	int i;
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"Start testing\n");
 	testing_hcd->result = false;
 
@@ -458,7 +458,7 @@ static int testing_config_id(void)
 		}
 	}
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"Result = %s\n", (testing_hcd->result)?"pass":"fail");
 	return 0;
 }
@@ -594,7 +594,7 @@ static int testing_get_pins_mapping(unsigned char *cfg_data, int length)
 				(short)(cfg_data[offset_tx_pin + idx + 1] << 8);
 			idx += 2;
 
-			input_dbg(true, tcm_hcd->pdev->dev.parent,
+			dev_dbg(tcm_hcd->pdev->dev.parent,
 					"tx[%d] = %2d\n",
 					i, testing_hcd->tx_pins[i]);
 		}
@@ -616,7 +616,7 @@ get_rx_pins:
 				(short)(cfg_data[offset_rx_pin + idx + 1] << 8);
 			idx += 2;
 
-			input_dbg(true, tcm_hcd->pdev->dev.parent,
+			dev_dbg(tcm_hcd->pdev->dev.parent,
 					"rx[%d] = %2d\n",
 					i, testing_hcd->rx_pins[i]);
 		}
@@ -650,7 +650,7 @@ get_num_rx_guards:
 
 get_guards:
 	if (testing_hcd->guard_assigned > 0)
-		input_dbg(true, tcm_hcd->pdev->dev.parent,
+		dev_dbg(tcm_hcd->pdev->dev.parent,
 				"num of guards = %2d\n",
 				testing_hcd->guard_assigned);
 
@@ -663,7 +663,7 @@ get_guards:
 			  (short)cfg_data[offset_tx_guard + idx] |
 			  (short)(cfg_data[offset_tx_guard + idx + 1] << 8);
 
-			input_dbg(true, tcm_hcd->pdev->dev.parent,
+			dev_dbg(tcm_hcd->pdev->dev.parent,
 					"guard_pins[%d] = %2d\n",
 					i, testing_hcd->guard_pins[j]);
 			idx += 2;
@@ -680,7 +680,7 @@ get_guards:
 			  (short)cfg_data[offset_rx_guard + idx] |
 			  (short)(cfg_data[offset_rx_guard + idx + 1] << 8);
 
-			input_dbg(true, tcm_hcd->pdev->dev.parent,
+			dev_dbg(tcm_hcd->pdev->dev.parent,
 					"guard_pins[%d] = %2d\n",
 					i, testing_hcd->guard_pins[j]);
 			idx += 2;
@@ -710,7 +710,7 @@ static int testing_pt01_trx_trx_short(void)
 	unsigned int satic_cfg_length;
 #endif
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"Start testing\n");
 	testing_hcd->result = false;
 
@@ -784,7 +784,7 @@ static int testing_pt01_trx_trx_short(void)
 	for (i = 0; i < testing_hcd->resp.data_length; i++) {
 
 		data = buf[i];
-		input_dbg(true, tcm_hcd->pdev->dev.parent,
+		dev_dbg(tcm_hcd->pdev->dev.parent,
 				"[%d]: 0x%02x\n", i, data);
 		for (j = 0; j < 8; j++) {
 
@@ -803,7 +803,7 @@ static int testing_pt01_trx_trx_short(void)
 							phy_pin);
 					testing_hcd->result = false;
 				} else
-					input_dbg(true, tcm_hcd->pdev->dev.parent,
+					dev_dbg(tcm_hcd->pdev->dev.parent,
 							"pin-%2d : pass\n",
 							phy_pin);
 			}
@@ -824,7 +824,7 @@ exit:
 		}
 	}
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"Result = %s\n", (testing_hcd->result)?"pass":"fail");
 	return retval;
 }
@@ -845,7 +845,7 @@ static int testing_pt05_full_raw(void)
 	struct syna_tcm_hcd *tcm_hcd = testing_hcd->tcm_hcd;
 	unsigned short data;
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"Start testing\n");
 	testing_hcd->result = false;
 
@@ -936,7 +936,7 @@ exit:
 		}
 	}
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"Result = %s\n", (testing_hcd->result)?"pass":"fail");
 	return retval;
 }
@@ -958,7 +958,7 @@ static int testing_pt07_dynamic_range(void)
 	struct syna_tcm_app_info *app_info;
 	struct syna_tcm_hcd *tcm_hcd = testing_hcd->tcm_hcd;
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"Start testing\n");
 	testing_hcd->result = false;
 
@@ -1047,7 +1047,7 @@ exit:
 		}
 	}
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"Result = %s\n", (testing_hcd->result)?"pass":"fail");
 	return retval;
 }
@@ -1068,7 +1068,7 @@ static int testing_pt10_noise(void)
 	struct syna_tcm_app_info *app_info;
 	struct syna_tcm_hcd *tcm_hcd = testing_hcd->tcm_hcd;
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"Start testing\n");
 	testing_hcd->result = false;
 
@@ -1142,7 +1142,7 @@ exit:
 		}
 	}
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"Result = %s\n", (testing_hcd->result)?"pass":"fail");
 	return retval;
 }
@@ -1164,7 +1164,7 @@ static int testing_pt11_open_detection(void)
 	struct syna_tcm_app_info *app_info;
 	struct syna_tcm_hcd *tcm_hcd = testing_hcd->tcm_hcd;
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"Start testing\n");
 	testing_hcd->result = false;
 
@@ -1254,7 +1254,7 @@ exit:
 		}
 	}
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"Result = %s\n", (testing_hcd->result)?"pass":"fail");
 	return retval;
 }
@@ -1266,7 +1266,7 @@ static int testing_reset_open(void)
 	struct syna_tcm_hcd *tcm_hcd = testing_hcd->tcm_hcd;
 	const struct syna_tcm_board_data *bdata = tcm_hcd->hw_if->bdata;
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"Start testing\n");
 	testing_hcd->result = false;
 
@@ -1322,7 +1322,7 @@ run_app_firmware:
 				"Failed to run application firmware\n");
 	}
 
-	input_dbg(true, tcm_hcd->pdev->dev.parent,
+	dev_dbg(tcm_hcd->pdev->dev.parent,
 			"Result = %s\n", (testing_hcd->result)?"pass":"fail");
 	return retval;
 }

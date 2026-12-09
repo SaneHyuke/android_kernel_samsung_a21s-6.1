@@ -530,7 +530,7 @@ static const struct file_operations device_fops = {
 	.compat_ioctl = device_ioctl,
 #endif
 #else
-	.ioctl = device_ioctl,
+	.unlocked_ioctl = device_ioctl,
 #endif
 	.llseek = device_llseek,
 	.read = device_read,
