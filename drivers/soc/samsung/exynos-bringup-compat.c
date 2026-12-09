@@ -53,9 +53,30 @@ void free_memsize_reserved(phys_addr_t free_base, phys_addr_t free_size)
 }
 
 /* sec_debug hook used by dsim (downstream drivers/samsung/debug). */
-int __weak secdbg_mode_enter_upload(void)
+/* Real behaviour of the downstream sec_debug mode helper: the upload mode
+ * is forced by the "androidboot.force_upload=" kernel cmdline.
+ */
+static int secdbg_force_upload;
+
+static int __init secdbg_mode_force_upload(char *str)
 {
-	return 0;
+	unsigned long val = memparse(str, &str);
+
+	if (!val) {
+		pr_err("%s: disabled (%lx)\n", __func__, val);
+		secdbg_force_upload = 0;
+		return 1;
+	}
+
+	pr_err("%s: enabled (%lx)\n", __func__, val);
+	secdbg_force_upload = 1;
+	return 1;
+}
+__setup("androidboot.force_upload=", secdbg_mode_force_upload);
+
+int secdbg_mode_enter_upload(void)
+{
+	return secdbg_force_upload;
 }
 
 /* Downstream DWC3 OTG state machine (drivers/usb/dwc3/otg.c) is not ported
