@@ -397,7 +397,8 @@ static int syna_tcm_spi_rmi_read(struct syna_tcm_hcd *tcm_hcd,
 		xfer[1].tx_buf = &buf[2];
 		xfer[1].rx_buf = data;
 		if (bdata->block_delay_us)
-			xfer[1].delay_usecs = bdata->block_delay_us;
+			xfer[1].delay.value = bdata->block_delay_us;
+	xfer[1].delay.unit = SPI_DELAY_UNIT_USECS;
 		xfer[1].speed_hz = bdata->ubl_max_freq;
 		spi_message_add_tail(&xfer[1], &msg);
 	} else {
@@ -410,9 +411,11 @@ static int syna_tcm_spi_rmi_read(struct syna_tcm_hcd *tcm_hcd,
 				xfer[idx].tx_buf = &buf[2];
 				xfer[idx].rx_buf = &data[idx - 2];
 			}
-			xfer[idx].delay_usecs = bdata->ubl_byte_delay_us;
+			xfer[idx].delay.value = bdata->ubl_byte_delay_us;
+	xfer[idx].delay.unit = SPI_DELAY_UNIT_USECS;
 			if (bdata->block_delay_us && (idx == byte_count - 1))
-				xfer[idx].delay_usecs = bdata->block_delay_us;
+				xfer[idx].delay.value = bdata->block_delay_us;
+	xfer[idx].delay.unit = SPI_DELAY_UNIT_USECS;
 			xfer[idx].speed_hz = bdata->ubl_max_freq;
 			spi_message_add_tail(&xfer[idx], &msg);
 		}
@@ -481,7 +484,8 @@ static int syna_tcm_spi_rmi_write(struct syna_tcm_hcd *tcm_hcd,
 	xfer[0].len = byte_count;
 	xfer[0].tx_buf = buf;
 	if (bdata->block_delay_us)
-		xfer[0].delay_usecs = bdata->block_delay_us;
+		xfer[0].delay.value = bdata->block_delay_us;
+	xfer[0].delay.unit = SPI_DELAY_UNIT_USECS;
 	spi_message_add_tail(&xfer[0], &msg);
 
 	mode = spi->mode;
@@ -541,7 +545,8 @@ static int syna_tcm_spi_read(struct syna_tcm_hcd *tcm_hcd, unsigned char *data,
 		xfer[0].tx_buf = buf;
 		xfer[0].rx_buf = data;
 		if (bdata->block_delay_us)
-			xfer[0].delay_usecs = bdata->block_delay_us;
+			xfer[0].delay.value = bdata->block_delay_us;
+	xfer[0].delay.unit = SPI_DELAY_UNIT_USECS;
 		spi_message_add_tail(&xfer[0], &msg);
 	} else {
 		buf[0] = 0xff;
@@ -549,9 +554,11 @@ static int syna_tcm_spi_read(struct syna_tcm_hcd *tcm_hcd, unsigned char *data,
 			xfer[idx].len = 1;
 			xfer[idx].tx_buf = buf;
 			xfer[idx].rx_buf = &data[idx];
-			xfer[idx].delay_usecs = bdata->byte_delay_us;
+			xfer[idx].delay.value = bdata->byte_delay_us;
+	xfer[idx].delay.unit = SPI_DELAY_UNIT_USECS;
 			if (bdata->block_delay_us && (idx == length - 1))
-				xfer[idx].delay_usecs = bdata->block_delay_us;
+				xfer[idx].delay.value = bdata->block_delay_us;
+	xfer[idx].delay.unit = SPI_DELAY_UNIT_USECS;
 			spi_message_add_tail(&xfer[idx], &msg);
 		}
 	}
@@ -606,15 +613,18 @@ static int syna_tcm_spi_write(struct syna_tcm_hcd *tcm_hcd, unsigned char *data,
 		xfer[0].len = length;
 		xfer[0].tx_buf = data;
 		if (bdata->block_delay_us)
-			xfer[0].delay_usecs = bdata->block_delay_us;
+			xfer[0].delay.value = bdata->block_delay_us;
+	xfer[0].delay.unit = SPI_DELAY_UNIT_USECS;
 		spi_message_add_tail(&xfer[0], &msg);
 	} else {
 		for (idx = 0; idx < length; idx++) {
 			xfer[idx].len = 1;
 			xfer[idx].tx_buf = &data[idx];
-			xfer[idx].delay_usecs = bdata->byte_delay_us;
+			xfer[idx].delay.value = bdata->byte_delay_us;
+	xfer[idx].delay.unit = SPI_DELAY_UNIT_USECS;
 			if (bdata->block_delay_us && (idx == length - 1))
-				xfer[idx].delay_usecs = bdata->block_delay_us;
+				xfer[idx].delay.value = bdata->block_delay_us;
+	xfer[idx].delay.unit = SPI_DELAY_UNIT_USECS;
 			spi_message_add_tail(&xfer[idx], &msg);
 		}
 	}
@@ -739,13 +749,12 @@ static int syna_tcm_spi_probe(struct spi_device *spi)
 	return 0;
 }
 
-static int syna_tcm_spi_remove(struct spi_device *spi)
+static void syna_tcm_spi_remove(struct spi_device *spi)
 {
 	syna_tcm_spi_device->dev.platform_data = NULL;
 
 	platform_device_unregister(syna_tcm_spi_device);
 
-	return 0;
 }
 
 static const struct spi_device_id syna_tcm_id_table[] = {

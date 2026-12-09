@@ -463,13 +463,12 @@ static int syna_tcm_i2c_probe(struct i2c_client *i2c,
 	return 0;
 }
 
-static int syna_tcm_i2c_remove(struct i2c_client *i2c)
+static void syna_tcm_i2c_remove(struct i2c_client *i2c)
 {
 	syna_tcm_i2c_device->dev.platform_data = NULL;
 
 	platform_device_unregister(syna_tcm_i2c_device);
 
-	return 0;
 }
 
 static const struct i2c_device_id syna_tcm_id_table[] = {
