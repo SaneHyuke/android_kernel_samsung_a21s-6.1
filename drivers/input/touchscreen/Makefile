@@ -123,6 +123,7 @@ obj-$(CONFIG_TOUCHSCREEN_HIMAX_83112)		+= himax_83112/himax_platform.o
 obj-$(CONFIG_TOUCHSCREEN_HIMAX_83112)		+= himax_83112/himax_ic_HX83112.o
 obj-$(CONFIG_TOUCHSCREEN_HIMAX_83112)		+= himax_83112/himax_ic_incell_core.o
 obj-$(CONFIG_TOUCHSCREEN_HIMAX_83112)		+= himax_83112/himax_inspection.o
+obj-$(CONFIG_TOUCHSCREEN_HIMAX_83112)		+= himax_83112/himax_debug.o
 
 obj-$(CONFIG_TOUCHSCREEN_NT36525)		+= novatek_nt36525/nt36xxx.o
 obj-$(CONFIG_TOUCHSCREEN_NT36525)		+= novatek_nt36525/nt36xxx_fw_update.o
