@@ -311,7 +311,7 @@ static int himax_spi_read(uint8_t *command, uint8_t command_len, uint8_t *data, 
 	int error;
 
 	spi_message_init(&message);
-	memset(xfer, 0, sizeof(xfer);
+	memset(xfer, 0, sizeof(xfer));
 
 	xfer[0].tx_buf = command;
 	xfer[0].len = command_len;
@@ -369,13 +369,13 @@ int himax_bus_read(uint8_t command, uint8_t *data, uint32_t length, uint8_t toRe
 	int result = 0;
 	uint8_t spi_format_buf[3];
 
-	mutex_lock(&(g_ts->spi_lock);
+	mutex_lock(&(g_ts->spi_lock));
 	spi_format_buf[0] = 0xF3;
 	spi_format_buf[1] = command;
 	spi_format_buf[2] = 0x00;
 
 	result = himax_spi_read(&spi_format_buf[0], 3, data, length, toRetry);
-	mutex_unlock(&(g_ts->spi_lock);
+	mutex_unlock(&(g_ts->spi_lock));
 
 	return result;
 }
@@ -387,7 +387,7 @@ int himax_bus_write(uint8_t command, uint8_t *data, uint32_t length, uint8_t toR
 	int i = 0;
 	int result = 0;
 
-	mutex_lock(&(g_ts->spi_lock);
+	mutex_lock(&(g_ts->spi_lock));
 	spi_format_buf[0] = 0xF2;
 	spi_format_buf[1] = command;
 
@@ -395,7 +395,7 @@ int himax_bus_write(uint8_t command, uint8_t *data, uint32_t length, uint8_t toR
 		spi_format_buf[i + 2] = data[i];
 
 	result = himax_spi_write(spi_format_buf, length + 2);
-	mutex_unlock(&(g_ts->spi_lock);
+	mutex_unlock(&(g_ts->spi_lock));
 
 	return result;
 }
@@ -417,13 +417,13 @@ int himax_bus_master_write(uint8_t *data, uint32_t length, uint8_t toRetry)
 	struct spi_message	m;
 	int result = 0;
 
-	mutex_lock(&(g_ts->spi_lock);
+	mutex_lock(&(g_ts->spi_lock));
 	memcpy(buf, data, length);
 
 	spi_message_init(&m);
 	spi_message_add_tail(&t, &m);
 	result = himax_spi_sync(g_ts, &m);
-	mutex_unlock(&(g_ts->spi_lock);
+	mutex_unlock(&(g_ts->spi_lock));
 
 	return result;
 }
@@ -687,7 +687,7 @@ int himax_gpio_power_config(struct himax_i2c_platform_data *pdata)
 		}
 
 		gpio_direction_output(pdata->gpio_3v3_en, 1);
-		I("3v3_en pin =%d\n", gpio_get_value(pdata->gpio_3v3_en);
+		I("3v3_en pin =%d\n", gpio_get_value(pdata->gpio_3v3_en));
 	}
 
 	if (gpio_is_valid(pdata->gpio_irq)) {
@@ -906,7 +906,7 @@ int himax_chip_common_probe(struct spi_device *spi)
 	spi->mode = SPI_MODE_3;
 
 	ts->spi = spi;
-	mutex_init(&(ts->spi_lock);
+	mutex_init(&(ts->spi_lock));
 	ts->dev = &spi->dev;
 
 	dev_set_drvdata(&spi->dev, ts);

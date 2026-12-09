@@ -237,13 +237,13 @@ static void hx83112a_read_ic_ver(void)
 
 	/* Enable read DD */
 	himax_in_parse_assign_cmd(hx83112_ic_osc_en, tmp_addr,
-					sizeof(tmp_addr);
+					sizeof(tmp_addr));
 	g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp_data, 0);
 	tmp_data[0] = 0x01;
 	g_core_fp.fp_register_write(tmp_addr, DATA_LEN_4, tmp_data, false);
 
 	himax_in_parse_assign_cmd(hx83112_ic_osc_pw, tmp_addr,
-					sizeof(tmp_addr);
+					sizeof(tmp_addr));
 	g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp_data, 0);
 	tmp_data[0] = 0xA5;
 	g_core_fp.fp_register_write(tmp_addr, DATA_LEN_4, tmp_data, false);
@@ -252,24 +252,24 @@ static void hx83112a_read_ic_ver(void)
 	tmp_data[1] = 0x83;
 	tmp_data[2] = 0x11;
 	tmp_data[3] = 0x2A;
-	himax_in_parse_assign_cmd(hx83112_ic_b9_en, tmp_addr, sizeof(tmp_addr);
+	himax_in_parse_assign_cmd(hx83112_ic_b9_en, tmp_addr, sizeof(tmp_addr));
 	g_core_fp.fp_register_write(tmp_addr, DATA_LEN_4, tmp_data, false);
 
 	tmp_data[0] = 0x00;
 	tmp_data[1] = 0x55;
 	tmp_data[2] = 0xAA;
 	tmp_data[3] = 0x00;
-	himax_in_parse_assign_cmd(hx83112_ic_eb_en, tmp_addr, sizeof(tmp_addr);
+	himax_in_parse_assign_cmd(hx83112_ic_eb_en, tmp_addr, sizeof(tmp_addr));
 	g_core_fp.fp_register_write(tmp_addr, DATA_LEN_4, tmp_data, false);
 
 	/* Read DD data */
-	himax_in_parse_assign_cmd(hx83112_cb_ic_fw, tmp_addr, sizeof(tmp_addr);
+	himax_in_parse_assign_cmd(hx83112_cb_ic_fw, tmp_addr, sizeof(tmp_addr));
 	g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp_data, 0);
 	dev_info(g_ts->dev, "%s %s: CB=%X\n",
 			HIMAX_LOG_TAG, __func__, tmp_data[0]);
 	ic_data->vendor_old_ic_ver = tmp_data[0];
 
-	himax_in_parse_assign_cmd(hx83112_e8_ic_fw, tmp_addr, sizeof(tmp_addr);
+	himax_in_parse_assign_cmd(hx83112_e8_ic_fw, tmp_addr, sizeof(tmp_addr));
 	g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp_data, 0);
 	dev_info(g_ts->dev, "%s %s: E8=%X\n",
 			HIMAX_LOG_TAG, __func__, tmp_data[0]);
@@ -277,7 +277,7 @@ static void hx83112a_read_ic_ver(void)
 
 	/* Disable read DD */
 	himax_in_parse_assign_cmd(hx83112_ic_osc_en, tmp_addr,
-					sizeof(tmp_addr);
+					sizeof(tmp_addr));
 	g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp_data, 0);
 	tmp_data[0] = 0x00;
 	g_core_fp.fp_register_write(tmp_addr, DATA_LEN_4, tmp_data, false);
@@ -290,7 +290,7 @@ static void hx83112b_read_ic_ver(void)
 
 	/* Enable read DD */
 	himax_in_parse_assign_cmd(hx83112_ic_osc_pw, tmp_addr,
-					sizeof(tmp_addr);
+					sizeof(tmp_addr));
 	g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp_data, 0);
 	tmp_data[0] = 0xA5;
 	g_core_fp.fp_register_write(tmp_addr, DATA_LEN_4, tmp_data, false);
@@ -299,17 +299,17 @@ static void hx83112b_read_ic_ver(void)
 	tmp_data[1] = 0x83;
 	tmp_data[2] = 0x11;
 	tmp_data[3] = 0x2B;
-	himax_in_parse_assign_cmd(hx83112_ic_b9_en, tmp_addr, sizeof(tmp_addr);
+	himax_in_parse_assign_cmd(hx83112_ic_b9_en, tmp_addr, sizeof(tmp_addr));
 	g_core_fp.fp_register_write(tmp_addr, DATA_LEN_4, tmp_data, false);
 
 	/* Read DD data */
-	himax_in_parse_assign_cmd(hx83112_cb_ic_fw, tmp_addr, sizeof(tmp_addr);
+	himax_in_parse_assign_cmd(hx83112_cb_ic_fw, tmp_addr, sizeof(tmp_addr));
 	g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp_data, 0);
 	dev_info(g_ts->dev, "%s %s: CB=%X\n",
 			HIMAX_LOG_TAG, __func__, tmp_data[0]);
 	ic_data->vendor_old_ic_ver = tmp_data[0];
 
-	himax_in_parse_assign_cmd(hx83112_e8_ic_fw, tmp_addr, sizeof(tmp_addr);
+	himax_in_parse_assign_cmd(hx83112_e8_ic_fw, tmp_addr, sizeof(tmp_addr));
 	g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp_data, 0);
 	dev_info(g_ts->dev, "%s %s: E8=%X\n",
 			HIMAX_LOG_TAG, __func__, tmp_data[0]);
@@ -323,7 +323,7 @@ static void hx83112e_read_ic_ver(void)
 
 	/* Enable read DD */
 	himax_in_parse_assign_cmd(hx83112_ic_osc_pw, tmp_addr,
-					sizeof(tmp_addr);
+					sizeof(tmp_addr));
 	g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp_data, 0);
 	tmp_data[0] = 0xA5;
 	g_core_fp.fp_register_write(tmp_addr, DATA_LEN_4, tmp_data, false);
@@ -332,17 +332,17 @@ static void hx83112e_read_ic_ver(void)
 	tmp_data[1] = 0x83;
 	tmp_data[2] = 0x11;
 	tmp_data[3] = 0x2E;
-	himax_in_parse_assign_cmd(hx83112_ic_b9_en, tmp_addr, sizeof(tmp_addr);
+	himax_in_parse_assign_cmd(hx83112_ic_b9_en, tmp_addr, sizeof(tmp_addr));
 	g_core_fp.fp_register_write(tmp_addr, DATA_LEN_4, tmp_data, false);
 
 	/* Read DD data */
-	himax_in_parse_assign_cmd(hx83112_cb_ic_fw, tmp_addr, sizeof(tmp_addr);
+	himax_in_parse_assign_cmd(hx83112_cb_ic_fw, tmp_addr, sizeof(tmp_addr));
 	g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp_data, 0);
 	dev_info(g_ts->dev, "%s %s: CB=%X\n",
 			HIMAX_LOG_TAG, __func__, tmp_data[0]);
 	ic_data->vendor_old_ic_ver = tmp_data[0];
 
-	himax_in_parse_assign_cmd(hx83112_e8_ic_fw, tmp_addr, sizeof(tmp_addr);
+	himax_in_parse_assign_cmd(hx83112_e8_ic_fw, tmp_addr, sizeof(tmp_addr));
 	g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp_data, 0);
 	dev_info(g_ts->dev, "%s %s: E8=%X\n",
 			HIMAX_LOG_TAG, __func__, tmp_data[0]);
@@ -365,7 +365,7 @@ static void hx83112_dynamic_fw_name(uint8_t ic_name)
 		kfree(g_ts->pdata->i_CTPM_firmware_name);
 		g_ts->pdata->i_CTPM_firmware_name = NULL;
 	}
-	memset(firmware_name, 0x00, sizeof(firmware_name);
+	memset(firmware_name, 0x00, sizeof(firmware_name));
 
 	if ((ic_data->vendor_ic_ver == 0x13) || (ic_data->vendor_ic_ver == 0x14)
 		|| (ic_data->vendor_ic_ver == 0x15)
@@ -381,13 +381,13 @@ static void hx83112_dynamic_fw_name(uint8_t ic_name)
 		ic_data->vendor_semifac = 0;
 	}
 	memcpy(firmware_name, "Himax_firmware.bin",
-			sizeof(char) * strlen("Himax_firmware.bin");
+			sizeof(char) * strlen("Himax_firmware.bin"));
 
 	g_ts->pdata->i_CTPM_firmware_name =
 		kzalloc((sizeof(char) * (strlen(firmware_name) + 1)), GFP_KERNEL);
 	if (g_ts->pdata->i_CTPM_firmware_name != NULL) {
 		memcpy(g_ts->pdata->i_CTPM_firmware_name, firmware_name,
-				(sizeof(char) * (strlen(firmware_name) + 1));
+				(sizeof(char) * (strlen(firmware_name) + 1)));
 	}
 	dev_info(g_ts->dev, "%s %s: i_CTPM_firmware_name : %s \n",  HIMAX_LOG_TAG,
 			__func__, g_ts->pdata->i_CTPM_firmware_name);
@@ -534,7 +534,7 @@ static void hx83112f_reg_re_init(void)
 	pfw_op->addr_raw_out_sel[0] = 0xEC;
 //	himax_parse_assign_cmd(hx83112f_fw_addr_raw_out_sel,
 //		pfw_op->addr_raw_out_sel,
-//		sizeof(pfw_op->addr_raw_out_sel);
+//		sizeof(pfw_op->addr_raw_out_sel));
 }
 
 static bool hx83112_chip_detect(void)

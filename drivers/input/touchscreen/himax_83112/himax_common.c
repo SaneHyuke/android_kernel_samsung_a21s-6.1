@@ -1756,7 +1756,7 @@ static int himax_distribute_touch_data(uint8_t * buf, int ts_path,
 					&buf[hx_state_info_pos], 2);
 		} else {
 			memset(hx_touch_data->hx_state_info, 0x00,
-					sizeof(hx_touch_data->hx_state_info);
+					sizeof(hx_touch_data->hx_state_info));
 		}
 
 		if ((HX_HW_RESET_ACTIVATE)
@@ -1781,7 +1781,7 @@ static int himax_distribute_touch_data(uint8_t * buf, int ts_path,
 				&buf[hx_state_info_pos], 2);
 		} else {
 			memset(hx_touch_data->hx_state_info, 0x00,
-				sizeof(hx_touch_data->hx_state_info);
+				sizeof(hx_touch_data->hx_state_info));
 		}
 
 		memcpy(hx_touch_data->hx_rawdata_buf,
@@ -2440,8 +2440,8 @@ static void himax_report_points(struct himax_ts_data *ts)
 		himax_finger_leave(ts);
 #ifdef HX_SP_INFO
 		/* reset data*/
-		memset(g_target_report_data->major, 0x00, sizeof(int)*(ic_data->HX_MAX_PT);
-		memset(g_target_report_data->minor, 0x00, sizeof(int)*(ic_data->HX_MAX_PT);
+		memset(g_target_report_data->major, 0x00, sizeof(int)*(ic_data->HX_MAX_PT));
+		memset(g_target_report_data->minor, 0x00, sizeof(int)*(ic_data->HX_MAX_PT));
 #endif
 	}
 	hx_log_touch_event(ts);
@@ -2497,8 +2497,8 @@ static int himax_ts_operation(struct himax_ts_data *ts, int ts_path,
 	uint8_t hw_reset_check[2];
 	uint8_t buf[128];
 
-	memset(buf, 0x00, sizeof(buf);
-	memset(hw_reset_check, 0x00, sizeof(hw_reset_check);
+	memset(buf, 0x00, sizeof(buf));
+	memset(hw_reset_check, 0x00, sizeof(hw_reset_check));
 
 	ts_status = himax_touch_get(ts, buf, ts_path, ts_status);
 	if (ts_status == HX_TS_GET_DATA_FAIL)
@@ -2530,10 +2530,10 @@ void himax_ts_work(struct himax_ts_data *ts)
 	}
 
 	if (atomic_read(&ts->suspend_mode) == HIMAX_STATE_LPM) {
-		__pm_wakeup_event(ts->wakelock_ws, msecs_to_jiffies(500);
+		__pm_wakeup_event(ts->wakelock_ws, msecs_to_jiffies(500));
 
 		/* waiting for blsp block resuming, if not occurs spi error */
-		ret = wait_for_completion_interruptible_timeout(&ts->resume_done, msecs_to_jiffies(500);
+		ret = wait_for_completion_interruptible_timeout(&ts->resume_done, msecs_to_jiffies(500));
 		if (ret == 0) {
 			dev_err(ts->dev, "%s: LPM: pm resume is not handled\n", __func__);
 			return;
@@ -2728,7 +2728,7 @@ static void himax_print_info_work(struct work_struct *work)
 
 	himax_print_info(ts);
 
-	schedule_delayed_work(&ts->work_print_info, msecs_to_jiffies(TOUCH_PRINT_INFO_DWORK_TIME);
+	schedule_delayed_work(&ts->work_print_info, msecs_to_jiffies(TOUCH_PRINT_INFO_DWORK_TIME));
 }
 
 int himax_chip_common_init(void)
@@ -2818,7 +2818,7 @@ found_hx_chip:
 		ts->button = pdata->virtual_key;
 	}
 #ifdef HX_AUTO_UPDATE_FW
-	g_auto_update_flag = (!g_core_fp.fp_calculateChecksum(false);
+	g_auto_update_flag = (!g_core_fp.fp_calculateChecksum(false));
 	g_auto_update_flag |= g_core_fp.fp_flash_lastdata_check();
 	if (g_auto_update_flag)
 		goto FW_force_upgrade;
@@ -2839,7 +2839,7 @@ FW_force_upgrade:
 	}
 	INIT_DELAYED_WORK(&ts->work_update, himax_update_register);
 	queue_delayed_work(ts->himax_update_wq, &ts->work_update,
-				msecs_to_jiffies(2000);
+				msecs_to_jiffies(2000));
 #endif
 #ifdef HX_ZERO_FLASH
 	/* have to check it! a20s */
@@ -2849,7 +2849,7 @@ FW_force_upgrade:
 		create_singlethread_workqueue("HMX_0f_update_reuqest");
 	INIT_DELAYED_WORK(&ts->work_0f_update, g_core_fp.fp_0f_operation);
 	queue_delayed_work(ts->himax_0f_update_wq, &ts->work_0f_update,
-				msecs_to_jiffies(2000);
+				msecs_to_jiffies(2000));
 #endif
 
 /*Himax Power On and Load Config*/
@@ -2907,7 +2907,7 @@ FW_force_upgrade:
 
 	INIT_DELAYED_WORK(&ts->work_att, himax_fb_register);
 	queue_delayed_work(ts->himax_att_wq, &ts->work_att,
-				msecs_to_jiffies(15000);
+				msecs_to_jiffies(15000));
 #endif
 
 #ifdef HX_SMART_WAKEUP
@@ -2967,7 +2967,7 @@ FW_force_upgrade:
 	}
 #endif
 
-	schedule_delayed_work(&ts->work_print_info, msecs_to_jiffies(15000);
+	schedule_delayed_work(&ts->work_print_info, msecs_to_jiffies(15000));
 
 	return 0;
 err_register_interrupt_failed:
@@ -3146,7 +3146,7 @@ out:
 			__func__, on ? "on" : "off",
 			regulator_is_enabled(regulator_lcd_pwr1),
 			regulator_is_enabled(regulator_lcd_pwr2),
-			regulator_is_enabled(regulator_lcd_reset);
+			regulator_is_enabled(regulator_lcd_reset));
 
 error:
 	regulator_put(regulator_lcd_pwr1);

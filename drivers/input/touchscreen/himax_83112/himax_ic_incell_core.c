@@ -661,9 +661,9 @@ static void himax_mcu_set_reload_cmd(uint8_t * write_data, int idx,
 	int i;
 
 	for (i = 3; i >= 0; i--) {
-		write_data[index + i] = (cmd_from >> (8 * i);
-		write_data[index + 4 + i] = (cmd_to >> (8 * i);
-		write_data[index + 8 + i] = (cmd_beat >> (8 * i);
+		write_data[index + i] = (cmd_from >> (8 * i));
+		write_data[index + 4 + i] = (cmd_to >> (8 * i));
+		write_data[index + 8 + i] = (cmd_beat >> (8 * i));
 	}
 }
 
@@ -1030,7 +1030,7 @@ static int himax_mcu_chip_self_test(void)
 	int pf_value = 0x00;
 	uint8_t test_result_id = 0;
 	int i;
-	memset(tmp_data, 0x00, sizeof(tmp_data);
+	memset(tmp_data, 0x00, sizeof(tmp_data));
 	g_core_fp.fp_interface_on();
 	g_core_fp.fp_sense_off(true);
 	g_core_fp.fp_burst_enable(1);
@@ -1273,17 +1273,17 @@ static void himax_mcu_read_FW_ver(void)
 			ic_data->vendor_cid_maj_ver = 0;
 			ic_data->vendor_cid_min_ver = 0;
 
-			himax_in_parse_assign_cmd(0x10007F40, tmp_addr, sizeof(tmp_addr);
+			himax_in_parse_assign_cmd(0x10007F40, tmp_addr, sizeof(tmp_addr));
 			g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp, 0);
 			dev_err(g_ts->dev),"%s %s: 0x10007F40 : 0~3 [0x%X][0x%X][0x%X][0x%X]\n",
 						HIMAX_LOG_TAG, __func__, tmp[0],tmp[1],tmp[2],tmp[3]);
 
-			himax_in_parse_assign_cmd(0x900000A8, tmp_addr, sizeof(tmp_addr);
+			himax_in_parse_assign_cmd(0x900000A8, tmp_addr, sizeof(tmp_addr));
 			g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp, 0);
 			dev_err(g_ts->dev),"%s %s: 0x900000A8 : 0~3 [0x%X][0x%X][0x%X][0x%X]\n",
 						HIMAX_LOG_TAG, __func__, tmp[0],tmp[1],tmp[2],tmp[3]);
 
-			himax_in_parse_assign_cmd(0x900000E8, tmp_addr, sizeof(tmp_addr);
+			himax_in_parse_assign_cmd(0x900000E8, tmp_addr, sizeof(tmp_addr));
 			g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp, 0);
 			dev_err(g_ts->dev),"%s %s: 0x900000E8 : 0~3 [0x%X][0x%X][0x%X][0x%X]\n",
 						HIMAX_LOG_TAG, __func__, tmp[0],tmp[1],tmp[2],tmp[3]);
@@ -1332,7 +1332,7 @@ static void himax_mcu_read_FW_ver(void)
 	dev_info(g_ts->dev, "%s CID_VER : %X \n",
 			HIMAX_LOG_TAG,
 			(ic_data->vendor_cid_maj_ver << 8 | ic_data->
-			vendor_cid_min_ver);
+			vendor_cid_min_ver));
 	g_core_fp.fp_register_read(pfw_op->addr_cus_info, 12, data, 0);
 	memcpy(ic_data->vendor_cus_info, data, 12);
 	dev_info(g_ts->dev, "%s Cusomer ID = %s \n",
@@ -2422,7 +2422,7 @@ static bool himax_mcu_get_DSRAM_data(uint8_t * info_data, bool DSRAM_Flag)
 		return false;
 	} else {
 		memcpy(info_data, &temp_info_data[4],
-			total_size * sizeof(uint8_t);
+			total_size * sizeof(uint8_t));
 		/*dev_info(g_ts->dev, "%s checksum PASS \n", __func__);*/
 	}
 
@@ -2599,7 +2599,7 @@ static void himax_mcu_touch_information(void)
 	err_cnt = himax_mcu_tp_info_check();
 	if (err_cnt > 0)
 		dev_err(g_ts->dev, "%s %s:TP Info from IC is wrong, err_cnt = 0x%X", 
-				HIMAX_LOG_TAG, __func__, err_cnt);
+				HIMAX_LOG_TAG, __func__, err_cnt));
 #else
 	ic_data->HX_RX_NUM = FIX_HX_RX_NUM;
 	ic_data->HX_TX_NUM = FIX_HX_TX_NUM;
@@ -2848,10 +2848,10 @@ static int hx_read_guest_info(void)
 					(int)strlen(g_checksum_str));
 			memcpy(&g_guest_info_data->
 				g_guest_str_in_format[custom_info_temp][0],
-				g_checksum_str, (int)strlen(g_checksum_str);
+				g_checksum_str, (int)strlen(g_checksum_str));
 			memcpy(&g_guest_info_data->
 				g_guest_str[custom_info_temp][0], g_checksum_str,
-				(int)strlen(g_checksum_str);
+				(int)strlen(g_checksum_str));
 			continue;
 		}
 
@@ -4036,422 +4036,422 @@ void himax_mcu_in_cmd_init(void)
 #ifdef CORE_IC
 	himax_in_parse_assign_cmd(ic_adr_ahb_addr_byte_0,
 				pic_op->addr_ahb_addr_byte_0,
-				sizeof(pic_op->addr_ahb_addr_byte_0);
+				sizeof(pic_op->addr_ahb_addr_byte_0));
 	himax_in_parse_assign_cmd(ic_adr_ahb_rdata_byte_0,
 				pic_op->addr_ahb_rdata_byte_0,
-				sizeof(pic_op->addr_ahb_rdata_byte_0);
+				sizeof(pic_op->addr_ahb_rdata_byte_0));
 	himax_in_parse_assign_cmd(ic_adr_ahb_access_direction,
 				pic_op->addr_ahb_access_direction,
-				sizeof(pic_op->addr_ahb_access_direction);
+				sizeof(pic_op->addr_ahb_access_direction));
 	himax_in_parse_assign_cmd(ic_adr_conti, pic_op->addr_conti,
-				sizeof(pic_op->addr_conti);
+				sizeof(pic_op->addr_conti));
 	himax_in_parse_assign_cmd(ic_adr_incr4, pic_op->addr_incr4,
-				sizeof(pic_op->addr_incr4);
+				sizeof(pic_op->addr_incr4));
 	himax_in_parse_assign_cmd(ic_adr_i2c_psw_lb, pic_op->adr_i2c_psw_lb,
-				sizeof(pic_op->adr_i2c_psw_lb);
+				sizeof(pic_op->adr_i2c_psw_lb));
 	himax_in_parse_assign_cmd(ic_adr_i2c_psw_ub, pic_op->adr_i2c_psw_ub,
-				sizeof(pic_op->adr_i2c_psw_ub);
+				sizeof(pic_op->adr_i2c_psw_ub));
 	himax_in_parse_assign_cmd(ic_cmd_ahb_access_direction_read,
 				pic_op->data_ahb_access_direction_read,
-				sizeof(pic_op-> data_ahb_access_direction_read);
+				sizeof(pic_op-> data_ahb_access_direction_read));
 	himax_in_parse_assign_cmd(ic_cmd_conti, pic_op->data_conti,
-				sizeof(pic_op->data_conti);
+				sizeof(pic_op->data_conti));
 	himax_in_parse_assign_cmd(ic_cmd_incr4, pic_op->data_incr4,
-				sizeof(pic_op->data_incr4);
+				sizeof(pic_op->data_incr4));
 	himax_in_parse_assign_cmd(ic_cmd_i2c_psw_lb, pic_op->data_i2c_psw_lb,
-				sizeof(pic_op->data_i2c_psw_lb);
+				sizeof(pic_op->data_i2c_psw_lb));
 	himax_in_parse_assign_cmd(ic_cmd_i2c_psw_ub, pic_op->data_i2c_psw_ub,
-				sizeof(pic_op->data_i2c_psw_ub);
+				sizeof(pic_op->data_i2c_psw_ub));
 	himax_in_parse_assign_cmd(ic_adr_tcon_on_rst, pic_op->addr_tcon_on_rst,
-				sizeof(pic_op->addr_tcon_on_rst);
+				sizeof(pic_op->addr_tcon_on_rst));
 	himax_in_parse_assign_cmd(ic_addr_adc_on_rst, pic_op->addr_adc_on_rst,
-				sizeof(pic_op->addr_adc_on_rst);
+				sizeof(pic_op->addr_adc_on_rst));
 	himax_in_parse_assign_cmd(ic_adr_psl, pic_op->addr_psl,
-				sizeof(pic_op->addr_psl);
+				sizeof(pic_op->addr_psl));
 	himax_in_parse_assign_cmd(ic_adr_cs_central_state,
 				pic_op->addr_cs_central_state,
-				sizeof(pic_op->addr_cs_central_state);
+				sizeof(pic_op->addr_cs_central_state));
 	himax_in_parse_assign_cmd(ic_cmd_rst, pic_op->data_rst,
-				sizeof(pic_op->data_rst);
+				sizeof(pic_op->data_rst));
 #endif
 #ifdef CORE_FW
 	himax_in_parse_assign_cmd(fw_addr_system_reset,
 				pfw_op->addr_system_reset,
-				sizeof(pfw_op->addr_system_reset);
+				sizeof(pfw_op->addr_system_reset));
 	himax_in_parse_assign_cmd(fw_addr_safe_mode_release_pw,
 				pfw_op->addr_safe_mode_release_pw,
-				sizeof(pfw_op->addr_safe_mode_release_pw);
+				sizeof(pfw_op->addr_safe_mode_release_pw));
 	himax_in_parse_assign_cmd(fw_addr_ctrl_fw, pfw_op->addr_ctrl_fw_isr,
-				sizeof(pfw_op->addr_ctrl_fw_isr);
+				sizeof(pfw_op->addr_ctrl_fw_isr));
 	himax_in_parse_assign_cmd(fw_addr_flag_reset_event,
 				pfw_op->addr_flag_reset_event,
-				sizeof(pfw_op->addr_flag_reset_event);
+				sizeof(pfw_op->addr_flag_reset_event));
 	himax_in_parse_assign_cmd(fw_addr_hsen_enable, pfw_op->addr_hsen_enable,
-				sizeof(pfw_op->addr_hsen_enable);
+				sizeof(pfw_op->addr_hsen_enable));
 	himax_in_parse_assign_cmd(fw_addr_hsen_sts, pfw_op->addr_hsen_sts,
-				sizeof(pfw_op->addr_hsen_sts);
+				sizeof(pfw_op->addr_hsen_sts));
 	himax_in_parse_assign_cmd(fw_addr_smwp_enable, pfw_op->addr_smwp_enable,
-				sizeof(pfw_op->addr_smwp_enable);
+				sizeof(pfw_op->addr_smwp_enable));
 	himax_in_parse_assign_cmd(fw_addr_program_reload_from,
 				pfw_op->addr_program_reload_from,
-				sizeof(pfw_op->addr_program_reload_from);
+				sizeof(pfw_op->addr_program_reload_from));
 	himax_in_parse_assign_cmd(fw_addr_program_reload_to,
 				pfw_op->addr_program_reload_to,
-				sizeof(pfw_op->addr_program_reload_to);
+				sizeof(pfw_op->addr_program_reload_to));
 	himax_in_parse_assign_cmd(fw_addr_program_reload_page_write,
 				pfw_op->addr_program_reload_page_write,
-				sizeof(pfw_op-> addr_program_reload_page_write);
+				sizeof(pfw_op-> addr_program_reload_page_write));
 	himax_in_parse_assign_cmd(fw_addr_raw_out_sel, pfw_op->addr_raw_out_sel,
-				sizeof(pfw_op->addr_raw_out_sel);
+				sizeof(pfw_op->addr_raw_out_sel));
 	himax_in_parse_assign_cmd(fw_addr_reload_status,
 				pfw_op->addr_reload_status,
-				sizeof(pfw_op->addr_reload_status);
+				sizeof(pfw_op->addr_reload_status));
 	himax_in_parse_assign_cmd(fw_addr_reload_crc32_result,
 				pfw_op->addr_reload_crc32_result,
-				sizeof(pfw_op->addr_reload_crc32_result);
+				sizeof(pfw_op->addr_reload_crc32_result));
 	himax_in_parse_assign_cmd(fw_addr_reload_addr_from,
 				pfw_op->addr_reload_addr_from,
-				sizeof(pfw_op->addr_reload_addr_from);
+				sizeof(pfw_op->addr_reload_addr_from));
 	himax_in_parse_assign_cmd(fw_addr_reload_addr_cmd_beat,
 				pfw_op->addr_reload_addr_cmd_beat,
-				sizeof(pfw_op->addr_reload_addr_cmd_beat);
+				sizeof(pfw_op->addr_reload_addr_cmd_beat));
 	himax_in_parse_assign_cmd(fw_addr_selftest_addr_en,
 				pfw_op->addr_selftest_addr_en,
-				sizeof(pfw_op->addr_selftest_addr_en);
+				sizeof(pfw_op->addr_selftest_addr_en));
 	himax_in_parse_assign_cmd(fw_addr_criteria_addr,
 				pfw_op->addr_criteria_addr,
-				sizeof(pfw_op->addr_criteria_addr);
+				sizeof(pfw_op->addr_criteria_addr));
 	himax_in_parse_assign_cmd(fw_addr_set_frame_addr,
 				pfw_op->addr_set_frame_addr,
-				sizeof(pfw_op->addr_set_frame_addr);
+				sizeof(pfw_op->addr_set_frame_addr));
 	himax_in_parse_assign_cmd(fw_addr_selftest_result_addr,
 				pfw_op->addr_selftest_result_addr,
-				sizeof(pfw_op->addr_selftest_result_addr);
+				sizeof(pfw_op->addr_selftest_result_addr));
 	himax_in_parse_assign_cmd(fw_addr_sorting_mode_en,
 				pfw_op->addr_sorting_mode_en,
-				sizeof(pfw_op->addr_sorting_mode_en);
+				sizeof(pfw_op->addr_sorting_mode_en));
 	himax_in_parse_assign_cmd(fw_addr_max_dc, pfw_op->addr_max_dc,
-				sizeof(pfw_op->addr_max_dc);
+				sizeof(pfw_op->addr_max_dc));
 	himax_in_parse_assign_cmd(fw_addr_fw_mode_status,
 				pfw_op->addr_fw_mode_status,
-				sizeof(pfw_op->addr_fw_mode_status);
+				sizeof(pfw_op->addr_fw_mode_status));
 	himax_in_parse_assign_cmd(fw_addr_icid_addr, pfw_op->addr_icid_addr,
-				sizeof(pfw_op->addr_icid_addr);
+				sizeof(pfw_op->addr_icid_addr));
 	himax_in_parse_assign_cmd(fw_addr_trigger_addr,
 				pfw_op->addr_trigger_addr,
-				sizeof(pfw_op->addr_trigger_addr);
+				sizeof(pfw_op->addr_trigger_addr));
 	himax_in_parse_assign_cmd(fw_addr_fw_ver_addr, pfw_op->addr_fw_ver_addr,
-				sizeof(pfw_op->addr_fw_ver_addr);
+				sizeof(pfw_op->addr_fw_ver_addr));
 	himax_in_parse_assign_cmd(fw_addr_fw_cfg_addr, pfw_op->addr_fw_cfg_addr,
-				sizeof(pfw_op->addr_fw_cfg_addr);
+				sizeof(pfw_op->addr_fw_cfg_addr));
 	himax_in_parse_assign_cmd(fw_addr_fw_vendor_addr,
 				pfw_op->addr_fw_vendor_addr,
-				sizeof(pfw_op->addr_fw_vendor_addr);
+				sizeof(pfw_op->addr_fw_vendor_addr));
 	himax_in_parse_assign_cmd(fw_addr_cus_info, pfw_op->addr_cus_info,
-				sizeof(pfw_op->addr_cus_info);
+				sizeof(pfw_op->addr_cus_info));
 	himax_in_parse_assign_cmd(fw_addr_proj_info, pfw_op->addr_proj_info,
-				sizeof(pfw_op->addr_proj_info);
+				sizeof(pfw_op->addr_proj_info));
 	himax_in_parse_assign_cmd(fw_addr_fw_state_addr,
 				pfw_op->addr_fw_state_addr,
-				sizeof(pfw_op->addr_fw_state_addr);
+				sizeof(pfw_op->addr_fw_state_addr));
 	himax_in_parse_assign_cmd(fw_addr_fw_dbg_msg_addr,
 				pfw_op->addr_fw_dbg_msg_addr,
-				sizeof(pfw_op->addr_fw_dbg_msg_addr);
+				sizeof(pfw_op->addr_fw_dbg_msg_addr));
 	himax_in_parse_assign_cmd(fw_addr_chk_fw_status,
 				pfw_op->addr_chk_fw_status,
-				sizeof(pfw_op->addr_chk_fw_status);
+				sizeof(pfw_op->addr_chk_fw_status));
 	himax_in_parse_assign_cmd(fw_addr_dd_handshak_addr,
 				pfw_op->addr_dd_handshak_addr,
-				sizeof(pfw_op->addr_dd_handshak_addr);
+				sizeof(pfw_op->addr_dd_handshak_addr));
 	himax_in_parse_assign_cmd(fw_addr_dd_data_addr,
 				pfw_op->addr_dd_data_addr,
-				sizeof(pfw_op->addr_dd_data_addr);
+				sizeof(pfw_op->addr_dd_data_addr));
 	himax_in_parse_assign_cmd(fw_data_system_reset,
 				pfw_op->data_system_reset,
-				sizeof(pfw_op->data_system_reset);
+				sizeof(pfw_op->data_system_reset));
 	himax_in_parse_assign_cmd(fw_data_safe_mode_release_pw_active,
 				pfw_op->data_safe_mode_release_pw_active,
-				sizeof(pfw_op->data_safe_mode_release_pw_active);
+				sizeof(pfw_op->data_safe_mode_release_pw_active));
 	himax_in_parse_assign_cmd(fw_data_clear, pfw_op->data_clear,
-				sizeof(pfw_op->data_clear);
+				sizeof(pfw_op->data_clear));
 	himax_in_parse_assign_cmd(fw_data_clear, pfw_op->data_clear,
-				sizeof(pfw_op->data_clear);
+				sizeof(pfw_op->data_clear));
 	himax_in_parse_assign_cmd(fw_data_fw_stop, pfw_op->data_fw_stop,
-				sizeof(pfw_op->data_fw_stop);
+				sizeof(pfw_op->data_fw_stop));
 	himax_in_parse_assign_cmd(fw_data_safe_mode_release_pw_reset,
 				pfw_op->data_safe_mode_release_pw_reset,
-				sizeof(pfw_op->data_safe_mode_release_pw_reset);
+				sizeof(pfw_op->data_safe_mode_release_pw_reset));
 	himax_in_parse_assign_cmd(fw_data_program_reload_start,
 				pfw_op->data_program_reload_start,
-				sizeof(pfw_op->data_program_reload_start);
+				sizeof(pfw_op->data_program_reload_start));
 	himax_in_parse_assign_cmd(fw_data_program_reload_compare,
 				pfw_op->data_program_reload_compare,
-				sizeof(pfw_op->data_program_reload_compare);
+				sizeof(pfw_op->data_program_reload_compare));
 	himax_in_parse_assign_cmd(fw_data_program_reload_break,
 				pfw_op->data_program_reload_break,
-				sizeof(pfw_op->data_program_reload_break);
+				sizeof(pfw_op->data_program_reload_break));
 	himax_in_parse_assign_cmd(fw_data_selftest_request,
 				pfw_op->data_selftest_request,
-				sizeof(pfw_op->data_selftest_request);
+				sizeof(pfw_op->data_selftest_request));
 	himax_in_parse_assign_cmd(fw_data_criteria_aa_top,
 				pfw_op->data_criteria_aa_top,
-				sizeof(pfw_op->data_criteria_aa_top);
+				sizeof(pfw_op->data_criteria_aa_top));
 	himax_in_parse_assign_cmd(fw_data_criteria_aa_bot,
 				pfw_op->data_criteria_aa_bot,
-				sizeof(pfw_op->data_criteria_aa_bot);
+				sizeof(pfw_op->data_criteria_aa_bot));
 	himax_in_parse_assign_cmd(fw_data_criteria_key_top,
 				pfw_op->data_criteria_key_top,
-				sizeof(pfw_op->data_criteria_key_top);
+				sizeof(pfw_op->data_criteria_key_top));
 	himax_in_parse_assign_cmd(fw_data_criteria_key_bot,
 				pfw_op->data_criteria_key_bot,
-				sizeof(pfw_op->data_criteria_key_bot);
+				sizeof(pfw_op->data_criteria_key_bot));
 	himax_in_parse_assign_cmd(fw_data_criteria_avg_top,
 				pfw_op->data_criteria_avg_top,
-				sizeof(pfw_op->data_criteria_avg_top);
+				sizeof(pfw_op->data_criteria_avg_top));
 	himax_in_parse_assign_cmd(fw_data_criteria_avg_bot,
 				pfw_op->data_criteria_avg_bot,
-				sizeof(pfw_op->data_criteria_avg_bot);
+				sizeof(pfw_op->data_criteria_avg_bot));
 	himax_in_parse_assign_cmd(fw_data_set_frame, pfw_op->data_set_frame,
-				sizeof(pfw_op->data_set_frame);
+				sizeof(pfw_op->data_set_frame));
 	himax_in_parse_assign_cmd(fw_data_selftest_ack_hb,
 				pfw_op->data_selftest_ack_hb,
-				sizeof(pfw_op->data_selftest_ack_hb);
+				sizeof(pfw_op->data_selftest_ack_hb));
 	himax_in_parse_assign_cmd(fw_data_selftest_ack_lb,
 				pfw_op->data_selftest_ack_lb,
-				sizeof(pfw_op->data_selftest_ack_lb);
+				sizeof(pfw_op->data_selftest_ack_lb));
 	himax_in_parse_assign_cmd(fw_data_selftest_pass,
 				pfw_op->data_selftest_pass,
-				sizeof(pfw_op->data_selftest_pass);
+				sizeof(pfw_op->data_selftest_pass));
 	himax_in_parse_assign_cmd(fw_data_normal_cmd, pfw_op->data_normal_cmd,
-				sizeof(pfw_op->data_normal_cmd);
+				sizeof(pfw_op->data_normal_cmd));
 	himax_in_parse_assign_cmd(fw_data_normal_status,
 				pfw_op->data_normal_status,
-				sizeof(pfw_op->data_normal_status);
+				sizeof(pfw_op->data_normal_status));
 	himax_in_parse_assign_cmd(fw_data_sorting_cmd, pfw_op->data_sorting_cmd,
-				sizeof(pfw_op->data_sorting_cmd);
+				sizeof(pfw_op->data_sorting_cmd));
 	himax_in_parse_assign_cmd(fw_data_sorting_status,
 				pfw_op->data_sorting_status,
-				sizeof(pfw_op->data_sorting_status);
+				sizeof(pfw_op->data_sorting_status));
 	himax_in_parse_assign_cmd(fw_data_dd_request, pfw_op->data_dd_request,
-				sizeof(pfw_op->data_dd_request);
+				sizeof(pfw_op->data_dd_request));
 	himax_in_parse_assign_cmd(fw_data_dd_ack, pfw_op->data_dd_ack,
-				sizeof(pfw_op->data_dd_ack);
+				sizeof(pfw_op->data_dd_ack));
 	himax_in_parse_assign_cmd(fw_data_idle_dis_pwd,
 				pfw_op->data_idle_dis_pwd,
-				sizeof(pfw_op->data_idle_dis_pwd);
+				sizeof(pfw_op->data_idle_dis_pwd));
 	himax_in_parse_assign_cmd(fw_data_idle_en_pwd, pfw_op->data_idle_en_pwd,
-				sizeof(pfw_op->data_idle_en_pwd);
+				sizeof(pfw_op->data_idle_en_pwd));
 	himax_in_parse_assign_cmd(fw_data_rawdata_ready_hb,
 				pfw_op->data_rawdata_ready_hb,
-				sizeof(pfw_op->data_rawdata_ready_hb);
+				sizeof(pfw_op->data_rawdata_ready_hb));
 	himax_in_parse_assign_cmd(fw_data_rawdata_ready_lb,
 				pfw_op->data_rawdata_ready_lb,
-				sizeof(pfw_op->data_rawdata_ready_lb);
+				sizeof(pfw_op->data_rawdata_ready_lb));
 	himax_in_parse_assign_cmd(fw_addr_ahb_addr, pfw_op->addr_ahb_addr,
-				sizeof(pfw_op->addr_ahb_addr);
+				sizeof(pfw_op->addr_ahb_addr));
 	himax_in_parse_assign_cmd(fw_data_ahb_dis, pfw_op->data_ahb_dis,
-				sizeof(pfw_op->data_ahb_dis);
+				sizeof(pfw_op->data_ahb_dis));
 	himax_in_parse_assign_cmd(fw_data_ahb_en, pfw_op->data_ahb_en,
-				sizeof(pfw_op->data_ahb_en);
+				sizeof(pfw_op->data_ahb_en));
 	himax_in_parse_assign_cmd(fw_addr_event_addr, pfw_op->addr_event_addr,
-				sizeof(pfw_op->addr_event_addr);
+				sizeof(pfw_op->addr_event_addr));
 	himax_in_parse_assign_cmd(fw_usb_detect_addr, pfw_op->addr_usb_detect,
-				sizeof(pfw_op->addr_usb_detect);
+				sizeof(pfw_op->addr_usb_detect));
 #ifdef HX_P_SENSOR
 	himax_in_parse_assign_cmd(fw_addr_ulpm_33, pfw_op->addr_ulpm_33,
-				sizeof(pfw_op->addr_ulpm_33);
+				sizeof(pfw_op->addr_ulpm_33));
 	himax_in_parse_assign_cmd(fw_addr_ulpm_34, pfw_op->addr_ulpm_34,
-				sizeof(pfw_op->addr_ulpm_34);
+				sizeof(pfw_op->addr_ulpm_34));
 	himax_in_parse_assign_cmd(fw_data_ulpm_11, pfw_op->data_ulpm_11,
-				sizeof(pfw_op->data_ulpm_11);
+				sizeof(pfw_op->data_ulpm_11));
 	himax_in_parse_assign_cmd(fw_data_ulpm_22, pfw_op->data_ulpm_22,
-				sizeof(pfw_op->data_ulpm_22);
+				sizeof(pfw_op->data_ulpm_22));
 	himax_in_parse_assign_cmd(fw_data_ulpm_33, pfw_op->data_ulpm_33,
-				sizeof(pfw_op->data_ulpm_33);
+				sizeof(pfw_op->data_ulpm_33));
 	himax_in_parse_assign_cmd(fw_data_ulpm_aa, pfw_op->data_ulpm_aa,
-				sizeof(pfw_op->data_ulpm_aa);
+				sizeof(pfw_op->data_ulpm_aa));
 #endif
 	himax_in_parse_assign_cmd(FW_SET_BENDING_FOR_FAC, pfw_op->addr_bending_factory,
-					sizeof(pfw_op->addr_bending_factory);
+					sizeof(pfw_op->addr_bending_factory));
 	himax_in_parse_assign_cmd(FW_EDGE_SHIFT_ADDR, pfw_op->addr_edge_shift,
-				sizeof(pfw_op->addr_edge_shift);
+				sizeof(pfw_op->addr_edge_shift));
 	himax_in_parse_assign_cmd(FW_EDGE_BORDER_ADDR, pfw_op->addr_edge_border,
-				sizeof(pfw_op->addr_edge_border);
+				sizeof(pfw_op->addr_edge_border));
 	himax_in_parse_assign_cmd(FW_CAL_ADDR, pfw_op->addr_cal,
-				sizeof(pfw_op->addr_cal);
+				sizeof(pfw_op->addr_cal));
 	himax_in_parse_assign_cmd(FW_RPORT_THRSH_ADDR, pfw_op->addr_rport_thrsh,
-				sizeof(pfw_op->addr_rport_thrsh);
+				sizeof(pfw_op->addr_rport_thrsh));
 #endif
 #ifdef CORE_FLASH
 	himax_in_parse_assign_cmd(flash_addr_spi200_trans_fmt,
 				pflash_op->addr_spi200_trans_fmt,
-				sizeof(pflash_op->addr_spi200_trans_fmt);
+				sizeof(pflash_op->addr_spi200_trans_fmt));
 	himax_in_parse_assign_cmd(flash_addr_spi200_trans_ctrl,
 				pflash_op->addr_spi200_trans_ctrl,
-				sizeof(pflash_op->addr_spi200_trans_ctrl);
+				sizeof(pflash_op->addr_spi200_trans_ctrl));
 	himax_in_parse_assign_cmd(flash_addr_spi200_cmd,
 				pflash_op->addr_spi200_cmd,
-				sizeof(pflash_op->addr_spi200_cmd);
+				sizeof(pflash_op->addr_spi200_cmd));
 	himax_in_parse_assign_cmd(flash_addr_spi200_addr,
 				pflash_op->addr_spi200_addr,
-				sizeof(pflash_op->addr_spi200_addr);
+				sizeof(pflash_op->addr_spi200_addr));
 	himax_in_parse_assign_cmd(flash_addr_spi200_data,
 				pflash_op->addr_spi200_data,
-				sizeof(pflash_op->addr_spi200_data);
+				sizeof(pflash_op->addr_spi200_data));
 	himax_in_parse_assign_cmd(flash_addr_spi200_bt_num,
 				pflash_op->addr_spi200_bt_num,
-				sizeof(pflash_op->addr_spi200_bt_num);
+				sizeof(pflash_op->addr_spi200_bt_num));
 	himax_in_parse_assign_cmd(flash_data_spi200_trans_fmt,
 				pflash_op->data_spi200_trans_fmt,
-				sizeof(pflash_op->data_spi200_trans_fmt);
+				sizeof(pflash_op->data_spi200_trans_fmt));
 	himax_in_parse_assign_cmd(flash_data_spi200_trans_ctrl_1,
 				pflash_op->data_spi200_trans_ctrl_1,
-				sizeof(pflash_op->data_spi200_trans_ctrl_1);
+				sizeof(pflash_op->data_spi200_trans_ctrl_1));
 	himax_in_parse_assign_cmd(flash_data_spi200_trans_ctrl_2,
 				pflash_op->data_spi200_trans_ctrl_2,
-				sizeof(pflash_op->data_spi200_trans_ctrl_2);
+				sizeof(pflash_op->data_spi200_trans_ctrl_2));
 	himax_in_parse_assign_cmd(flash_data_spi200_trans_ctrl_3,
 				pflash_op->data_spi200_trans_ctrl_3,
-				sizeof(pflash_op->data_spi200_trans_ctrl_3);
+				sizeof(pflash_op->data_spi200_trans_ctrl_3));
 	himax_in_parse_assign_cmd(flash_data_spi200_trans_ctrl_4,
 				pflash_op->data_spi200_trans_ctrl_4,
-				sizeof(pflash_op->data_spi200_trans_ctrl_4);
+				sizeof(pflash_op->data_spi200_trans_ctrl_4));
 	himax_in_parse_assign_cmd(flash_data_spi200_trans_ctrl_5,
 				pflash_op->data_spi200_trans_ctrl_5,
-				sizeof(pflash_op->data_spi200_trans_ctrl_5);
+				sizeof(pflash_op->data_spi200_trans_ctrl_5));
 	himax_in_parse_assign_cmd(flash_data_spi200_cmd_1,
 				pflash_op->data_spi200_cmd_1,
-				sizeof(pflash_op->data_spi200_cmd_1);
+				sizeof(pflash_op->data_spi200_cmd_1));
 	himax_in_parse_assign_cmd(flash_data_spi200_cmd_2,
 				pflash_op->data_spi200_cmd_2,
-				sizeof(pflash_op->data_spi200_cmd_2);
+				sizeof(pflash_op->data_spi200_cmd_2));
 	himax_in_parse_assign_cmd(flash_data_spi200_cmd_3,
 				pflash_op->data_spi200_cmd_3,
-				sizeof(pflash_op->data_spi200_cmd_3);
+				sizeof(pflash_op->data_spi200_cmd_3));
 	himax_in_parse_assign_cmd(flash_data_spi200_cmd_4,
 				pflash_op->data_spi200_cmd_4,
-				sizeof(pflash_op->data_spi200_cmd_4);
+				sizeof(pflash_op->data_spi200_cmd_4));
 	himax_in_parse_assign_cmd(flash_data_spi200_cmd_5,
 				pflash_op->data_spi200_cmd_5,
-				sizeof(pflash_op->data_spi200_cmd_5);
+				sizeof(pflash_op->data_spi200_cmd_5));
 	himax_in_parse_assign_cmd(flash_data_spi200_cmd_6,
 				pflash_op->data_spi200_cmd_6,
-				sizeof(pflash_op->data_spi200_cmd_6);
+				sizeof(pflash_op->data_spi200_cmd_6));
 	himax_in_parse_assign_cmd(flash_data_spi200_cmd_7,
 				pflash_op->data_spi200_cmd_7,
-				sizeof(pflash_op->data_spi200_cmd_7);
+				sizeof(pflash_op->data_spi200_cmd_7));
 	himax_in_parse_assign_cmd(flash_data_spi200_addr,
 				pflash_op->data_spi200_addr,
-				sizeof(pflash_op->data_spi200_addr);
+				sizeof(pflash_op->data_spi200_addr));
 #endif
 #ifdef CORE_SRAM
 /* sram start*/
 	himax_in_parse_assign_cmd(sram_adr_mkey, psram_op->addr_mkey,
-				sizeof(psram_op->addr_mkey);
+				sizeof(psram_op->addr_mkey));
 	himax_in_parse_assign_cmd(sram_adr_rawdata_addr,
 				psram_op->addr_rawdata_addr,
-				sizeof(psram_op->addr_rawdata_addr);
+				sizeof(psram_op->addr_rawdata_addr));
 	himax_in_parse_assign_cmd(sram_adr_rawdata_end,
 				psram_op->addr_rawdata_end,
-				sizeof(psram_op->addr_rawdata_end);
+				sizeof(psram_op->addr_rawdata_end));
 	himax_in_parse_assign_cmd(sram_cmd_conti, psram_op->data_conti,
-				sizeof(psram_op->data_conti);
+				sizeof(psram_op->data_conti));
 	himax_in_parse_assign_cmd(sram_cmd_fin, psram_op->data_fin,
-				sizeof(psram_op->data_fin);
+				sizeof(psram_op->data_fin));
 	himax_in_parse_assign_cmd(sram_passwrd_start, psram_op->passwrd_start,
-				sizeof(psram_op->passwrd_start);
+				sizeof(psram_op->passwrd_start));
 	himax_in_parse_assign_cmd(sram_passwrd_end, psram_op->passwrd_end,
-				sizeof(psram_op->passwrd_end);
+				sizeof(psram_op->passwrd_end));
 /* sram end*/
 #endif
 #ifdef CORE_DRIVER
 	himax_in_parse_assign_cmd(driver_addr_fw_define_flash_reload,
 				pdriver_op->addr_fw_define_flash_reload,
-				sizeof(pdriver_op->addr_fw_define_flash_reload);
+				sizeof(pdriver_op->addr_fw_define_flash_reload));
 	himax_in_parse_assign_cmd(driver_addr_fw_define_2nd_flash_reload,
 				pdriver_op->addr_fw_define_2nd_flash_reload,
-				sizeof(pdriver_op->addr_fw_define_2nd_flash_reload);
+				sizeof(pdriver_op->addr_fw_define_2nd_flash_reload));
 	himax_in_parse_assign_cmd(driver_addr_fw_define_int_is_edge,
 				pdriver_op->addr_fw_define_int_is_edge,
-				sizeof(pdriver_op->addr_fw_define_int_is_edge);
+				sizeof(pdriver_op->addr_fw_define_int_is_edge));
 	himax_in_parse_assign_cmd(driver_addr_fw_define_rxnum_txnum_maxpt,
 				pdriver_op->addr_fw_define_rxnum_txnum_maxpt,
-				sizeof(pdriver_op->addr_fw_define_rxnum_txnum_maxpt);
+				sizeof(pdriver_op->addr_fw_define_rxnum_txnum_maxpt));
 	himax_in_parse_assign_cmd(driver_addr_fw_define_xy_res_enable,
 				pdriver_op->addr_fw_define_xy_res_enable,
-				sizeof(pdriver_op->addr_fw_define_xy_res_enable);
+				sizeof(pdriver_op->addr_fw_define_xy_res_enable));
 	himax_in_parse_assign_cmd(driver_addr_fw_define_x_y_res,
 				pdriver_op->addr_fw_define_x_y_res,
-				sizeof(pdriver_op->addr_fw_define_x_y_res);
+				sizeof(pdriver_op->addr_fw_define_x_y_res));
 	himax_in_parse_assign_cmd(driver_data_df_rx, pdriver_op->data_df_rx,
-				sizeof(pdriver_op->data_df_rx);
+				sizeof(pdriver_op->data_df_rx));
 	himax_in_parse_assign_cmd(driver_data_df_tx, pdriver_op->data_df_tx,
-				sizeof(pdriver_op->data_df_tx);
+				sizeof(pdriver_op->data_df_tx));
 	himax_in_parse_assign_cmd(driver_data_df_pt, pdriver_op->data_df_pt,
-				sizeof(pdriver_op->data_df_pt);
+				sizeof(pdriver_op->data_df_pt));
 	himax_in_parse_assign_cmd(driver_data_df_x_res,
 				pdriver_op->data_df_x_res,
-				sizeof(pdriver_op->data_df_x_res);
+				sizeof(pdriver_op->data_df_x_res));
 	himax_in_parse_assign_cmd(driver_data_df_y_res,
 				pdriver_op->data_df_y_res,
-				sizeof(pdriver_op->data_df_y_res);
+				sizeof(pdriver_op->data_df_y_res));
 	himax_in_parse_assign_cmd(driver_data_fw_define_flash_reload_dis,
 				pdriver_op->data_fw_define_flash_reload_dis,
-				sizeof(pdriver_op->data_fw_define_flash_reload_dis);
+				sizeof(pdriver_op->data_fw_define_flash_reload_dis));
 	himax_in_parse_assign_cmd(driver_data_fw_define_flash_reload_en,
 				pdriver_op->data_fw_define_flash_reload_en,
-				sizeof(pdriver_op->data_fw_define_flash_reload_en);
+				sizeof(pdriver_op->data_fw_define_flash_reload_en));
 	himax_in_parse_assign_cmd(driver_data_fw_define_rxnum_txnum_maxpt_sorting,
 				pdriver_op->data_fw_define_rxnum_txnum_maxpt_sorting,
-				sizeof(pdriver_op->data_fw_define_rxnum_txnum_maxpt_sorting);
+				sizeof(pdriver_op->data_fw_define_rxnum_txnum_maxpt_sorting));
 	himax_in_parse_assign_cmd(driver_data_fw_define_rxnum_txnum_maxpt_normal,
 				pdriver_op->data_fw_define_rxnum_txnum_maxpt_normal,
-				sizeof(pdriver_op->data_fw_define_rxnum_txnum_maxpt_normal);
+				sizeof(pdriver_op->data_fw_define_rxnum_txnum_maxpt_normal));
 #endif
 #ifdef HX_ZERO_FLASH
 	himax_in_parse_assign_cmd(zf_addr_dis_flash_reload,
 				pzf_op->addr_dis_flash_reload,
-				sizeof(pzf_op->addr_dis_flash_reload);
+				sizeof(pzf_op->addr_dis_flash_reload));
 	himax_in_parse_assign_cmd(zf_data_dis_flash_reload,
 				pzf_op->data_dis_flash_reload,
-				sizeof(pzf_op->data_dis_flash_reload);
+				sizeof(pzf_op->data_dis_flash_reload));
 	himax_in_parse_assign_cmd(zf_addr_system_reset,
 				pzf_op->addr_system_reset,
-				sizeof(pzf_op->addr_system_reset);
+				sizeof(pzf_op->addr_system_reset));
 	himax_in_parse_assign_cmd(zf_data_system_reset,
 				pzf_op->data_system_reset,
-				sizeof(pzf_op->data_system_reset);
+				sizeof(pzf_op->data_system_reset));
 	himax_in_parse_assign_cmd(zf_data_sram_start_addr,
 				pzf_op->data_sram_start_addr,
-				sizeof(pzf_op->data_sram_start_addr);
+				sizeof(pzf_op->data_sram_start_addr));
 	himax_in_parse_assign_cmd(zf_data_sram_clean, pzf_op->data_sram_clean,
-				sizeof(pzf_op->data_sram_clean);
+				sizeof(pzf_op->data_sram_clean));
 	himax_in_parse_assign_cmd(zf_data_cfg_info, pzf_op->data_cfg_info,
-				sizeof(pzf_op->data_cfg_info);
+				sizeof(pzf_op->data_cfg_info));
 	himax_in_parse_assign_cmd(zf_data_fw_cfg_1, pzf_op->data_fw_cfg_1,
-				sizeof(pzf_op->data_fw_cfg_1);
+				sizeof(pzf_op->data_fw_cfg_1));
 	himax_in_parse_assign_cmd(zf_data_fw_cfg_2, pzf_op->data_fw_cfg_2,
-				sizeof(pzf_op->data_fw_cfg_2);
+				sizeof(pzf_op->data_fw_cfg_2));
 	himax_in_parse_assign_cmd(zf_data_fw_cfg_2, pzf_op->data_fw_cfg_3,
-				sizeof(pzf_op->data_fw_cfg_3);
+				sizeof(pzf_op->data_fw_cfg_3));
 	himax_in_parse_assign_cmd(zf_data_adc_cfg_1, pzf_op->data_adc_cfg_1,
-				sizeof(pzf_op->data_adc_cfg_1);
+				sizeof(pzf_op->data_adc_cfg_1));
 	himax_in_parse_assign_cmd(zf_data_adc_cfg_2, pzf_op->data_adc_cfg_2,
-				sizeof(pzf_op->data_adc_cfg_2);
+				sizeof(pzf_op->data_adc_cfg_2));
 	himax_in_parse_assign_cmd(zf_data_adc_cfg_3, pzf_op->data_adc_cfg_3,
-				sizeof(pzf_op->data_adc_cfg_3);
+				sizeof(pzf_op->data_adc_cfg_3));
 	himax_in_parse_assign_cmd(zf_data_map_table, pzf_op->data_map_table,
-				sizeof(pzf_op->data_map_table);
+				sizeof(pzf_op->data_map_table));
 	himax_in_parse_assign_cmd(zf_data_mode_switch, pzf_op->data_mode_switch,
-				sizeof(pzf_op->data_mode_switch);
+				sizeof(pzf_op->data_mode_switch));
 	himax_in_parse_assign_cmd(zf_addr_sts_chk, pzf_op->addr_sts_chk,
-				sizeof(pzf_op->addr_sts_chk);
+				sizeof(pzf_op->addr_sts_chk));
 	himax_in_parse_assign_cmd(zf_data_activ_sts, pzf_op->data_activ_sts,
-				sizeof(pzf_op->data_activ_sts);
+				sizeof(pzf_op->data_activ_sts));
 	himax_in_parse_assign_cmd(zf_addr_activ_relod, pzf_op->addr_activ_relod,
-				sizeof(pzf_op->addr_activ_relod);
+				sizeof(pzf_op->addr_activ_relod));
 	himax_in_parse_assign_cmd(zf_data_activ_in, pzf_op->data_activ_in,
-				sizeof(pzf_op->data_activ_in);
+				sizeof(pzf_op->data_activ_in));
 #endif
 }
 
