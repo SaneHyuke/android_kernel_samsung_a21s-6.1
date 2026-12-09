@@ -22,7 +22,6 @@
 #include <linux/delay.h>
 #include <linux/i2c.h>
 #include <linux/input.h>
-#include <linux/input/debug.h>
 #include <linux/interrupt.h>
 #include <linux/module.h>
 #include <linux/async.h>
@@ -45,7 +44,17 @@
 #include <linux/notifier.h>
 #include <linux/fb.h>
 #elif defined(CONFIG_HAS_EARLYSUSPEND)
-#include <linux/earlysuspend.h>
+/* earlysuspend infrastructure removed in 6.1 */
+#endif
+
+/* 6.1: input_info/input_err were removed; map to dev_info/dev_err */
+#ifndef input_info
+#define input_info(a, dev, fmt, args...)	dev_info(&(dev)->dev, fmt, ##args)
+#endif
+#ifndef input_err
+#define input_err(a, dev, fmt, args...)	dev_err(&(dev)->dev, fmt, ##args)
+#endif
+
 #endif
 
 #ifdef CONFIG_OF
