@@ -51,7 +51,7 @@ do { \
 #endif
 
 #if 0
-#define input_info(mode, dev, fmt, ...)						\
+#define dev_info(&(dev)->dev, fmt, ...)						\
 ({										\
 	static char input_log_buf[512];				\
 	snprintf(input_log_buf, sizeof(input_log_buf), "%s %s", "[sec_input]", fmt);	\
@@ -64,7 +64,7 @@ do { \
 			snprintf(input_log_buf, sizeof(input_log_buf), "NULL");	\
 	}									\
 })
-#define input_err(mode, dev, fmt, ...)						\
+#define dev_err(&(dev)->dev, fmt, ...)						\
 ({										\
 	static char input_log_buf[512];				\
 	snprintf(input_log_buf, sizeof(input_log_buf), "%s %s", "[sec_input]", fmt);	\

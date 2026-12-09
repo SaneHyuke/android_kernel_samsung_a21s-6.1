@@ -48,10 +48,10 @@
 
 /* 6.1: input_info/input_err were removed; map to dev_info/dev_err */
 #ifndef input_info
-#define input_info(a, dev, fmt, args...)	dev_info(&(dev)->dev, fmt, ##args)
+#define dev_info(&(dev)->dev, fmt, args...)	dev_info(&(dev)->dev, fmt, ##args)
 #endif
 #ifndef input_err
-#define input_err(a, dev, fmt, args...)	dev_err(&(dev)->dev, fmt, ##args)
+#define dev_err(&(dev)->dev, fmt, args...)	dev_err(&(dev)->dev, fmt, ##args)
 #endif
 
 #endif
