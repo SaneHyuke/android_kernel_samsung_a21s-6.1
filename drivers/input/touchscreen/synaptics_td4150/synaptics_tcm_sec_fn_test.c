@@ -48,7 +48,7 @@ static void sec_factory_print_frame(struct syna_tcm_hcd *tcm_hcd, unsigned char 
 	int lsize;
 	short data;
 
-	input_info(true, tcm_hcd->pdev->dev.parent, "%s\n", __func__);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s\n", __func__);
 
 	lsize = 7 * (tcm_hcd->cols + 1);
 
@@ -95,7 +95,7 @@ static void sec_factory_print_frame(struct syna_tcm_hcd *tcm_hcd, unsigned char 
 		}
 		input_raw_info(true, tcm_hcd->pdev->dev.parent, "%s\n", pStr);
 	}
-	input_info(true, tcm_hcd->pdev->dev.parent, "%d %d\n", mode->min, mode->max);
+	dev_info(tcm_hcd->pdev->dev.parent, "%d %d\n", mode->min, mode->max);
 	kfree(pStr);
 }
 
@@ -108,12 +108,12 @@ int testing_run_prod_test_item(struct testing_hcd *sec_fn_test, enum test_code t
 			tcm_hcd->id_info.mode != MODE_PRODUCTIONTEST_FIRMWARE) {
 		retval = tcm_hcd->switch_mode(tcm_hcd, FW_MODE_PRODUCTION_TEST);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 					"Failed to run production test firmware\n");
 			return retval;
 		}
 	} else if (IS_NOT_FW_MODE(tcm_hcd->id_info.mode) ||	tcm_hcd->app_status != APP_STATUS_OK) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 				"Identifying mode = 0x%02x\n", tcm_hcd->id_info.mode);
 		return -ENODEV;
 	}
@@ -122,7 +122,7 @@ int testing_run_prod_test_item(struct testing_hcd *sec_fn_test, enum test_code t
 
 	retval = syna_tcm_alloc_mem(tcm_hcd, &sec_fn_test->out, 1);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to allocate memory for sec_fn_test->out.buf\n");
 		UNLOCK_BUFFER(sec_fn_test->out);
 		return retval;
@@ -136,7 +136,7 @@ int testing_run_prod_test_item(struct testing_hcd *sec_fn_test, enum test_code t
 				&sec_fn_test->resp.buf, &sec_fn_test->resp.buf_size,
 				&sec_fn_test->resp.data_length, 	NULL, 0);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to write command %s\n", STR(CMD_PRODUCTION_TEST));
 		UNLOCK_BUFFER(sec_fn_test->resp);
 		UNLOCK_BUFFER(sec_fn_test->out);
@@ -164,7 +164,7 @@ int run_test(struct syna_tcm_hcd *tcm_hcd, struct sec_factory_test_mode *mode, e
 
 	retval = testing_run_prod_test_item(sec_fn_test, test_code);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to run test\n");
 		goto exit;
 	}
@@ -203,7 +203,7 @@ int test_sensitivity(void)
 
 	retval = testing_run_prod_test_item(sec_fn_test, TEST_SENSITIVITY);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to run test\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to run test\n");
 		goto exit;
 	}
 
@@ -391,11 +391,11 @@ int test_check_connection(struct sec_cmd_data *sec)
 
 	retval = testing_run_prod_test_item(sec_fn_test, TEST_CHECK_CONNECT);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to run test\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to run test\n");
 		goto exit;
 	}
 
-	input_err(true, tcm_hcd->pdev->dev.parent, "%d\n", sec_fn_test->resp.buf[0]);
+	dev_err(tcm_hcd->pdev->dev.parent, "%d\n", sec_fn_test->resp.buf[0]);
 
 	if (sec_fn_test->resp.buf[0] == 0)
 		goto exit;
@@ -425,12 +425,12 @@ int test_fw_crc(struct sec_cmd_data *sec)
 
 	retval = testing_run_prod_test_item(sec_fn_test, TEST_FW_CRC);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to run test\n");
 		goto exit;
 	}
 
-	input_err(true, tcm_hcd->pdev->dev.parent,
+	dev_err(tcm_hcd->pdev->dev.parent,
 				"%d\n", sec_fn_test->resp.buf[0]);
 
 	if (sec_fn_test->resp.buf[0] == 0)
@@ -454,7 +454,7 @@ int test_init(struct syna_tcm_hcd *tcm_hcd)
 {
 	sec_fn_test = kzalloc(sizeof(*sec_fn_test), GFP_KERNEL);
 	if (!sec_fn_test) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Failed to allocate memory for sec_fn_test\n");
 		return -ENOMEM;
 	}

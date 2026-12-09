@@ -106,7 +106,7 @@ static int parse_dt(struct device *dev, struct syna_tcm_board_data *bdata)
 	if (prop && prop->length) {
 		retval = of_property_read_u32(np, "synaptics,power-on-state", &value);
 		if (retval < 0) {
-			input_err(true, dev,
+			dev_err(dev,
 					"Failed to read synaptics,power-on-state property\n");
 			return retval;
 		} else {
@@ -120,7 +120,7 @@ static int parse_dt(struct device *dev, struct syna_tcm_board_data *bdata)
 	if (prop && prop->length) {
 		retval = of_property_read_u32(np, "synaptics,power-delay-ms", &value);
 		if (retval < 0) {
-			input_err(true, dev,
+			dev_err(dev,
 					"Failed to read synaptics,power-delay-ms property\n");
 			return retval;
 		} else {
@@ -143,7 +143,7 @@ static int parse_dt(struct device *dev, struct syna_tcm_board_data *bdata)
 		retval = of_property_read_u32(np, "synaptics,reset-on-state",
 				&value);
 		if (retval < 0) {
-			input_err(true, dev,
+			dev_err(dev,
 					"Failed to read synaptics,reset-on-state property\n");
 			return retval;
 		} else {
@@ -158,7 +158,7 @@ static int parse_dt(struct device *dev, struct syna_tcm_board_data *bdata)
 		retval = of_property_read_u32(np, "synaptics,reset-active-ms",
 				&value);
 		if (retval < 0) {
-			input_err(true, dev,
+			dev_err(dev,
 					"Failed to read synaptics,reset-active-ms property\n");
 			return retval;
 		} else {
@@ -173,7 +173,7 @@ static int parse_dt(struct device *dev, struct syna_tcm_board_data *bdata)
 		retval = of_property_read_u32(np, "synaptics,reset-delay-ms",
 				&value);
 		if (retval < 0) {
-			input_err(true, dev,
+			dev_err(dev,
 					"Unable to read synaptics,reset-delay-ms property\n");
 			return retval;
 		} else {
@@ -204,7 +204,7 @@ static int parse_dt(struct device *dev, struct syna_tcm_board_data *bdata)
 	if (prop && prop->length) {
 		retval = of_property_read_u32(np, "synaptics,byte-delay-us", &value);
 		if (retval < 0) {
-			input_err(true, dev,
+			dev_err(dev,
 					"Unable to read synaptics,byte-delay-us property\n");
 			return retval;
 		} else {
@@ -218,7 +218,7 @@ static int parse_dt(struct device *dev, struct syna_tcm_board_data *bdata)
 	if (prop && prop->length) {
 		retval = of_property_read_u32(np, "synaptics,block-delay-us", &value);
 		if (retval < 0) {
-			input_err(true, dev,
+			dev_err(dev,
 					"Unable to read synaptics,block-delay-us property\n");
 			return retval;
 		} else {
@@ -233,7 +233,7 @@ static int parse_dt(struct device *dev, struct syna_tcm_board_data *bdata)
 		retval = of_property_read_u32(np, "synaptics,spi-mode",
 				&value);
 		if (retval < 0) {
-			input_err(true, dev,
+			dev_err(dev,
 					"Unable to read synaptics,spi-mode property\n");
 			return retval;
 		} else {
@@ -248,7 +248,7 @@ static int parse_dt(struct device *dev, struct syna_tcm_board_data *bdata)
 		retval = of_property_read_u32(np, "synaptics,ubl-max-freq",
 				&value);
 		if (retval < 0) {
-			input_err(true, dev,
+			dev_err(dev,
 					"Unable to read synaptics,ubl-max-freq property\n");
 			return retval;
 		} else {
@@ -263,7 +263,7 @@ static int parse_dt(struct device *dev, struct syna_tcm_board_data *bdata)
 		retval = of_property_read_u32(np, "synaptics,ubl-byte-delay-us",
 				&value);
 		if (retval < 0) {
-			input_err(true, dev,
+			dev_err(dev,
 					"Unable to read synaptics,ubl-byte-delay-us property\n");
 			return retval;
 		} else {
@@ -274,36 +274,36 @@ static int parse_dt(struct device *dev, struct syna_tcm_board_data *bdata)
 	}
 
 	if (of_property_read_string(np, "synaptics,regulator_lcd_vdd", &bdata->regulator_lcd_vdd)) {
-		input_err(true, dev, "%s: Failed to get regulator_dvdd name property\n", __func__);
+		dev_err(dev, "%s: Failed to get regulator_dvdd name property\n", __func__);
 		return -EINVAL;
 	}
 
 	if (of_property_read_string(np, "synaptics,regulator_lcd_reset", &bdata->regulator_lcd_reset)) {
-		input_err(true, dev, "%s: Failed to get regulator_dvdd name property\n", __func__);
+		dev_err(dev, "%s: Failed to get regulator_dvdd name property\n", __func__);
 		return -EINVAL;
 	}
 
 	if (of_property_read_string(np, "synaptics,regulator_lcd_bl", &bdata->regulator_lcd_bl)) {
-		input_err(true, dev, "%s: Failed to get regulator_dvdd name property\n", __func__);
+		dev_err(dev, "%s: Failed to get regulator_dvdd name property\n", __func__);
 		return -EINVAL;
 	}
 
 	retval = of_property_read_string(np, "synaptics,fw_name", &bdata->fw_name);
 	if (retval < 0) {
-		input_err(true, dev,
+		dev_err(dev,
 				"Unable to read synaptics,ubl-byte-delay-us property\n");
 		return retval;
 	}
-	input_info(true, dev, "fw path %s\n", bdata->fw_name);
+	dev_info(dev, "fw path %s\n", bdata->fw_name);
 
 	bdata->enable_settings_aot = of_property_read_bool(np, "synaptics,enable_settings_aot");
 
 	bdata->pinctrl = devm_pinctrl_get(dev);
 	if (IS_ERR(bdata->pinctrl))
-		input_err(true, dev, "%s: could not get pinctrl\n", __func__);
+		dev_err(dev, "%s: could not get pinctrl\n", __func__);
 
 	if (of_property_read_u32_array(np, "synaptics,area-size", px_zone, 3)) {
-			input_info(true, dev, "Failed to get zone's size\n");
+			dev_info(dev, "Failed to get zone's size\n");
 			bdata->area_indicator = 48;
 			bdata->area_navigation = 96;
 			bdata->area_edge = 60;
@@ -312,7 +312,7 @@ static int parse_dt(struct device *dev, struct syna_tcm_board_data *bdata)
 			bdata->area_navigation = px_zone[1];
 			bdata->area_edge = px_zone[2];
 		}
-		input_info(true, dev, "%s : zone's size - indicator:%d, navigation:%d, edge:%d\n",
+		dev_info(dev, "%s : zone's size - indicator:%d, navigation:%d, edge:%d\n",
 			__func__, bdata->area_indicator, bdata->area_navigation ,bdata->area_edge);
 
 	return 0;
@@ -329,7 +329,7 @@ static int syna_tcm_spi_alloc_mem(struct syna_tcm_hcd *tcm_hcd,
 		kfree(xfer);
 		xfer = kcalloc(count, sizeof(*xfer), GFP_KERNEL);
 		if (!xfer) {
-			input_err(true, &spi->dev, "Failed to allocate memory for xfer\n");
+			dev_err(&spi->dev, "Failed to allocate memory for xfer\n");
 			xfer_count = 0;
 			return -ENOMEM;
 		}
@@ -343,7 +343,7 @@ static int syna_tcm_spi_alloc_mem(struct syna_tcm_hcd *tcm_hcd,
 			kfree(buf);
 		buf = kmalloc(size, GFP_KERNEL);
 		if (!buf) {
-			input_err(true, &spi->dev, "Failed to allocate memory for buf\n");
+			dev_err(&spi->dev, "Failed to allocate memory for buf\n");
 			buf_size = 0;
 			return -ENOMEM;
 		}
@@ -365,7 +365,7 @@ static int syna_tcm_spi_rmi_read(struct syna_tcm_hcd *tcm_hcd,
 	const struct syna_tcm_board_data *bdata = tcm_hcd->hw_if->bdata;
 
 	if (tcm_hcd->lp_state == PWR_OFF) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "power off in suspend\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "power off in suspend\n");
 		return -EIO;
 	}
 
@@ -380,7 +380,7 @@ static int syna_tcm_spi_rmi_read(struct syna_tcm_hcd *tcm_hcd,
 	else
 		retval = syna_tcm_spi_alloc_mem(tcm_hcd, byte_count, 3);
 	if (retval < 0) {
-		input_err(true, &spi->dev, "Failed to allocate memory\n");
+		dev_err(&spi->dev, "Failed to allocate memory\n");
 		goto exit;
 	}
 
@@ -428,7 +428,7 @@ static int syna_tcm_spi_rmi_read(struct syna_tcm_hcd *tcm_hcd,
 	if (retval == 0) {
 		retval = length;
 	} else {
-		input_err(true, &spi->dev,
+		dev_err(&spi->dev,
 				"Failed to complete SPI transfer, error = %d\n", retval);
 	}
 
@@ -454,7 +454,7 @@ static int syna_tcm_spi_rmi_write(struct syna_tcm_hcd *tcm_hcd,
 	const struct syna_tcm_board_data *bdata = tcm_hcd->hw_if->bdata;
 
 	if (tcm_hcd->lp_state == PWR_OFF) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "power off in suspend\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "power off in suspend\n");
 		return -EIO;
 	}
 
@@ -466,7 +466,7 @@ static int syna_tcm_spi_rmi_write(struct syna_tcm_hcd *tcm_hcd,
 
 	retval = syna_tcm_spi_alloc_mem(tcm_hcd, 1, byte_count);
 	if (retval < 0) {
-		input_err(true, &spi->dev, "Failed to allocate memory\n");
+		dev_err(&spi->dev, "Failed to allocate memory\n");
 		goto exit;
 	}
 
@@ -474,7 +474,7 @@ static int syna_tcm_spi_rmi_write(struct syna_tcm_hcd *tcm_hcd,
 	buf[1] = (unsigned char)addr;
 	retval = secure_memcpy(&buf[2], buf_size - 2, data, length, length);
 	if (retval < 0) {
-		input_err(true, &spi->dev, "Failed to copy write data\n");
+		dev_err(&spi->dev, "Failed to copy write data\n");
 		goto exit;
 	}
 
@@ -494,7 +494,7 @@ static int syna_tcm_spi_rmi_write(struct syna_tcm_hcd *tcm_hcd,
 	if (retval == 0) {
 		retval = length;
 	} else {
-		input_err(true, &spi->dev,
+		dev_err(&spi->dev,
 				"Failed to complete SPI transfer, error = %d\n", retval);
 	}
 	if (bdata->cs_gpio >= 0)
@@ -518,7 +518,7 @@ static int syna_tcm_spi_read(struct syna_tcm_hcd *tcm_hcd, unsigned char *data,
 	const struct syna_tcm_board_data *bdata = tcm_hcd->hw_if->bdata;
 
 	if (tcm_hcd->lp_state == PWR_OFF) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "power off in suspend\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "power off in suspend\n");
 		return -EIO;
 	}
 
@@ -531,7 +531,7 @@ static int syna_tcm_spi_read(struct syna_tcm_hcd *tcm_hcd, unsigned char *data,
 	else
 		retval = syna_tcm_spi_alloc_mem(tcm_hcd, length, 1);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to allocate memory\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to allocate memory\n");
 		goto exit;
 	}
 
@@ -563,7 +563,7 @@ static int syna_tcm_spi_read(struct syna_tcm_hcd *tcm_hcd, unsigned char *data,
 	if (retval == 0) {
 		retval = length;
 	} else {
-		input_err(true, &spi->dev,
+		dev_err(&spi->dev,
 				"Failed to complete SPI transfer, error = %d\n", retval);
 	}
 
@@ -585,7 +585,7 @@ static int syna_tcm_spi_write(struct syna_tcm_hcd *tcm_hcd, unsigned char *data,
 	const struct syna_tcm_board_data *bdata = tcm_hcd->hw_if->bdata;
 
 	if (tcm_hcd->lp_state == PWR_OFF) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "power off in suspend\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "power off in suspend\n");
 		return -EIO;
 	}
 
@@ -598,7 +598,7 @@ static int syna_tcm_spi_write(struct syna_tcm_hcd *tcm_hcd, unsigned char *data,
 	else
 		retval = syna_tcm_spi_alloc_mem(tcm_hcd, length, 0);
 	if (retval < 0) {
-		input_err(true, &spi->dev, "Failed to allocate memory\n");
+		dev_err(&spi->dev, "Failed to allocate memory\n");
 		goto exit;
 	}
 
@@ -626,7 +626,7 @@ static int syna_tcm_spi_write(struct syna_tcm_hcd *tcm_hcd, unsigned char *data,
 	if (retval == 0) {
 		retval = length;
 	} else {
-		input_err(true, &spi->dev,
+		dev_err(&spi->dev,
 				"Failed to complete SPI transfer, error = %d\n", retval);
 	}
 
@@ -648,47 +648,47 @@ static int syna_tcm_spi_probe(struct spi_device *spi)
 
 	connected = get_lcd_info("connected");
 	if (connected < 0) {
-		input_err(true, &spi->dev, "%s: Failed to get lcd info\n", __func__);
+		dev_err(&spi->dev, "%s: Failed to get lcd info\n", __func__);
 		return -EINVAL;
 	}
 
 	if (!connected) {
-		input_err(true, &spi->dev, "%s: lcd is disconnected\n", __func__);
+		dev_err(&spi->dev, "%s: lcd is disconnected\n", __func__);
 		return -ENODEV;
 	}
 
-	input_info(true, &spi->dev, "%s: lcd is connected\n", __func__);
+	dev_info(&spi->dev, "%s: lcd is connected\n", __func__);
 
 	lcdtype = get_lcd_info("id");
 	if (lcdtype < 0) {
-		input_err(true, &spi->dev, "%s: Failed to get lcd info\n", __func__);
+		dev_err(&spi->dev, "%s: Failed to get lcd info\n", __func__);
 		return -EINVAL;
 	}
 
-	input_err(true, &spi->dev, "%s: lcdtype 0x%06X\n", __func__, lcdtype);
+	dev_err(&spi->dev, "%s: lcdtype 0x%06X\n", __func__, lcdtype);
 
 	/* only for a21s */
 	if ((lcdtype & 0x00FF00) != 0x006200) { 
-		input_err(true, &spi->dev, "%s: not support panel\n", __func__);
+		dev_err(&spi->dev, "%s: not support panel\n", __func__);
 		return -EINVAL;
 	}	
 #endif
 
 	if (spi->master->flags & SPI_MASTER_HALF_DUPLEX) {
-		input_err(true, &spi->dev, "Full duplex not supported by host\n");
+		dev_err(&spi->dev, "Full duplex not supported by host\n");
 		return -EIO;
 	}
 
 	syna_tcm_spi_device = platform_device_alloc(PLATFORM_DRIVER_NAME, 0);
 	if (!syna_tcm_spi_device) {
-		input_err(true, &spi->dev, "Failed to allocate platform device\n");
+		dev_err(&spi->dev, "Failed to allocate platform device\n");
 		return -ENOMEM;
 	}
 
 #ifdef CONFIG_OF
 	hw_if.bdata = devm_kzalloc(&spi->dev, sizeof(*hw_if.bdata), GFP_KERNEL);
 	if (!hw_if.bdata) {
-		input_err(true, &spi->dev, "Failed to allocate memory for board data\n");
+		dev_err(&spi->dev, "Failed to allocate memory for board data\n");
 		return -ENOMEM;
 	}
 	parse_dt(&spi->dev, hw_if.bdata);
@@ -723,7 +723,7 @@ static int syna_tcm_spi_probe(struct spi_device *spi)
 
 	retval = spi_setup(spi);
 	if (retval < 0) {
-		input_err(true, &spi->dev, "Failed to set up SPI protocol driver\n");
+		dev_err(&spi->dev, "Failed to set up SPI protocol driver\n");
 		return retval;
 	}
 
@@ -732,7 +732,7 @@ static int syna_tcm_spi_probe(struct spi_device *spi)
 
 	retval = platform_device_add(syna_tcm_spi_device);
 	if (retval < 0) {
-		input_err(true, &spi->dev, "Failed to add platform device\n");
+		dev_err(&spi->dev, "Failed to add platform device\n");
 		return retval;
 	}
 

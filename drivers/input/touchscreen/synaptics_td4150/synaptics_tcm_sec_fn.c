@@ -59,17 +59,17 @@ void sec_run_rawdata(struct syna_tcm_hcd *tcm_hcd)
 	input_raw_info(true, tcm_hcd->pdev->dev.parent, "%s: start ##\n", __func__);
 
 	if (run_test(tcm_hcd, &mode, TEST_PT7_DYNAMIC_RANGE)) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "%s cp error\n", __func__);
+		dev_err(tcm_hcd->pdev->dev.parent, "%s cp error\n", __func__);
 		goto out;
 	}
 
 	if (run_test(tcm_hcd, &mode, TEST_PT11_OPEN_DETECTION)) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "%s cp short error\n", __func__);
+		dev_err(tcm_hcd->pdev->dev.parent, "%s cp short error\n", __func__);
 		goto out;
 	}
 
 	if (run_test(tcm_hcd, &mode, TEST_PT10_DELTA_NOISE)) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "%s cp lpm error\n", __func__);
+		dev_err(tcm_hcd->pdev->dev.parent, "%s cp lpm error\n", __func__);
 		goto out;
 	}
 
@@ -95,7 +95,7 @@ static int sec_fn_load_fw(struct syna_tcm_hcd *tcm_hcd,  bool signing, const cha
 
 	fp = filp_open(file_path, O_RDONLY, S_IRUSR);
 	if (IS_ERR(fp)) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"%s: failed to open %s\n", __func__,file_path);
 		set_fs(old_fs);
 		return error;
@@ -112,7 +112,7 @@ static int sec_fn_load_fw(struct syna_tcm_hcd *tcm_hcd,  bool signing, const cha
 	if (fw_size > 0) {
 		fw_data = vzalloc(fw_size);
 		if (!fw_data) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "%s: failed to alloc mem\n", __func__);
+			dev_err(tcm_hcd->pdev->dev.parent, "%s: failed to alloc mem\n", __func__);
 			error = -ENOMEM;
 			goto open_err;
 		}
@@ -122,18 +122,18 @@ static int sec_fn_load_fw(struct syna_tcm_hcd *tcm_hcd,  bool signing, const cha
 
 			spu_fw_data = vzalloc(spu_fw_size);
 			if (!spu_fw_data) {
-				input_err(true, tcm_hcd->pdev->dev.parent, "%s: failed to alloc mem for spu\n", __func__);
+				dev_err(tcm_hcd->pdev->dev.parent, "%s: failed to alloc mem for spu\n", __func__);
 				error = -ENOMEM;
 				vfree(fw_data);
 				goto open_err;
 			}			
 			nread = vfs_read(fp, (char __user *)spu_fw_data, spu_fw_size, &fp->f_pos);
 
-			input_info(true, tcm_hcd->pdev->dev.parent,
+			dev_info(tcm_hcd->pdev->dev.parent,
 				"%s: start, file path %s, size %ld Bytes\n", __func__, file_path, spu_fw_size);
 
 			if (nread != spu_fw_size) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 					"%s: failed to read firmware file, nread %u Bytes\n",
 					__func__, nread);
 				error = -EIO;
@@ -143,7 +143,7 @@ static int sec_fn_load_fw(struct syna_tcm_hcd *tcm_hcd,  bool signing, const cha
 			}
 			spu_ret = spu_firmware_signature_verify("TSP", spu_fw_data, spu_fw_size);
 			if (spu_ret != fw_size) {
-				input_err(true, tcm_hcd->pdev->dev.parent, "%s: signature verify failed, %zu\n",
+				dev_err(tcm_hcd->pdev->dev.parent, "%s: signature verify failed, %zu\n",
 						__func__, spu_ret);
 				error = -EINVAL;
 				vfree(spu_fw_data);
@@ -157,11 +157,11 @@ static int sec_fn_load_fw(struct syna_tcm_hcd *tcm_hcd,  bool signing, const cha
 			nread = vfs_read(fp, (char __user *)fw_data,
 				fw_size, &fp->f_pos);
 
-			input_info(true, tcm_hcd->pdev->dev.parent,
+			dev_info(tcm_hcd->pdev->dev.parent,
 				"%s: start, file path %s, size %ld Bytes\n", __func__, file_path, fw_size);
 
 			if (nread != fw_size) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 					"%s: failed to read firmware file, nread %u Bytes\n",
 					__func__, nread);
 				error = -EIO;
@@ -175,7 +175,7 @@ static int sec_fn_load_fw(struct syna_tcm_hcd *tcm_hcd,  bool signing, const cha
 
 		tcm_hcd->image = vzalloc(fw_size);
 		if (!tcm_hcd->image) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"%s: failed to alloc tcm_hcd->image mem\n", __func__);
 			error = -ENOMEM;
 			vfree(fw_data);
@@ -249,7 +249,7 @@ static void get_chip_vendor(void *device_data)
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "IC_VENDOR");
 	sec->cmd_state = SEC_CMD_STATUS_OK;
-	input_info(true, tcm_hcd->pdev->dev.parent, "%s: %s\n", __func__, buff);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s: %s\n", __func__, buff);
 }
 
 static void get_chip_name(void *device_data)
@@ -265,7 +265,7 @@ static void get_chip_name(void *device_data)
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "IC_NAME");
 	sec->cmd_state = SEC_CMD_STATUS_OK;
-	input_info(true, tcm_hcd->pdev->dev.parent, "%s: %s\n", __func__, buff);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s: %s\n", __func__, buff);
 }
 
 static void get_fw_ver_bin(void *device_data)
@@ -285,7 +285,7 @@ static void get_fw_ver_bin(void *device_data)
 		sec_cmd_set_cmd_result_all(sec, buff, strnlen(buff, sizeof(buff)), "FW_VER_BIN");
 	sec->cmd_state = SEC_CMD_STATUS_OK;
  
-	input_info(true, tcm_hcd->pdev->dev.parent, "%s: %s\n", __func__, buff);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s: %s\n", __func__, buff);
 }
 
 static void get_fw_ver_ic(void *device_data)
@@ -310,7 +310,7 @@ static void get_fw_ver_ic(void *device_data)
 	}
 	sec->cmd_state = SEC_CMD_STATUS_OK;
 
-	input_info(true, tcm_hcd->pdev->dev.parent, "%s: %s\n", __func__, buff);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s: %s\n", __func__, buff);
 }
 
 static void get_threshold(void *device_data)
@@ -324,7 +324,7 @@ static void get_threshold(void *device_data)
 	sec_cmd_set_default_result(sec);
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec->cmd_state = SEC_CMD_STATUS_OK;
-	input_info(true, tcm_hcd->pdev->dev.parent, "%s: %s\n", __func__, buff);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s: %s\n", __func__, buff);
 }
 
 static void get_x_num(void *device_data)
@@ -337,7 +337,7 @@ static void get_x_num(void *device_data)
 	snprintf(buff, sizeof(buff), "%d", tcm_hcd->cols);
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec->cmd_state = SEC_CMD_STATUS_OK;
-	input_info(true, tcm_hcd->pdev->dev.parent, "%s: %s\n", __func__, buff);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s: %s\n", __func__, buff);
 }
 
 static void get_y_num(void *device_data)
@@ -350,7 +350,7 @@ static void get_y_num(void *device_data)
 	snprintf(buff, sizeof(buff), "%d", tcm_hcd->rows);
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	sec->cmd_state = SEC_CMD_STATUS_OK;
-	input_info(true, tcm_hcd->pdev->dev.parent, "%s: %s\n", __func__, buff);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s: %s\n", __func__, buff);
 }
 
 static void run_dynamic_range_test_read(void *device_data)
@@ -476,7 +476,7 @@ static void factory_cmd_result_all(void *device_data)
 
 	sec->cmd_all_factory_state = SEC_CMD_STATUS_OK;
 
-	input_info(true, tcm_hcd->pdev->dev.parent,
+	dev_info(tcm_hcd->pdev->dev.parent,
 		"%s: %d%s\n", __func__, sec->item_count, sec->cmd_result_all);
 }
 
@@ -516,7 +516,7 @@ static void set_grip_data(void *device_data)
 	resp_buf_size = 0;
 
 	if (tcm_hcd->lp_state == PWR_OFF) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "%s: power off\n", __func__);
+		dev_err(tcm_hcd->pdev->dev.parent, "%s: power off\n", __func__);
 		goto exit;
 	}
 
@@ -530,7 +530,7 @@ static void set_grip_data(void *device_data)
 			out_buf[1] = (unsigned char)sec->cmd_param[4];
 			out_buf[2] = (unsigned char)sec->cmd_param[5];
 		} else {
-			input_err(true, tcm_hcd->pdev->dev.parent, "%s: cmd1 is abnormal, %d (%d)\n",
+			dev_err(tcm_hcd->pdev->dev.parent, "%s: cmd1 is abnormal, %d (%d)\n",
 					__func__, sec->cmd_param[1], __LINE__);
 			goto exit;
 		}
@@ -540,7 +540,7 @@ static void set_grip_data(void *device_data)
 				out_buf, sizeof(out_buf), &resp_buf,
 				&resp_buf_size, &resp_length, NULL, 0);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Failed to write command %s\n", STR(CMD_SET_DYNAMIC_CONFIG));
 		goto exit;
 	}
@@ -575,7 +575,7 @@ static void aot_enable(void *device_data)
 		tcm_hcd->aot_enable = sec->cmd_param[0];
 		tcm_hcd->wakeup_gesture_enabled = tcm_hcd->aot_enable;
 
-		input_info(true, tcm_hcd->pdev->dev.parent,
+		dev_info(tcm_hcd->pdev->dev.parent,
 						"enable AOT %d\n", tcm_hcd->wakeup_gesture_enabled);
 
 		snprintf(buff, sizeof(buff), "OK");
@@ -603,7 +603,7 @@ static void dead_zone_enable(void *device_data)
 		ret = tcm_hcd->set_dynamic_config(tcm_hcd, DC_ENABLE_DEADZONE,
 			sec->cmd_param[0]);
 		if (ret < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 					"Failed to enable dead zone\n");
 			snprintf(buff, sizeof(buff), "NG");
 			sec->cmd_state = SEC_CMD_STATUS_FAIL;
@@ -674,7 +674,7 @@ static ssize_t sensitivity_mode_show(struct device *dev,
 		strlcat(buff, tempv, sizeof(buff));
 	}
 
-	input_info(true, tcm_hcd->pdev->dev.parent, "%s: sensitivity mode : %s\n", __func__, buff);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s: sensitivity mode : %s\n", __func__, buff);
 
 	return snprintf(buf, SEC_CMD_BUF_SIZE, buff);
 }
@@ -696,7 +696,7 @@ static ssize_t read_support_feature(struct device *dev,
 	if (tcm_hcd->hw_if->bdata->enable_settings_aot)
 		feature |= INPUT_FEATURE_ENABLE_SETTINGS_AOT;
 
-	input_info(true, tcm_hcd->pdev->dev.parent, "%s: %d%s\n",
+	dev_info(tcm_hcd->pdev->dev.parent, "%s: %d%s\n",
 			__func__, feature,
 			feature & INPUT_FEATURE_ENABLE_SETTINGS_AOT ? " aot" : "");
 
@@ -709,7 +709,7 @@ static ssize_t prox_power_off_show(struct device *dev,
 	struct sec_cmd_data *sec = dev_get_drvdata(dev);
 	struct syna_tcm_hcd *tcm_hcd = container_of(sec, struct syna_tcm_hcd, sec);
 
-	input_info(true, tcm_hcd->pdev->dev.parent, "%s: %ld\n", __func__,
+	dev_info(tcm_hcd->pdev->dev.parent, "%s: %ld\n", __func__,
 			tcm_hcd->prox_power_off);
 
 	return snprintf(buf, SEC_CMD_BUF_SIZE, "%ld", tcm_hcd->prox_power_off);
@@ -728,7 +728,7 @@ static ssize_t prox_power_off_store(struct device *dev,
 	if (ret < 0)
 		return ret;
 
-	input_info(true, tcm_hcd->pdev->dev.parent, "%s: %ld\n", __func__, data);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s: %ld\n", __func__, data);
 
 	tcm_hcd->prox_power_off = data;
 
@@ -756,7 +756,7 @@ int sec_fn_init(struct syna_tcm_hcd *tcm_hcd)
 
 	retval = test_init(tcm_hcd);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 						"%s: test_init\n", __func__);
 		goto exit;
 	}
@@ -764,7 +764,7 @@ int sec_fn_init(struct syna_tcm_hcd *tcm_hcd)
 	retval = sec_cmd_init(&tcm_hcd->sec, sec_cmds,
 			ARRAY_SIZE(sec_cmds), SEC_CLASS_DEVT_TSP);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 						"%s: Failed to sec_cmd_init\n", __func__);
 		goto exit;
 	}
@@ -772,14 +772,14 @@ int sec_fn_init(struct syna_tcm_hcd *tcm_hcd)
 	retval = sysfs_create_group(&tcm_hcd->sec.fac_dev->kobj,
 			&cmd_attr_group);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 				"%s: Failed to create sysfs attributes\n", __func__);
 		goto exit;
 	}
 
 	tcm_hcd->print_buf = kzalloc(tcm_hcd->cols * tcm_hcd->rows * CMD_RESULT_WORD_LEN, GFP_KERNEL);
 	if (!tcm_hcd->print_buf) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 				"%s: Failed to alloc memory print_buf\n", __func__);
 		retval = -EINVAL;
 		goto exit;
@@ -787,7 +787,7 @@ int sec_fn_init(struct syna_tcm_hcd *tcm_hcd)
 
 	tcm_hcd->pFrame = kzalloc(tcm_hcd->cols * tcm_hcd->rows * sizeof(short), GFP_KERNEL);
 	if (!tcm_hcd->pFrame) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 				"%s: Failed to alloc memory pFrame\n", __func__);
 		retval = -EINVAL;
 		goto error_alloc_pFram;
@@ -803,7 +803,7 @@ exit:
 
 void sec_fn_remove(struct syna_tcm_hcd *tcm_hcd)
 {
-	input_info(true, tcm_hcd->pdev->dev.parent, "%s\n", __func__);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s\n", __func__);
 
 	kfree(tcm_hcd->pFrame);
 

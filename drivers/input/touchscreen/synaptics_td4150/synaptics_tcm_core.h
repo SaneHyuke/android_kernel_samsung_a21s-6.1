@@ -51,7 +51,9 @@
 #include <linux/input/sec_cmd.h>
 #include <linux/regulator/consumer.h>
 
+#ifndef INPUT_FEATURE_ENABLE_SETTINGS_AOT
 #define INPUT_FEATURE_ENABLE_SETTINGS_AOT	(1 << 0) /* Double tap wakeup settings */
+#endif
 
 #define TOUCH_PRINT_INFO_DWORK_TIME	30000	/* 30s */
 
@@ -130,15 +132,7 @@
 		} \
 	} while (0)
 
-#define MAX(a, b) \
-	({__typeof__(a) _a = (a); \
-	__typeof__(b) _b = (b); \
-	_a > _b ? _a : _b; })
-
-#define MIN(a, b) \
-	({__typeof__(a) _a = (a); \
-	__typeof__(b) _b = (b); \
-	_a < _b ? _a : _b; })
+/* 6.1: MAX/MIN from <linux/minmax.h> */
 
 #define STR(x) #x
 

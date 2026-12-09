@@ -164,7 +164,7 @@ static void touch_free_objects(void)
 	mutex_lock(&touch_hcd->report_mutex);
 
 	if (tcm_hcd->prox_power_off) {
-		input_info(true, tcm_hcd->pdev->dev.parent, "%s cancel touch\n", __func__);
+		dev_info(tcm_hcd->pdev->dev.parent, "%s cancel touch\n", __func__);
 		input_report_key(touch_hcd->input_dev, KEY_INT_CANCEL, 1);
 		input_sync(touch_hcd->input_dev);
 		input_report_key(touch_hcd->input_dev, KEY_INT_CANCEL, 0);
@@ -239,7 +239,7 @@ static int touch_get_report_data(unsigned int offset,
 	struct syna_tcm_hcd *tcm_hcd = touch_hcd->tcm_hcd;
 
 	if (bits == 0 || bits > 32) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Invalid number of bits\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Invalid number of bits\n");
 		return -EINVAL;
 	}
 
@@ -364,7 +364,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get timestamp\n");
 				return retval;
 			}
@@ -375,7 +375,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &obj);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get object index\n");
 				return retval;
 			}
@@ -385,7 +385,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get object classification\n");
 				return retval;
 			}
@@ -396,7 +396,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get object x position\n");
 				return retval;
 			}
@@ -407,7 +407,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get object y position\n");
 				return retval;
 			}
@@ -418,7 +418,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get object z\n");
 				return retval;
 			}
@@ -429,7 +429,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get object x width\n");
 				return retval;
 			}
@@ -440,7 +440,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get object y width\n");
 				return retval;
 			}
@@ -451,7 +451,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get object tx position\n");
 				return retval;
 			}
@@ -462,7 +462,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get object rx position\n");
 				return retval;
 			}
@@ -473,7 +473,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get object force\n");
 				return retval;
 			}
@@ -484,7 +484,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get object force\n");
 				return retval;
 			}
@@ -498,7 +498,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get 0D buttons state\n");
 				return retval;
 			}
@@ -509,7 +509,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get gesture double tap\n");
 				return retval;
 			}
@@ -520,7 +520,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get frame rate\n");
 				return retval;
 			}
@@ -531,7 +531,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get power IM\n");
 				return retval;
 			}
@@ -542,7 +542,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get CID IM\n");
 				return retval;
 			}
@@ -553,7 +553,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get rail IM\n");
 				return retval;
 			}
@@ -564,7 +564,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get CID variance IM\n");
 				return retval;
 			}
@@ -575,7 +575,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get NSM frequency\n");
 				return retval;
 			}
@@ -586,7 +586,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get NSM state\n");
 				return retval;
 			}
@@ -601,7 +601,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get number of active objects\n");
 				return retval;
 			}
@@ -611,7 +611,7 @@ static int touch_parse_report(void)
 			offset += bits;
 			if (touch_data->num_of_active_objects == 0) {
 				if (0 == end_of_foreach) {
-					input_err(true, tcm_hcd->pdev->dev.parent,
+					dev_err(tcm_hcd->pdev->dev.parent,
 						"Invalid report, num_active and end_foreach are 0\n");
 					return 0;
 				}
@@ -622,7 +622,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to get num CPU cycles used since last frame\n");
 				return retval;
 			}
@@ -633,7 +633,7 @@ static int touch_parse_report(void)
 			bits = config_data[idx++];
 			retval = touch_get_report_data(offset, bits, &data);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to detect face\n");
 				return retval;
 			}
@@ -700,11 +700,11 @@ static void touch_report(void)
 		/* waiting for blsp block resuming, if not occurs i2c error */
 		retval = wait_for_completion_interruptible_timeout(&tcm_hcd->resume_done, msecs_to_jiffies(500));
 		if (retval == 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "%s: LPM: pm resume is not handled\n", __func__);
+			dev_err(tcm_hcd->pdev->dev.parent, "%s: LPM: pm resume is not handled\n", __func__);
 			mutex_unlock(&touch_hcd->report_mutex);
 			return;
 		} else if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "%s: LPM: -ERESTARTSYS if interrupted, %d\n", __func__, retval);
+			dev_err(tcm_hcd->pdev->dev.parent, "%s: LPM: -ERESTARTSYS if interrupted, %d\n", __func__, retval);
 			mutex_unlock(&touch_hcd->report_mutex);
 			return;
 		}
@@ -715,7 +715,7 @@ static void touch_report(void)
 
 	retval = touch_parse_report();
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to parse touch report\n");
 		goto exit;
 	}
@@ -727,7 +727,7 @@ static void touch_report(void)
 	if (touch_data->gesture_id == GESTURE_DOUBLE_TAP &&
 			 tcm_hcd->lp_state == LP_MODE && tcm_hcd->wakeup_gesture_enabled) {
 
-		input_err(true, tcm_hcd->pdev->dev.parent, "GESTURE_DOUBLE_TAP\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "GESTURE_DOUBLE_TAP\n");
 		input_report_key(touch_hcd->input_dev, KEY_WAKEUP, 1);
 		input_sync(touch_hcd->input_dev);
 		input_report_key(touch_hcd->input_dev, KEY_WAKEUP, 0);
@@ -764,14 +764,14 @@ static void touch_report(void)
 
 			synap_location_detect(tcm_hcd, location, tcm_hcd->finger_pre_x[idx], tcm_hcd->finger_pre_y[idx]);
 #if !defined(CONFIG_SAMSUNG_PRODUCT_SHIP)
-			input_info(true, tcm_hcd->pdev->dev.parent,
+			dev_info(tcm_hcd->pdev->dev.parent,
 				"[R]tID:%d lx:%d ly:%d loc:%s dd:%d,%d mc:%d tc:%d\n",
 						idx,tcm_hcd->finger_pre_x[idx], tcm_hcd->finger_pre_y[idx], location,
 						tcm_hcd->finger_pre_x[idx] - tcm_hcd->finger_x[idx],
 						tcm_hcd->finger_pre_y[idx] - tcm_hcd->finger_y[idx],
 						tcm_hcd->mcount[idx], tcm_hcd->touch_count);
 #else
-			input_info(true, tcm_hcd->pdev->dev.parent,
+			dev_info(tcm_hcd->pdev->dev.parent,
 				"[R]tID:%d loc:%s dd:%d,%d mc:%d tc:%d\n",
 						idx, location, tcm_hcd->finger_pre_x[idx] - tcm_hcd->finger_x[idx],
 						tcm_hcd->finger_pre_y[idx] - tcm_hcd->finger_y[idx],
@@ -823,12 +823,12 @@ static void touch_report(void)
 				tcm_hcd->finger_x[idx] = x;
 				tcm_hcd->finger_y[idx] = y;
 #if !defined(CONFIG_SAMSUNG_PRODUCT_SHIP)
-				input_info(true, tcm_hcd->pdev->dev.parent,
+				dev_info(tcm_hcd->pdev->dev.parent,
 					"[P]tID:%d.%d x:%d y:%d z:%d loc:%s tc:%d noise:%d\n",
 						idx, (touch_hcd->input_dev->mt->trkid - 1) & TRKID_MAX, x, y, object_data[idx].z,
 						location, tcm_hcd->touch_count, touch_data->nsm_state);
 #else
-				input_info(true, tcm_hcd->pdev->dev.parent,
+				dev_info(tcm_hcd->pdev->dev.parent,
 					"[P]tID:%d.%d loc:%s tc:%d noise:%d\n",
 						idx, (touch_hcd->input_dev->mt->trkid - 1) & TRKID_MAX, location,
 						tcm_hcd->touch_count, touch_data->nsm_state);
@@ -878,7 +878,7 @@ static int touch_set_input_params(void)
 	kfree(touch_hcd->prev_status);
 	touch_hcd->prev_status = kzalloc(touch_hcd->max_objects, GFP_KERNEL);
 	if (!touch_hcd->prev_status) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to allocate memory for touch_hcd->prev_status\n");
 		return -ENOMEM;
 	}
@@ -918,7 +918,7 @@ static int touch_get_input_params(void)
 				NULL, 0, &tcm_hcd->config.buf, &tcm_hcd->config.buf_size,
 				&tcm_hcd->config.data_length, NULL, 0);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to write command %s\n", STR(CMD_GET_TOUCH_REPORT_CONFIG));
 		UNLOCK_BUFFER(tcm_hcd->config);
 		return retval;
@@ -943,7 +943,7 @@ static int touch_set_input_dev(void)
 
 	touch_hcd->input_dev = input_allocate_device();
 	if (touch_hcd->input_dev == NULL) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to allocate input device\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to allocate input device\n");
 		return -ENODEV;
 	}
 
@@ -970,7 +970,7 @@ static int touch_set_input_dev(void)
 
 	retval = touch_set_input_params();
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to set input parameters\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to set input parameters\n");
 		input_free_device(touch_hcd->input_dev);
 		touch_hcd->input_dev = NULL;
 		return retval;
@@ -978,7 +978,7 @@ static int touch_set_input_dev(void)
 
 	retval = input_register_device(touch_hcd->input_dev);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to register input device\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to register input device\n");
 		input_free_device(touch_hcd->input_dev);
 		touch_hcd->input_dev = NULL;
 		return retval;
@@ -1009,7 +1009,7 @@ static int touch_set_report_config(void)
 	length = le2_to_uint(app_info->max_touch_report_config_size);
 
 	if (length < TOUCH_REPORT_CONFIG_SIZE) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 				"Invalid maximum touch report config size\n");
 		return -EINVAL;
 	}
@@ -1020,7 +1020,7 @@ static int touch_set_report_config(void)
 			&touch_hcd->out,
 			length);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to allocate memory for touch_hcd->out.buf\n");
 		UNLOCK_BUFFER(touch_hcd->out);
 		return retval;
@@ -1050,7 +1050,7 @@ static int touch_set_report_config(void)
 				&touch_hcd->resp.buf_size, &touch_hcd->resp.data_length,
 				NULL, 0);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to write command %s\n", STR(CMD_SET_TOUCH_REPORT_CONFIG));
 		UNLOCK_BUFFER(touch_hcd->resp);
 		UNLOCK_BUFFER(touch_hcd->out);
@@ -1085,7 +1085,7 @@ static int touch_check_input_params(void)
 		size *= touch_hcd->max_objects;
 		touch_hcd->touch_data.object_data = kzalloc(size, GFP_KERNEL);
 		if (!touch_hcd->touch_data.object_data) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 					"Failed to allocate memory for touch_hcd->touch_data.object_data\n");
 			return -ENOMEM;
 		}
@@ -1127,19 +1127,19 @@ static int touch_set_input_reporting(void)
 
 	retval = touch_set_report_config();
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to set report config\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to set report config\n");
 		goto exit;
 	}
 
 	retval = touch_get_input_params();
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to get input parameters\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to get input parameters\n");
 		goto exit;
 	}
 
 	retval = touch_check_input_params();
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to check input parameters\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to check input parameters\n");
 		goto exit;
 	} else if (retval == 0) {
 		input_dbg(true, tcm_hcd->pdev->dev.parent, "Input parameters unchanged\n");
@@ -1153,7 +1153,7 @@ static int touch_set_input_reporting(void)
 
 	retval = touch_set_input_dev();
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to set up input device\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to set up input device\n");
 		goto exit;
 	}
 
@@ -1172,7 +1172,7 @@ int touch_init(struct syna_tcm_hcd *tcm_hcd)
 
 	touch_hcd = kzalloc(sizeof(*touch_hcd), GFP_KERNEL);
 	if (!touch_hcd) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Failed to allocate memory for touch_hcd\n");
 		return -ENOMEM;
 	}
@@ -1186,7 +1186,7 @@ int touch_init(struct syna_tcm_hcd *tcm_hcd)
 
 	retval = touch_set_input_reporting();
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to set up input reporting\n");
 		goto err_set_input_reporting;
 	}
@@ -1197,9 +1197,9 @@ int touch_init(struct syna_tcm_hcd *tcm_hcd)
 #ifdef CONFIG_SEC_FACTORY
 	retval = tcm_hcd->set_dynamic_config(tcm_hcd, DC_ENABLE_EDGE_REJECT, 1);
 	if (retval < 0)
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to enable edge reject\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to enable edge reject\n");
 	else
-		input_info(true, tcm_hcd->pdev->dev.parent, "enable edge reject\n");
+		dev_info(tcm_hcd->pdev->dev.parent, "enable edge reject\n");
 #endif
 	return 0;
 
@@ -1252,7 +1252,7 @@ int touch_reinit(struct syna_tcm_hcd *tcm_hcd)
 	touch_free_objects();
 
 	if (IS_NOT_FW_MODE(tcm_hcd->id_info.mode)) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 				"Application mode is not running (firmware mode = %d)\n",
 				tcm_hcd->id_info.mode);
 		return 0;
@@ -1260,13 +1260,13 @@ int touch_reinit(struct syna_tcm_hcd *tcm_hcd)
 
 	retval = tcm_hcd->identify(tcm_hcd, false);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to do identification\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to do identification\n");
 		return retval;
 	}
 
 	retval = touch_set_input_reporting();
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to set up input reporting\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to set up input reporting\n");
 	}
 
 	return retval;
@@ -1299,7 +1299,7 @@ int touch_suspend(struct syna_tcm_hcd *tcm_hcd)
 				DC_IN_WAKEUP_GESTURE_MODE,
 				1);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 					"Failed to enable wakeup gesture mode\n");
 			touch_free_objects();
 			return retval;
@@ -1327,7 +1327,7 @@ int touch_resume(struct syna_tcm_hcd *tcm_hcd)
 
 /*		retval = tcm_hcd->set_dynamic_config(tcm_hcd, DC_IN_WAKEUP_GESTURE_MODE, 0);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 					"Failed to disable wakeup gesture mode\n");
 			return retval;
 		}*/
@@ -1336,9 +1336,9 @@ int touch_resume(struct syna_tcm_hcd *tcm_hcd)
 #ifdef CONFIG_SEC_FACTORY
 	retval = tcm_hcd->set_dynamic_config(tcm_hcd, DC_ENABLE_EDGE_REJECT, 1);
 	if (retval < 0)
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to enable edge reject\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to enable edge reject\n");
 	else
-		input_info(true, tcm_hcd->pdev->dev.parent, "enable edge reject\n");
+		dev_info(tcm_hcd->pdev->dev.parent, "enable edge reject\n");
 #endif
 	return 0;
 }

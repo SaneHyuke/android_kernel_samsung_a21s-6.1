@@ -175,7 +175,7 @@ void sec_ts_print_info(struct syna_tcm_hcd *tcm_hcd)
 	if (tcm_hcd->touch_count == 0)
 		tcm_hcd->print_info_cnt_release++;
 
-	input_info(true, tcm_hcd->pdev->dev.parent,
+	dev_info(tcm_hcd->pdev->dev.parent,
 		"tc:%d noise:%d Sensitivity:%d // v:%02X%02X // irq:%d //#%d %d\n", tcm_hcd->touch_count, tcm_hcd->noise,
 		tcm_hcd->sensitivity_mode, tcm_hcd->app_info.customer_config_id[2], tcm_hcd->app_info.customer_config_id[3],
 		gpio_get_value(tcm_hcd->hw_if->bdata->irq_gpio), tcm_hcd->print_info_cnt_open, tcm_hcd->print_info_cnt_release);
@@ -197,7 +197,7 @@ static void sec_read_info_work(struct work_struct *work)
 	struct syna_tcm_hcd *tcm_hcd = container_of(work, struct syna_tcm_hcd, 
 			work_read_info.work);
 
-	input_log_fix();
+	/* 6.1: input_log_fix() not available */
 	sec_run_rawdata(tcm_hcd);
 }
 
@@ -342,7 +342,7 @@ static void syna_tcm_dispatch_response(struct syna_tcm_hcd *tcm_hcd)
 
 	retval = syna_tcm_alloc_mem(tcm_hcd, &tcm_hcd->resp, tcm_hcd->payload_length);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to allocate memory for tcm_hcd->resp.buf\n");
 		UNLOCK_BUFFER(tcm_hcd->resp);
 		atomic_set(&tcm_hcd->command_status, CMD_ERROR);
@@ -356,7 +356,7 @@ static void syna_tcm_dispatch_response(struct syna_tcm_hcd *tcm_hcd)
 				tcm_hcd->in.buf_size - MESSAGE_HEADER_SIZE,
 				tcm_hcd->payload_length);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to copy payload\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to copy payload\n");
 		UNLOCK_BUFFER(tcm_hcd->in);
 		UNLOCK_BUFFER(tcm_hcd->resp);
 		atomic_set(&tcm_hcd->command_status, CMD_ERROR);
@@ -402,7 +402,7 @@ static void syna_tcm_dispatch_message(struct syna_tcm_hcd *tcm_hcd)
 					tcm_hcd->in.buf_size - MESSAGE_HEADER_SIZE,
 					MIN(sizeof(tcm_hcd->id_info), payload_length));
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to copy identification info\n");
 			UNLOCK_BUFFER(tcm_hcd->in);
 			return;
@@ -418,7 +418,7 @@ static void syna_tcm_dispatch_message(struct syna_tcm_hcd *tcm_hcd)
 		if (tcm_hcd->wr_chunk_size == 0)
 			tcm_hcd->wr_chunk_size = max_write_size;
 
-		input_info(true, tcm_hcd->pdev->dev.parent,
+		dev_info(tcm_hcd->pdev->dev.parent,
 			"Received identify report (firmware mode = 0x%02x)\n", tcm_hcd->id_info.mode);
 
 		if (atomic_read(&tcm_hcd->command_status) == CMD_BUSY) {
@@ -433,7 +433,7 @@ static void syna_tcm_dispatch_message(struct syna_tcm_hcd *tcm_hcd)
 				complete(&response_complete);
 				break;
 			default:
-				input_info(true, tcm_hcd->pdev->dev.parent, "Device has been reset\n");
+				dev_info(tcm_hcd->pdev->dev.parent, "Device has been reset\n");
 				atomic_set(&tcm_hcd->command_status, CMD_ERROR);
 				complete(&response_complete);
 				break;
@@ -446,7 +446,7 @@ static void syna_tcm_dispatch_message(struct syna_tcm_hcd *tcm_hcd)
 					atomic_set(&tcm_hcd->helper.task, HELP_SEND_ROMBOOT_HDL);
 					queue_work(tcm_hcd->helper.workqueue, &tcm_hcd->helper.work);
 				} else {
-					input_info(true, tcm_hcd->pdev->dev.parent, "Helper thread is busy\n");
+					dev_info(tcm_hcd->pdev->dev.parent, "Helper thread is busy\n");
 				}
 				return;
 			}
@@ -464,7 +464,7 @@ static void syna_tcm_dispatch_message(struct syna_tcm_hcd *tcm_hcd)
 
 		/* To avoid the identify report dispatching during the HDL. */
 		if (atomic_read(&tcm_hcd->host_downloading)) {
-			input_info(true, tcm_hcd->pdev->dev.parent,
+			dev_info(tcm_hcd->pdev->dev.parent,
 				"Switched to TCM mode and going to download the configs\n");
 			return;
 		}
@@ -508,7 +508,7 @@ static int syna_tcm_continued_read(struct syna_tcm_hcd *tcm_hcd)
 
 	retval = syna_tcm_realloc_mem(tcm_hcd, &tcm_hcd->in, total_length + 1);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Failed to reallocate memory for tcm_hcd->in.buf\n");
 		UNLOCK_BUFFER(tcm_hcd->in);
 		return retval;
@@ -544,7 +544,7 @@ static int syna_tcm_continued_read(struct syna_tcm_hcd *tcm_hcd)
 
 		retval = syna_tcm_alloc_mem(tcm_hcd, &tcm_hcd->temp, xfer_length + 2);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to allocate memory for tcm_hcd->temp.buf\n");
 			UNLOCK_BUFFER(tcm_hcd->temp);
 			UNLOCK_BUFFER(tcm_hcd->in);
@@ -553,7 +553,7 @@ static int syna_tcm_continued_read(struct syna_tcm_hcd *tcm_hcd)
 
 		retval = syna_tcm_read(tcm_hcd,	tcm_hcd->temp.buf, xfer_length + 2);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to read from device\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to read from device\n");
 			UNLOCK_BUFFER(tcm_hcd->temp);
 			UNLOCK_BUFFER(tcm_hcd->in);
 			return retval;
@@ -563,7 +563,7 @@ static int syna_tcm_continued_read(struct syna_tcm_hcd *tcm_hcd)
 		code = tcm_hcd->temp.buf[1];
 
 		if (marker != MESSAGE_MARKER) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"Incorrect header marker (0x%02x)\n", marker);
 			UNLOCK_BUFFER(tcm_hcd->temp);
 			UNLOCK_BUFFER(tcm_hcd->in);
@@ -571,7 +571,7 @@ static int syna_tcm_continued_read(struct syna_tcm_hcd *tcm_hcd)
 		}
 
 		if (code != STATUS_CONTINUED_READ) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"Incorrect header code (0x%02x)\n", code);
 			UNLOCK_BUFFER(tcm_hcd->temp);
 			UNLOCK_BUFFER(tcm_hcd->in);
@@ -582,7 +582,7 @@ static int syna_tcm_continued_read(struct syna_tcm_hcd *tcm_hcd)
 					tcm_hcd->in.buf_size - offset, &tcm_hcd->temp.buf[2],
 					tcm_hcd->temp.buf_size - 2,	xfer_length);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to copy payload\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to copy payload\n");
 			UNLOCK_BUFFER(tcm_hcd->temp);
 			UNLOCK_BUFFER(tcm_hcd->in);
 			return retval;
@@ -622,7 +622,7 @@ static int syna_tcm_raw_read(struct syna_tcm_hcd *tcm_hcd,
 	unsigned int remaining_length;
 
 	if (length < 2) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Invalid length information\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Invalid length information\n");
 		return -EINVAL;
 	}
 
@@ -659,7 +659,7 @@ static int syna_tcm_raw_read(struct syna_tcm_hcd *tcm_hcd,
 
 		retval = syna_tcm_alloc_mem(tcm_hcd, &tcm_hcd->temp, xfer_length + 2);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to allocate memory for tcm_hcd->temp.buf\n");
 			UNLOCK_BUFFER(tcm_hcd->temp);
 			return retval;
@@ -667,7 +667,7 @@ static int syna_tcm_raw_read(struct syna_tcm_hcd *tcm_hcd,
 
 		retval = syna_tcm_read(tcm_hcd,	tcm_hcd->temp.buf, xfer_length + 2);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to read from device\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to read from device\n");
 			UNLOCK_BUFFER(tcm_hcd->temp);
 			return retval;
 		}
@@ -680,7 +680,7 @@ static int syna_tcm_raw_read(struct syna_tcm_hcd *tcm_hcd,
 						xfer_length + 2);
 		} else {
 			if (code != STATUS_CONTINUED_READ) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 					"Incorrect header code (0x%02x)\n",	code);
 				UNLOCK_BUFFER(tcm_hcd->temp);
 				return -EIO;
@@ -691,7 +691,7 @@ static int syna_tcm_raw_read(struct syna_tcm_hcd *tcm_hcd,
 						tcm_hcd->temp.buf_size - 2, xfer_length);
 		}
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to copy data\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to copy data\n");
 			UNLOCK_BUFFER(tcm_hcd->temp);
 			return retval;
 		}
@@ -753,7 +753,7 @@ static int syna_tcm_raw_write(struct syna_tcm_hcd *tcm_hcd,
 
 		retval = syna_tcm_alloc_mem(tcm_hcd, &tcm_hcd->out, xfer_length + 1);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to allocate memory for tcm_hcd->out.buf\n");
 			UNLOCK_BUFFER(tcm_hcd->out);
 			return retval;
@@ -769,7 +769,7 @@ static int syna_tcm_raw_write(struct syna_tcm_hcd *tcm_hcd,
 						tcm_hcd->out.buf_size - 1, &data[idx * chunk_space],
 						remaining_length, xfer_length);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent, "Failed to copy data\n");
+				dev_err(tcm_hcd->pdev->dev.parent, "Failed to copy data\n");
 				UNLOCK_BUFFER(tcm_hcd->out);
 				return retval;
 			}
@@ -777,7 +777,7 @@ static int syna_tcm_raw_write(struct syna_tcm_hcd *tcm_hcd,
 
 		retval = syna_tcm_write(tcm_hcd, tcm_hcd->out.buf, xfer_length + 1);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to write to device\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to write to device\n");
 			UNLOCK_BUFFER(tcm_hcd->out);
 			return retval;
 		}
@@ -810,7 +810,7 @@ static int syna_tcm_read_message(struct syna_tcm_hcd *tcm_hcd,
 	struct syna_tcm_message_header *header;
 
 	if (tcm_hcd->lp_state == PWR_OFF) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "power off in suspend\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "power off in suspend\n");
 		return -EIO;
 	}
 
@@ -828,7 +828,7 @@ retry:
 
 	retval = syna_tcm_read(tcm_hcd, tcm_hcd->in.buf, tcm_hcd->read_length);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to read from device\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to read from device\n");
 		UNLOCK_BUFFER(tcm_hcd->in);
 		if (retry) {
 			usleep_range(READ_RETRY_US_MIN, READ_RETRY_US_MAX);
@@ -841,7 +841,7 @@ retry:
 	header = (struct syna_tcm_message_header *)tcm_hcd->in.buf;
 
 	if (header->marker != MESSAGE_MARKER) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Incorrect header marker (0x%02x)\n", header->marker);
 		UNLOCK_BUFFER(tcm_hcd->in);
 		retval = -ENXIO;
@@ -858,7 +858,7 @@ retry:
 	tcm_hcd->payload_length = le2_to_uint(header->length);
 
 	if (atomic_read(&tcm_hcd->host_downloading)) 
-		input_info(true, tcm_hcd->pdev->dev.parent,
+		dev_info(tcm_hcd->pdev->dev.parent,
 				"Status report code = 0x%02x\n", tcm_hcd->status_report_code);
 	else
 		input_dbg(false, tcm_hcd->pdev->dev.parent,
@@ -881,7 +881,7 @@ retry:
 			retval = 0;
 			goto exit;
 		default:
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"Incorrect Status code (0x%02x)\n", tcm_hcd->status_report_code);
 			if (tcm_hcd->status_report_code == STATUS_INVALID) {
 				if (retry) {
@@ -915,7 +915,7 @@ retry:
 
 	retval = syna_tcm_continued_read(tcm_hcd);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to do continued read\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to do continued read\n");
 		goto exit;
 	};
 
@@ -928,7 +928,7 @@ retry:
 
 check_padding:
 	if (tcm_hcd->in.buf[total_length - 1] != MESSAGE_PADDING) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Incorrect message padding byte (0x%02x)\n", tcm_hcd->in.buf[total_length - 1]);
 		UNLOCK_BUFFER(tcm_hcd->in);
 		retval = -EIO;
@@ -995,7 +995,7 @@ static int syna_tcm_write_message(struct syna_tcm_hcd *tcm_hcd,
 	bool is_hdl_reset = (command == CMD_RESET) && (tcm_hcd->in_hdl_mode);
 
 	if (tcm_hcd->lp_state == PWR_OFF) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "power off in suspend\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "power off in suspend\n");
 		return -EIO;
 	}
 
@@ -1003,7 +1003,7 @@ static int syna_tcm_write_message(struct syna_tcm_hcd *tcm_hcd,
 		*response_code = STATUS_INVALID;
 
 	if (!tcm_hcd->do_polling && current->pid == tcm_hcd->isr_pid) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Invalid execution context\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Invalid execution context\n");
 		return -EINVAL;
 	}
 
@@ -1063,7 +1063,7 @@ static int syna_tcm_write_message(struct syna_tcm_hcd *tcm_hcd,
 
 	chunks = chunks == 0 ? 1 : chunks;
 
-	input_info(true, tcm_hcd->pdev->dev.parent, "Command = 0x%02x\n", command);
+	dev_info(tcm_hcd->pdev->dev.parent, "Command = 0x%02x\n", command);
 
 	LOCK_BUFFER(tcm_hcd->out);
 
@@ -1075,7 +1075,7 @@ static int syna_tcm_write_message(struct syna_tcm_hcd *tcm_hcd,
 
 		retval = syna_tcm_alloc_mem(tcm_hcd, &tcm_hcd->out, xfer_length + 1);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to allocate memory for tcm_hcd->out.buf\n");
 			UNLOCK_BUFFER(tcm_hcd->out);
 			mutex_unlock(&tcm_hcd->rw_ctrl_mutex);
@@ -1092,7 +1092,7 @@ static int syna_tcm_write_message(struct syna_tcm_hcd *tcm_hcd,
 							tcm_hcd->out.buf_size - 3, payload,
 							remaining_length - 2, xfer_length - 2);
 				if (retval < 0) {
-					input_err(true, tcm_hcd->pdev->dev.parent, "Failed to copy payload\n");
+					dev_err(tcm_hcd->pdev->dev.parent, "Failed to copy payload\n");
 					UNLOCK_BUFFER(tcm_hcd->out);
 					mutex_unlock(&tcm_hcd->rw_ctrl_mutex);
 					goto exit;
@@ -1105,7 +1105,7 @@ static int syna_tcm_write_message(struct syna_tcm_hcd *tcm_hcd,
 						tcm_hcd->out.buf_size - 1, &payload[idx * chunk_space - 2],
 						remaining_length, xfer_length);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent, "Failed to copy payload\n");
+				dev_err(tcm_hcd->pdev->dev.parent, "Failed to copy payload\n");
 				UNLOCK_BUFFER(tcm_hcd->out);
 				mutex_unlock(&tcm_hcd->rw_ctrl_mutex);
 				goto exit;
@@ -1114,7 +1114,7 @@ static int syna_tcm_write_message(struct syna_tcm_hcd *tcm_hcd,
 
 		retval = syna_tcm_write(tcm_hcd, tcm_hcd->out.buf, xfer_length + 1);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to write to device\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to write to device\n");
 			UNLOCK_BUFFER(tcm_hcd->out);
 			mutex_unlock(&tcm_hcd->rw_ctrl_mutex);
 			goto exit;
@@ -1141,7 +1141,7 @@ static int syna_tcm_write_message(struct syna_tcm_hcd *tcm_hcd,
 	retval = wait_for_completion_timeout(&response_complete,
 					msecs_to_jiffies(RESPONSE_TIMEOUT_MS));
 	if (retval == 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Timed out waiting for response (command 0x%02x)\n", tcm_hcd->command);
 		retval = -ETIME;
 		goto exit;
@@ -1149,7 +1149,7 @@ static int syna_tcm_write_message(struct syna_tcm_hcd *tcm_hcd,
 
 	command_status = atomic_read(&tcm_hcd->command_status);
 	if (command_status != CMD_IDLE) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Failed to get valid response (command 0x%02x)\n", tcm_hcd->command);
 		retval = -EIO;
 		goto exit;
@@ -1159,7 +1159,7 @@ static int syna_tcm_write_message(struct syna_tcm_hcd *tcm_hcd,
 
 	if (tcm_hcd->response_code != STATUS_OK) {
 		if (tcm_hcd->resp.data_length) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"Error code = 0x%02x (command 0x%02x)\n",
 				tcm_hcd->resp.buf[0],tcm_hcd->command);
 		}
@@ -1199,7 +1199,7 @@ static int syna_tcm_wait_hdl(struct syna_tcm_hcd *tcm_hcd)
 	retval = wait_event_interruptible_timeout(tcm_hcd->hdl_wq,
 		!atomic_read(&tcm_hcd->host_downloading), msecs_to_jiffies(HOST_DOWNLOAD_TIMEOUT_MS));
 	if (retval == 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Timed out waiting for completion of host download\n");
 		atomic_set(&tcm_hcd->host_downloading, 0);
 		retval = -EIO;
@@ -1277,14 +1277,14 @@ static void syna_tcm_watchdog_work(struct work_struct *work)
 	mutex_unlock(&tcm_hcd->rw_ctrl_mutex);
 
 	if (retval < 0 || marker != MESSAGE_MARKER) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to read from device\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to read from device\n");
 
 		tcm_hcd->watchdog.count++;
 
 		if (tcm_hcd->watchdog.count >= WATCHDOG_TRIGGER_COUNT) {
 			retval = tcm_hcd->reset_n_reinit(tcm_hcd, true, false);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent, "Failed to do reset and reinit\n");
+				dev_err(tcm_hcd->pdev->dev.parent, "Failed to do reset and reinit\n");
 			}
 			tcm_hcd->watchdog.count = 0;
 		}
@@ -1310,7 +1310,7 @@ static void syna_tcm_polling_work(struct work_struct *work)
 
 	retval = tcm_hcd->read_message(tcm_hcd, NULL, 0);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to read message\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to read message\n");
 		if (retval == -ENXIO && tcm_hcd->hw_if->bus_io->type == BUS_SPI)
 			syna_tcm_check_hdl(tcm_hcd, REPORT_HDL_F35);
 	}
@@ -1339,7 +1339,7 @@ static irqreturn_t syna_tcm_isr(int irq, void *data)
 		if (tcm_hcd->sensor_type == TYPE_F35)
 			syna_tcm_check_hdl(tcm_hcd, REPORT_HDL_F35);
 		else
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to read message\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to read message\n");
 	}
 
 exit:
@@ -1356,13 +1356,13 @@ static int syna_tcm_enable_irq(struct syna_tcm_hcd *tcm_hcd, bool en, bool ns)
 
 	if (en) {
 		if (tcm_hcd->irq_enabled) {
-			input_info(true, tcm_hcd->pdev->dev.parent, "Interrupt already enabled\n");
+			dev_info(tcm_hcd->pdev->dev.parent, "Interrupt already enabled\n");
 			retval = 0;
 			goto exit;
 		}
 
 		if (bdata->irq_gpio < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Invalid IRQ GPIO\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Invalid IRQ GPIO\n");
 			retval = -EINVAL;
 			goto queue_polling_work;
 		}
@@ -1371,7 +1371,7 @@ static int syna_tcm_enable_irq(struct syna_tcm_hcd *tcm_hcd, bool en, bool ns)
 			retval = request_threaded_irq(tcm_hcd->irq, NULL, syna_tcm_isr, bdata->irq_flags,
 							PLATFORM_DRIVER_NAME, tcm_hcd);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 					"Failed to create interrupt thread\n");
 			}
 		} else {
@@ -1440,13 +1440,13 @@ static int syna_tcm_set_gpio(struct syna_tcm_hcd *tcm_hcd, int gpio,
 	if (config) {
 		retval = snprintf(label, 16, "tcm_gpio_%d\n", gpio);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to set GPIO label\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to set GPIO label\n");
 			return retval;
 		}
 
 		retval = gpio_request(gpio, label);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to request GPIO %d\n", gpio);
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to request GPIO %d\n", gpio);
 			return retval;
 		}
 
@@ -1455,7 +1455,7 @@ static int syna_tcm_set_gpio(struct syna_tcm_hcd *tcm_hcd, int gpio,
 		else
 			retval = gpio_direction_output(gpio, state);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to set GPIO %d direction\n", gpio);
 			return retval;
 		}
@@ -1474,7 +1474,7 @@ static int syna_tcm_config_gpio(struct syna_tcm_hcd *tcm_hcd)
 	if (bdata->irq_gpio >= 0) {
 		retval = syna_tcm_set_gpio(tcm_hcd, bdata->irq_gpio, true, 0, 0);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to configure interrupt GPIO\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to configure interrupt GPIO\n");
 			goto err_set_gpio_irq;
 		}
 	}
@@ -1482,7 +1482,7 @@ static int syna_tcm_config_gpio(struct syna_tcm_hcd *tcm_hcd)
 	if (bdata->cs_gpio >= 0) {
 		retval = syna_tcm_set_gpio(tcm_hcd, bdata->cs_gpio, true, 1, 0);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to configure interrupt GPIO\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to configure interrupt GPIO\n");
 			goto err_set_gpio_cs;
 		}
 	}
@@ -1490,7 +1490,7 @@ static int syna_tcm_config_gpio(struct syna_tcm_hcd *tcm_hcd)
 	if (bdata->power_gpio >= 0) {
 		retval = syna_tcm_set_gpio(tcm_hcd, bdata->power_gpio, true, 1, !bdata->power_on_state);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to configure power GPIO\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to configure power GPIO\n");
 			goto err_set_gpio_power;
 		}
 	}
@@ -1498,7 +1498,7 @@ static int syna_tcm_config_gpio(struct syna_tcm_hcd *tcm_hcd)
 	if (bdata->reset_gpio >= 0) {
 		retval = syna_tcm_set_gpio(tcm_hcd, bdata->reset_gpio, true, 1, !bdata->reset_on_state);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to configure reset GPIO\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to configure reset GPIO\n");
 			goto err_set_gpio_reset;
 		}
 	}
@@ -1543,7 +1543,7 @@ static int syna_tcm_enable_regulator(struct syna_tcm_hcd *tcm_hcd, bool en)
 	if (tcm_hcd->bus_reg) {
 		retval = regulator_enable(tcm_hcd->bus_reg);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to enable bus regulator\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to enable bus regulator\n");
 			goto exit;
 		}
 	}
@@ -1551,7 +1551,7 @@ static int syna_tcm_enable_regulator(struct syna_tcm_hcd *tcm_hcd, bool en)
 	if (tcm_hcd->pwr_reg) {
 		retval = regulator_enable(tcm_hcd->pwr_reg);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to enable power regulator\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to enable power regulator\n");
 			goto disable_bus_reg;
 		}
 		msleep(bdata->power_delay_ms);
@@ -1584,7 +1584,7 @@ static int syna_tcm_get_regulator(struct syna_tcm_hcd *tcm_hcd, bool get)
 	if (bdata->bus_reg_name != NULL && *bdata->bus_reg_name != 0) {
 		tcm_hcd->bus_reg = regulator_get(tcm_hcd->pdev->dev.parent, bdata->bus_reg_name);
 		if (IS_ERR(tcm_hcd->bus_reg)) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to get bus regulator\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to get bus regulator\n");
 			retval = PTR_ERR(tcm_hcd->bus_reg);
 			goto regulator_put;
 		}
@@ -1593,7 +1593,7 @@ static int syna_tcm_get_regulator(struct syna_tcm_hcd *tcm_hcd, bool get)
 	if (bdata->pwr_reg_name != NULL && *bdata->pwr_reg_name != 0) {
 		tcm_hcd->pwr_reg = regulator_get(tcm_hcd->pdev->dev.parent, bdata->pwr_reg_name);
 		if (IS_ERR(tcm_hcd->pwr_reg)) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to get power regulator\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to get power regulator\n");
 			retval = PTR_ERR(tcm_hcd->pwr_reg);
 			goto regulator_put;
 		}
@@ -1632,7 +1632,7 @@ get_app_info:
 	retval = tcm_hcd->write_message(tcm_hcd, CMD_GET_APPLICATION_INFO,
 				NULL, 0, &resp_buf,	&resp_buf_size, &resp_length, NULL, 0);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Failed to write command %s\n", STR(CMD_GET_APPLICATION_INFO));
 		goto exit;
 	}
@@ -1641,7 +1641,7 @@ get_app_info:
 				sizeof(tcm_hcd->app_info), resp_buf, resp_buf_size,
 				MIN(sizeof(tcm_hcd->app_info), resp_length));
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to copy application info\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to copy application info\n");
 		goto exit;
 	}
 
@@ -1656,7 +1656,7 @@ get_app_info:
 		}
 	}
 
-	input_info(true, tcm_hcd->pdev->dev.parent, "config version %02X%02X%02X%02X\n",
+	dev_info(tcm_hcd->pdev->dev.parent, "config version %02X%02X%02X%02X\n",
 		tcm_hcd->app_info.customer_config_id[0], tcm_hcd->app_info.customer_config_id[1],
 		tcm_hcd->app_info.customer_config_id[2], tcm_hcd->app_info.customer_config_id[3]);
 
@@ -1684,7 +1684,7 @@ static int syna_tcm_get_boot_info(struct syna_tcm_hcd *tcm_hcd)
 	retval = tcm_hcd->write_message(tcm_hcd, CMD_GET_BOOT_INFO, NULL,
 				0, &resp_buf, &resp_buf_size, &resp_length, NULL, 0);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to write command %s\n", STR(CMD_GET_BOOT_INFO));
 		goto exit;
 	}
@@ -1693,7 +1693,7 @@ static int syna_tcm_get_boot_info(struct syna_tcm_hcd *tcm_hcd)
 				sizeof(tcm_hcd->boot_info), resp_buf, resp_buf_size,
 				MIN(sizeof(tcm_hcd->boot_info), resp_length));
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to copy boot info\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to copy boot info\n");
 		goto exit;
 	}
 
@@ -1718,7 +1718,7 @@ static int syna_tcm_get_romboot_info(struct syna_tcm_hcd *tcm_hcd)
 	retval = tcm_hcd->write_message(tcm_hcd, CMD_GET_ROMBOOT_INFO,
 				NULL, 0, &resp_buf, &resp_buf_size, &resp_length, NULL, 0);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 					"Failed to write command %s\n", STR(CMD_GET_ROMBOOT_INFO));
 		goto exit;
 	}
@@ -1727,7 +1727,7 @@ static int syna_tcm_get_romboot_info(struct syna_tcm_hcd *tcm_hcd)
 				sizeof(tcm_hcd->romboot_info), resp_buf, resp_buf_size,
 				MIN(sizeof(tcm_hcd->romboot_info), resp_length));
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to copy boot info\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to copy boot info\n");
 		goto exit;
 	}
 
@@ -1779,7 +1779,7 @@ static int syna_tcm_identify(struct syna_tcm_hcd *tcm_hcd, bool id)
 	retval = tcm_hcd->write_message(tcm_hcd, CMD_IDENTIFY,
 				NULL, 0, &resp_buf, &resp_buf_size, &resp_length, NULL, 0);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Failed to write command %s\n", STR(CMD_IDENTIFY));
 		goto exit;
 	}
@@ -1788,7 +1788,7 @@ static int syna_tcm_identify(struct syna_tcm_hcd *tcm_hcd, bool id)
 				sizeof(tcm_hcd->id_info), resp_buf, resp_buf_size,
 				MIN(sizeof(tcm_hcd->id_info), resp_length));
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to copy identification info\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to copy identification info\n");
 		goto exit;
 	}
 
@@ -1799,7 +1799,7 @@ static int syna_tcm_identify(struct syna_tcm_hcd *tcm_hcd, bool id)
 	if (tcm_hcd->wr_chunk_size == 0)
 		tcm_hcd->wr_chunk_size = max_write_size;
 
-	input_info(true, tcm_hcd->pdev->dev.parent,
+	dev_info(tcm_hcd->pdev->dev.parent,
 		"Firmware build id = %d\n", tcm_hcd->packrat_number);
 
 get_info:
@@ -1809,7 +1809,7 @@ get_info:
 
 		retval = syna_tcm_get_app_info(tcm_hcd);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to get application info\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to get application info\n");
 			goto exit;
 		}
 		break;
@@ -1820,7 +1820,7 @@ get_info:
 
 		retval = syna_tcm_get_boot_info(tcm_hcd);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to get boot info\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to get boot info\n");
 			goto exit;
 		}
 		break;
@@ -1830,7 +1830,7 @@ get_info:
 
 		retval = syna_tcm_get_romboot_info(tcm_hcd);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to get application info\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to get application info\n");
 			goto exit;
 		}
 		break;
@@ -1866,13 +1866,13 @@ retry:
 				NULL, 0, &resp_buf, &resp_buf_size, &resp_length,
 				NULL, MODE_SWITCH_DELAY_MS);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Failed to write command %s\n", STR(CMD_ENTER_PRODUCTION_TEST_MODE));
 		goto exit;
 	}
 
 	if (tcm_hcd->id_info.mode != MODE_PRODUCTIONTEST_FIRMWARE) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Failed to run production test firmware\n");
 		if (retry) {
 			retry = false;
@@ -1881,7 +1881,7 @@ retry:
 		retval = -EINVAL;
 		goto exit;
 	} else if (tcm_hcd->app_status != APP_STATUS_OK) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Application status = 0x%02x\n", tcm_hcd->app_status);
 	}
 
@@ -1911,19 +1911,19 @@ retry:
 				NULL, 0, &resp_buf, &resp_buf_size, &resp_length,
 				NULL, MODE_SWITCH_DELAY_MS);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Failed to write command %s\n", STR(CMD_RUN_APPLICATION_FIRMWARE));
 		goto exit;
 	}
 
 	retval = tcm_hcd->identify(tcm_hcd, false);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to do identification\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to do identification\n");
 		goto exit;
 	}
 
 	if (IS_NOT_FW_MODE(tcm_hcd->id_info.mode)) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to run application firmware (boot status = 0x%02x)\n",
 				tcm_hcd->boot_info.status);
 		if (retry) {
@@ -1933,7 +1933,7 @@ retry:
 		retval = -EINVAL;
 		goto exit;
 	} else if (tcm_hcd->app_status != APP_STATUS_OK) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Application status = 0x%02x\n", tcm_hcd->app_status);
 	}
 
@@ -1963,10 +1963,10 @@ static int syna_tcm_run_bootloader_firmware(struct syna_tcm_hcd *tcm_hcd)
 				&resp_length, NULL, MODE_SWITCH_DELAY_MS);
 	if (retval < 0) {
 		if (tcm_hcd->id_info.mode == MODE_ROMBOOTLOADER) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to write command %s\n", STR(CMD_ROMBOOT_RUN_BOOTLOADER_FIRMWARE));
 		} else {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to write command %s\n", STR(CMD_RUN_BOOTLOADER_FIRMWARE));
 		}
 		goto exit;
@@ -1975,12 +1975,12 @@ static int syna_tcm_run_bootloader_firmware(struct syna_tcm_hcd *tcm_hcd)
 	if (command != CMD_ROMBOOT_RUN_BOOTLOADER_FIRMWARE) {
 		retval = tcm_hcd->identify(tcm_hcd, false);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to do identification\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to do identification\n");
 		goto exit;
 		}
 
 		if (IS_FW_MODE(tcm_hcd->id_info.mode)) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to enter bootloader mode\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to enter bootloader mode\n");
 			retval = -EINVAL;
 			goto exit;
 		}
@@ -2009,14 +2009,14 @@ static int syna_tcm_switch_mode(struct syna_tcm_hcd *tcm_hcd,
 	case FW_MODE_BOOTLOADER:
 		retval = syna_tcm_run_bootloader_firmware(tcm_hcd);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to switch to bootloader mode\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to switch to bootloader mode\n");
 			goto exit;
 		}
 		break;
 	case FW_MODE_APPLICATION:
 		retval = syna_tcm_run_application_firmware(tcm_hcd);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to switch to application mode\n");
 			goto exit;
 		}
@@ -2024,13 +2024,13 @@ static int syna_tcm_switch_mode(struct syna_tcm_hcd *tcm_hcd,
 	case FW_MODE_PRODUCTION_TEST:
 		retval = syna_tcm_run_production_test_firmware(tcm_hcd);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to switch to production test mode\n");
 			goto exit;
 		}
 		break;
 	default:
-		input_err(true, tcm_hcd->pdev->dev.parent, "Invalid firmware mode\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Invalid firmware mode\n");
 		retval = -EINVAL;
 		goto exit;
 	}
@@ -2065,13 +2065,13 @@ static int syna_tcm_get_dynamic_config(struct syna_tcm_hcd *tcm_hcd,
 				&out_buf, sizeof(out_buf), &resp_buf,
 				&resp_buf_size, &resp_length, NULL, 0);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Failed to write command %s\n", STR(CMD_GET_DYNAMIC_CONFIG));
 		goto exit;
 	}
 
 	if (resp_length < 2) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Invalid data length\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Invalid data length\n");
 		retval = -EINVAL;
 		goto exit;
 	}
@@ -2106,7 +2106,7 @@ static int syna_tcm_set_dynamic_config(struct syna_tcm_hcd *tcm_hcd,
 				out_buf, sizeof(out_buf), &resp_buf,
 				&resp_buf_size, &resp_length, NULL, 0);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Failed to write command %s\n", STR(CMD_SET_DYNAMIC_CONFIG));
 		goto exit;
 	}
@@ -2139,7 +2139,7 @@ static int syna_tcm_get_data_location(struct syna_tcm_hcd *tcm_hcd,
 		out_buf = PPDT_DATA;
 		break;
 	default:
-		input_err(true, tcm_hcd->pdev->dev.parent, "Invalid flash area\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Invalid flash area\n");
 		return -EINVAL;
 	}
 
@@ -2150,13 +2150,13 @@ static int syna_tcm_get_data_location(struct syna_tcm_hcd *tcm_hcd,
 				&out_buf, sizeof(out_buf), &resp_buf,
 				&resp_buf_size, &resp_length, NULL, 0);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Failed to write command %s\n", STR(CMD_GET_DATA_LOCATION));
 		goto exit;
 	}
 
 	if (resp_length != 4) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Invalid data length\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Invalid data length\n");
 		retval = -EINVAL;
 		goto exit;
 	}
@@ -2189,7 +2189,7 @@ static int syna_tcm_sleep(struct syna_tcm_hcd *tcm_hcd, bool en)
 				NULL, 0, &resp_buf, &resp_buf_size,
 				&resp_length, NULL, 0);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Failed to write command %s\n",
 			en ? STR(CMD_ENTER_DEEP_SLEEP) : STR(CMD_EXIT_DEEP_SLEEP));
 		goto exit;
@@ -2215,7 +2215,7 @@ static int syna_tcm_reset(struct syna_tcm_hcd *tcm_hcd)
 				NULL, 0, &resp_buf, &resp_buf_size,
 				&resp_length, NULL, bdata->reset_delay_ms);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Failed to write command %s\n", STR(CMD_RESET));
 	}
 
@@ -2244,7 +2244,7 @@ static int syna_tcm_reset_and_reinit(struct syna_tcm_hcd *tcm_hcd,
 
 	if (hw) {
 		if (bdata->reset_gpio < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Hardware reset unavailable\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Hardware reset unavailable\n");
 			retval = -EINVAL;
 			goto exit;
 		}
@@ -2254,7 +2254,7 @@ static int syna_tcm_reset_and_reinit(struct syna_tcm_hcd *tcm_hcd,
 	} else {
 		retval = syna_tcm_reset(tcm_hcd);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to do reset\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to do reset\n");
 			goto exit;
 		}
 	}
@@ -2267,7 +2267,7 @@ static int syna_tcm_reset_and_reinit(struct syna_tcm_hcd *tcm_hcd,
 
 		retval = syna_tcm_wait_hdl(tcm_hcd);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to wait for completion of host download\n");
 			return retval;
 		}
@@ -2283,7 +2283,7 @@ static int syna_tcm_reset_and_reinit(struct syna_tcm_hcd *tcm_hcd,
 
 	retval = tcm_hcd->identify(tcm_hcd, false);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to do identification\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to do identification\n");
 		goto exit;
 	}
 
@@ -2294,25 +2294,25 @@ static int syna_tcm_reset_and_reinit(struct syna_tcm_hcd *tcm_hcd,
 				NULL, 0, &resp_buf, &resp_buf_size,
 				&resp_length, NULL, MODE_SWITCH_DELAY_MS);
 	if (retval < 0) {
-		input_info(true, tcm_hcd->pdev->dev.parent,
+		dev_info(tcm_hcd->pdev->dev.parent,
 			"Failed to write command %s\n", STR(CMD_RUN_APPLICATION_FIRMWARE));
 	}
 
 	retval = tcm_hcd->identify(tcm_hcd, false);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to do identification\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to do identification\n");
 		goto exit;
 	}
 
 get_features:
-	input_info(true, tcm_hcd->pdev->dev.parent, 
+	dev_info(tcm_hcd->pdev->dev.parent, 
 		"Firmware mode = 0x%02x\n", tcm_hcd->id_info.mode);
 
 	if (IS_NOT_FW_MODE(tcm_hcd->id_info.mode)) {
-		input_info(true, tcm_hcd->pdev->dev.parent, 
+		dev_info(tcm_hcd->pdev->dev.parent, 
 			"Boot status = 0x%02x\n", tcm_hcd->boot_info.status);
 	} else if (tcm_hcd->app_status != APP_STATUS_OK) {
-		input_info(true, tcm_hcd->pdev->dev.parent,
+		dev_info(tcm_hcd->pdev->dev.parent,
 			"Application status = 0x%02x\n", tcm_hcd->app_status);
 	}
 
@@ -2323,14 +2323,14 @@ get_features:
 				NULL, 0, &resp_buf, &resp_buf_size,
 				&resp_length, NULL, 0);
 	if (retval < 0) {
-		input_info(true, tcm_hcd->pdev->dev.parent,
+		dev_info(tcm_hcd->pdev->dev.parent,
 			"Failed to write command %s\n", STR(CMD_GET_FEATURES));
 	} else {
 		retval = secure_memcpy((unsigned char *)&tcm_hcd->features,
 					sizeof(tcm_hcd->features), resp_buf, resp_buf_size,
 					MIN(sizeof(tcm_hcd->features), resp_length));
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to copy feature description\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to copy feature description\n");
 		}
 	}
 
@@ -2376,7 +2376,7 @@ static int syna_tcm_rezero(struct syna_tcm_hcd *tcm_hcd)
 				NULL, 0, &resp_buf, &resp_buf_size,
 				&resp_length, NULL, 0);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Failed to write command %s\n", STR(CMD_REZERO));
 		goto exit;
 	}
@@ -2410,7 +2410,7 @@ static void syna_tcm_helper_work(struct work_struct *work)
 #endif
 		retval = syna_tcm_run_application_firmware(tcm_hcd);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to switch to application mode\n");
 		}
 #ifdef WATCHDOG_SW
@@ -2427,7 +2427,7 @@ static void syna_tcm_helper_work(struct work_struct *work)
 		/* do identify to ensure application firmware is running */
 		retval = tcm_hcd->identify(tcm_hcd, true);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Application firmware is not running\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Application firmware is not running\n");
 			mutex_unlock(&tcm_hcd->reset_mutex);
 			break;
 		}
@@ -2436,7 +2436,7 @@ static void syna_tcm_helper_work(struct work_struct *work)
 		/* since the HDL is completed */
 		retval = touch_reinit(tcm_hcd);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to initialze touch reporting\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to initialze touch reporting\n");
 			mutex_unlock(&tcm_hcd->reset_mutex);
 			break;
 		}
@@ -2457,7 +2457,7 @@ static void syna_tcm_helper_work(struct work_struct *work)
 	case HELP_TOUCH_REINIT:
 		retval = touch_reinit(tcm_hcd);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"Failed to re-initialze touch reporting\n");
 		}
 		break;
@@ -2480,21 +2480,21 @@ int syna_tcm_get_lcd_regulator(struct syna_tcm_hcd *tcm_hcd, bool on)
 	if (on) {
 		tcm_hcd->regulator_vdd = regulator_get(NULL, "vdd_ldo28");
 		if (IS_ERR(tcm_hcd->regulator_vdd)) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "%s: Failed to get %s regulator.\n",
+			dev_err(tcm_hcd->pdev->dev.parent, "%s: Failed to get %s regulator.\n",
 				 __func__, "vdd_ldo28");
 			return PTR_ERR(tcm_hcd->regulator_vdd);
 		}
 
 		tcm_hcd->regulator_lcd_reset = regulator_get(NULL, "gpio_lcd_rst");
 		if (IS_ERR(tcm_hcd->regulator_lcd_reset)) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "%s: Failed to get %s regulator.\n",
+			dev_err(tcm_hcd->pdev->dev.parent, "%s: Failed to get %s regulator.\n",
 				 __func__, "gpio_lcd_rst");
 			return PTR_ERR(tcm_hcd->regulator_lcd_reset);
 		}
 
 		tcm_hcd->regulator_lcd_bl_en = regulator_get(NULL, "gpio_lcd_bl_en");
 		if (IS_ERR(tcm_hcd->regulator_lcd_bl_en)) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "%s: Failed to get %s regulator.\n",
+			dev_err(tcm_hcd->pdev->dev.parent, "%s: Failed to get %s regulator.\n",
 				 __func__, "gpio_lcd_bl_en");
 			return PTR_ERR(tcm_hcd->regulator_lcd_bl_en);
 		}
@@ -2517,17 +2517,17 @@ int syna_tcm_lcd_power_ctrl(struct syna_tcm_hcd *tcm_hcd, bool on)
 	if (on) {
 		retval = regulator_enable(tcm_hcd->regulator_vdd);
 		if (retval) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "%s: Failed to enable regulator_vdd: %d\n", __func__, retval);
+			dev_err(tcm_hcd->pdev->dev.parent, "%s: Failed to enable regulator_vdd: %d\n", __func__, retval);
 			return retval;
 		}
 		retval = regulator_enable(tcm_hcd->regulator_lcd_reset);
 		if (retval) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "%s: Failed to enable regulator_lcd_reset: %d\n", __func__, retval);
+			dev_err(tcm_hcd->pdev->dev.parent, "%s: Failed to enable regulator_lcd_reset: %d\n", __func__, retval);
 			return retval;
 		}
 		retval = regulator_enable(tcm_hcd->regulator_lcd_bl_en);
 		if (retval) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "%s: Failed to enable regulator_lcd_bl_en: %d\n", __func__, retval);
+			dev_err(tcm_hcd->pdev->dev.parent, "%s: Failed to enable regulator_lcd_bl_en: %d\n", __func__, retval);
 			return retval;
 		}
 	} else {
@@ -2538,7 +2538,7 @@ int syna_tcm_lcd_power_ctrl(struct syna_tcm_hcd *tcm_hcd, bool on)
 
 	enabled = on;
 
-	input_info(true, tcm_hcd->pdev->dev.parent, "%s %d done\n", __func__, on);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s %d done\n", __func__, on);
 
 	return 0;
 }
@@ -2547,18 +2547,18 @@ static int pinctrl_configure(struct syna_tcm_hcd *tcm_hcd, bool enable)
 {
 	struct pinctrl_state *state;
 
-	input_info(true, tcm_hcd->pdev->dev.parent, "%s: %s\n", __func__,
+	dev_info(tcm_hcd->pdev->dev.parent, "%s: %s\n", __func__,
 									enable ? "ACTIVE" : "SUSPEND");
 
 	if (enable) {
 		state = pinctrl_lookup_state(tcm_hcd->pinctrl, "on_state");
 		if (IS_ERR(tcm_hcd->pinctrl))
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"%s: could not get active pinstate\n", __func__);
 	} else {
 		state = pinctrl_lookup_state(tcm_hcd->pinctrl, "off_state");
 		if (IS_ERR(tcm_hcd->pinctrl))
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 				"%s: could not get suspend pinstate\n", __func__);
 	}
 
@@ -2577,13 +2577,13 @@ static int syna_tcm_early_resume(struct device *dev)
 	if (tcm_hcd->wakeup_gesture_enabled) {
 		retval = tcm_hcd->set_dynamic_config(tcm_hcd, DC_IN_WAKEUP_GESTURE_MODE, 0);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent,
+			dev_err(tcm_hcd->pdev->dev.parent,
 					"Failed to disable wakeup gesture mode\n");
 			return retval;
 		}
 	}
 
-	input_info(true, tcm_hcd->pdev->dev.parent, "%s\n", __func__);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s\n", __func__);
 
 	return retval;
 }
@@ -2604,7 +2604,7 @@ static int syna_tcm_resume(struct device *dev)
 			tcm_hcd->enable_irq(tcm_hcd, true, NULL);
 			retval = syna_tcm_wait_hdl(tcm_hcd);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 					"Failed to wait for completion of host download\n");
 				goto exit;
 			}
@@ -2621,7 +2621,7 @@ static int syna_tcm_resume(struct device *dev)
 	}
 
 	if (IS_NOT_FW_MODE(tcm_hcd->id_info.mode) || tcm_hcd->app_status != APP_STATUS_OK) {
-		input_info(true, tcm_hcd->pdev->dev.parent,
+		dev_info(tcm_hcd->pdev->dev.parent,
 			"Identifying mode = 0x%02x\n", tcm_hcd->id_info.mode);
 		goto do_reset;
 	}
@@ -2629,13 +2629,13 @@ static int syna_tcm_resume(struct device *dev)
 #ifdef USE_FLASH
 	retval = tcm_hcd->sleep(tcm_hcd, false);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to exit deep sleep\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to exit deep sleep\n");
 		goto exit;
 	}
 
 	retval = syna_tcm_rezero(tcm_hcd);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to rezero\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to rezero\n");
 		goto exit;
 	}
 
@@ -2645,12 +2645,12 @@ static int syna_tcm_resume(struct device *dev)
 do_reset:
 	retval = tcm_hcd->reset_n_reinit(tcm_hcd, false, true);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to do reset and reinit\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to do reset and reinit\n");
 		goto exit;
 	}
 
 	if (IS_NOT_FW_MODE(tcm_hcd->id_info.mode) || tcm_hcd->app_status != APP_STATUS_OK) {
-		input_info(true, tcm_hcd->pdev->dev.parent, "Identifying mode = 0x%02x\n",
+		dev_info(tcm_hcd->pdev->dev.parent, "Identifying mode = 0x%02x\n",
 				tcm_hcd->id_info.mode);
 		retval = 0;
 		goto exit;
@@ -2675,7 +2675,7 @@ mod_resume:
 	tcm_hcd->prox_power_off = 0;
 	retval = 0;
 
-	input_info(true, tcm_hcd->pdev->dev.parent, "%s done\n", __func__);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s done\n", __func__);
 
 exit:
 	return retval;
@@ -2698,7 +2698,7 @@ static int syna_tcm_suspend(struct device *dev)
 		pinctrl_configure(tcm_hcd, false);
 	}
 
-	input_info(true, tcm_hcd->pdev->dev.parent, "%s done\n", __func__);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s done\n", __func__);
 
 	return 0;
 }
@@ -2746,7 +2746,7 @@ static int syna_tcm_early_suspend(struct device *dev)
 		syna_tcm_lcd_power_ctrl(tcm_hcd, true);
 
 	if (IS_NOT_FW_MODE(tcm_hcd->id_info.mode) || tcm_hcd->app_status != APP_STATUS_OK) {
-		input_info(true, tcm_hcd->pdev->dev.parent,
+		dev_info(tcm_hcd->pdev->dev.parent,
 				"Identifying mode = 0x%02x\n", tcm_hcd->id_info.mode);
 		return 0;
 	}
@@ -2755,7 +2755,7 @@ static int syna_tcm_early_suspend(struct device *dev)
 	if (!tcm_hcd->wakeup_gesture_enabled) {
 		retval = tcm_hcd->sleep(tcm_hcd, true);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to enter deep sleep\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to enter deep sleep\n");
 			return retval;
 		}
 	}
@@ -2766,7 +2766,7 @@ static int syna_tcm_early_suspend(struct device *dev)
 
 	touch_early_suspend(tcm_hcd);
 
-	input_info(true, tcm_hcd->pdev->dev.parent, "%s done\n", __func__);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s done\n", __func__);
 
 	return 0;
 }
@@ -2789,7 +2789,7 @@ static int syna_tcm_fb_notifier_cb(struct notifier_block *nb,
 						!atomic_read(&tcm_hcd->firmware_flashing),
 						msecs_to_jiffies(RESPONSE_TIMEOUT_MS));
 			if (retval == 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 					"Timed out waiting for completion of flashing firmware\n");
 				atomic_set(&tcm_hcd->firmware_flashing, 0);
 				return -EIO;
@@ -2833,7 +2833,7 @@ static int syna_tcm_check_f35(struct syna_tcm_hcd *tcm_hcd)
 f35_boot_recheck:
 			retval = syna_tcm_rmi_read(tcm_hcd, PDT_END_ADDR, &fn_number, sizeof(fn_number));
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent,
+				dev_err(tcm_hcd->pdev->dev.parent,
 					"Failed to read F35 function number\n");
 				tcm_hcd->is_detected = false;
 				return -ENODEV;
@@ -2842,7 +2842,7 @@ f35_boot_recheck:
 			input_dbg(true, tcm_hcd->pdev->dev.parent, "Found F$%02x\n", fn_number);
 
 			if (fn_number != RMI_UBL_FN_NUMBER) {
-					input_err(true, tcm_hcd->pdev->dev.parent,
+					dev_err(tcm_hcd->pdev->dev.parent,
 						"Failed to find F$35, try_times = %d\n", retry);
 				if (retry < retry_max) {
 					msleep(100);
@@ -2875,7 +2875,7 @@ static int syna_tcm_sensor_detection(struct syna_tcm_hcd *tcm_hcd)
 
 			retval = syna_tcm_check_f35(tcm_hcd);
 			if (retval < 0) {
-				input_err(true, tcm_hcd->pdev->dev.parent, "Failed to read TCM message\n");
+				dev_err(tcm_hcd->pdev->dev.parent, "Failed to read TCM message\n");
 				return retval;
 			}
 			tcm_hcd->in_hdl_mode = true;
@@ -2883,11 +2883,11 @@ static int syna_tcm_sensor_detection(struct syna_tcm_hcd *tcm_hcd)
 			tcm_hcd->is_detected = true;
 			tcm_hcd->rd_chunk_size = HDL_RD_CHUNK_SIZE;
 			tcm_hcd->wr_chunk_size = HDL_WR_CHUNK_SIZE;
-			input_info(true, tcm_hcd->pdev->dev.parent, "F35 mode\n");
+			dev_info(tcm_hcd->pdev->dev.parent, "F35 mode\n");
 
 			return retval;
 		} else {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to read TCM message\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to read TCM message\n");
 
 			return retval;
 		}
@@ -2896,7 +2896,7 @@ static int syna_tcm_sensor_detection(struct syna_tcm_hcd *tcm_hcd)
 	/* expect to get an identify report after powering on */
 
 	if (tcm_hcd->status_report_code != REPORT_IDENTIFY) {
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Unexpected report code (0x%02x)\n", tcm_hcd->status_report_code);
 
 		return -ENODEV;
@@ -2912,7 +2912,7 @@ static int syna_tcm_sensor_detection(struct syna_tcm_hcd *tcm_hcd)
 				tcm_hcd->in.buf_size - MESSAGE_HEADER_SIZE,
 				MIN(sizeof(tcm_hcd->id_info), payload_length));
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to copy identification info\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to copy identification info\n");
 		UNLOCK_BUFFER(tcm_hcd->in);
 		return retval;
 	}
@@ -2932,13 +2932,13 @@ static int syna_tcm_sensor_detection(struct syna_tcm_hcd *tcm_hcd)
 		tcm_hcd->sensor_type = TYPE_ROMBOOT;
 		tcm_hcd->rd_chunk_size = HDL_RD_CHUNK_SIZE;
 		tcm_hcd->wr_chunk_size = HDL_WR_CHUNK_SIZE;
-		input_info(true, tcm_hcd->pdev->dev.parent, "RomBoot mode\n");
+		dev_info(tcm_hcd->pdev->dev.parent, "RomBoot mode\n");
 	} else if (tcm_hcd->id_info.mode == MODE_APPLICATION_FIRMWARE) {
 		tcm_hcd->sensor_type = TYPE_FLASH;
-		input_info(true, tcm_hcd->pdev->dev.parent,
+		dev_info(tcm_hcd->pdev->dev.parent,
 			"Application mode (build id = %d)\n", tcm_hcd->packrat_number);
 	} else {
-		input_info(true, tcm_hcd->pdev->dev.parent,
+		dev_info(tcm_hcd->pdev->dev.parent,
 			"TCM is detected, but mode is 0x%02x\n", tcm_hcd->id_info.mode);
 	}
 
@@ -2954,19 +2954,19 @@ static int syna_tcm_probe(struct platform_device *pdev)
 
 	hw_if = pdev->dev.platform_data;
 	if (!hw_if) {
-		input_err(true, &pdev->dev, "Hardware interface not found\n");
+		dev_err(&pdev->dev, "Hardware interface not found\n");
 		return -ENODEV;
 	}
 
 	bdata = hw_if->bdata;
 	if (!bdata) {
-		input_err(true, &pdev->dev, "Board data not found\n");
+		dev_err(&pdev->dev, "Board data not found\n");
 		return -ENODEV;
 	}
 
 	tcm_hcd = kzalloc(sizeof(*tcm_hcd), GFP_KERNEL);
 	if (!tcm_hcd) {
-		input_err(true, &pdev->dev, "Failed to allocate memory for tcm_hcd\n");
+		dev_err(&pdev->dev, "Failed to allocate memory for tcm_hcd\n");
 		return -ENOMEM;
 	}
 
@@ -3027,7 +3027,7 @@ static int syna_tcm_probe(struct platform_device *pdev)
 
 	retval = syna_tcm_alloc_mem(tcm_hcd, &tcm_hcd->in, tcm_hcd->read_length + 1);
 	if (retval < 0) {
-		input_err(true, &pdev->dev, "Failed to allocate memory for tcm_hcd->in.buf\n");
+		dev_err(&pdev->dev, "Failed to allocate memory for tcm_hcd->in.buf\n");
 		UNLOCK_BUFFER(tcm_hcd->in);
 		goto err_alloc_mem;
 	}
@@ -3053,25 +3053,25 @@ static int syna_tcm_probe(struct platform_device *pdev)
 
 	retval = syna_tcm_get_regulator(tcm_hcd, true);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to get regulators\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to get regulators\n");
 		goto err_get_regulator;
 	}
 
 	retval = syna_tcm_enable_regulator(tcm_hcd, true);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to enable regulators\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to enable regulators\n");
 		goto err_enable_regulator;
 	}
 
 	retval = syna_tcm_config_gpio(tcm_hcd);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to configure GPIO's\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to configure GPIO's\n");
 		goto err_config_gpio;
 	}
 
 	retval = syna_tcm_get_lcd_regulator(tcm_hcd, true);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to get regulators\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to get regulators\n");
 		goto err_get_lcd_regulator;
 	}
 
@@ -3080,7 +3080,7 @@ static int syna_tcm_probe(struct platform_device *pdev)
 	/* detect the type of touch controller */
 	retval = syna_tcm_sensor_detection(tcm_hcd);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to detect the sensor\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to detect the sensor\n");
 		goto err_get_lcd_regulator;
 	}
 
@@ -3088,7 +3088,7 @@ static int syna_tcm_probe(struct platform_device *pdev)
 	tcm_hcd->fb_notifier.notifier_call = syna_tcm_fb_notifier_cb;
 	retval = fb_register_client(&tcm_hcd->fb_notifier);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to register FB notifier client\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to register FB notifier client\n");
 	}
 #endif
 
@@ -3097,7 +3097,7 @@ static int syna_tcm_probe(struct platform_device *pdev)
 										"syna_tcm_report_notifier");
 	if (IS_ERR(tcm_hcd->notifier_thread)) {
 		retval = PTR_ERR(tcm_hcd->notifier_thread);
-		input_err(true, tcm_hcd->pdev->dev.parent,
+		dev_err(tcm_hcd->pdev->dev.parent,
 			"Failed to create and run tcm_hcd->notifier_thread\n");
 		goto err_create_run_kthread;
 	}
@@ -3121,7 +3121,7 @@ static int syna_tcm_probe(struct platform_device *pdev)
 	if (tcm_hcd->in_hdl_mode) {
 		retval = zeroflash_init(tcm_hcd);
 		if (retval < 0) {
-			input_err(true, tcm_hcd->pdev->dev.parent, "Failed to zeroflash init\n");
+			dev_err(tcm_hcd->pdev->dev.parent, "Failed to zeroflash init\n");
 			goto err_zeroflash_init;
 		}
 		/* goto prepare_modules; */
@@ -3131,7 +3131,7 @@ static int syna_tcm_probe(struct platform_device *pdev)
 	/* if this is not the hdl device */
 	retval = tcm_hcd->enable_irq(tcm_hcd, true, NULL);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to enable interrupt\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to enable interrupt\n");
 		goto err_enable_irq;
 	}
 	input_dbg(true, tcm_hcd->pdev->dev.parent, "Interrupt is registered\n");
@@ -3139,7 +3139,7 @@ static int syna_tcm_probe(struct platform_device *pdev)
 	/* ensure the app firmware is running */
 	retval = syna_tcm_identify(tcm_hcd, false);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Application firmware is not running\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Application firmware is not running\n");
 		goto err_tcm_identify;
 	}
 
@@ -3148,13 +3148,13 @@ static int syna_tcm_probe(struct platform_device *pdev)
 	/* initialize the touch reporting */
 	retval = touch_init(tcm_hcd);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to initialze touch reporting\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to initialze touch reporting\n");
 		goto err_tcm_identify;
 	}
 
 	retval = sec_fn_init(tcm_hcd);
 	if (retval < 0) {
-		input_err(true, tcm_hcd->pdev->dev.parent, "Failed to sec_fn_init\n");
+		dev_err(tcm_hcd->pdev->dev.parent, "Failed to sec_fn_init\n");
 		goto err_touch_init;
 	}
 
@@ -3248,7 +3248,7 @@ static int syna_tcm_remove(struct platform_device *pdev)
 	struct syna_tcm_hcd *tcm_hcd = platform_get_drvdata(pdev);
 	const struct syna_tcm_board_data *bdata = tcm_hcd->hw_if->bdata;
 
-	input_info(true, pdev->dev.parent, "%s\n", __func__);
+	dev_info(pdev->dev.parent, "%s\n", __func__);
 	shutdown_is_on_going_tsp = true;
 
 	if (tcm_hcd->irq_enabled && bdata->irq_gpio >= 0) {
