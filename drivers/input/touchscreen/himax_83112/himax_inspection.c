@@ -2489,7 +2489,7 @@ static void fw_update(void *dev_data)
 		ret = request_firmware(&firmware, fw_path, data->dev);
 		if (ret) {
 			dev_err(data->dev, "%s %s: do not request firmware: %d name as=%s\n", 
-					HIMAX_LOG_TAG, __func__, ret, fw_path));
+					HIMAX_LOG_TAG, __func__, ret, fw_path);
 			sec->cmd_state = SEC_CMD_STATUS_FAIL;
 			goto FAIL_END;
 		}
@@ -2534,7 +2534,7 @@ static void fw_update(void *dev_data)
 		break;
 	default:
 		dev_err(data->dev, "%s %s(), Invalid fw file type!\n",  HIMAX_LOG_TAG,
-				__func__));
+				__func__);
 		goto FAIL_END;
 	}
 
@@ -2583,7 +2583,7 @@ static void get_fw_ver_bin(void *dev_data)
 	ret = request_firmware(&firmware, fw_path, g_ts->dev);
 	if (ret) {
 		dev_err(data->dev, "%s %s: do not request firmware: %d name as=%s\n", 
-				HIMAX_LOG_TAG, __func__, ret, fw_path));
+				HIMAX_LOG_TAG, __func__, ret, fw_path);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 		snprintf(buf, sizeof(buf),
 			"HX: get bin fail please check bin file!\n");
@@ -2708,7 +2708,7 @@ static void set_edge_mode(void *dev_data)
 		if (ret == 0) {
 			g_f_edge_border = FW_EDGE_BORDER_OFF;
 			dev_info(data->dev, "%s %s(), Unset Edge Mode\n",  HIMAX_LOG_TAG,
-					__func__));
+					__func__);
 		}
 		break;
 	case 1:
@@ -2716,12 +2716,12 @@ static void set_edge_mode(void *dev_data)
 		if (ret == 0) {
 			g_f_edge_border = FW_EDGE_BORDER_CASE1;
 			dev_info(data->dev, "%s %s(), Set Edge Mode\n",  HIMAX_LOG_TAG,
-					__func__));
+					__func__);
 		}
 		break;
 	default:
 		dev_err(data->dev, "%s %s(), Invalid Argument\n",  HIMAX_LOG_TAG,
-				__func__));
+				__func__);
 		break;
 	}
 
@@ -2952,14 +2952,14 @@ static void hx_print_frame(struct himax_ts_data *ts, uint32_t *frame)
 
 		strncat(buf, msg, msg_len);
 	}
-	input_raw_info(true, ts->dev, "%s\n", buf);
+	dev_info(ts->dev, "%s\n", buf);
 	buf[0] = '\0';
 
 	for (i = 0; i < ic_data->HX_TX_NUM * ic_data->HX_RX_NUM; i++) {
 		snprintf(msg, msg_len, "%5d ", frame[i]);
 		strncat(buf, msg, msg_len);
 		if (i % ic_data->HX_RX_NUM == (ic_data->HX_RX_NUM - 1)) {
-			input_raw_info(true, ts->dev, "TX%2d %s\n", (i / ic_data->HX_RX_NUM + 1), buf);
+			dev_info(ts->dev, "TX%2d %s\n", (i / ic_data->HX_RX_NUM + 1), buf);
 			buf[0] = '\0';
 		}
 	}
@@ -2984,7 +2984,7 @@ static void get_rawcap(void *dev_data)
 	struct himax_ts_data *data =
 		container_of(sec, struct himax_ts_data, sec);
 
-	input_raw_info(true, data->dev, "%s: start!\n", __func__);
+	dev_info(data->dev, "%s: start!\n", __func__);
 
 	sec_cmd_set_default_result(sec);
 
@@ -3012,7 +3012,7 @@ static void get_rawcap(void *dev_data)
 
 	if (val < 0) {
 		dev_err(data->dev, "%s %s: get rawdata fail!\n",  HIMAX_LOG_TAG,
-				__func__));
+				__func__);
 		snprintf(buf, sizeof(buf), "%s:get fail", __func__);
 		goto END_OUPUT;
 	}
@@ -3126,7 +3126,7 @@ static void get_rawcap_all(void *dev_data)
 	val = hx_get_one_raw(RAW, HIMAX_INSPECTION_RAWDATA, datalen);
 	if (val < 0) {
 		dev_err(data->dev, "%s %s: get rawdata fail!\n",  HIMAX_LOG_TAG,
-				__func__));
+				__func__);
 		himax_int_enable(1);
 		kfree(RAW);
 		goto END_OUPUT;
@@ -3172,7 +3172,7 @@ static void get_open(void *dev_data)
 	struct himax_ts_data *data =
 		container_of(sec, struct himax_ts_data, sec);
 
-	input_raw_info(true, data->dev, "%s: start!\n", __func__);
+	dev_info(data->dev, "%s: start!\n", __func__);
 
 	sec_cmd_set_default_result(sec);
 
@@ -3226,7 +3226,7 @@ END_OUPUT:
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf)), "OPEN");
 
-	input_raw_info(true, data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 	kfree(RAW);
 	himax_int_enable(1);
@@ -3316,7 +3316,7 @@ static void get_short(void *dev_data)
 	struct himax_ts_data *data =
 		container_of(sec, struct himax_ts_data, sec);
 
-	input_raw_info(true, data->dev, "%s: start!\n", __func__);
+	dev_info(data->dev, "%s: start!\n", __func__);
 
 	sec_cmd_set_default_result(sec);
 
@@ -3370,7 +3370,7 @@ END_OUPUT:
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf)), "SHORT");
 
-	input_raw_info(true, data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 	kfree(RAW);
 	himax_int_enable(1);
@@ -3461,7 +3461,7 @@ static void get_mic_open(void *dev_data)
 	struct himax_ts_data *data =
 		container_of(sec, struct himax_ts_data, sec);
 
-	input_raw_info(true, data->dev, "%s: start!\n", __func__);
+	dev_info(data->dev, "%s: start!\n", __func__);
 
 	sec_cmd_set_default_result(sec);
 
@@ -3480,7 +3480,7 @@ static void get_mic_open(void *dev_data)
 
 	if (val < 0) {
 		dev_err(data->dev, "%s %s: get rawdata fail!\n",  HIMAX_LOG_TAG,
-				__func__));
+				__func__);
 		snprintf(buf, sizeof(buf), "%s:get fail\n", __func__);
 		goto END_OUPUT;
 	}
@@ -3515,7 +3515,7 @@ END_OUPUT:
 	if (sec->cmd_all_factory_state == SEC_CMD_STATUS_RUNNING)
 		sec_cmd_set_cmd_result_all(sec, buf, strnlen(buf, sizeof(buf)), "MICRO_OPEN");
 
-	input_raw_info(true, data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
+	dev_info(data->dev, "%s %s: %s(%d)\n", HIMAX_LOG_TAG,
 			__func__, buf, (int)strnlen(buf, sizeof(buf)));
 	kfree(RAW);
 	himax_int_enable(1);
@@ -3559,7 +3559,7 @@ static void get_mic_open_all(void *dev_data)
 
 	if (val < 0) {
 		dev_err(data->dev, "%s %s: get rawdata fail!\n",  HIMAX_LOG_TAG,
-				__func__));
+				__func__);
 		himax_int_enable(1);
 		kfree(RAW);
 		goto END_OUPUT;
@@ -3622,7 +3622,7 @@ static void get_noise(void *dev_data)
 
 	if (val < 0) {
 		dev_err(data->dev, "%s %s: get rawdata fail!\n",  HIMAX_LOG_TAG,
-				__func__));
+				__func__);
 		snprintf(buf, sizeof(buf), "%s:get fail\n", __func__);
 		goto END_OUPUT;
 	}
@@ -3700,7 +3700,7 @@ static void get_noise_all(void *dev_data)
 
 	if (val < 0) {
 		dev_err(data->dev, "%s %s: get rawdata fail!\n",  HIMAX_LOG_TAG,
-				__func__));
+				__func__);
 		himax_int_enable(1);
 		kfree(RAW);
 		goto END_OUPUT;
@@ -3762,7 +3762,7 @@ static void get_lp_rawcap(void *dev_data)
 
 	if (val < 0) {
 		dev_err(data->dev, "%s %s: get rawdata fail!\n",  HIMAX_LOG_TAG,
-				__func__));
+				__func__);
 		snprintf(buf, sizeof(buf), "%s:get fail\n", __func__);
 		goto END_OUPUT;
 	}
@@ -3832,7 +3832,7 @@ static void get_lp_noise(void *dev_data)
 
 	if (val < 0) {
 		dev_err(data->dev, "%s %s: get rawdata fail!\n",  HIMAX_LOG_TAG,
-				__func__));
+				__func__);
 		snprintf(buf, sizeof(buf), "%s:get fail\n", __func__);
 		goto END_OUPUT;
 	}
@@ -4313,14 +4313,14 @@ out:
 
 void himax_run_rawdata_all(struct himax_ts_data *data)
 {
-	input_raw_info(true, data->dev, "%s: start!\n", __func__);
+	dev_info(data->dev, "%s: start!\n", __func__);
 
 	get_rawcap(&data->sec);
 	get_open(&data->sec);
 	get_mic_open(&data->sec);
 	get_short(&data->sec);
 
-	input_raw_info(true, data->dev, "%s: done!\n", __func__);
+	dev_info(data->dev, "%s: done!\n", __func__);
 }
 
 #ifdef HX_SMART_WAKEUP
