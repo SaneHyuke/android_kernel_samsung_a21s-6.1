@@ -1119,7 +1119,7 @@ static int lv2set_page(sysmmu_pte_t *pent, phys_addr_t paddr, size_t size,
 }
 static int exynos_iommu_map(struct iommu_domain *iommu_domain,
 			    unsigned long l_iova, phys_addr_t paddr, size_t size,
-			    int prot)
+			    int prot, gfp_t gfp)
 {
 	struct exynos_iommu_domain *domain = to_exynos_domain(iommu_domain);
 	sysmmu_pte_t *entry;
@@ -1154,7 +1154,8 @@ static int exynos_iommu_map(struct iommu_domain *iommu_domain,
 }
 
 static size_t exynos_iommu_unmap(struct iommu_domain *iommu_domain,
-				 unsigned long l_iova, size_t size)
+				 unsigned long l_iova, size_t size,
+				 struct iommu_iotlb_gather *iotlb_gather)
 {
 	struct exynos_iommu_domain *domain = to_exynos_domain(iommu_domain);
 	sysmmu_iova_t iova = (sysmmu_iova_t)l_iova;
@@ -1319,7 +1320,7 @@ static int exynos_iommu_of_xlate(struct device *master,
 		INIT_LIST_HEAD(&owner->client);
 		spin_lock_init(&owner->lock);
 
-		dev_iommu_priv_get(master) = owner;
+		dev_iommu_priv_set(master, owner);
 
 		/* HACK: Make relationship between group and master */
 		master->iommu_group = owner->vmm_data->group;
@@ -1361,14 +1362,18 @@ static int exynos_iommu_of_xlate(struct device *master,
 	return 0;
 }
 
-static struct iommu_ops exynos_iommu_ops = {
-	.domain_alloc = exynos_iommu_domain_alloc,
-	.domain_free = exynos_iommu_domain_free,
+static const struct iommu_domain_ops exynos_iommu_domain_ops = {
 	.attach_dev = exynos_iommu_attach_device,
 	.detach_dev = exynos_iommu_detach_device,
 	.map = exynos_iommu_map,
 	.unmap = exynos_iommu_unmap,
 	.iova_to_phys = exynos_iommu_iova_to_phys,
+	.free = exynos_iommu_domain_free,
+};
+
+static struct iommu_ops exynos_iommu_ops = {
+	.domain_alloc = exynos_iommu_domain_alloc,
+	.default_domain_ops = &exynos_iommu_domain_ops,
 	.pgsize_bitmap = SECT_SIZE | LPAGE_SIZE | SPAGE_SIZE,
 	.of_xlate = exynos_iommu_of_xlate,
 };
@@ -1413,7 +1418,7 @@ static int sysmmu_fault_notifier(struct notifier_block *nb,
 	struct exynos_iommu_owner *owner = NULL;
 
 	info = container_of(nb, struct owner_fault_info, nb);
-	owner = info->dev_iommu_priv_get(master);
+	owner = dev_iommu_priv_get(info->master);
 
 	if (owner && owner->fault_handler)
 		owner->fault_handler(owner->domain, owner->master,
@@ -1487,7 +1492,15 @@ static int __init exynos_iommu_create_domain(void)
 		size_t d_size;
 		int i = 0;
 
-		ret = of_get_dma_window(domain_np, NULL, 0, NULL, &d_addr, &d_size);
+		{
+			const struct bus_dma_region *dma_map = NULL;
+
+			ret = of_dma_get_range(domain_np, &dma_map);
+			if (!ret && dma_map) {
+				d_addr = dma_map->dma_start;
+				d_size = dma_map->size;
+			}
+		}
 		if (!ret) {
 			if (d_addr == 0 || IOVA_OVFL(d_addr, d_size)) {
 				pr_err("Failed to get valid dma ranges,\n");
@@ -1561,12 +1574,6 @@ static int __init exynos_iommu_init(void)
 		goto err_reg_driver;
 	}
 
-	ret = bus_set_iommu(&platform_bus_type, &exynos_iommu_ops);
-	if (ret) {
-		pr_err("%s: Failed to register exynos-iommu driver.\n",
-								__func__);
-		goto err_set_iommu;
-	}
 	ret = exynos_iommu_create_domain();
 	if (ret) {
 		pr_err("%s: Failed to create domain\n", __func__);
@@ -1576,8 +1583,6 @@ static int __init exynos_iommu_init(void)
 	return 0;
 
 err_create_domain:
-	bus_set_iommu(&platform_bus_type, NULL);
-err_set_iommu:
 	platform_driver_unregister(&exynos_sysmmu_driver);
 err_reg_driver:
 	kmem_cache_destroy(lv2table_kmem_cache);
@@ -1646,7 +1651,7 @@ static int sysmmu_map_pte(struct mm_struct *mm,
 				spin_unlock(ptl);
 				/* find_vma() always successes */
 				ret = handle_mm_fault(find_vma(mm, addr),
-						addr, fault_flag);
+						addr, fault_flag, NULL);
 				spin_lock(ptl);
 				if (ret & VM_FAULT_ERROR) {
 					ret = mm_fault_translate(ret);
@@ -1729,7 +1734,7 @@ static inline int sysmmu_map_pud(struct mm_struct *mm,
 	pud_t *pud;
 	unsigned long next;
 
-	pud = pud_alloc(mm, pgd, addr);
+	pud = pud_alloc(mm, p4d_offset(pgd, addr), addr);
 	if (!pud)
 		return -ENOMEM;
 	do {
@@ -1826,6 +1831,16 @@ void exynos_iommu_unmap_userptr(struct iommu_domain *dom,
 
 typedef void (*syncop)(const void *, size_t, int);
 
+static void exynos_dma_map_area(const void *start, size_t size, int dir)
+{
+	dcache_clean_poc((unsigned long)start, (unsigned long)start + size);
+}
+
+static void exynos_dma_unmap_area(const void *start, size_t size, int dir)
+{
+	dcache_inval_poc((unsigned long)start, (unsigned long)start + size);
+}
+
 static size_t sysmmu_dma_sync_page(phys_addr_t phys, off_t off,
 				  size_t pgsize, size_t size,
 				  syncop op, enum dma_data_direction dir)
@@ -1904,7 +1919,7 @@ void exynos_iommu_sync_for_device(struct device *dev, dma_addr_t iova,
 				  size_t len, enum dma_data_direction dir)
 {
 	exynos_iommu_sync(sysmmu_get_pgtable(dev),
-			iova, len, __dma_map_area, dir);
+			iova, len, exynos_dma_map_area, dir);
 }
 
 void exynos_iommu_sync_for_cpu(struct device *dev, dma_addr_t iova, size_t len,
@@ -1914,5 +1929,5 @@ void exynos_iommu_sync_for_cpu(struct device *dev, dma_addr_t iova, size_t len,
 		return;
 
 	exynos_iommu_sync(sysmmu_get_pgtable(dev),
-			iova, len, __dma_unmap_area, dir);
+			iova, len, exynos_dma_unmap_area, dir);
 }
