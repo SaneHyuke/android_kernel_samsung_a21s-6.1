@@ -244,3 +244,5 @@ endmenu
 source "drivers/sensorhub/Kconfig"
 
 source "drivers/samsung/Kconfig"
+
+source "drivers/spu_verify/Kconfig"

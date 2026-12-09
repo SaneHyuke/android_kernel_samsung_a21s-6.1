@@ -193,3 +193,5 @@ obj-$(CONFIG_HTE)		+= hte/
 obj-y += sensorhub/
 
 obj-y += samsung/
+
+obj-$(CONFIG_SPU_VERIFY) += spu_verify/

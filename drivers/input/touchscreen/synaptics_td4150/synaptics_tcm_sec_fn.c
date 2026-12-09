@@ -83,21 +83,16 @@ extern int long spu_firmware_signature_verify(const char* fw_name, const u8* fw_
 static int sec_fn_load_fw(struct syna_tcm_hcd *tcm_hcd,  bool signing, const char *file_path)
 {
 	struct file *fp;
-	mm_segment_t old_fs;
 	int fw_size, nread;
 	int error = 0;
 	unsigned char *fw_data;
 	size_t spu_fw_size;
 	size_t spu_ret = 0;
 
-	old_fs = get_fs();
-	set_fs(KERNEL_DS);
-
 	fp = filp_open(file_path, O_RDONLY, S_IRUSR);
 	if (IS_ERR(fp)) {
 		dev_err(tcm_hcd->pdev->dev.parent,
 			"%s: failed to open %s\n", __func__,file_path);
-		set_fs(old_fs);
 		return error;
 	}
 
@@ -127,7 +122,7 @@ static int sec_fn_load_fw(struct syna_tcm_hcd *tcm_hcd,  bool signing, const cha
 				vfree(fw_data);
 				goto open_err;
 			}			
-			nread = vfs_read(fp, (char __user *)spu_fw_data, spu_fw_size, &fp->f_pos);
+			nread = kernel_read(fp, spu_fw_data, spu_fw_size, &fp->f_pos);
 
 			dev_info(tcm_hcd->pdev->dev.parent,
 				"%s: start, file path %s, size %ld Bytes\n", __func__, file_path, spu_fw_size);
@@ -154,7 +149,7 @@ static int sec_fn_load_fw(struct syna_tcm_hcd *tcm_hcd,  bool signing, const cha
 			memcpy(fw_data, spu_fw_data, fw_size);
 			vfree(spu_fw_data);
 		} else {
-			nread = vfs_read(fp, (char __user *)fw_data,
+			nread = kernel_read(fp, fw_data,
 				fw_size, &fp->f_pos);
 
 			dev_info(tcm_hcd->pdev->dev.parent,
@@ -189,7 +184,6 @@ static int sec_fn_load_fw(struct syna_tcm_hcd *tcm_hcd,  bool signing, const cha
 
 open_err:
 	filp_close(fp, current->files);
-	set_fs(old_fs);
 	return error;
 }
 
