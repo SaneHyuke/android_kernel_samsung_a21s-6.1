@@ -73,14 +73,14 @@ static void himax_mcu_burst_enable(uint8_t auto_add_4_byte)
 	tmp_data[0] = pic_op->data_conti[0];
 
 	if (himax_bus_write(pic_op->addr_conti[0], tmp_data, 1, HIMAX_I2C_RETRY_TIMES) < 0) {
-		dev_err(g_ts->dev, "%s %s: i2c access fail!\n",  HIMAX_LOG_TAG, __func__));
+		dev_err(g_ts->dev, "%s %s: i2c access fail!\n",  HIMAX_LOG_TAG, __func__);
 		return;
 	}
 
 	tmp_data[0] = (pic_op->data_incr4[0] | auto_add_4_byte);
 
 	if (himax_bus_write(pic_op->addr_incr4[0], tmp_data, 1, HIMAX_I2C_RETRY_TIMES) < 0) {
-		dev_err(g_ts->dev, "%s %s: i2c access fail!\n",  HIMAX_LOG_TAG, __func__));
+		dev_err(g_ts->dev, "%s %s: i2c access fail!\n",  HIMAX_LOG_TAG, __func__);
 		return;
 	}
 }
@@ -196,7 +196,7 @@ static int himax_mcu_flash_write_burst_lenth(uint8_t *reg_byte, uint8_t *write_d
 
 	if (himax_bus_write(pic_op->addr_ahb_addr_byte_0[0], data_byte, length + ADDR_LEN_4,
 		HIMAX_I2C_RETRY_TIMES) < 0) {
-		dev_err(g_ts->dev, "%s %s: i2c access fail!\n",  HIMAX_LOG_TAG, __func__));
+		dev_err(g_ts->dev, "%s %s: i2c access fail!\n",  HIMAX_LOG_TAG, __func__);
 		kfree(data_byte);
 		return I2C_FAIL;
 	}
@@ -274,7 +274,7 @@ static void himax_mcu_interface_on(void)
 
 	/* Read a dummy register to wake up I2C.*/
 	if (himax_bus_read(pic_op->addr_ahb_rdata_byte_0[0], tmp_data, DATA_LEN_4, HIMAX_I2C_RETRY_TIMES) < 0) {	/* to knock I2C */
-		dev_err(g_ts->dev, "%s %s: i2c access fail!\n",  HIMAX_LOG_TAG, __func__));
+		dev_err(g_ts->dev, "%s %s: i2c access fail!\n",  HIMAX_LOG_TAG, __func__);
 		return;
 	}
 
@@ -350,7 +350,7 @@ static bool himax_mcu_wait_wip(int Timing)
 					tmp_data[0], tmp_data[1], tmp_data[2], tmp_data[3]));
 
 		if (retry_cnt > 100) {
-			dev_err(g_ts->dev, "%s %s: Wait wip error!\n",  HIMAX_LOG_TAG, __func__));
+			dev_err(g_ts->dev, "%s %s: Wait wip error!\n",  HIMAX_LOG_TAG, __func__);
 			return false;
 		}
 
@@ -381,7 +381,7 @@ static void himax_mcu_sense_on(uint8_t FlashMode)
 	} else {
 		do {
 			if (atomic_read(&g_ts->suspend_mode) == HIMAX_STATE_POWER_OFF) {
-				dev_info(g_ts->dev, "%s %s,It had power-off-suspended!\n",  HIMAX_LOG_TAG, __func__));
+				dev_info(g_ts->dev, "%s %s,It had power-off-suspended!\n",  HIMAX_LOG_TAG, __func__);
 				break;
 			}
 			g_core_fp.fp_register_write(pfw_op->addr_safe_mode_release_pw,
@@ -397,7 +397,7 @@ static void himax_mcu_sense_on(uint8_t FlashMode)
 			 && retry++ < 5);
 
 		if (retry >= 5) {
-			dev_err(g_ts->dev, "%s %s: Fail:\n",  HIMAX_LOG_TAG, __func__));
+			dev_err(g_ts->dev, "%s %s: Fail:\n",  HIMAX_LOG_TAG, __func__);
 #ifdef HX_RST_PIN_FUNC
 			g_core_fp.fp_ic_reset(false, false);
 #else
@@ -443,7 +443,7 @@ static bool himax_mcu_sense_off(bool check_en)
 
 	do {
 		if (atomic_read(&g_ts->suspend_mode) == HIMAX_STATE_POWER_OFF) {
-			dev_info(g_ts->dev, "%s %s,It had power-off-suspended!\n",  HIMAX_LOG_TAG, __func__));
+			dev_info(g_ts->dev, "%s %s,It had power-off-suspended!\n",  HIMAX_LOG_TAG, __func__);
 			break;
 		}
 		tmp_data[0] = pic_op->data_i2c_psw_lb[0];
@@ -1351,7 +1351,7 @@ static bool himax_mcu_read_event_stack(uint8_t * buf, uint8_t length)
 
 	if (himax_bus_write
 		(pfw_op->addr_ahb_addr[0], cmd, 1, HIMAX_I2C_RETRY_TIMES) < 0) {
-		dev_err(g_ts->dev, "%s %s: i2c access fail!\n",  HIMAX_LOG_TAG, __func__));
+		dev_err(g_ts->dev, "%s %s: i2c access fail!\n",  HIMAX_LOG_TAG, __func__);
 		return 0;
 	}
 
@@ -1362,7 +1362,7 @@ static bool himax_mcu_read_event_stack(uint8_t * buf, uint8_t length)
 
 	if (himax_bus_write
 		(pfw_op->addr_ahb_addr[0], cmd, 1, HIMAX_I2C_RETRY_TIMES) < 0) {
-		dev_err(g_ts->dev, "%s %s: i2c access fail!\n",  HIMAX_LOG_TAG, __func__));
+		dev_err(g_ts->dev, "%s %s: i2c access fail!\n",  HIMAX_LOG_TAG, __func__);
 		return 0;
 	}
 
@@ -1551,7 +1551,7 @@ static int himax_mcu_switch_mode(int mode)
 
 		if (tmp_data[0] == mode_read_cmd
 			&& tmp_data[1] == mode_read_cmd) {
-			dev_info(g_ts->dev, "%s Read OK!\n",  HIMAX_LOG_TAG));
+			dev_info(g_ts->dev, "%s Read OK!\n",  HIMAX_LOG_TAG);
 			result = 0;
 			break;
 		}
@@ -1561,7 +1561,7 @@ static int himax_mcu_switch_mode(int mode)
 
 		if (tmp_data[0] == 0x00 && tmp_data[1] == 0x00
 			&& tmp_data[2] == 0x00 && tmp_data[3] == 0x00) {
-			dev_err(g_ts->dev, "%s %s: FW Stop!\n",  HIMAX_LOG_TAG, __func__));
+			dev_err(g_ts->dev, "%s %s: FW Stop!\n",  HIMAX_LOG_TAG, __func__);
 			break;
 		}
 
@@ -1643,19 +1643,19 @@ int hx_mcu_set_edge_border(int set_val)
 				__func__, tmp_data[0], tmp_data[1], tmp_data[2],
 				tmp_data[3]));
 
-		dev_info(g_ts->dev, "%s Now write value\n",  HIMAX_LOG_TAG));
+		dev_info(g_ts->dev, "%s Now write value\n",  HIMAX_LOG_TAG);
 
 		tmp_data[0] = set_val;
 		g_core_fp.fp_register_write(pfw_op->addr_edge_border,
 						DATA_LEN_4, tmp_data, false);
-		dev_info(g_ts->dev, "%s 1. After write value\n",  HIMAX_LOG_TAG));
+		dev_info(g_ts->dev, "%s 1. After write value\n",  HIMAX_LOG_TAG);
 		g_core_fp.fp_register_read(pfw_op->addr_edge_border, DATA_LEN_4,
 						tmp_data, 0);
 		dev_info(g_ts->dev, "%s %s:Now [0]=0x%02X,[1]=0x%02X,[2]=0x%02X,[3]=0x%02X\n", 
 				HIMAX_LOG_TAG, __func__, tmp_data[0], tmp_data[1],
 				tmp_data[2], tmp_data[3]));
 
-		dev_info(g_ts->dev, "%s 2. After write value\n",  HIMAX_LOG_TAG));
+		dev_info(g_ts->dev, "%s 2. After write value\n",  HIMAX_LOG_TAG);
 		g_core_fp.fp_register_read(pfw_op->addr_edge_border, DATA_LEN_4,
 						tmp_data, 0);
 		dev_info(g_ts->dev, "%s %s:Now [0]=0x%02X,[1]=0x%02X,[2]=0x%02X,[3]=0x%02X\n", 
@@ -1689,19 +1689,19 @@ int hx_mcu_set_bending_algo_for_factory(int set_val)
 				__func__, tmp_data[0], tmp_data[1], tmp_data[2],
 				tmp_data[3]));
 
-		dev_info(g_ts->dev, "%s Now write value\n",  HIMAX_LOG_TAG));
+		dev_info(g_ts->dev, "%s Now write value\n",  HIMAX_LOG_TAG);
 
 		tmp_data[0] = set_val;
 		g_core_fp.fp_register_write(pfw_op->addr_bending_factory,
 						DATA_LEN_4, tmp_data, false);
-		dev_info(g_ts->dev, "%s 1. After write value\n",  HIMAX_LOG_TAG));
+		dev_info(g_ts->dev, "%s 1. After write value\n",  HIMAX_LOG_TAG);
 		g_core_fp.fp_register_read(pfw_op->addr_bending_factory, DATA_LEN_4,
 						tmp_data, 0);
 		dev_info(g_ts->dev, "%s %s:Now [0]=0x%02X,[1]=0x%02X,[2]=0x%02X,[3]=0x%02X\n", 
 				HIMAX_LOG_TAG, __func__, tmp_data[0], tmp_data[1],
 				tmp_data[2], tmp_data[3]));
 
-		dev_info(g_ts->dev, "%s 2. After write value\n",  HIMAX_LOG_TAG));
+		dev_info(g_ts->dev, "%s 2. After write value\n",  HIMAX_LOG_TAG);
 		g_core_fp.fp_register_read(pfw_op->addr_bending_factory, DATA_LEN_4,
 						tmp_data, 0);
 		dev_info(g_ts->dev, "%s %s:Now [0]=0x%02X,[1]=0x%02X,[2]=0x%02X,[3]=0x%02X\n", 
@@ -1736,11 +1736,11 @@ int hx_mcu_set_cal_switch(int set_val)
 
 		dev_info(g_ts->dev, "%s before write tmp_data[2]=0x%02X\n", 
 				HIMAX_LOG_TAG, tmp_data[0]));
-		dev_info(g_ts->dev, "%s Now write value\n",  HIMAX_LOG_TAG));
+		dev_info(g_ts->dev, "%s Now write value\n",  HIMAX_LOG_TAG);
 		dev_info(g_ts->dev, "%s Sense off\n",
 				HIMAX_LOG_TAG);
 		g_core_fp.fp_sense_off(true);
-		dev_info(g_ts->dev, "%s Disable reload!\n",  HIMAX_LOG_TAG));
+		dev_info(g_ts->dev, "%s Disable reload!\n",  HIMAX_LOG_TAG);
 		g_core_fp.fp_reload_disable(1);
 /*clear bit*/
 		tmp_data[0] = tmp_data[0] & 0xFB;	/* force value of 2th bit to zero */
@@ -1753,7 +1753,7 @@ int hx_mcu_set_cal_switch(int set_val)
 		g_core_fp.fp_register_write(pfw_op->addr_cal, DATA_LEN_4,
 						tmp_data, false);
 
-		dev_info(g_ts->dev, "%s After write value\n",  HIMAX_LOG_TAG));
+		dev_info(g_ts->dev, "%s After write value\n",  HIMAX_LOG_TAG);
 		g_core_fp.fp_register_read(pfw_op->addr_cal, DATA_LEN_4,
 						tmp_data, 0);
 		dev_info(g_ts->dev, "%s %s:Now [0]=0x%02X,[1]=0x%02X,[2]=0x%02X,[3]=0x%02X\n", 
@@ -1871,7 +1871,7 @@ static void himax_mcu_chip_erase(void)
 	msleep(2000);
 
 	if (!g_core_fp.fp_wait_wip(100)) {
-		dev_err(g_ts->dev, "%s %s: Chip_Erase Fail\n",  HIMAX_LOG_TAG, __func__));
+		dev_err(g_ts->dev, "%s %s: Chip_Erase Fail\n",  HIMAX_LOG_TAG, __func__);
 	}
 }
 
@@ -2448,7 +2448,7 @@ static int himax_mcu_fw_ver_bin(void)
 	dev_info(g_ts->dev, "%s %s:Entering!\n",
 			HIMAX_LOG_TAG, __func__);
 	if (i_CTPM_FW != NULL) {
-		dev_info(g_ts->dev, "%s Catch fw version in bin file!\n",  HIMAX_LOG_TAG));
+		dev_info(g_ts->dev, "%s Catch fw version in bin file!\n",  HIMAX_LOG_TAG);
 		g_i_FW_VER =
 			(i_CTPM_FW[FW_VER_MAJ_FLASH_ADDR] << 8) |
 			i_CTPM_FW[FW_VER_MIN_FLASH_ADDR];
@@ -2458,7 +2458,7 @@ static int himax_mcu_fw_ver_bin(void)
 		g_i_CID_MAJ = i_CTPM_FW[CID_VER_MAJ_FLASH_ADDR];
 		g_i_CID_MIN = i_CTPM_FW[CID_VER_MIN_FLASH_ADDR];
 	} else {
-		dev_info(g_ts->dev, "%s %s:FW data is null!\n",  HIMAX_LOG_TAG, __func__));
+		dev_info(g_ts->dev, "%s %s:FW data is null!\n",  HIMAX_LOG_TAG, __func__);
 		return 1;
 	}
 	return NO_ERR;
@@ -2584,7 +2584,7 @@ static void himax_mcu_touch_information(void)
 
 	g_core_fp.fp_register_read(pdriver_op->addr_fw_define_int_is_edge, DATA_LEN_4, data, 0);
 	/*dev_info(g_ts->dev, "%s : data[0]=0x%2.2X,data[1]=0x%2.2X,data[2]=0x%2.2X,data[3]=0x%2.2X\n",__func__,data[0],data[1],data[2],data[3]);
-	dev_info(g_ts->dev, "data[0] & 0x01 = %d\n",(data[0] & 0x01));*/
+	dev_info(g_ts->dev, "data[0] & 0x01 = %d\n",(data[0] & 0x01);*/
 	if ((data[1] & 0x01) == 1) {
 		ic_data->HX_INT_IS_EDGE = true;
 	} else {
@@ -3021,7 +3021,7 @@ void himax_mcu_clean_sram_0f(uint8_t * addr, int write_len, int type)
 	}
 
 	for (i = 0; i < (total_read_times); i++) {
-		dev_info(g_ts->dev, "%s [log]write %d time start!\n",  HIMAX_LOG_TAG, i));
+		dev_info(g_ts->dev, "%s [log]write %d time start!\n",  HIMAX_LOG_TAG, i);
 		if (total_size_temp >= max_bus_size) {
 			g_core_fp.fp_register_write(tmp_addr, max_bus_size,
 							tmp_data, 0);
@@ -3105,7 +3105,7 @@ void himax_mcu_write_sram_0f(u8 *data, uint8_t * addr, int start_index, uint32_t
 
 	for (i = 0; i < (total_read_times); i++) {
 		if (atomic_read(&g_ts->suspend_mode) == HIMAX_STATE_POWER_OFF) {
-			dev_info(g_ts->dev, "%s %s,It had power-off-suspended!\n",  HIMAX_LOG_TAG, __func__));
+			dev_info(g_ts->dev, "%s %s,It had power-off-suspended!\n",  HIMAX_LOG_TAG, __func__);
 			break;
 		}
 		/*dev_info(g_ts->dev, "[log]write %d time start!\n", i);
@@ -3156,7 +3156,7 @@ int himax_sram_write_crc_check(u8 *data, uint8_t * addr, int strt_idx, uint32_t 
 
 	do {
 		if (atomic_read(&g_ts->suspend_mode) == HIMAX_STATE_POWER_OFF) {
-			dev_info(g_ts->dev, "%s %s,It had power-off-suspended!\n",  HIMAX_LOG_TAG, __func__));
+			dev_info(g_ts->dev, "%s %s,It had power-off-suspended!\n",  HIMAX_LOG_TAG, __func__);
 			break;
 		}
 		g_core_fp.fp_write_sram_0f(data, addr, strt_idx, len);
@@ -3209,7 +3209,7 @@ int himax_zf_part_info(u8 *data)
 
 	for (i = 0; i < part_num; i++) {
 		if (atomic_read(&g_ts->suspend_mode) == HIMAX_STATE_POWER_OFF) {
-			dev_info(g_ts->dev, "%s %s,It had power-off-suspended!\n",  HIMAX_LOG_TAG, __func__));
+			dev_info(g_ts->dev, "%s %s,It had power-off-suspended!\n",  HIMAX_LOG_TAG, __func__);
 			break;
 		}
 		/*3. get all partition*/

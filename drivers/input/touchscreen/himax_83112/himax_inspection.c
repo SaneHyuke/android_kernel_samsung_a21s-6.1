@@ -2768,7 +2768,7 @@ static void set_grip_data(void *dev_data)
 	sec_cmd_set_default_result(sec);
 
 	if (data->suspended) {
-		dev_err(data->dev, "%s: now IC status is not STATE_POWER_ON\n",  __func__));
+		dev_err(data->dev, "%s: now IC status is not STATE_POWER_ON\n",  __func__);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 		snprintf(buf, sizeof(buf, "%s", "NG");
 		goto out;
@@ -3123,7 +3123,7 @@ static void get_rawcap_all(void *dev_data)
 
 	buf = kzalloc(ic_data->HX_TX_NUM * ic_data->HX_RX_NUM * 10, GFP_KERNEL);
 	if (!buf) {
-		dev_err(data->dev, "%s failed to allocate buf memory!\n",  HIMAX_LOG_TAG));
+		dev_err(data->dev, "%s failed to allocate buf memory!\n",  HIMAX_LOG_TAG);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 		snprintf(temp, sizeof(temp, "NG");
 		sec_cmd_set_cmd_result(sec, temp, strnlen(temp, sizeof(temp)));
@@ -3132,7 +3132,7 @@ static void get_rawcap_all(void *dev_data)
 
 	RAW = kzalloc(sizeof(uint32_t) * datalen, GFP_KERNEL);
 	if (!RAW) {
-		dev_err(data->dev, "%s failed to allocate RAW memory!\n",  HIMAX_LOG_TAG));
+		dev_err(data->dev, "%s failed to allocate RAW memory!\n",  HIMAX_LOG_TAG);
 		goto END_OUPUT;
 	}
 
@@ -3266,7 +3266,7 @@ static void get_open_all(void *dev_data)
 
 	buf = kzalloc(ic_data->HX_TX_NUM * ic_data->HX_RX_NUM * 10, GFP_KERNEL);
 	if (!buf) {
-		dev_err(data->dev, "%s failed to allocate buf memory!\n",  HIMAX_LOG_TAG));
+		dev_err(data->dev, "%s failed to allocate buf memory!\n",  HIMAX_LOG_TAG);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 		snprintf(temp, sizeof(temp, "NG");
 		sec_cmd_set_cmd_result(sec, temp, strnlen(temp, sizeof(temp)));
@@ -3275,7 +3275,7 @@ static void get_open_all(void *dev_data)
 
 	RAW = kzalloc(sizeof(uint32_t) * datalen, GFP_KERNEL);
 	if (!RAW) {
-		dev_err(data->dev, "%s failed to allocate RAW memory!\n",  HIMAX_LOG_TAG));
+		dev_err(data->dev, "%s failed to allocate RAW memory!\n",  HIMAX_LOG_TAG);
 		goto END_OUPUT;
 	}
 
@@ -3410,7 +3410,7 @@ static void get_short_all(void *dev_data)
 
 	buf = kzalloc(ic_data->HX_TX_NUM * ic_data->HX_RX_NUM * 10, GFP_KERNEL);
 	if (!buf) {
-		dev_err(data->dev, "%s failed to allocate buf memory!\n",  HIMAX_LOG_TAG));
+		dev_err(data->dev, "%s failed to allocate buf memory!\n",  HIMAX_LOG_TAG);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 		snprintf(temp, sizeof(temp, "NG");
 		sec_cmd_set_cmd_result(sec, temp, strnlen(temp, sizeof(temp)));
@@ -3419,7 +3419,7 @@ static void get_short_all(void *dev_data)
 
 	RAW = kzalloc(sizeof(uint32_t) * datalen, GFP_KERNEL);
 	if (!RAW) {
-		dev_err(data->dev, "%s failed to allocate RAW memory!\n",  HIMAX_LOG_TAG));
+		dev_err(data->dev, "%s failed to allocate RAW memory!\n",  HIMAX_LOG_TAG);
 		goto END_OUPUT;
 	}
 
@@ -3555,7 +3555,7 @@ static void get_mic_open_all(void *dev_data)
 
 	buf = kzalloc(ic_data->HX_TX_NUM * ic_data->HX_RX_NUM * 10, GFP_KERNEL);
 	if (!buf) {
-		dev_err(data->dev, "%s failed to allocate buf memory!\n",  HIMAX_LOG_TAG));
+		dev_err(data->dev, "%s failed to allocate buf memory!\n",  HIMAX_LOG_TAG);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 		snprintf(temp, sizeof(temp, "NG");
 		sec_cmd_set_cmd_result(sec, temp, strnlen(temp, sizeof(temp)));
@@ -3564,7 +3564,7 @@ static void get_mic_open_all(void *dev_data)
 
 	RAW = kzalloc(sizeof(uint32_t) * datalen, GFP_KERNEL);
 	if (!RAW) {
-		dev_err(data->dev, "%s failed to allocate RAW memory!\n",  HIMAX_LOG_TAG));
+		dev_err(data->dev, "%s failed to allocate RAW memory!\n",  HIMAX_LOG_TAG);
 		goto END_OUPUT;
 	}
 
@@ -3696,7 +3696,7 @@ static void get_noise_all(void *dev_data)
 
 	buf = kzalloc(ic_data->HX_TX_NUM * ic_data->HX_RX_NUM * 10, GFP_KERNEL);
 	if (!buf) {
-		dev_err(data->dev, "%s failed to allocate buf memory!\n",  HIMAX_LOG_TAG));
+		dev_err(data->dev, "%s failed to allocate buf memory!\n",  HIMAX_LOG_TAG);
 		sec->cmd_state = SEC_CMD_STATUS_FAIL;
 		snprintf(temp, sizeof(temp, "NG");
 		sec_cmd_set_cmd_result(sec, temp, strnlen(temp, sizeof(temp)));
@@ -3705,7 +3705,7 @@ static void get_noise_all(void *dev_data)
 
 	RAW = kzalloc(sizeof(uint32_t) * datalen, GFP_KERNEL);
 	if (!RAW) {
-		dev_err(data->dev, "%s failed to allocate RAW memory!\n",  HIMAX_LOG_TAG));
+		dev_err(data->dev, "%s failed to allocate RAW memory!\n",  HIMAX_LOG_TAG);
 		goto END_OUPUT;
 	}
 
@@ -3988,7 +3988,7 @@ static void get_gap_data_y(void *dev_data)
 
 	himax_int_enable(0);
 	if (g_sec_raw_buff->f_ready_rawdata != HX_RAWDATA_READY) {
-		dev_err(data->dev, "%s %s: need get rawcap firstly\n",  HIMAX_LOG_TAG, __func__));
+		dev_err(data->dev, "%s %s: need get rawcap firstly\n",  HIMAX_LOG_TAG, __func__);
 		snprintf(buf, sizeof(buf, "%s:need get rawcap firstly", __func__);
 		val = HX_RAW_NOT_READY;
 		goto END_OUPUT;
@@ -4047,13 +4047,13 @@ static void get_gap_y_all(void *dev_data)
 	sec_cmd_set_default_result(sec);
 
 	if (g_sec_raw_buff->f_ready_gap_hor!= HX_RAWDATA_READY) {
-		dev_err(data->dev, "%s Need to get rawdata first!\n",  HIMAX_LOG_TAG));
+		dev_err(data->dev, "%s Need to get rawdata first!\n",  HIMAX_LOG_TAG);
 		goto END_OUPUT;
 	}
 	
 	buf = kzalloc(sz_mutual * 10, GFP_KERNEL);
 	if (!buf) {
-		dev_err(data->dev, "%s failed to allocate memory!\n",  HIMAX_LOG_TAG));
+		dev_err(data->dev, "%s failed to allocate memory!\n",  HIMAX_LOG_TAG);
 		goto END_OUPUT;
 	}
 
@@ -4183,7 +4183,7 @@ static void get_gap_data_x(void *dev_data)
 
 	himax_int_enable(0);
 	if (g_sec_raw_buff->f_ready_rawdata != HX_RAWDATA_READY) {
-		dev_err(data->dev, "%s %s: need get rawcap firstly\n",  HIMAX_LOG_TAG, __func__));
+		dev_err(data->dev, "%s %s: need get rawcap firstly\n",  HIMAX_LOG_TAG, __func__);
 		snprintf(buf, sizeof(buf, "%s:need get rawcap firstly", __func__);
 		val = HX_RAW_NOT_READY;
 		goto END_OUPUT;
@@ -4242,13 +4242,13 @@ static void get_gap_x_all(void *dev_data)
 	sec_cmd_set_default_result(sec);
 
 	if (g_sec_raw_buff->f_ready_gap_ver!= HX_RAWDATA_READY) {
-		dev_err(data->dev, "%s Need to get rawdata first!\n",  HIMAX_LOG_TAG));
+		dev_err(data->dev, "%s Need to get rawdata first!\n",  HIMAX_LOG_TAG);
 		goto END_OUPUT;
 	}
 	
 	buf = kzalloc(sz_mutual * 10, GFP_KERNEL);
 	if (!buf) {
-		dev_err(data->dev, "%s failed to allocate memory!\n",  HIMAX_LOG_TAG));
+		dev_err(data->dev, "%s failed to allocate memory!\n",  HIMAX_LOG_TAG);
 		goto END_OUPUT;
 	}
 
@@ -4289,7 +4289,7 @@ static void glove_mode(void *dev_data)
 	data->glove_enabled = sec->cmd_param[0];
 
 	if (data->suspended) {
-		dev_err(data->dev, "%s: now IC status is not STATE_POWER_ON\n",  __func__));
+		dev_err(data->dev, "%s: now IC status is not STATE_POWER_ON\n",  __func__);
 		snprintf(buf, sizeof(buf, "%s", "TSP_turned_off");
 		sec->cmd_state = SEC_CMD_STATUS_NOT_APPLICABLE;
 		goto out;
@@ -4518,7 +4518,7 @@ static ssize_t sensitivity_mode_store(struct device *dev,
 	int mode;
 
 	if (kstrtoint(buf, 10, &mode) < 0) {
-		dev_err(g_ts->dev, "%s %s kstrtoint fail\n",  HIMAX_LOG_TAG, __func__));
+		dev_err(g_ts->dev, "%s %s kstrtoint fail\n",  HIMAX_LOG_TAG, __func__);
 		return count;
 	}
 

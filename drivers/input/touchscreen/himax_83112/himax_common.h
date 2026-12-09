@@ -16,6 +16,11 @@
 #ifndef HIMAX_COMMON_H
 #define HIMAX_COMMON_H
 
+/* 6.1: KEY_INT_CANCEL is downstream Samsung keycode */
+#ifndef KEY_INT_CANCEL
+#define KEY_INT_CANCEL KEY_CANCEL
+#endif
+
 #include <linux/uaccess.h>
 #include <linux/atomic.h>
 

@@ -119,7 +119,7 @@ int himax_parse_dt(struct himax_ts_data *ts, struct himax_i2c_platform_data *pda
 	/* only for a20s */
 	rc = of_property_read_u32(dt, "himax,panel_type", &paneltype);
 	if (rc < 0) {
-		dev_err(ts->dev, "%s: fail to get himax,panel_type value(0x0X)\n", __func__, paneltype);
+		dev_err(ts->dev, "%s: fail to get himax,panel_type value(0x%02X)\n", __func__, paneltype);
 	}
 #if defined(CONFIG_EXYNOS_DPU30)
 
@@ -860,7 +860,7 @@ int fb_notifier_callback(struct notifier_block *self,
 
 	if (evdata && evdata->data && ts != NULL && ts->dev != NULL) {
 		blank = evdata->data;
-		input_dbg(false, g_ts->dev, "%s: called! event(%d) *blank(%d)\n", __func__, event, *blank);
+		dev_dbg(g_ts->dev, "%s: called! event(%d) *blank(%d)\n", __func__, event, *blank);
 
 		if (event == FB_EVENT_BLANK) {
 			switch (*blank) {
@@ -875,9 +875,7 @@ int fb_notifier_callback(struct notifier_block *self,
 				himax_common_suspend(ts->dev);
 				break;
 			}
-		} else if (event == FB_EARLY_EVENT_BLANK && *blank == FB_BLANK_POWERDOWN) {
-			himax_common_suspend(ts->dev);
-		}
+	
 	}
 
 	return 0;
@@ -931,7 +929,7 @@ err_init_failed:
 
 }
 
-int himax_chip_common_remove(struct spi_device *spi)
+void himax_chip_common_remove(struct spi_device *spi)
 {
 	struct himax_ts_data *ts = spi_get_drvdata(spi);
 

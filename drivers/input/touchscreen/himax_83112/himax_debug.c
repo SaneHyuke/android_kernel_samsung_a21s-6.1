@@ -905,7 +905,7 @@ timeEnd.tv_sec, timeEnd.tv_nsec/1000);*/
 		dev_info(g_ts->dev, "%s Touch latency = %ld us\n",  HIMAX_LOG_TAG,
 				timeDelta.tv_nsec / 1000));
 	} else {
-		dev_info(g_ts->dev, "%s %s : wrong input!\n",  HIMAX_LOG_TAG, __func__));
+		dev_info(g_ts->dev, "%s %s : wrong input!\n",  HIMAX_LOG_TAG, __func__);
 	}
 }
 
@@ -2099,7 +2099,7 @@ static ssize_t himax_debug_write(struct file *file, const char *buff,
 		fw_type = (fw->size) / 1024;
 /*	start to upgrade */
 		himax_int_enable(0);
-		dev_info(g_ts->dev, "%s Now FW size is : %dk\n",  HIMAX_LOG_TAG, fw_type));
+		dev_info(g_ts->dev, "%s Now FW size is : %dk\n",  HIMAX_LOG_TAG, fw_type);
 
 		switch (fw_type) {
 		case 32:
@@ -2185,11 +2185,11 @@ static ssize_t himax_debug_write(struct file *file, const char *buff,
 #ifdef HX_ZERO_FLASH
 	} else if (buf[0] == 'z') {
 		result = buf[1] - '0';
-		dev_info(g_ts->dev, "%s check type = %d \n",  HIMAX_LOG_TAG, result));
+		dev_info(g_ts->dev, "%s check type = %d \n",  HIMAX_LOG_TAG, result);
 		g_core_fp.fp_0f_operation_check(result);
 		return len;
 	} else if (buf[0] == 'p') {
-		dev_info(g_ts->dev, "%s NOW debug echo r!\n",  HIMAX_LOG_TAG));
+		dev_info(g_ts->dev, "%s NOW debug echo r!\n",  HIMAX_LOG_TAG);
 /* himax_program_sram(); */
 		g_ts->himax_0f_update_wq =
 			create_singlethread_workqueue("HMX_update_0f_reuqest_write");
@@ -3112,7 +3112,7 @@ int hx_set_sram_raw(int set_val)
 	int ret = NO_ERR;
 	if (set_val) {
 		if (DSRAM_Flag) {
-			dev_info(g_ts->dev, "%s Now is turning on\n",  HIMAX_LOG_TAG));
+			dev_info(g_ts->dev, "%s Now is turning on\n",  HIMAX_LOG_TAG);
 		} else {
 			/* (0) urn on flag*/
 			DSRAM_Flag = true;
@@ -3142,7 +3142,7 @@ int hx_set_sram_raw(int set_val)
 			himax_int_enable(1);
 
 		} else {
-			dev_info(g_ts->dev, "%s Now is turning off!\n",  HIMAX_LOG_TAG));
+			dev_info(g_ts->dev, "%s Now is turning off!\n",  HIMAX_LOG_TAG);
 		}
 	}
 	return ret;

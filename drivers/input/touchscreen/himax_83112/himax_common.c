@@ -772,7 +772,7 @@ static int himax_auto_update_check(void)
 			return 1;
 		}
 	} else {
-		dev_err(g_ts->dev, "%s %s: FW bin fail!\n",  HIMAX_LOG_TAG, __func__));
+		dev_err(g_ts->dev, "%s %s: FW bin fail!\n",  HIMAX_LOG_TAG, __func__);
 		return 1;
 	}
 }
@@ -854,7 +854,7 @@ update_retry:
 		g_core_fp.fp_read_FW_ver();
 		g_core_fp.fp_touch_information();
 		result = 1;	/*upgrade success */
-		dev_info(g_ts->dev, "%s %s: TP upgrade OK\n",  HIMAX_LOG_TAG, __func__));
+		dev_info(g_ts->dev, "%s %s: TP upgrade OK\n",  HIMAX_LOG_TAG, __func__);
 	}
 
 	kfree(i_CTPM_FW);
@@ -871,7 +871,7 @@ update_retry:
 
 static int himax_loadSensorConfig(struct himax_i2c_platform_data *pdata)
 {
-	dev_info(g_ts->dev, "%s %s: initialization complete\n",  HIMAX_LOG_TAG, __func__));
+	dev_info(g_ts->dev, "%s %s: initialization complete\n",  HIMAX_LOG_TAG, __func__);
 	return NO_ERR;
 }
 
@@ -1063,7 +1063,7 @@ static void himax_wake_event_report(void)
 	int KEY_EVENT = g_target_report_data->SMWP_event_chk;
 
 	if (g_ts_dbg != 0)
-		dev_info(g_ts->dev, "%s %s: Entering! \n",  HIMAX_LOG_TAG, __func__));
+		dev_info(g_ts->dev, "%s %s: Entering! \n",  HIMAX_LOG_TAG, __func__);
 
 	if (KEY_EVENT) {
 		input_report_key(g_ts->input_dev, KEY_EVENT, 1);
@@ -1907,7 +1907,7 @@ int himax_parse_report_points(struct himax_ts_data *ts, int ts_path,
 
 			if (!ts->first_pressed) {
 				ts->first_pressed = 1;
-				dev_info(ts->dev, "HXTP: S1@%d, %d\n",  x, y));
+				dev_info(ts->dev, "HXTP: S1@%d, %d\n",  x, y);
 			}
 
 			ts->pre_finger_data[loop_i][0] = x;
@@ -1931,7 +1931,7 @@ int himax_parse_report_points(struct himax_ts_data *ts, int ts_path,
 			g_target_report_data->mv_cnt[loop_i] = 0;
 			if (loop_i == 0 && ts->first_pressed == 1) {
 				ts->first_pressed = 2;
-				dev_info(ts->dev, "HXTP: E1@%d, %d\n",  ts->pre_finger_data[0][0], ts->pre_finger_data[0][1]));
+				dev_info(ts->dev, "HXTP: E1@%d, %d\n",  ts->pre_finger_data[0][0], ts->pre_finger_data[0][1]);
 			}
 #ifdef HX_SP_INFO
 			/*Calculate with major/minor for SEC*/
@@ -1965,7 +1965,7 @@ static int himax_parse_report_data(struct himax_ts_data *ts, int ts_path,
 {
 
 	if (g_ts_dbg != 0)
-		dev_info(ts->dev, "%s: start now_status=%d! \n",  __func__, ts_status));
+		dev_info(ts->dev, "%s: start now_status=%d! \n",  __func__, ts_status);
 
 	EN_NoiseFilter =
 		(hx_touch_data->hx_coord_buf[HX_TOUCH_INFO_POINT_CNT + 2] >> 3);
@@ -2081,7 +2081,7 @@ static void himax_key_report_operation(int tp_key_index,
 
 		if (tp_key_index == 0x01) {
 			vk_press = 1;
-			dev_info(ts->dev, "%s back key pressed\n",  HIMAX_LOG_TAG));
+			dev_info(ts->dev, "%s back key pressed\n",  HIMAX_LOG_TAG);
 
 			if (ts->pdata->virtual_key) {
 				if (ts->button[0].index) {
@@ -2120,7 +2120,7 @@ static void himax_key_report_operation(int tp_key_index,
 			}
 		} else if (tp_key_index == 0x02) {
 			vk_press = 1;
-			dev_info(ts->dev, "%s home key pressed\n",  HIMAX_LOG_TAG));
+			dev_info(ts->dev, "%s home key pressed\n",  HIMAX_LOG_TAG);
 
 			if (ts->pdata->virtual_key) {
 				if (ts->button[1].index) {
@@ -2159,7 +2159,7 @@ static void himax_key_report_operation(int tp_key_index,
 			}
 		} else if (tp_key_index == 0x04) {
 			vk_press = 1;
-			dev_info(ts->dev, "%s APP_switch key pressed\n",  HIMAX_LOG_TAG));
+			dev_info(ts->dev, "%s APP_switch key pressed\n",  HIMAX_LOG_TAG);
 
 			if (ts->pdata->virtual_key) {
 				if (ts->button[2].index) {
@@ -2676,7 +2676,7 @@ UPDATE_FW:
 		dev_err(g_ts->dev, "%s %s: Auto update FW fail!\n",  HIMAX_LOG_TAG,
 				__func__));
 	} else {
-		dev_info(g_ts->dev, "%s %s: It have Updated\n",  HIMAX_LOG_TAG, __func__));
+		dev_info(g_ts->dev, "%s %s: It have Updated\n",  HIMAX_LOG_TAG, __func__);
 	}
 }
 #endif

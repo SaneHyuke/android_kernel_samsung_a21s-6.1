@@ -93,7 +93,7 @@ static bool hx83112_sense_off(bool check_en)
 
 	do {
 		if (atomic_read(&g_ts->suspend_mode) == HIMAX_STATE_POWER_OFF) {
-				dev_info(g_ts->dev, "%s %s,It had power-off-suspended!\n",  HIMAX_LOG_TAG, __func__));
+				dev_info(g_ts->dev, "%s %s,It had power-off-suspended!\n",  HIMAX_LOG_TAG, __func__);
 				break;
 		}
 		if (cnt == 0 || (tmp_data[0] != 0xA5
@@ -122,7 +122,7 @@ static bool hx83112_sense_off(bool check_en)
 
 	do {
 		if (atomic_read(&g_ts->suspend_mode) == HIMAX_STATE_POWER_OFF) {
-			dev_info(g_ts->dev, "%s %s,It had power-off-suspended!\n",  HIMAX_LOG_TAG, __func__));
+			dev_info(g_ts->dev, "%s %s,It had power-off-suspended!\n",  HIMAX_LOG_TAG, __func__);
 			break;
 		}
 		/*===========================================
