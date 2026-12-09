@@ -130,12 +130,12 @@ static int iova_from_sent(sysmmu_pte_t *base, sysmmu_pte_t *sent)
 				(SECT_SIZE / sizeof(sysmmu_pte_t));
 }
 
-#define has_sysmmu(dev)		((dev)->archdata.iommu != NULL)
+#define has_sysmmu(dev)		(dev_iommu_priv_get(dev) != NULL)
 
 /* For ARM64 only */
 static inline void pgtable_flush(void *vastart, void *vaend)
 {
-	__dma_flush_area(vastart, vaend - vastart);
+	dcache_clean_inval_poc((unsigned long)vastart, (unsigned long)vaend);
 }
 
 void exynos_sysmmu_tlb_invalidate(struct iommu_domain *iommu_domain,
@@ -624,10 +624,7 @@ static int __init exynos_sysmmu_probe(struct platform_device *pdev)
 		sysmmu_drvdata_list->next = data;
 	}
 
-	iommu_device_set_ops(&data->iommu, &exynos_iommu_ops);
-	iommu_device_set_fwnode(&data->iommu, &dev->of_node->fwnode);
-
-	ret = iommu_device_register(&data->iommu);
+	ret = iommu_device_register(&data->iommu, &exynos_iommu_ops, dev);
 	if (ret) {
 		dev_err(dev, "Failed to register device\n");
 		return ret;
@@ -675,7 +672,7 @@ static bool __sysmmu_disable(struct sysmmu_drvdata *drvdata)
 static void sysmmu_disable_from_master(struct device *master)
 {
 	unsigned long flags;
-	struct exynos_iommu_owner *owner = master->archdata.iommu;
+	struct exynos_iommu_owner *owner = dev_iommu_priv_get(master);
 	struct sysmmu_list_data *list;
 	struct sysmmu_drvdata *drvdata;
 
@@ -721,7 +718,7 @@ static int sysmmu_enable_from_master(struct device *master,
 {
 	int ret = 0;
 	unsigned long flags;
-	struct exynos_iommu_owner *owner = master->archdata.iommu;
+	struct exynos_iommu_owner *owner = dev_iommu_priv_get(master);
 	struct sysmmu_list_data *list;
 	struct sysmmu_drvdata *drvdata;
 	phys_addr_t pgtable = virt_to_phys(domain->pgtable);
@@ -754,7 +751,7 @@ static int sysmmu_enable_from_master(struct device *master,
 void exynos_sysmmu_control(struct device *master, bool enable)
 {
 	unsigned long flags;
-	struct exynos_iommu_owner *owner = master->archdata.iommu;
+	struct exynos_iommu_owner *owner = dev_iommu_priv_get(master);
 	struct sysmmu_list_data *list;
 	struct sysmmu_drvdata *drvdata;
 
@@ -957,7 +954,7 @@ static int exynos_iommu_attach_device(struct iommu_domain *iommu_domain,
 		}
 	}
 	/* owner is under domain. */
-	owner = master->archdata.iommu;
+	owner = dev_iommu_priv_get(master);
 	list_add_tail(&owner->client, &domain->clients_list);
 	spin_unlock_irqrestore(&domain->lock, flags);
 
@@ -1272,7 +1269,7 @@ static phys_addr_t exynos_iommu_iova_to_phys(struct iommu_domain *iommu_domain,
 static int exynos_iommu_of_xlate(struct device *master,
 				 struct of_phandle_args *spec)
 {
-	struct exynos_iommu_owner *owner = master->archdata.iommu;
+	struct exynos_iommu_owner *owner = dev_iommu_priv_get(master);
 	struct platform_device *sysmmu_pdev = of_find_device_by_node(spec->np);
 	struct sysmmu_drvdata *data;
 	struct device *sysmmu;
@@ -1322,7 +1319,7 @@ static int exynos_iommu_of_xlate(struct device *master,
 		INIT_LIST_HEAD(&owner->client);
 		spin_lock_init(&owner->lock);
 
-		master->archdata.iommu = owner;
+		dev_iommu_priv_get(master) = owner;
 
 		/* HACK: Make relationship between group and master */
 		master->iommu_group = owner->vmm_data->group;
@@ -1386,7 +1383,7 @@ void exynos_sysmmu_show_status(struct device *master)
 		return;
 	}
 
-	owner = master->archdata.iommu;
+	owner = dev_iommu_priv_get(master);
 	list_for_each_entry(list, &owner->sysmmu_list, node) {
 		unsigned long flags;
 		struct sysmmu_drvdata *drvdata;
@@ -1416,7 +1413,7 @@ static int sysmmu_fault_notifier(struct notifier_block *nb,
 	struct exynos_iommu_owner *owner = NULL;
 
 	info = container_of(nb, struct owner_fault_info, nb);
-	owner = info->master->archdata.iommu;
+	owner = info->dev_iommu_priv_get(master);
 
 	if (owner && owner->fault_handler)
 		owner->fault_handler(owner->domain, owner->master,
@@ -1428,7 +1425,7 @@ static int sysmmu_fault_notifier(struct notifier_block *nb,
 int exynos_iommu_add_fault_handler(struct device *master,
 			     iommu_fault_handler_t handler, void *token)
 {
-	struct exynos_iommu_owner *owner = master->archdata.iommu;
+	struct exynos_iommu_owner *owner = dev_iommu_priv_get(master);
 	struct sysmmu_list_data *list;
 	struct sysmmu_drvdata *drvdata;
 	struct owner_fault_info *info;
@@ -1897,7 +1894,7 @@ static void exynos_iommu_sync(sysmmu_pte_t *pgtable, dma_addr_t iova,
 
 static sysmmu_pte_t *sysmmu_get_pgtable(struct device *dev)
 {
-	struct exynos_iommu_owner *owner = dev->archdata.iommu;
+	struct exynos_iommu_owner *owner = dev_iommu_priv_get(dev);
 	struct exynos_iommu_domain *domain = to_exynos_domain(owner->domain);
 
 	return domain->pgtable;
