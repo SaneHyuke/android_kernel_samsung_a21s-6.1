@@ -140,30 +140,24 @@ struct isg5320a_data {
 static int check_hallic_state(char *file_path, unsigned char hall_ic_status[])
 {
 	int ret = 0;
-	mm_segment_t old_fs;
 	struct file *filep;
 	u8 hall_sysfs[5];
-
-	old_fs = get_fs();
-	set_fs(KERNEL_DS);
+	loff_t pos = 0;
 
 	filep = filp_open(file_path, O_RDONLY, 0666);
 	if (IS_ERR(filep)) {
 		ret = PTR_ERR(filep);
-		set_fs(old_fs);
 		goto exit;
 	}
 
-	ret = vfs_read(filep, hall_sysfs, sizeof(hall_sysfs),
-		       &filep->f_pos);
+	ret = kernel_read(filep, hall_sysfs, sizeof(hall_sysfs), &pos);
 
 	if (ret != sizeof(hall_sysfs))
 		ret = -EIO;
 	else
 		strncpy(hall_ic_status, hall_sysfs, sizeof(hall_sysfs));
 
-	filp_close(filep, current->files);
-	set_fs(old_fs);
+	filp_close(filep, NULL);
 
 exit:
 	return ret;
@@ -173,8 +167,11 @@ static int isg5320a_i2c_write(struct isg5320a_data *data, u8 cmd, u8 *val,
 			      int len)
 {
 	int ret;
-	u8 buf[sizeof(cmd) + len];
+	u8 buf[32];
 	struct i2c_msg msg;
+
+	if (len > 31)
+		return -EINVAL;
 
 	buf[0] = cmd;
 	memcpy(buf + sizeof(cmd), val, len);
@@ -340,19 +337,14 @@ static int isg5320a_setup_reg(struct isg5320a_data *data)
 	long file_size = 0;
 	uint8_t *file_data;
 	struct file *fp = NULL;
-	loff_t pos;
-	mm_segment_t old_fs = { 0 };
+	loff_t pos = 0;
 	u8 addr = 0;
 	u8 val = 0;
-
-	old_fs = get_fs();
-	set_fs(get_ds());
 
 	fp = filp_open("/sdcard/isg5320a.reg", O_RDONLY, 0);
 	if (IS_ERR(fp)) {
 		pr_err("%s %s - file not exist:%ld\n", ISG5320A_TAG, __func__,
 		       PTR_ERR(fp));
-		set_fs(old_fs);
 		return -1;
 	}
 
@@ -361,17 +353,16 @@ static int isg5320a_setup_reg(struct isg5320a_data *data)
 		__func__, file_size);
 	file_data = vzalloc(file_size);
 	pos = 0;
-	ret = vfs_read(fp, (char __user *)file_data, file_size, &pos);
+	ret = kernel_read(fp, (char *)file_data, file_size, &pos);
 	if (ret != file_size) {
 		pr_err("%s %s - failed to read file (ret = %d)\n", ISG5320A_TAG,
 		       __func__, ret);
 		vfree(file_data);
-		filp_close(fp, current->files);
+		filp_close(fp, NULL);
 		return -1;
 	}
 
-	filp_close(fp, current->files);
-	set_fs(old_fs);
+	filp_close(fp, NULL);
 
 	for (i = 0; i < file_size; i++) {
 		if (file_data[i] == 'W') {
@@ -1009,8 +1000,7 @@ static ssize_t isg5320a_direct_show(struct device *dev,
 	int ret = 0;
 	int len;
 	u8 addr;
-	const int msg_len = 256;
-	char msg[msg_len];
+	char msg[256];
 	struct isg5320a_data *data = dev_get_drvdata(dev);
 	direct_info *direct = (direct_info *)&data->direct;
 	u8 buf8[DIRECT_BUF_COUNT] = {0,};
@@ -1824,7 +1814,7 @@ err:
 	return -ENODEV;
 }
 
-static int isg5320a_remove(struct i2c_client *client)
+static void isg5320a_remove(struct i2c_client *client)
 {
 	struct isg5320a_data *data = i2c_get_clientdata(client);
 
@@ -1847,7 +1837,6 @@ static int isg5320a_remove(struct i2c_client *client)
 
 	kfree(data);
 
-	return 0;
 }
 
 static int isg5320a_suspend(struct device *dev)
