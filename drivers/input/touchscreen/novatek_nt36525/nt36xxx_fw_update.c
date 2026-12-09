@@ -414,8 +414,6 @@ static int32_t nvt_read_ram_and_save_file(uint32_t addr, uint16_t len, char *nam
 	uint8_t *fbufp = NULL;
 	int32_t ret = 0;
 	struct file *fp = NULL;
-	mm_segment_t org_fs;
-
 	sprintf(file, "%s/dump_%s.bin", NVT_DUMP_PARTITION_PATH, name);
 	dev_info(&ts->client->dev, "%s: Dump [%s] from 0x%08X to 0x%08X\n",
 				__func__, file, addr, addr+len);
@@ -426,9 +424,6 @@ static int32_t nvt_read_ram_and_save_file(uint32_t addr, uint16_t len, char *nam
 		ret = -ENOMEM;
 		goto alloc_buf_fail;
 	}
-
-	org_fs = get_fs();
-	set_fs(KERNEL_DS);
 	fp = filp_open(file, O_RDWR | O_CREAT, 0644);
 	if (fp == NULL || IS_ERR(fp)) {
 		ret = -ENOMEM;
@@ -453,7 +448,6 @@ static int32_t nvt_read_ram_and_save_file(uint32_t addr, uint16_t len, char *nam
 	}
 
 open_file_fail:
-	set_fs(org_fs);
 	if (!IS_ERR_OR_NULL(fp)) {
 		filp_close(fp, NULL);
 		fp = NULL;
@@ -1104,14 +1098,9 @@ request_firmware_fail:
 int nvt_ts_fw_update_from_ums(struct nvt_ts_data *ts)
 {
 	struct file *fp;
-	mm_segment_t old_fs;
 	//long fw_size, nread;
 	long nread;
 	int ret = 0;
-
-	old_fs = get_fs();
-	set_fs(KERNEL_DS);
-
 	mutex_lock(&ts->lock);
 
 	fp = filp_open(NVT_TS_DEFAULT_UMS_FW, O_RDONLY, S_IRUSR);
@@ -1119,7 +1108,6 @@ int nvt_ts_fw_update_from_ums(struct nvt_ts_data *ts)
 		dev_err(&ts->client->dev,"%s: failed to open %s\n",
 			__func__, NVT_TS_DEFAULT_UMS_FW);
 			mutex_unlock(&ts->lock);
-			set_fs(old_fs);
 			return PTR_ERR(fp);
 	}
 
@@ -1139,7 +1127,7 @@ int nvt_ts_fw_update_from_ums(struct nvt_ts_data *ts)
 			goto out;
 		}
 
-		nread = vfs_read(fp, (char __user *)fw_data, fw_size, &fp->f_pos);
+		nread = kernel_read(fp, fw_data, fw_size, &fp->f_pos);
 		if (nread != fw_size) {
 			dev_err(&ts->client->dev,"%s: failed to read firmware file, nread %ld Bytes\n",
 				__func__, nread);
@@ -1241,8 +1229,6 @@ out:
 	mutex_unlock(&ts->lock);
 
 	filp_close(fp, NULL);
-	set_fs(old_fs);
-
 	return ret;
 }
 

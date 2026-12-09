@@ -331,3 +331,10 @@ extern void nvt_esd_check_enable(uint8_t enable);
 #endif /* #if NVT_TOUCH_ESD_PROTECT */
 
 #endif /* _LINUX_NVT_TOUCH_H */
+
+#ifndef KEY_INT_CANCEL
+#define KEY_INT_CANCEL 0x2be
+#endif
+#ifndef ABS_MT_CUSTOM
+#define ABS_MT_CUSTOM 0x3e
+#endif
