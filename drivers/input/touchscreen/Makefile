@@ -131,7 +131,6 @@ obj-$(CONFIG_TOUCHSCREEN_NT36525)		+= novatek_nt36525/nt36xxx_sec_fn.o
 
 obj-$(CONFIG_TOUCHSCREEN_SYNAPTICS_TD4150)	+= synaptics_td4150/synaptics_tcm_core.o
 obj-$(CONFIG_TOUCHSCREEN_SYNAPTICS_TD4150)	+= synaptics_td4150/synaptics_tcm_device.o
-obj-$(CONFIG_TOUCHSCREEN_SYNAPTICS_TD4150)	+= synaptics_td4150/synaptics_tcm_i2c.o
 obj-$(CONFIG_TOUCHSCREEN_SYNAPTICS_TD4150)	+= synaptics_td4150/synaptics_tcm_spi.o
 obj-$(CONFIG_TOUCHSCREEN_SYNAPTICS_TD4150)	+= synaptics_td4150/synaptics_tcm_touch.o
 obj-$(CONFIG_TOUCHSCREEN_SYNAPTICS_TD4150)	+= synaptics_td4150/synaptics_tcm_reflash.o
