@@ -399,7 +399,7 @@ static ssize_t himax_GESTURE_read(struct file *file, char *buf,
 		kfree(temp_buf);
 		HX_PROC_SEND_FLAG = 1;
 	
-}; else {
+} else {
 		HX_PROC_SEND_FLAG = 0;
 		ret = 0;
 	}
@@ -474,7 +474,7 @@ static ssize_t himax_psensor_read(struct file *file, char *buf,
 		kfree(temp_buf);
 		HX_PROC_SEND_FLAG = 1;
 	
-}; else {
+} else {
 		HX_PROC_SEND_FLAG = 0;
 	}
 
@@ -1627,17 +1627,17 @@ static int himax_ts_event_check(struct himax_ts_data *ts, uint8_t * buf,
 	if (hx_EB_event == length) {
 		hx_esd_event = length;
 		hx_EB_event_flag++;
-		dev_info(ts->dev),
+		dev_info(ts->dev,
 				"[HXTP TP MSG]: ESD event checked - ALL 0xEB.\n");
 	} else if (hx_EC_event == length) {
 		hx_esd_event = length;
 		hx_EC_event_flag++;
-		dev_info(ts->dev),
+		dev_info(ts->dev,
 				"[HXTP TP MSG]: ESD event checked - ALL 0xEC.\n");
 	} else if (hx_ED_event == length) {
 		hx_esd_event = length;
 		hx_ED_event_flag++;
-		dev_info(ts->dev),
+		dev_info(ts->dev,
 				"[HXTP TP MSG]: ESD event checked - ALL 0xED.\n");
 	}
 #ifdef HX_ZERO_FLASH
@@ -1645,10 +1645,10 @@ static int himax_ts_event_check(struct himax_ts_data *ts, uint8_t * buf,
 /*check zero flash status*/
 		if (g_core_fp.fp_0f_esd_check() < 0) {
 			g_zero_event_count = 6;
-			dev_info(ts->dev),
+			dev_info(ts->dev,
 					"[HXTP TP MSG]: ESD event checked - ALL Zero in ZF.\n");
 		} else {
-			dev_info(ts->dev),
+			dev_info(ts->dev,
 					"[HXTP TP MSG]: Status check pass in ZF.\n");
 		}
 	}

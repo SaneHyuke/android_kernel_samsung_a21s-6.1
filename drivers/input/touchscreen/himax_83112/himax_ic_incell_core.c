@@ -1108,11 +1108,11 @@ static int himax_mcu_chip_self_test(void)
 			self_test_info[19] * 256 + self_test_info[18]);
 
 	if (test_result_id == pfw_op->data_selftest_pass[0]) {
-		dev_info(g_ts->dev),
+		dev_info(g_ts->dev,
 				"[Himax]: self-test pass\n");
 		pf_value = 0x0;
 	} else {
-		dev_err(g_ts->dev),
+		dev_err(g_ts->dev,
 				"[Himax]: self-test fail\n");
 		pf_value = 0x1;
 	}
@@ -1275,17 +1275,17 @@ static void himax_mcu_read_FW_ver(void)
 
 			himax_in_parse_assign_cmd(0x10007F40, tmp_addr, sizeof(tmp_addr));
 			g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp, 0);
-			dev_err(g_ts->dev),"%s %s: 0x10007F40 : 0~3 [0x%X][0x%X][0x%X][0x%X]\n",
+			dev_err(g_ts->dev,"%s %s: 0x10007F40 : 0~3 [0x%X][0x%X][0x%X][0x%X]\n",
 						HIMAX_LOG_TAG, __func__, tmp[0],tmp[1],tmp[2],tmp[3]);
 
 			himax_in_parse_assign_cmd(0x900000A8, tmp_addr, sizeof(tmp_addr));
 			g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp, 0);
-			dev_err(g_ts->dev),"%s %s: 0x900000A8 : 0~3 [0x%X][0x%X][0x%X][0x%X]\n",
+			dev_err(g_ts->dev,"%s %s: 0x900000A8 : 0~3 [0x%X][0x%X][0x%X][0x%X]\n",
 						HIMAX_LOG_TAG, __func__, tmp[0],tmp[1],tmp[2],tmp[3]);
 
 			himax_in_parse_assign_cmd(0x900000E8, tmp_addr, sizeof(tmp_addr));
 			g_core_fp.fp_register_read(tmp_addr, DATA_LEN_4, tmp, 0);
-			dev_err(g_ts->dev),"%s %s: 0x900000E8 : 0~3 [0x%X][0x%X][0x%X][0x%X]\n",
+			dev_err(g_ts->dev,"%s %s: 0x900000E8 : 0~3 [0x%X][0x%X][0x%X][0x%X]\n",
 						HIMAX_LOG_TAG, __func__, tmp[0],tmp[1],tmp[2],tmp[3]);
 
 			return;
@@ -2271,7 +2271,7 @@ static bool himax_mcu_flash_lastdata_check(void)
 		&& (!flash_tmp_buffer[flash_page_len - 3])
 		&& (!flash_tmp_buffer[flash_page_len - 2])
 		&& (!flash_tmp_buffer[flash_page_len - 1])) {
-		dev_info(g_ts->dev),
+		dev_info(g_ts->dev,
 				"%s Fail, Last four Bytes are "
 				"flash_buffer[FFFC]=0x%2X,flash_buffer[FFFD]=0x%2X,flash_buffer[FFFE]=0x%2X,flash_buffer[FFFF]=0x%2X\n",
 				HIMAX_LOG_TAG, flash_tmp_buffer[flash_page_len - 4],
@@ -2283,7 +2283,7 @@ static bool himax_mcu_flash_lastdata_check(void)
 				&& (flash_tmp_buffer[flash_page_len - 3] == 0xFF)
 				&& (flash_tmp_buffer[flash_page_len - 2] == 0xFF)
 				&& (flash_tmp_buffer[flash_page_len - 1] == 0xFF)) {
-		dev_info(g_ts->dev),
+		dev_info(g_ts->dev,
 				"%s Fail, Last four Bytes are "
 				"flash_buffer[FFFC]=0x%2X,flash_buffer[FFFD]=0x%2X,flash_buffer[FFFE]=0x%2X,flash_buffer[FFFF]=0x%2X\n",
 				HIMAX_LOG_TAG, flash_tmp_buffer[flash_page_len - 4],
