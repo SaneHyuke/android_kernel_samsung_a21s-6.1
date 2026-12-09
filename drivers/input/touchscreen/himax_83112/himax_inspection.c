@@ -42,7 +42,6 @@ static int hx_test_data_pop_out(char *rslt_buf, char *filepath)
 
 	struct file *raw_file = NULL;
 	struct filename *vts_name = NULL;
-	mm_segment_t fs;
 	loff_t pos = 0;
 	int ret_val = NO_ERR;
 	I("%s: Entering!\n", __func__);
@@ -59,14 +58,11 @@ static int hx_test_data_pop_out(char *rslt_buf, char *filepath)
 		goto SAVE_DATA_ERR;
 	}
 
-	fs = get_fs();
-	set_fs(get_ds());
-	vfs_write(raw_file, rslt_buf,
+	kernel_write(raw_file, rslt_buf,
 			g_1kind_raw_size * HX_CRITERIA_ITEM * sizeof(char), &pos);
 
 	filp_close(raw_file, NULL);
 
-	set_fs(fs);
 
 SAVE_DATA_ERR:
 	I("%s: End!\n", __func__);
@@ -901,7 +897,7 @@ static uint32_t mpTestFunc(uint8_t checktype, uint32_t datalen)
 	if (!start_log)
 		goto err_alloc_start;
 
-	snprintf(start_log, 256 * sizeof(char, "\n%s%s\n",
+	snprintf(start_log, 256 * sizeof(char), "\n%s%s\n",
 		g_himax_inspection_mode[checktype], ": data as follow!\n");
 
 	/*Check Data*/
@@ -1128,13 +1124,13 @@ static uint32_t mpTestFunc(uint8_t checktype, uint32_t datalen)
 	}
 
 	ret_val = HX_INSPECT_OK;
-	snprintf(rslt_log, 256 * sizeof(char, "\n%s%s\n",
+	snprintf(rslt_log, 256 * sizeof(char), "\n%s%s\n",
 		g_himax_inspection_mode[checktype], " Test Pass!\n");
 	I("pass write log\n");
 	goto END_FUNC;
 
 FAIL_END:
-	snprintf(rslt_log, 256 * sizeof(char, "\n%s%s\n",
+	snprintf(rslt_log, 256 * sizeof(char), "\n%s%s\n",
 		g_himax_inspection_mode[checktype], " Test Fail!\n");
 	I("fail write log\n");
 END_FUNC:
@@ -2330,7 +2326,6 @@ static void fw_update(void *dev_data)
 	const char *file_path = TSP_PATH_EXTERNAL_FW;
 #endif
 	struct file *fp = NULL;
-	mm_segment_t oldfs;
 	int fw_size, nread;
 	unsigned char *fw_data;
 
@@ -2365,9 +2360,6 @@ static void fw_update(void *dev_data)
 	case UMS:
 		dev_info(g_ts->dev, "%s: file name = %s\n", __func__, file_path);
 
-		oldfs = get_fs();
-		set_fs(KERNEL_DS);
-		
 		fp = filp_open(file_path, O_RDONLY, S_IRUSR);
 		if (IS_ERR(fp)) {
 			dev_err(g_ts->dev, "%s: failed to open %s\n", __func__, file_path);
@@ -2382,7 +2374,7 @@ static void fw_update(void *dev_data)
 				dev_err(g_ts->dev, "%s: failed to alloc mem\n", __func__);
 				goto fail_fw_mem_alloc;
 			}
-			nread = vfs_read(fp, (char __user *)fw_data, fw_size, &fp->f_pos);
+			nread = kernel_read(fp, fw_data, fw_size, &fp->f_pos);
 		
 			dev_info(g_ts->dev, "%s: start, file path %s, size %ld Bytes\n",
 					__func__, file_path, fw_size);
@@ -2428,7 +2420,6 @@ static void fw_update(void *dev_data)
 		}
 
 		filp_close(fp, current->files);
-		set_fs(oldfs);
 
 		g_core_fp.fp_0f_operation_dirly();
 		g_core_fp.fp_reload_disable(0);
@@ -2457,7 +2448,6 @@ fail_vfs_read:
 fail_fw_mem_alloc:
 	filp_close(fp, NULL);
 fail_file_open: 
-	set_fs(oldfs);
 fail_abnomal_parm:
 	sec->cmd_state = SEC_CMD_STATUS_FAIL;
 
@@ -2476,7 +2466,6 @@ static void fw_update(void *dev_data)
 	char fw_path[MAX_FW_PATH + 1];
 	unsigned char *upgrade_fw = NULL;
 	struct file *filp = NULL;
-	mm_segment_t oldfs;
 	const struct firmware *firmware = NULL;
 	struct sec_cmd_data *sec = (struct sec_cmd_data *)dev_data;
 	struct himax_ts_data *data =
@@ -2520,26 +2509,23 @@ static void fw_update(void *dev_data)
 		filp = filp_open(HIMAX_UMS_FW_PATH, O_RDONLY, S_IRUSR);
 		if (IS_ERR(filp)) {
 			dev_err(data->dev, "%s %s: open firmware file failed\n", 
-					HIMAX_LOG_TAG, __func__));
+					HIMAX_LOG_TAG, __func__);
 			sec->cmd_state = SEC_CMD_STATUS_FAIL;
 			break;
 		}
-		oldfs = get_fs();
-		set_fs(KERNEL_DS);
 
 		/* read the latest firmware binary file */
 		ret =
-			filp->f_op->read(filp, upgrade_fw,
+			kernel_read(filp, upgrade_fw,
 					sizeof(unsigned char) * FW_SIZE_64k,
 					&filp->f_pos);
 		if (ret < 0) {
 			dev_err(data->dev, "%s %s: read firmware file failed\n", 
-					HIMAX_LOG_TAG, __func__));
+					HIMAX_LOG_TAG, __func__);
 			sec->cmd_state = SEC_CMD_STATUS_FAIL;
 			break;
 		}
 		filp_close(filp, NULL);
-		set_fs(oldfs);
 		ret =
 			g_core_fp.fp_fts_ctpm_fw_upgrade_with_sys_fs_64k(upgrade_fw,
 								FW_SIZE_64k, false);
@@ -4530,13 +4516,13 @@ static ssize_t sensitivity_mode_store(struct device *dev,
 		hx_set_stack_raw(0);	// stop test
 
 		dev_info(g_ts->dev, "%s %sTurn off Sensitivity Measurement\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 	} else {
 //		hx_set_sram_raw(1);	// start test
 		hx_set_stack_raw(1);	// start test
 
 		dev_info(g_ts->dev, "%s %sTurn on Sensitivity Measurement\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 	}
 
 	return count;
@@ -4595,20 +4581,20 @@ int sec_touch_sysfs(struct himax_ts_data *data)
 				ARRAY_SIZE(sec_cmds), SEC_CLASS_DEVT_TSP);
 	if (ret < 0) {
 		dev_err(data->dev, "%s %s Failed to create device (tsp)!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto err_init_cmd;
 	}
 	ret = sysfs_create_link(&data->sec.fac_dev->kobj,
 				&data->input_dev->dev.kobj, "input");
 	if (ret < 0)
 		dev_err(data->dev, "%s %s: Failed to create input symbolic link\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 
 	/* /sys/class/sec/tsp/... */
 	if (sysfs_create_group
 		(&data->sec.fac_dev->kobj, &sec_touch_factory_attr_group)) {
 		dev_err(data->dev, "%s %sFailed to create sysfs group(tsp)!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto err_sec_fac_dev_attr;
 	}
 

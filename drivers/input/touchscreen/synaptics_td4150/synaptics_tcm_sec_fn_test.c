@@ -65,7 +65,7 @@ static void sec_factory_print_frame(struct syna_tcm_hcd *tcm_hcd, unsigned char 
 		strlcat(pStr, pTmp, lsize);
 	}
 
-	input_raw_info(true, tcm_hcd->pdev->dev.parent, "%s\n", pStr);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s\n", pStr);
 	memset(pStr, 0x0, lsize);
 	snprintf(pTmp, sizeof(pTmp), " +");
 	strlcat(pStr, pTmp, lsize);
@@ -75,7 +75,7 @@ static void sec_factory_print_frame(struct syna_tcm_hcd *tcm_hcd, unsigned char 
 		strlcat(pStr, pTmp, lsize);
 	}
 
-	input_raw_info(true, tcm_hcd->pdev->dev.parent, "%s\n", pStr);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s\n", pStr);
 
 	for (i = 0; i < tcm_hcd->rows; i++) {
 		memset(pStr, 0x0, lsize);
@@ -93,7 +93,7 @@ static void sec_factory_print_frame(struct syna_tcm_hcd *tcm_hcd, unsigned char 
 
 			strlcat(pStr, pTmp, lsize);
 		}
-		input_raw_info(true, tcm_hcd->pdev->dev.parent, "%s\n", pStr);
+		dev_info(tcm_hcd->pdev->dev.parent, "%s\n", pStr);
 	}
 	dev_info(tcm_hcd->pdev->dev.parent, "%d %d\n", mode->min, mode->max);
 	kfree(pStr);
