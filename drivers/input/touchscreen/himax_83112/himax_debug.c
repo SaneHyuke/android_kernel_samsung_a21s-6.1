@@ -87,7 +87,7 @@ static ssize_t himax_CRC_test_read(struct file *file, char *buf,
 
 		if (copy_to_user(buf, temp_buf, len)) {
 			dev_info(g_ts->dev, "%s %s,here:%d\n",  HIMAX_LOG_TAG, __func__,
-					__LINE__));
+					__LINE__);
 		}
 
 		kfree(temp_buf);
@@ -141,7 +141,7 @@ static ssize_t himax_vendor_read(struct file *file, char *buf,
 			ret += snprintf(temp_buf + ret, len - ret,
 					"CID_VER = 0x%2.2X \n",
 					(ic_data->vendor_cid_maj_ver << 8 |
-					ic_data->vendor_cid_min_ver));
+					ic_data->vendor_cid_min_ver);
 		}
 
 		if (ic_data->vendor_panel_ver < 0) {
@@ -183,7 +183,7 @@ static ssize_t himax_vendor_read(struct file *file, char *buf,
 
 		if (copy_to_user(buf, temp_buf, len)) {
 			dev_info(g_ts->dev, "%s %s,here:%d\n",  HIMAX_LOG_TAG, __func__,
-					__LINE__));
+					__LINE__);
 		}
 
 		kfree(temp_buf);
@@ -210,11 +210,11 @@ static ssize_t himax_attn_read(struct file *file, char *buf,
 	if (!HX_PROC_SEND_FLAG) {
 		temp_buf = kzalloc(len, GFP_KERNEL);
 		ret += snprintf(temp_buf + ret, len - ret, "attn = %x\n",
-				himax_int_gpio_read(ts_data->pdata->gpio_irq));
+				himax_int_gpio_read(ts_data->pdata->gpio_irq);
 
 		if (copy_to_user(buf, temp_buf, len))
 			dev_info(g_ts->dev, "%s %s,here:%d\n",  HIMAX_LOG_TAG, __func__,
-					__LINE__));
+					__LINE__);
 
 		kfree(temp_buf);
 		HX_PROC_SEND_FLAG = 1;
@@ -264,7 +264,7 @@ static ssize_t himax_int_en_write(struct file *file, const char *buff,
 
 	if (len >= 12) {
 		dev_info(ts->dev, "%s %s: no command exceeds 12 chars.\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		return -EFAULT;
 	}
 
@@ -345,7 +345,7 @@ static ssize_t himax_layout_write(struct file *file, const char *buff,
 
 	if (len >= 80) {
 		dev_info(ts->dev, "%s %s: no command exceeds 80 chars.\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		return -EFAULT;
 	}
 
@@ -355,13 +355,13 @@ static ssize_t himax_layout_write(struct file *file, const char *buff,
 
 	for (i = 0; i < 20; i++) {
 		if (buf[i] == ',' || buf[i] == '\n') {
-			memset(buf_tmp, 0x0, sizeof(buf_tmp));
+			memset(buf_tmp, 0x0, sizeof(buf_tmp);
 
 			if (i - j <= 5) {
 				memcpy(buf_tmp, buf + j, i - j);
 			} else {
 				dev_info(ts->dev, "%s buffer size is over 5 char\n", 
-						HIMAX_LOG_TAG));
+						HIMAX_LOG_TAG);
 				return len;
 			}
 
@@ -388,7 +388,7 @@ static ssize_t himax_layout_write(struct file *file, const char *buff,
 	} else {
 		dev_info(ts->dev, "%s %s: ERR@%d, %d, %d, %d\n",  HIMAX_LOG_TAG,
 				__func__, ts->pdata->abs_x_min, ts->pdata->abs_x_max,
-				ts->pdata->abs_y_min, ts->pdata->abs_y_max));
+				ts->pdata->abs_y_min, ts->pdata->abs_y_max);
 	}
 
 	return len;
@@ -415,7 +415,7 @@ static ssize_t himax_debug_level_read(struct file *file, char *buf,
 
 		if (copy_to_user(buf, temp_buf, len))
 			dev_info(g_ts->dev, "%s %s,here:%d\n",  HIMAX_LOG_TAG, __func__,
-					__LINE__));
+					__LINE__);
 
 		kfree(temp_buf);
 		HX_PROC_SEND_FLAG = 1;
@@ -436,7 +436,7 @@ static ssize_t himax_debug_level_write(struct file *file, const char *buff,
 
 	if (len >= 12) {
 		dev_info(ts->dev, "%s %s: no command exceeds 12 chars.\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		return -EFAULT;
 	}
 
@@ -461,7 +461,7 @@ static ssize_t himax_debug_level_write(struct file *file, const char *buff,
 			HIMAX_LOG_TAG, __func__, ts->debug_log_level);
 	if (ts->debug_log_level & BIT(4)) {
 		dev_info(ts->dev, "%s %s: Turn on/Enable Debug Mode for Inspection!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto END_FUNC;
 	}
 
@@ -485,7 +485,7 @@ static ssize_t himax_debug_level_write(struct file *file, const char *buff,
 			}
 		} else {
 			dev_info(ts->dev, "%s %s: Enable finger debug with raw position mode!\n", 
-					HIMAX_LOG_TAG, __func__));
+					HIMAX_LOG_TAG, __func__);
 		}
 	} else {
 		ts->useScreenRes = 0;
@@ -509,14 +509,14 @@ static ssize_t himax_proc_register_read(struct file *file, char *buf,
 	uint16_t loop_i;
 	uint8_t data[128];
 	char *temp_buf;
-	memset(data, 0x00, sizeof(data));
+	memset(data, 0x00, sizeof(data);
 
 	if (!HX_PROC_SEND_FLAG) {
 		temp_buf = kzalloc(len, GFP_KERNEL);
 		dev_info(g_ts->dev, "%s %s: himax_register_show: %02X,%02X,%02X,%02X\n", 
 				HIMAX_LOG_TAG, __func__, register_command[3],
 				register_command[2], register_command[1],
-				register_command[0]));
+				register_command[0]);
 		g_core_fp.fp_register_read(register_command, 128, data,
 						cfg_flag);
 		ret += snprintf(temp_buf + ret, len - ret,
@@ -535,7 +535,7 @@ static ssize_t himax_proc_register_read(struct file *file, char *buf,
 
 		if (copy_to_user(buf, temp_buf, len))
 			dev_info(g_ts->dev, "%s %s,here:%d\n",  HIMAX_LOG_TAG, __func__,
-					__LINE__));
+					__LINE__);
 
 		kfree(temp_buf);
 		HX_PROC_SEND_FLAG = 1;
@@ -562,7 +562,7 @@ static ssize_t himax_proc_register_write(struct file *file, const char *buff,
 
 	if (len >= 80) {
 		dev_info(g_ts->dev, "%s %s: no command exceeds 80 chars.\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		return -EFAULT;
 	}
 
@@ -570,10 +570,10 @@ static ssize_t himax_proc_register_write(struct file *file, const char *buff,
 		return -EFAULT;
 	}
 
-	memset(buf_tmp, 0x0, sizeof(buf_tmp));
-	memset(w_data, 0x0, sizeof(w_data));
-	memset(x_pos, 0x0, sizeof(x_pos));
-	memset(register_command, 0x0, sizeof(register_command));
+	memset(buf_tmp, 0x0, sizeof(buf_tmp);
+	memset(w_data, 0x0, sizeof(w_data);
+	memset(x_pos, 0x0, sizeof(x_pos);
+	memset(register_command, 0x0, sizeof(register_command);
 
 	dev_info(g_ts->dev, "%s himax %s \n", buf,
 			HIMAX_LOG_TAG);
@@ -646,7 +646,7 @@ static ssize_t himax_proc_register_write(struct file *file, const char *buff,
 							byte_length, w_data, cfg_flag);
 			} else {
 				for (loop_i = 0; loop_i < count; loop_i++) {	/* parsing addr after 'x' */
-					memset(buf_tmp, 0x0, sizeof(buf_tmp));
+					memset(buf_tmp, 0x0, sizeof(buf_tmp);
 					if (cfg_flag != 0 && loop_i != 0)
 						byte_length = 2;
 					else
@@ -793,7 +793,7 @@ int himax_set_diag_cmd(struct himax_ic_data *ic_data,
 						self_num, hx_touch_data->diag_cmd,
 						mutual_data, self_data);
 	} else if (hx_touch_data->diag_cmd == 8) {
-		memset(diag_coor, 0x00, sizeof(diag_coor));
+		memset(diag_coor, 0x00, sizeof(diag_coor);
 		memcpy(&(diag_coor[0]), &hx_touch_data->hx_coord_buf[0],
 				hx_touch_data->touch_info_size);
 	}
@@ -876,7 +876,7 @@ void himax_log_touch_event(struct himax_ts_data *ts, int start)
 						g_target_report_data->y[loop_i],
 						g_target_report_data->w[loop_i],
 						g_target_report_data->w[loop_i],
-						loop_i + 1));
+						loop_i + 1);
 			}
 		}
 	} else if (g_target_report_data->finger_on == 0
@@ -903,7 +903,7 @@ void himax_log_touch_int_devation(int touched)
 /*  dev_info(ts->dev, "Irq finish time = %ld.%06ld s\n",
 timeEnd.tv_sec, timeEnd.tv_nsec/1000);*/
 		dev_info(g_ts->dev, "%s Touch latency = %ld us\n",  HIMAX_LOG_TAG,
-				timeDelta.tv_nsec / 1000));
+				timeDelta.tv_nsec / 1000);
 	} else {
 		dev_info(g_ts->dev, "%s %s : wrong input!\n",  HIMAX_LOG_TAG, __func__);
 	}
@@ -925,14 +925,14 @@ void himax_log_touch_event_detail(struct himax_ts_data *ts, int start)
 							HIMAX_LOG_TAG, loop_i + 1,
 							g_target_report_data-> x[loop_i],
 							g_target_report_data-> y[loop_i],
-							g_target_report_data-> w[loop_i]));
+							g_target_report_data-> w[loop_i]);
 				}
 			} else if ((((ts->old_finger >> loop_i & 1) == 1)
 				 && ((ts->pre_finger_mask >> loop_i & 1) == 0))) {
 				dev_info(ts->dev, "%s status: Raw:F:%02d Up, X:%d, Y:%d\n", 
 					HIMAX_LOG_TAG, loop_i + 1,
 					ts->pre_finger_data[loop_i][0],
-					ts->pre_finger_data[loop_i][1]));
+					ts->pre_finger_data[loop_i][1]);
 			} else {
 /* dev_info(ts->dev, "dbg hx_point_num=%d,old_finger=0x%02X,pre_finger_mask=0x%02X\n",ts->hx_point_num,ts->old_finger,ts->pre_finger_mask);*/
 			}
@@ -965,7 +965,7 @@ static ssize_t himax_diag_arrange_write(struct file *file, const char *buff,
 
 	if (len >= 80) {
 		dev_info(g_ts->dev, "%s %s: no command exceeds 80 chars.\n", 
-			HIMAX_LOG_TAG, __func__));
+			HIMAX_LOG_TAG, __func__);
 		return -EFAULT;
 	}
 
@@ -975,7 +975,7 @@ static ssize_t himax_diag_arrange_write(struct file *file, const char *buff,
 
 	g_diag_arr_num = buf[0] - '0';
 	dev_info(g_ts->dev, "%s %s: g_diag_arr_num = %d \n",  HIMAX_LOG_TAG, __func__,
-			g_diag_arr_num));
+			g_diag_arr_num);
 	return len;
 }
 
@@ -1378,8 +1378,8 @@ bool himax_ts_diag_func(void)
 	if (info_data == NULL)
 		return false;
 
-	memset(write_buf, '\0', sizeof(write_buf));
-	memset(info_data, 0, total_size * sizeof(uint8_t));
+	memset(write_buf, '\0', sizeof(write_buf);
+	memset(info_data, 0, total_size * sizeof(uint8_t);
 	dsram_type = ts->diag_cmd / 10;
 	dev_info(ts->dev, "%s %s:Entering ts->diag_cmd=%d!\n",
 			HIMAX_LOG_TAG, __func__, ts->diag_cmd);
@@ -1387,7 +1387,7 @@ bool himax_ts_diag_func(void)
 	if (dsram_type == 8) {
 		dsram_type = 1;
 		dev_info(ts->dev, "%s %s Sorting Mode run sram type1 ! \n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 	}
 
 	g_core_fp.fp_burst_enable(1);
@@ -1414,7 +1414,7 @@ bool himax_ts_diag_func(void)
 		retry--;
 		if (retry <= 0) {
 			dev_err(ts->dev, "%s %s get_DSRAM_data failed\n", 
-					HIMAX_LOG_TAG, __func__));
+					HIMAX_LOG_TAG, __func__);
 			kfree(info_data);
 			return false;
 		}
@@ -1461,8 +1461,8 @@ bool himax_ts_diag_func(void)
 	kfree(info_data);
 
 	if (dsram_type == 3) {
-		memcpy(mutual_data_old, mutual_data_new, x_channel * y_channel * sizeof(int32_t));	/* copy N data to N-1 array */
-		memcpy(self_data_old, self_data_new, (x_channel + y_channel) * sizeof(int32_t));	/* copy N data to N-1 array */
+		memcpy(mutual_data_old, mutual_data_new, x_channel * y_channel * sizeof(int32_t);	/* copy N data to N-1 array */
+		memcpy(self_data_old, self_data_new, (x_channel + y_channel) * sizeof(int32_t);	/* copy N data to N-1 array */
 	}
 
 	diag_max_cnt++;
@@ -1473,7 +1473,7 @@ bool himax_ts_diag_func(void)
 					1 / 10 * HZ);
 	} else if (dsram_type == 4) {
 		for (i = 0; i < x_channel * y_channel; i++) {
-			memset(temp_buf, '\0', sizeof(temp_buf));
+			memset(temp_buf, '\0', sizeof(temp_buf);
 
 			if (i == (x_channel * y_channel - 1)) {
 				snprintf(temp_buf, sizeof(temp_buf, "%4d\t",
@@ -1481,7 +1481,7 @@ bool himax_ts_diag_func(void)
 				snprintf(temp_buf, sizeof(temp_buf, "%4d\n",
 					self_data[x_channel + y_channel - 1]);
 				dev_info(ts->dev, "%s %s :i = %d 3\n",  HIMAX_LOG_TAG,
-						__func__, i));
+						__func__, i);
 			} else if (i % x_channel == (x_channel - 1)) {
 				snprintf(temp_buf, sizeof(temp_buf, "%4d\t",
 					 mutual_data[i]);
@@ -1492,11 +1492,11 @@ bool himax_ts_diag_func(void)
 					mutual_data[i]);
 			}
 //			have to check later
-//			strlcat(&write_buf[i * strlen(temp_buf)], temp_buf, strlen(temp_buf));
+//			strlcat(&write_buf[i * strlen(temp_buf)], temp_buf, strlen(temp_buf);
 		}
 
 		for (i = 0; i < x_channel; i++) {
-			memset(temp_buf, '\0', sizeof(temp_buf));
+			memset(temp_buf, '\0', sizeof(temp_buf);
 			if (i == x_channel - 1)
 				snprintf(temp_buf, sizeof(temp_buf, "%4d\n",
 					self_data[i]);
@@ -1504,13 +1504,13 @@ bool himax_ts_diag_func(void)
 				snprintf(temp_buf, sizeof(temp_buf, "%4d\t",
 					 self_data[i]);
 //			have to check later
-//			strlcat(&write_buf[(i + x_channel * y_channel) * strlen(temp_buf)], temp_buf, strlen(temp_buf));
+//			strlcat(&write_buf[(i + x_channel * y_channel) * strlen(temp_buf)], temp_buf, strlen(temp_buf);
 		}
 
 /* save raw data in file */
 		if (!IS_ERR(diag_sram_fn)) {
 			dev_info(ts->dev, "%s %s create file and ready to write\n", 
-					HIMAX_LOG_TAG, __func__));
+					HIMAX_LOG_TAG, __func__);
 			diag_sram_fn->f_op->write(diag_sram_fn, write_buf,
 						sizeof(write_buf), &diag_sram_fn->f_pos);
 			write_counter++;
@@ -1540,11 +1540,11 @@ static ssize_t himax_diag_write(struct file *filp, const char __user * buff,
 	int storage_type = 0;
 /* 1:IIR,2:DC,3:Bank,4:IIR2,5:IIR2_N,6:FIR2,7:Baseline,8:dump coord */
 	int rawdata_type = 0;
-	memset(receive, 0x00, sizeof(receive));
+	memset(receive, 0x00, sizeof(receive);
 
 	if (len >= 80) {
 		dev_info(ts->dev, "%s %s: no command exceeds 80 chars.\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		return -EFAULT;
 	}
 
@@ -1566,15 +1566,15 @@ static ssize_t himax_diag_write(struct file *filp, const char __user * buff,
 
 	if (ts->diag_cmd > 0 && rawdata_type == 0) {
 		dev_info(ts->dev, "%s: ts->diag_cmd=0x%x ,storage_type=%d, rawdata_type=%d! Maybe no support!\n", 
-				HIMAX_LOG_TAG, ts->diag_cmd, storage_type, rawdata_type));
+				HIMAX_LOG_TAG, ts->diag_cmd, storage_type, rawdata_type);
 		ts->diag_cmd = 0x00;
 	} else {
 		dev_info(ts->dev, "%s: ts->diag_cmd=0x%x ,storage_type=%d, rawdata_type=%d\n", 
-				HIMAX_LOG_TAG, ts->diag_cmd, storage_type, rawdata_type));
+				HIMAX_LOG_TAG, ts->diag_cmd, storage_type, rawdata_type);
 	}
 
-	memset(diag_mutual, 0x00, ic_data->HX_RX_NUM * ic_data->HX_TX_NUM * sizeof(int32_t));	/* Set data 0 */
-	memset(diag_self, 0x00, sizeof(diag_self));
+	memset(diag_mutual, 0x00, ic_data->HX_RX_NUM * ic_data->HX_TX_NUM * sizeof(int32_t);	/* Set data 0 */
+	memset(diag_self, 0x00, sizeof(diag_self);
 	if (storage_type == 0 && rawdata_type > 0 && rawdata_type < 8) {
 		dev_info(ts->dev, "%s %s,common\n",
 				HIMAX_LOG_TAG, __func__);
@@ -1659,7 +1659,7 @@ static ssize_t himax_diag_write(struct file *filp, const char __user * buff,
 
 			default:
 				dev_info(ts->dev, "%s %s raw data type is not true. raw data type is %d \n", 
-						HIMAX_LOG_TAG, __func__, rawdata_type));
+						HIMAX_LOG_TAG, __func__, rawdata_type);
 			}
 		}
 
@@ -1668,7 +1668,7 @@ static ssize_t himax_diag_write(struct file *filp, const char __user * buff,
 				&g_ts->himax_diag_delay_wrok,
 				2 * HZ / 100);
 		dev_info(ts->dev, "%s %s: Start get raw data in DSRAM\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 
 		if (storage_type == 4)
 			msleep(6000);
@@ -1706,7 +1706,7 @@ static ssize_t himax_diag_write(struct file *filp, const char __user * buff,
 		/* set diag flag */
 		if (DSRAM_Flag) {
 			dev_info(ts->dev, "%s: return and cancel sram thread!\n", 
-					HIMAX_LOG_TAG));
+					HIMAX_LOG_TAG);
 			/* (1) Clear DSRAM flag */
 			DSRAM_Flag = false;
 			/* (2) Stop DSRAM thread */
@@ -1724,7 +1724,7 @@ static ssize_t himax_diag_write(struct file *filp, const char __user * buff,
 
 		if (ts->diag_cmd != 0x00) {
 			dev_err(ts->dev, "%s: ts->diag_cmd error!diag_command=0x%x so reset\n", 
-					HIMAX_LOG_TAG, ts->diag_cmd));
+					HIMAX_LOG_TAG, ts->diag_cmd);
 			command[0] = 0x00;
 
 			if (ts->diag_cmd != 0x08)
@@ -1738,7 +1738,7 @@ static ssize_t himax_diag_write(struct file *filp, const char __user * buff,
 			g_core_fp.fp_diag_register_set(command[0],
 							storage_type);
 			dev_info(ts->dev, "%s: return to normal ts->diag_cmd=0x%x\n", 
-					HIMAX_LOG_TAG, ts->diag_cmd));
+					HIMAX_LOG_TAG, ts->diag_cmd);
 		}
 	}
 	return len;
@@ -1758,7 +1758,7 @@ static ssize_t himax_reset_write(struct file *file, const char *buff,
 
 	if (len >= 12) {
 		dev_info(g_ts->dev, "%s %s: no command exceeds 12 chars.\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		return -EFAULT;
 	}
 
@@ -1846,7 +1846,7 @@ static ssize_t himax_debug_read(struct file *file, char *buf,
 				ret += snprintf(temp_buf + ret, len - ret,
 						"CID_VER = 0x%2.2X \n",
 						(ic_data->vendor_cid_maj_ver << 8 |
-						ic_data->vendor_cid_min_ver));
+						ic_data->vendor_cid_min_ver);
 
 			if (ic_data->vendor_panel_ver < 0)
 				ret += snprintf(temp_buf + ret, len - ret,
@@ -1977,7 +1977,7 @@ static ssize_t himax_debug_read(struct file *file, char *buf,
 
 		if (copy_to_user(buf, temp_buf, len))
 			dev_info(g_ts->dev, "%s %s,here:%d\n",  HIMAX_LOG_TAG, __func__,
-					__LINE__));
+					__LINE__);
 
 		kfree(temp_buf);
 		HX_PROC_SEND_FLAG = 1;
@@ -2007,7 +2007,7 @@ static ssize_t himax_debug_write(struct file *file, const char *buff,
 
 	if (len >= 80) {
 		dev_info(g_ts->dev, "%s %s: no command exceeds 80 chars.\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		return -EFAULT;
 	}
 
@@ -2044,15 +2044,15 @@ static ssize_t himax_debug_write(struct file *file, const char *buff,
 			buf[2] == 'd' && buf[3] == 'b' && buf[4] == 'g') {
 			if (buf[5] == '1') {
 				dev_info(g_ts->dev, "%s Open Ts Debug!\n", 
-						HIMAX_LOG_TAG));
+						HIMAX_LOG_TAG);
 				g_ts_dbg = 1;
 			} else if (buf[5] == '0') {
 				dev_info(g_ts->dev, "%s Close Ts Debug!\n", 
-						HIMAX_LOG_TAG));
+						HIMAX_LOG_TAG);
 				g_ts_dbg = 0;
 			} else {
 				dev_err(g_ts->dev, "%s Parameter fault for ts debug\n", 
-						HIMAX_LOG_TAG));
+						HIMAX_LOG_TAG);
 			}
 			goto ENDFUCTION;
 		}
@@ -2065,37 +2065,37 @@ static ssize_t himax_debug_write(struct file *file, const char *buff,
 
 #ifdef HX_ZERO_FLASH
 		dev_info(g_ts->dev, "%s NOW Running Zero flash update!\n", 
-				HIMAX_LOG_TAG));
+				HIMAX_LOG_TAG);
 		dev_info(g_ts->dev, "%s %s: upgrade from file(%s) start!\n", 
-				HIMAX_LOG_TAG, __func__, fileName));
+				HIMAX_LOG_TAG, __func__, fileName);
 		result = g_core_fp.fp_0f_op_file_dirly(fileName);
 		if (result) {
 			fw_update_complete = false;
 			dev_info(g_ts->dev, "%s Zero flash update fail!\n", 
-					HIMAX_LOG_TAG));
+					HIMAX_LOG_TAG);
 			goto ENDFUCTION;
 		} else {
 			fw_update_complete = true;
 			dev_info(g_ts->dev, "%s Zero flash update complete!\n", 
-					HIMAX_LOG_TAG));
+					HIMAX_LOG_TAG);
 		}
 		goto firmware_upgrade_done;
 #else
 		dev_info(g_ts->dev, "%s NOW Running common flow update!\n", 
-				HIMAX_LOG_TAG));
+				HIMAX_LOG_TAG);
 		dev_info(g_ts->dev, "%s %s: upgrade from file(%s) start!\n", 
-				HIMAX_LOG_TAG, __func__, fileName));
+				HIMAX_LOG_TAG, __func__, fileName);
 		result = request_firmware(&fw, fileName, g_ts->dev);
 
 		if (result < 0) {
 			dev_info(g_ts->dev, "%s fail to request_firmware fwpath: %s (ret:%d)\n", 
-					HIMAX_LOG_TAG, fileName, result));
+					HIMAX_LOG_TAG, fileName, result);
 			return result;
 		}
 
 		dev_info(g_ts->dev, "%s %s: FW image: %02X, %02X, %02X, %02X\n", 
 				HIMAX_LOG_TAG, __func__, fw->data[0], fw->data[1],
-				fw->data[2], fw->data[3]));
+				fw->data[2], fw->data[3]);
 		fw_type = (fw->size) / 1024;
 /*	start to upgrade */
 		himax_int_enable(0);
@@ -2106,11 +2106,11 @@ static ssize_t himax_debug_write(struct file *file, const char *buff,
 			if (g_core_fp.fp_fts_ctpm_fw_upgrade_with_sys_fs_32k(
 				(unsigned char *)fw->data, fw->size, false) == 0) {
 				dev_err(g_ts->dev, "%s %s: TP upgrade error, line: %d\n", 
-						HIMAX_LOG_TAG, __func__, __LINE__));
+						HIMAX_LOG_TAG, __func__, __LINE__);
 				fw_update_complete = false;
 			} else {
 				dev_info(g_ts->dev, "%s %s: TP upgrade OK, line: %d\n", 
-						HIMAX_LOG_TAG, __func__, __LINE__));
+						HIMAX_LOG_TAG, __func__, __LINE__);
 				fw_update_complete = true;
 			}
 			break;
@@ -2119,11 +2119,11 @@ static ssize_t himax_debug_write(struct file *file, const char *buff,
 			if (g_core_fp.fp_fts_ctpm_fw_upgrade_with_sys_fs_60k(
 				(unsigned char *)fw->data, fw->size, false) == 0) {
 				dev_err(g_ts->dev, "%s %s: TP upgrade error, line: %d\n", 
-						HIMAX_LOG_TAG, __func__, __LINE__));
+						HIMAX_LOG_TAG, __func__, __LINE__);
 				fw_update_complete = false;
 			} else {
 				dev_info(g_ts->dev, "%s %s: TP upgrade OK, line: %d\n", 
-						HIMAX_LOG_TAG, __func__, __LINE__));
+						HIMAX_LOG_TAG, __func__, __LINE__);
 				fw_update_complete = true;
 			}
 			break;
@@ -2132,11 +2132,11 @@ static ssize_t himax_debug_write(struct file *file, const char *buff,
 			if (g_core_fp.fp_fts_ctpm_fw_upgrade_with_sys_fs_64k(
 					(unsigned char *)fw->data, fw->size, false) == 0) {
 				dev_err(g_ts->dev, "%s %s: TP upgrade error, line: %d\n", 
-						HIMAX_LOG_TAG, __func__, __LINE__));
+						HIMAX_LOG_TAG, __func__, __LINE__);
 				fw_update_complete = false;
 			} else {
 				dev_info(g_ts->dev, "%s %s: TP upgrade OK, line: %d\n", 
-						HIMAX_LOG_TAG, __func__, __LINE__));
+						HIMAX_LOG_TAG, __func__, __LINE__);
 				fw_update_complete = true;
 			}
 			break;
@@ -2145,11 +2145,11 @@ static ssize_t himax_debug_write(struct file *file, const char *buff,
 			if (g_core_fp.fp_fts_ctpm_fw_upgrade_with_sys_fs_124k(
 				(unsigned char *)fw->data, fw->size, false) == 0) {
 				dev_err(g_ts->dev, "%s %s: TP upgrade error, line: %d\n", 
-						HIMAX_LOG_TAG, __func__, __LINE__));
+						HIMAX_LOG_TAG, __func__, __LINE__);
 				fw_update_complete = false;
 			} else {
 				dev_info(g_ts->dev, "%s %s: TP upgrade OK, line: %d\n", 
-						HIMAX_LOG_TAG, __func__, __LINE__));
+						HIMAX_LOG_TAG, __func__, __LINE__);
 				fw_update_complete = true;
 			}
 			break;
@@ -2158,18 +2158,18 @@ static ssize_t himax_debug_write(struct file *file, const char *buff,
 			if (g_core_fp.fp_fts_ctpm_fw_upgrade_with_sys_fs_128k(
 				(unsigned char *)fw->data, fw->size, false) == 0) {
 				dev_err(g_ts->dev, "%s %s: TP upgrade error, line: %d\n", 
-						HIMAX_LOG_TAG, __func__, __LINE__));
+						HIMAX_LOG_TAG, __func__, __LINE__);
 				fw_update_complete = false;
 			} else {
 				dev_info(g_ts->dev, "%s %s: TP upgrade OK, line: %d\n", 
-						HIMAX_LOG_TAG, __func__, __LINE__));
+						HIMAX_LOG_TAG, __func__, __LINE__);
 				fw_update_complete = true;
 			}
 			break;
 
 		default:
 			dev_err(g_ts->dev, "%s %s: Flash command fail: %d\n", 
-					HIMAX_LOG_TAG, __func__, __LINE__));
+					HIMAX_LOG_TAG, __func__, __LINE__);
 			fw_update_complete = false;
 			break;
 		}
@@ -2196,13 +2196,13 @@ static ssize_t himax_debug_write(struct file *file, const char *buff,
 
 		if (!g_ts->himax_0f_update_wq)
 			dev_err(g_ts->dev, "%s allocate syn_update_wq failed\n", 
-					HIMAX_LOG_TAG));
+					HIMAX_LOG_TAG);
 
 		INIT_DELAYED_WORK(&g_ts->work_0f_update,
 					g_core_fp.fp_0f_operation);
 		queue_delayed_work(g_ts->himax_0f_update_wq,
 					&g_ts->work_0f_update,
-					msecs_to_jiffies(100));
+					msecs_to_jiffies(100);
 		return len;
 	} else if (buf[0] == 'x') {
 		g_core_fp.fp_system_reset();
@@ -2213,7 +2213,7 @@ static ssize_t himax_debug_write(struct file *file, const char *buff,
 		himax_read_from_ic_flash_flow(HX_ADR_RAW_FLASH, inspect_data,
 						HX_SZ_4K);
 		dev_info(g_ts->dev, "%s print all data,total size=%d\n",  HIMAX_LOG_TAG,
-				(int)strlen(inspect_data)));
+				(int)strlen(inspect_data));
 		/* print single bytes
 		for(i = 0; i < (ic_data->HX_RX_NUM * ic_data->HX_TX_NUM * 2); i++) {
 			printk("0x%02X,", inspect_data[i + 8]);
@@ -2224,7 +2224,7 @@ static ssize_t himax_debug_write(struct file *file, const char *buff,
 		for (i = 0; i < (ic_data->HX_RX_NUM * ic_data->HX_TX_NUM * 2); i += 2) {
 			printk("%4d,",
 				((inspect_data[i + 8 + 1] * 256) +
-				inspect_data[i + 8]));
+				inspect_data[i + 8]);
 			if ((i / 2) % ic_data->HX_RX_NUM ==
 				(ic_data->HX_RX_NUM - 1))
 				printk("\n");
@@ -2297,7 +2297,7 @@ static ssize_t himax_proc_FW_debug_read(struct file *file, char *buf,
 							(cmd_set[2] + loop_i) & 0xFF);
 
 				ret += snprintf(temp_buf + ret, len - ret, "%5d\t",
-						tmp_data[loop_i] + (tmp_data[loop_i + 1] << 8));
+						tmp_data[loop_i] + (tmp_data[loop_i + 1] << 8);
 
 				if ((loop_i % 16) == 14)
 					ret += snprintf(temp_buf + ret, len - ret, "\n");
@@ -2308,7 +2308,7 @@ static ssize_t himax_proc_FW_debug_read(struct file *file, char *buf,
 
 		if (copy_to_user(buf, temp_buf, len))
 			dev_info(g_ts->dev, "%s %s,here:%d\n",  HIMAX_LOG_TAG, __func__,
-					__LINE__));
+					__LINE__);
 
 		kfree(temp_buf);
 		HX_PROC_SEND_FLAG = 1;
@@ -2356,7 +2356,7 @@ static ssize_t himax_proc_DD_debug_read(struct file *file, char *buf,
 
 		if (copy_to_user(buf, temp_buf, len))
 			dev_info(g_ts->dev, "%s %s,here:%d\n",  HIMAX_LOG_TAG, __func__,
-					__LINE__));
+					__LINE__);
 
 		kfree(temp_buf);
 		HX_PROC_SEND_FLAG = 1;
@@ -2378,7 +2378,7 @@ static ssize_t himax_proc_DD_debug_write(struct file *file, const char *buff,
 
 	if (len >= 20) {
 		dev_info(g_ts->dev, "%s %s: no command exceeds 20 chars.\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		return -EFAULT;
 	}
 
@@ -2386,7 +2386,7 @@ static ssize_t himax_proc_DD_debug_write(struct file *file, const char *buff,
 		return -EFAULT;
 	}
 
-	memset(buf_tmp2, 0x0, sizeof(buf_tmp2));
+	memset(buf_tmp2, 0x0, sizeof(buf_tmp2);
 
 	if (buf_tmp[2] == 'x' && buf_tmp[6] == 'x' && buf_tmp[10] == 'x') {
 		mutual_set_flag = 1;
@@ -2398,13 +2398,13 @@ static ssize_t himax_proc_DD_debug_write(struct file *file, const char *buff,
 				cmd_set[cnt] = (uint8_t) result;
 			else
 				dev_info(g_ts->dev, "%s String to oul is fail in cnt = %d, buf_tmp2 = %s\n", 
-						HIMAX_LOG_TAG, cnt, buf_tmp2));
+						HIMAX_LOG_TAG, cnt, buf_tmp2);
 
 			cnt--;
 		}
 
 		dev_info(g_ts->dev, "%s cmd_set[2] = %02X, cmd_set[1] = %02X, cmd_set[0] = %02X\n", 
-				HIMAX_LOG_TAG, cmd_set[2], cmd_set[1], cmd_set[0]));
+				HIMAX_LOG_TAG, cmd_set[2], cmd_set[1], cmd_set[0]);
 	} else {
 		mutual_set_flag = 0;
 	}
@@ -2481,7 +2481,7 @@ static ssize_t himax_proc_flash_write(struct file *filp,
 
 	if (len >= 80) {
 		dev_info(g_ts->dev, "%s %s: no command exceeds 80 chars.\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		return -EFAULT;
 	}
 
@@ -2489,13 +2489,13 @@ static ssize_t himax_proc_flash_write(struct file *filp,
 		return -EFAULT;
 	}
 
-	memset(buf_tmp, 0x0, sizeof(buf_tmp));
+	memset(buf_tmp, 0x0, sizeof(buf_tmp);
 	dev_info(g_ts->dev, "%s %s: buf = %s\n",
 			HIMAX_LOG_TAG, __func__, buf);
 
 	if (g_flash_progress == ONGOING) {
 		dev_err(g_ts->dev, "%s %s: process is busy , return!\n",  HIMAX_LOG_TAG,
-				__func__));
+				__func__);
 		return len;
 	}
 
@@ -2576,7 +2576,7 @@ void himax_ts_flash_func(void)
 
 	msleep(100);
 	dev_info(g_ts->dev, "%s %s: flash_command = %d enter.\n",  HIMAX_LOG_TAG,
-			__func__, flash_command));
+			__func__, flash_command);
 
 	if (flash_command == 1 || flash_command == 2) {
 		g_core_fp.fp_flash_dump_func(flash_command, Flash_Size,
@@ -2585,7 +2585,7 @@ void himax_ts_flash_func(void)
 	}
 
 	dev_info(g_ts->dev, "%s %s: Complete~~~~~~~~~~~~~~~~~~~~~~~\n",  HIMAX_LOG_TAG,
-			__func__));
+			__func__);
 
 	if (flash_command == 2) {
 		struct file *fn;
@@ -2595,14 +2595,14 @@ void himax_ts_flash_func(void)
 
 		if (!IS_ERR(fn)) {
 			dev_info(g_ts->dev, "%s %s create file and ready to write\n", 
-					HIMAX_LOG_TAG, __func__));
+					HIMAX_LOG_TAG, __func__);
 			fn->f_op->write(fn, flash_buffer,
 					Flash_Size * sizeof(uint8_t),
 					&fn->f_pos);
 			filp_close(fn, NULL);
 		} else {
 			dev_err(g_ts->dev, "%s %s Open file failed!\n",  HIMAX_LOG_TAG,
-					__func__));
+					__func__);
 			g_flash_dump_rst = false;
 		}
 	}
@@ -2620,7 +2620,7 @@ static ssize_t himax_sense_on_off_write(struct file *file, const char *buff,
 
 	if (len >= 80) {
 		dev_info(g_ts->dev, "%s %s: no command exceeds 80 chars.\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		return -EFAULT;
 	}
 
@@ -2636,11 +2636,11 @@ static ssize_t himax_sense_on_off_write(struct file *file, const char *buff,
 		if (buf[1] == 's') {
 			g_core_fp.fp_sense_on(0x00);
 			dev_info(g_ts->dev, "%s Sense on re-map on, run sram \n", 
-					HIMAX_LOG_TAG));
+					HIMAX_LOG_TAG);
 		} else {
 			g_core_fp.fp_sense_on(0x01);
 			dev_info(g_ts->dev, "%s Sense on re-map off, run flash \n", 
-					HIMAX_LOG_TAG));
+					HIMAX_LOG_TAG);
 		}
 	} else {
 		dev_info(g_ts->dev, "%s Do nothing \n",
@@ -2673,7 +2673,7 @@ static ssize_t himax_esd_cnt_read(struct file *file, char *buf, size_t len,
 
 		if (copy_to_user(buf, temp_buf, len))
 			dev_info(g_ts->dev, "%s %s,here:%d\n",  HIMAX_LOG_TAG, __func__,
-					__LINE__));
+					__LINE__);
 
 		kfree(temp_buf);
 		HX_PROC_SEND_FLAG = 1;
@@ -2692,7 +2692,7 @@ static ssize_t himax_esd_cnt_write(struct file *file, const char *buff,
 
 	if (len >= 12) {
 		dev_info(g_ts->dev, "%s %s: no command exceeds 80 chars.\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		return -EFAULT;
 	}
 
@@ -2740,7 +2740,7 @@ static ssize_t himax_proc_guest_info_read(struct file *file, char *buf,
 			ret += snprintf(temp_buf + ret, len - ret, "Not Ready\n");
 			if (copy_to_user(buf, temp_buf, len)) {
 				dev_info(g_ts->dev, "%s %s,here:%d\n",  HIMAX_LOG_TAG,
-						__func__, __LINE__));
+						__func__, __LINE__);
 			}
 			kfree(temp_buf);
 			HX_PROC_SEND_FLAG = 1;
@@ -2763,7 +2763,7 @@ static ssize_t himax_proc_guest_info_read(struct file *file, char *buf,
 					ret += snprintf(temp_buf + ret, len - ret, "\n");
 					dev_info(g_ts->dev, "%s str[%d] %s\n", 
 							HIMAX_LOG_TAG, j,
-							g_guest_info_data->g_guest_str[j]));
+							g_guest_info_data->g_guest_str[j]);
 				}
 				ret += snprintf(temp_buf + ret, len - ret, "%s:\n",
 						g_guest_info_item[8]);
@@ -2779,7 +2779,7 @@ static ssize_t himax_proc_guest_info_read(struct file *file, char *buf,
 				ret += snprintf(temp_buf + ret, len - ret, "\n");
 
 				dev_info(g_ts->dev, "%s str[8] %s\n",  HIMAX_LOG_TAG,
-						g_guest_info_data->g_guest_str[8]));
+						g_guest_info_data->g_guest_str[8]);
 
 				ret += snprintf(temp_buf + ret, len - ret, "%s:\n",
 						g_guest_info_item[9]);
@@ -2793,7 +2793,7 @@ static ssize_t himax_proc_guest_info_read(struct file *file, char *buf,
 				ret += snprintf(temp_buf + ret, len - ret, "\n");
 
 				dev_info(g_ts->dev, "%s str[8] %s\n",  HIMAX_LOG_TAG,
-						g_guest_info_data->g_guest_str[9]));
+						g_guest_info_data->g_guest_str[9]);
 			} else if (g_guest_info_data->g_guest_info_type == 0) {
 				for (j = 0; j < 10; j++) {
 					if (j == 3) {
@@ -2820,7 +2820,7 @@ static ssize_t himax_proc_guest_info_read(struct file *file, char *buf,
 		}
 		if (copy_to_user(buf, temp_buf, len)) {
 			dev_info(g_ts->dev, "%s %s,here:%d\n",  HIMAX_LOG_TAG, __func__,
-					__LINE__));
+					__LINE__);
 		}
 		kfree(temp_buf);
 		HX_PROC_SEND_FLAG = 1;
@@ -2840,7 +2840,7 @@ static ssize_t himax_proc_guest_info_write(struct file *file, const char *buff,
 
 	if (len >= 80) {
 		dev_info(g_ts->dev, "%s %s: no command exceeds 80 chars.\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		return -EFAULT;
 	}
 	if (copy_from_user(buf, buff, len))
@@ -2897,7 +2897,7 @@ int himax_touch_proc_init(void)
 			himax_touch_proc_dir, &himax_proc_debug_level_ops);
 	if (himax_proc_debug_level_file == NULL) {
 		dev_err(g_ts->dev, "%s %s: proc debug_level file create failed!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto fail_1;
 	}
 
@@ -2905,7 +2905,7 @@ int himax_touch_proc_init(void)
 						himax_touch_proc_dir, &himax_proc_vendor_ops);
 	if (himax_proc_vendor_file == NULL) {
 		dev_err(g_ts->dev, "%s %s: proc vendor file create failed!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto fail_2;
 	}
 
@@ -2913,7 +2913,7 @@ int himax_touch_proc_init(void)
 					himax_touch_proc_dir, &himax_proc_attn_ops);
 	if (himax_proc_attn_file == NULL) {
 		dev_err(g_ts->dev, "%s %s: proc attn file create failed!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto fail_3;
 	}
 
@@ -2922,7 +2922,7 @@ int himax_touch_proc_init(void)
 			himax_touch_proc_dir, &himax_proc_int_en_ops);
 	if (himax_proc_int_en_file == NULL) {
 		dev_err(g_ts->dev, "%s %s: proc int en file create failed!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto fail_4;
 	}
 
@@ -2931,7 +2931,7 @@ int himax_touch_proc_init(void)
 			himax_touch_proc_dir, &himax_proc_layout_ops);
 	if (himax_proc_layout_file == NULL) {
 		dev_err(g_ts->dev, "%s %s: proc layout file create failed!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto fail_5;
 	}
 
@@ -2939,7 +2939,7 @@ int himax_touch_proc_init(void)
 					himax_touch_proc_dir, &himax_proc_reset_ops);
 	if (himax_proc_reset_file == NULL) {
 		dev_err(g_ts->dev, "%s %s: proc reset file create failed!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto fail_6;
 	}
 
@@ -2948,7 +2948,7 @@ int himax_touch_proc_init(void)
 			himax_touch_proc_dir, &himax_proc_diag_ops);
 	if (himax_proc_diag_file == NULL) {
 		dev_err(g_ts->dev, "%s %s: proc diag file create failed!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto fail_7;
 	}
 
@@ -2957,7 +2957,7 @@ int himax_touch_proc_init(void)
 			himax_touch_proc_dir, &himax_proc_diag_arrange_ops);
 	if (himax_proc_diag_arrange_file == NULL) {
 		dev_err(g_ts->dev, "%s %s: proc diag file create failed!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto fail_7_1;
 	}
 
@@ -2966,7 +2966,7 @@ int himax_touch_proc_init(void)
 			himax_touch_proc_dir, &himax_proc_register_ops);
 	if (himax_proc_register_file == NULL) {
 		dev_err(g_ts->dev, "%s %s: proc register file create failed!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto fail_8;
 	}
 
@@ -2975,7 +2975,7 @@ int himax_touch_proc_init(void)
 			himax_touch_proc_dir, &himax_proc_debug_ops);
 	if (himax_proc_debug_file == NULL) {
 		dev_err(g_ts->dev, "%s %s: proc debug file create failed!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto fail_9;
 	}
 
@@ -2984,7 +2984,7 @@ int himax_touch_proc_init(void)
 			himax_touch_proc_dir, &himax_proc_fw_debug_ops);
 	if (himax_proc_fw_debug_file == NULL) {
 		dev_err(g_ts->dev, "%s %s: proc fw debug file create failed!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto fail_9_1;
 	}
 
@@ -2993,7 +2993,7 @@ int himax_touch_proc_init(void)
 			himax_touch_proc_dir, &himax_proc_dd_debug_ops);
 	if (himax_proc_dd_debug_file == NULL) {
 		dev_err(g_ts->dev, "%s %s: proc DD debug file create failed!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto fail_9_2;
 	}
 
@@ -3002,7 +3002,7 @@ int himax_touch_proc_init(void)
 			himax_touch_proc_dir, &himax_proc_flash_ops);
 	if (himax_proc_flash_dump_file == NULL) {
 		dev_err(g_ts->dev, "%s %s: proc flash dump file create failed!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto fail_10;
 	}
 
@@ -3012,7 +3012,7 @@ int himax_touch_proc_init(void)
 			&himax_proc_sense_on_off_ops);
 	if (himax_proc_SENSE_ON_OFF_file == NULL) {
 		dev_err(g_ts->dev, "%s %s: proc SENSE_ON_OFF file create failed!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto fail_16;
 	}
 #ifdef HX_ESD_RECOVERY
@@ -3022,7 +3022,7 @@ int himax_touch_proc_init(void)
 
 	if (himax_proc_ESD_cnt_file == NULL) {
 		dev_err(g_ts->dev, "%s %s: proc ESD cnt file create failed!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto fail_17;
 	}
 #endif
@@ -3032,7 +3032,7 @@ int himax_touch_proc_init(void)
 
 	if (himax_proc_CRC_test_file == NULL) {
 		dev_err(g_ts->dev, "%s %s: proc CRC test file create failed!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto fail_18;
 	}
 #ifdef HX_TP_PROC_GUEST_INFO
@@ -3042,7 +3042,7 @@ int himax_touch_proc_init(void)
 			&himax_proc_guest_info_ops);
 	if (himax_proc_guest_info_file == NULL) {
 		dev_err(g_ts->dev, "%s %s: proc guest information file create failed!\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		goto fail_19;
 	}
 #endif
@@ -3194,7 +3194,7 @@ int himax_debug_init(void)
 
 	if (!ts->flash_wq) {
 		dev_err(ts->dev, "%s %s: create flash workqueue failed\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		err = -ENOMEM;
 		goto err_create_flash_dump_wq_failed;
 	}
@@ -3217,7 +3217,7 @@ int himax_debug_init(void)
 		create_singlethread_workqueue("himax_guest_info_wq");
 	if (!ts->guest_info_wq) {
 		dev_err(ts->dev, "%s %s: create guest info workqueue failed\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		err = -ENOMEM;
 		goto err_create_guest_info_wq_failed;
 	}
@@ -3228,7 +3228,7 @@ int himax_debug_init(void)
 
 	if (!ts->himax_diag_wq) {
 		dev_err(ts->dev, "%s %s: create diag workqueue failed\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		err = -ENOMEM;
 		goto err_create_diag_wq_failed;
 	}
@@ -3241,7 +3241,7 @@ int himax_debug_init(void)
 
 	if (getMutualBuffer() == NULL) {
 		dev_err(ts->dev, "%s %s: mutual buffer allocate fail failed\n", 
-				HIMAX_LOG_TAG, __func__));
+				HIMAX_LOG_TAG, __func__);
 		return MEM_ALLOC_FAIL;
 	}
 #ifdef HX_TP_PROC_2T2R
@@ -3251,7 +3251,7 @@ int himax_debug_init(void)
 
 		if (getMutualBuffer_2() == NULL) {
 			dev_err(ts->dev, "%s %s: mutual buffer 2 allocate fail failed\n", 
-					HIMAX_LOG_TAG, __func__));
+					HIMAX_LOG_TAG, __func__);
 			return MEM_ALLOC_FAIL;
 		}
 	}
