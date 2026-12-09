@@ -1379,4 +1379,29 @@ config TOUCHSCREEN_ZINITIX
 	  To compile this driver as a module, choose M here: the
 	  module will be called zinitix.
 
+# A21s touchscreen ports (from stock A217m / physwizz A217m)
+
+config TOUCHSCREEN_HIMAX_83112
+	tristate "Himax HX83112 touchscreen (A21s)"
+	depends on INPUT_TOUCHSCREEN && SPI
+	select INPUT_POLLDEV
+	help
+	  Say Y here if you have a Himax HX83112 based touchscreen.
+	  Ported from Samsung stock A21s (4.19) kernel.
+
+config TOUCHSCREEN_NT36525
+	tristate "Novatek NT36525/NT36675 touchscreen (A21s)"
+	depends on INPUT_TOUCHSCREEN && SPI
+	help
+	  Say Y here if you have a Novatek NT36xxx based touchscreen.
+	  Ported from Samsung stock A21s (4.19) kernel.
+
+config TOUCHSCREEN_SYNAPTICS_TD4150
+	tristate "Synaptics TD4150 touchscreen (A21s)"
+	depends on INPUT_TOUCHSCREEN && SPI
+	select REGULATOR
+	help
+	  Say Y here if you have a Synaptics TD4150 based touchscreen.
+	  Ported from Samsung stock A21s (4.19) kernel.
+
 endif
