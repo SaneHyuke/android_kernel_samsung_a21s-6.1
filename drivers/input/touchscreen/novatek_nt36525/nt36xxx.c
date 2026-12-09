@@ -1989,7 +1989,7 @@ static int32_t nvt_ts_probe(struct spi_device *client)
 	int32_t ret = 0;
 	int32_t retry = 0;
 
-	struct nvt_ts_platdata *platdata;
+	struct nvt_ts_platdata *platdata = NULL;
 
 	dev_info(&client->dev, "%s : start\n", __func__);
 

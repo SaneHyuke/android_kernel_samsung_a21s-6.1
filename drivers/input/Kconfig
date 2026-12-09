@@ -206,3 +206,9 @@ endmenu
 
 endmenu
 
+
+config SEC_CMD
+	bool "Samsung sec command interface"
+	default y
+	help
+	  Samsung factory command interface used by touchscreen drivers.

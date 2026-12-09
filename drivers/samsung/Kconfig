@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0
+menu "Samsung platform support"
+
+config SEC_CLASS
+	bool "Samsung sec device class"
+	default y
+	help
+	  Samsung 'sec' device class used by factory/test interfaces.
+
+endmenu
