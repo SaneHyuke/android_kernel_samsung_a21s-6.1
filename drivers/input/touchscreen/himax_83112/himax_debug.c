@@ -56,7 +56,7 @@ int g_min_mutual = 0xFFFF;
 int g_max_self = 0;
 int g_min_self = 0xFFFF;
 
-struct timespec timeStart, timeEnd, timeDelta;
+ktime_t timeStart, timeEnd, timeDelta;
 int g_switch_mode = 0;
 /* =============================================================================================================
 
@@ -892,18 +892,16 @@ void himax_log_touch_event(struct himax_ts_data *ts, int start)
 void himax_log_touch_int_devation(int touched)
 {
 	if (touched == HX_FINGER_ON) {
-		getnstimeofday(&timeStart);
+		timeStart = ktime_get();
 		/*  dev_info(ts->dev, " Irq start time = %ld.%06ld s\n",
 		timeStart.tv_sec, timeStart.tv_nsec/1000); */
 	} else if (touched == HX_FINGER_LEAVE) {
-		getnstimeofday(&timeEnd);
-		timeDelta.tv_nsec =
-			(timeEnd.tv_sec * 1000000000 + timeEnd.tv_nsec) -
-			(timeStart.tv_sec * 1000000000 + timeStart.tv_nsec);
+		timeEnd = ktime_get();
+		timeDelta = ktime_sub(timeEnd, timeStart);
 /*  dev_info(ts->dev, "Irq finish time = %ld.%06ld s\n",
 timeEnd.tv_sec, timeEnd.tv_nsec/1000);*/
 		dev_info(g_ts->dev, "%s Touch latency = %ld us\n",  HIMAX_LOG_TAG,
-				timeDelta.tv_nsec / 1000);
+				ktime_to_us(timeDelta));
 	} else {
 		dev_info(g_ts->dev, "%s %s : wrong input!\n",  HIMAX_LOG_TAG, __func__);
 	}
