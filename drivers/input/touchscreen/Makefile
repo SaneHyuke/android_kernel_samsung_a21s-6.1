@@ -122,6 +122,7 @@ obj-$(CONFIG_TOUCHSCREEN_HIMAX_83112)		+= himax_83112/himax_common.o
 obj-$(CONFIG_TOUCHSCREEN_HIMAX_83112)		+= himax_83112/himax_platform.o
 obj-$(CONFIG_TOUCHSCREEN_HIMAX_83112)		+= himax_83112/himax_ic_HX83112.o
 obj-$(CONFIG_TOUCHSCREEN_HIMAX_83112)		+= himax_83112/himax_ic_incell_core.o
+obj-$(CONFIG_TOUCHSCREEN_HIMAX_83112)		+= himax_83112/himax_inspection.o
 
 obj-$(CONFIG_TOUCHSCREEN_NT36525)		+= novatek_nt36525/nt36xxx.o
 obj-$(CONFIG_TOUCHSCREEN_NT36525)		+= novatek_nt36525/nt36xxx_fw_update.o
@@ -136,6 +137,7 @@ obj-$(CONFIG_TOUCHSCREEN_SYNAPTICS_TD4150)	+= synaptics_td4150/synaptics_tcm_tou
 obj-$(CONFIG_TOUCHSCREEN_SYNAPTICS_TD4150)	+= synaptics_td4150/synaptics_tcm_reflash.o
 obj-$(CONFIG_TOUCHSCREEN_SYNAPTICS_TD4150)	+= synaptics_td4150/synaptics_tcm_recovery.o
 obj-$(CONFIG_TOUCHSCREEN_SYNAPTICS_TD4150)	+= synaptics_td4150/synaptics_tcm_sec_fn.o
+obj-$(CONFIG_TOUCHSCREEN_SYNAPTICS_TD4150)	+= synaptics_td4150/synaptics_tcm_sec_fn_test.o
 obj-$(CONFIG_TOUCHSCREEN_SYNAPTICS_TD4150)	+= synaptics_td4150/synaptics_tcm_diagnostics.o
 obj-$(CONFIG_TOUCHSCREEN_SYNAPTICS_TD4150)	+= synaptics_td4150/synaptics_tcm_testing.o
 obj-$(CONFIG_TOUCHSCREEN_SYNAPTICS_TD4150)	+= synaptics_td4150/synaptics_tcm_zeroflash.o
