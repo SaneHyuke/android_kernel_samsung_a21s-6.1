@@ -182,7 +182,7 @@ static struct bin_attribute bin_attr = {
 static ssize_t recovery_sysfs_romboot_recovery_store(struct device *dev,
 		struct device_attribute *attr, const char *buf, size_t count)
 {
-	int retval;
+	int retval = 0;
 	unsigned int input;
 	struct syna_tcm_hcd *tcm_hcd = recovery_hcd->tcm_hcd;
 
@@ -197,7 +197,7 @@ static ssize_t recovery_sysfs_romboot_recovery_store(struct device *dev,
 
 static int recovery_parse_romboot_ihex(void)
 {
-	int retval;
+	int retval = 0;
 	unsigned char colon;
 	unsigned char *buf;
 	unsigned int addr;
@@ -283,7 +283,7 @@ static int recovery_flash_romboot_command(struct syna_tcm_hcd *tcm_hcd,
 		unsigned int out_size, unsigned char *in,
 		unsigned int in_size)
 {
-	int retval;
+	int retval = 0;
 	unsigned char *payld_buf = NULL;
 	unsigned char *resp_buf = NULL;
 	unsigned int resp_buf_size;
@@ -330,7 +330,7 @@ exit:
 
 static int recovery_flash_romboot_status(struct syna_tcm_hcd *tcm_hcd)
 {
-	int retval;
+	int retval = 0;
 	int idx;
 	unsigned char status;
 
@@ -360,7 +360,7 @@ static int recovery_flash_romboot_status(struct syna_tcm_hcd *tcm_hcd)
 
 static int recovery_flash_romboot_erase(struct syna_tcm_hcd *tcm_hcd)
 {
-	int retval;
+	int retval = 0;
 
 	LOGN(tcm_hcd->pdev->dev.parent,
 			"%s", __func__);
@@ -392,7 +392,7 @@ static int recovery_flash_romboot_erase(struct syna_tcm_hcd *tcm_hcd)
 static int recovery_flash_romboot_reprogram(struct syna_tcm_hcd *tcm_hcd,
 		unsigned char *image_buf, unsigned int image_size)
 {
-	int retval;
+	int retval = 0;
 	int idx;
 	unsigned short img_header;
 	unsigned int pages;
@@ -454,7 +454,7 @@ static int recovery_flash_romboot_reprogram(struct syna_tcm_hcd *tcm_hcd,
 
 static void recovery_do_romboot_recovery(struct syna_tcm_hcd *tcm_hcd)
 {
-	int retval;
+	int retval = 0;
 	unsigned int image_size;
 	unsigned char *out_buf = NULL;
 
@@ -534,7 +534,7 @@ do_program_exit:
 static ssize_t recovery_sysfs_f35_recovery_store(struct device *dev,
 		struct device_attribute *attr, const char *buf, size_t count)
 {
-	int retval;
+	int retval = 0;
 	unsigned int input;
 	struct syna_tcm_hcd *tcm_hcd = recovery_hcd->tcm_hcd;
 
@@ -587,7 +587,7 @@ static ssize_t recovery_sysfs_ihex_store(struct file *data_file,
 		struct kobject *kobj, struct bin_attribute *attributes,
 		char *buf, loff_t pos, size_t count)
 {
-	int retval;
+	int retval = 0;
 	struct syna_tcm_hcd *tcm_hcd = recovery_hcd->tcm_hcd;
 
 	mutex_lock(&tcm_hcd->extif_mutex);
@@ -616,7 +616,7 @@ exit:
 
 static int recovery_device_reset(void)
 {
-	int retval;
+	int retval = 0;
 	unsigned char command;
 	struct syna_tcm_hcd *tcm_hcd = recovery_hcd->tcm_hcd;
 	const struct syna_tcm_board_data *bdata = tcm_hcd->hw_if->bdata;
@@ -670,7 +670,7 @@ static int recovery_add_romboot_data_entry(unsigned char data)
 
 static int recovery_add_padding(unsigned int *words)
 {
-	int retval;
+	int retval = 0;
 	unsigned int padding;
 	struct syna_tcm_hcd *tcm_hcd = recovery_hcd->tcm_hcd;
 
@@ -701,7 +701,7 @@ static int recovery_add_padding(unsigned int *words)
 
 static int recovery_parse_f35_ihex(void)
 {
-	int retval;
+	int retval = 0;
 	unsigned char colon;
 	unsigned char *buf;
 	unsigned int addr;
@@ -802,7 +802,7 @@ static int recovery_parse_f35_ihex(void)
 
 static int recovery_check_status(void)
 {
-	int retval;
+	int retval = 0;
 	unsigned char status;
 	struct syna_tcm_hcd *tcm_hcd = recovery_hcd->tcm_hcd;
 
@@ -830,7 +830,7 @@ static int recovery_check_status(void)
 
 static int recovery_write_flash(void)
 {
-	int retval;
+	int retval = 0;
 	unsigned char *data_ptr;
 	unsigned int chunk_buf_size;
 	unsigned int chunk_data_size;
@@ -888,7 +888,7 @@ static int recovery_write_flash(void)
 
 static int recovery_poll_erase_completion(void)
 {
-	int retval;
+	int retval = 0;
 	unsigned char status;
 	unsigned char command;
 	unsigned char data_base;
@@ -973,7 +973,7 @@ exit:
 
 static int recovery_erase_flash(void)
 {
-	int retval;
+	int retval = 0;
 	unsigned char command;
 	struct syna_tcm_hcd *tcm_hcd = recovery_hcd->tcm_hcd;
 
@@ -1012,7 +1012,7 @@ static int recovery_erase_flash(void)
 
 static int recovery_set_up_recovery_mode(void)
 {
-	int retval;
+	int retval = 0;
 	struct syna_tcm_hcd *tcm_hcd = recovery_hcd->tcm_hcd;
 	const struct syna_tcm_board_data *bdata = tcm_hcd->hw_if->bdata;
 
@@ -1055,7 +1055,7 @@ static int recovery_set_up_recovery_mode(void)
 
 static int recovery_do_f35_recovery(void)
 {
-	int retval;
+	int retval = 0;
 	struct rmi_pdt_entry p_entry;
 	struct syna_tcm_hcd *tcm_hcd = recovery_hcd->tcm_hcd;
 
@@ -1168,7 +1168,7 @@ static int recovery_do_f35_recovery(void)
 
 static int recovery_init(struct syna_tcm_hcd *tcm_hcd)
 {
-	int retval;
+	int retval = 0;
 	int idx;
 
 	recovery_hcd = kzalloc(sizeof(*recovery_hcd), GFP_KERNEL);
@@ -1281,7 +1281,7 @@ exit:
 
 static int recovery_reinit(struct syna_tcm_hcd *tcm_hcd)
 {
-	int retval;
+	int retval = 0;
 
 	if (!recovery_hcd) {
 		retval = recovery_init(tcm_hcd);

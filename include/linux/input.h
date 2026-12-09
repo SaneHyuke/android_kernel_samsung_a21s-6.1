@@ -596,3 +596,7 @@ int input_ff_create_memless(struct input_dev *dev, void *data,
 #ifndef INPUT_FEATURE_ENABLE_SETTINGS_AOT
 #define INPUT_FEATURE_ENABLE_SETTINGS_AOT	BIT(0)
 #endif
+
+#ifndef KEY_INT_CANCEL
+#define KEY_INT_CANCEL 0x2be /* Samsung touch event skip */
+#endif
