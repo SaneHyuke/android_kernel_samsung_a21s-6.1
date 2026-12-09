@@ -1362,8 +1362,14 @@ bool himax_ts_diag_func(void)
 /* 1:common dsram,2:100 frame Max,3:N-(N-1)frame */
 	int dsram_type = 0;
 	char temp_buf[20];
-	char write_buf[total_size * 3];
+	char write_buf[1024];
 	int retry = 10;
+
+	if (total_size * 3 > sizeof(write_buf)) {
+		dev_err(ts->dev, "%s %s: raw buffer too large (%d)\n",
+				HIMAX_LOG_TAG, __func__, total_size * 3);
+		return false;
+	}
 
 	mutual_data = NULL;
 	mutual_data_new = NULL;
@@ -1474,19 +1480,19 @@ bool himax_ts_diag_func(void)
 			memset(temp_buf, '\0', sizeof(temp_buf));
 
 			if (i == (x_channel * y_channel - 1)) {
-				snprintf(temp_buf, sizeof(temp_buf, "%4d\t",
+				snprintf(temp_buf, sizeof(temp_buf), "%4d\t",
 					mutual_data[i]);
-				snprintf(temp_buf, sizeof(temp_buf, "%4d\n",
+				snprintf(temp_buf, sizeof(temp_buf), "%4d\n",
 					self_data[x_channel + y_channel - 1]);
 				dev_info(ts->dev, "%s %s :i = %d 3\n",  HIMAX_LOG_TAG,
 						__func__, i);
 			} else if (i % x_channel == (x_channel - 1)) {
-				snprintf(temp_buf, sizeof(temp_buf, "%4d\t",
+				snprintf(temp_buf, sizeof(temp_buf), "%4d\t",
 					 mutual_data[i]);
-				snprintf(temp_buf, sizeof(temp_buf, "%4d\n",
+				snprintf(temp_buf, sizeof(temp_buf), "%4d\n",
 					 self_data[x_channel + (i / x_channel) + 1]);
 			} else {
-				snprintf(temp_buf, sizeof(temp_buf, "%4d\t",
+				snprintf(temp_buf, sizeof(temp_buf), "%4d\t",
 					mutual_data[i]);
 			}
 //			have to check later
@@ -1496,10 +1502,10 @@ bool himax_ts_diag_func(void)
 		for (i = 0; i < x_channel; i++) {
 			memset(temp_buf, '\0', sizeof(temp_buf));
 			if (i == x_channel - 1)
-				snprintf(temp_buf, sizeof(temp_buf, "%4d\n",
+				snprintf(temp_buf, sizeof(temp_buf), "%4d\n",
 					self_data[i]);
 			else
-				snprintf(temp_buf, sizeof(temp_buf, "%4d\t",
+				snprintf(temp_buf, sizeof(temp_buf), "%4d\t",
 					 self_data[i]);
 //			have to check later
 //			strlcat(&write_buf[(i + x_channel * y_channel) * strlen(temp_buf)], temp_buf, strlen(temp_buf));
@@ -1509,8 +1515,8 @@ bool himax_ts_diag_func(void)
 		if (!IS_ERR(diag_sram_fn)) {
 			dev_info(ts->dev, "%s %s create file and ready to write\n", 
 					HIMAX_LOG_TAG, __func__);
-			diag_sram_fn->f_op->write(diag_sram_fn, write_buf,
-						sizeof(write_buf), &diag_sram_fn->f_pos);
+			kernel_write(diag_sram_fn, write_buf,
+						total_size * 3, &diag_sram_fn->f_pos);
 			write_counter++;
 
 			if (write_counter < write_max_count) {
