@@ -74,46 +74,6 @@ int __weak secdbg_mode_enter_upload(void)
 	return 0;
 }
 
-/*
- * Downstream exynos-iommu.c helpers: the 4.19 IOMMU driver is not ported
- * yet, so the iovmm layer gets no-op stubs for now.
- */
-int __weak exynos_iommu_map_userptr(struct iommu_domain *dom, unsigned long addr,
-				   dma_addr_t iova, size_t size, int prot)
-{
-	return -ENOSYS;
-}
-
-void __weak exynos_iommu_unmap_userptr(struct iommu_domain *dom,
-				      dma_addr_t iova, size_t size)
-{
-}
-
-int __weak exynos_iommu_add_fault_handler(struct device *dev,
-					 iommu_fault_handler_t handler,
-					 void *token)
-{
-	return -ENOSYS;
-}
-
-int __weak exynos_iommu_init_event_log(struct exynos_iommu_event_log *log,
-				      unsigned int log_len)
-{
-	return -ENOSYS;
-}
-
-void __weak iommu_add_log_to_debugfs(struct dentry *debugfs_root,
-				    struct exynos_iommu_event_log *log,
-				    const char *name)
-{
-}
-
-void __weak iovmm_add_log_to_debugfs(struct dentry *debugfs_root,
-				    struct exynos_iommu_event_log *log,
-				    const char *name)
-{
-}
-
 /* Downstream DWC3 OTG state machine (drivers/usb/dwc3/otg.c) is not ported
  * yet; dwc3-exynos references these two entry points.
  */
