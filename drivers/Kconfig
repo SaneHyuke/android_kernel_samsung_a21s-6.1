@@ -240,3 +240,5 @@ source "drivers/peci/Kconfig"
 source "drivers/hte/Kconfig"
 
 endmenu
+
+source "drivers/sensorhub/Kconfig"

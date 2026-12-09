@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-2.0
+menu "Samsung sensor hub / grip sensors"
+
+config SENSORS_ISG5320A
+	tristate "ISG5320A grip sensor"
+	depends on I2C
+	help
+	  IMAGIS ISG5320A grip sensor (A21s).
+
+config SENSORS_ISG5320A_SUB
+	tristate "ISG5320A grip sub sensor"
+	depends on I2C
+	help
+	  IMAGIS ISG5320A sub grip sensor (A21s).
+
+endmenu
