@@ -42,7 +42,7 @@
 #define FW_BIN_PANEL_ID		(FW_BIN_SEC_INFO + 4)
 #define FW_BIN_VERSION		(FW_BIN_SEC_INFO + 5)
 
-static struct timeval start, end;
+static ktime_t start, end;
 const struct firmware *fw_entry = NULL;
 static size_t fw_need_write_size = 0;
 static uint8_t *fwbuf = NULL;
@@ -902,7 +902,7 @@ static int32_t nvt_download_firmware_hw_crc(void)
 	uint8_t retry = 0;
 	int32_t ret = 0;
 
-	do_gettimeofday(&start);
+	start = ktime_get();
 
 	while (1) {
 		/* bootloader reset to reset MCU */
@@ -951,7 +951,7 @@ fail:
 		}
 	}
 
-	do_gettimeofday(&end);
+	end = ktime_get();
 
 	return ret;
 }
@@ -969,7 +969,7 @@ static int32_t nvt_download_firmware(void)
 	uint8_t retry = 0;
 	int32_t ret = 0;
 
-	do_gettimeofday(&start);
+	start = ktime_get();
 
 	while (1) {
 		/*
@@ -1030,7 +1030,7 @@ fail:
 		}
 	}
 
-	do_gettimeofday(&end);
+	end = ktime_get();
 
 	return ret;
 }
@@ -1077,7 +1077,7 @@ int32_t nvt_update_firmware(const char *firmware_name)
 	}
 
 	dev_info(&ts->client->dev, "%s: Update firmware success! <%ld us>\n",
-			__func__, (end.tv_sec - start.tv_sec)*1000000L + (end.tv_usec - start.tv_usec));
+			__func__, ktime_to_us(ktime_sub(end, start)));
 
 	/* Get FW Info */
 	ret = nvt_get_fw_info();
@@ -1217,7 +1217,7 @@ int nvt_ts_fw_update_from_ums(struct nvt_ts_data *ts)
 			}
 
 			dev_info(&ts->client->dev,"Update firmware success! <%ld us>\n",
-					(end.tv_sec - start.tv_sec)*1000000L + (end.tv_usec - start.tv_usec));
+					ktime_to_us(ktime_sub(end, start)));
 
 			/* Get FW Info */
 			ret = nvt_get_fw_info();
