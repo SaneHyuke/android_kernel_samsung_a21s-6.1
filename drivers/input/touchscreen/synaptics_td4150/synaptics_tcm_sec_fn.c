@@ -54,9 +54,9 @@ void sec_run_rawdata(struct syna_tcm_hcd *tcm_hcd)
 	memset(&mode, 0x00, sizeof(struct sec_factory_test_mode));
 	tcm_hcd->tsp_dump_lock = true;
 
-	input_raw_data_clear();
+	/* 6.1: input_raw_data_clear() not available */
 
-	input_raw_info(true, tcm_hcd->pdev->dev.parent, "%s: start ##\n", __func__);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s: start ##\n", __func__);
 
 	if (run_test(tcm_hcd, &mode, TEST_PT7_DYNAMIC_RANGE)) {
 		dev_err(tcm_hcd->pdev->dev.parent, "%s cp error\n", __func__);
@@ -74,7 +74,7 @@ void sec_run_rawdata(struct syna_tcm_hcd *tcm_hcd)
 	}
 
 out:
-	input_raw_info(true, tcm_hcd->pdev->dev.parent, "%s: done ##\n", __func__);
+	dev_info(tcm_hcd->pdev->dev.parent, "%s: done ##\n", __func__);
 	tcm_hcd->tsp_dump_lock = false;
 }
 
