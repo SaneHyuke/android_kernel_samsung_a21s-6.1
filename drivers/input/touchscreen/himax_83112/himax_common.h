@@ -45,7 +45,6 @@
 #include <linux/fb.h>
 #elif defined(CONFIG_HAS_EARLYSUSPEND)
 /* earlysuspend infrastructure removed in 6.1 */
-#endif
 
 /* 6.1: input_info/input_err were removed; map to dev_info/dev_err */
 #ifndef input_info
