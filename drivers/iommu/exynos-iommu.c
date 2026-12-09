@@ -15,6 +15,7 @@
 #include <linux/highmem.h>
 #include <linux/io.h>
 #include <linux/iommu.h>
+#include <linux/dma-direct.h>
 #include <linux/interrupt.h>
 #include <linux/kmemleak.h>
 #include <linux/list.h>
@@ -1477,6 +1478,9 @@ int sysmmu_set_prefetch_buffer_property(struct device *dev,
 
 	return 0;
 }
+
+extern int of_dma_get_range(struct device_node *np,
+			    const struct bus_dma_region **map);
 
 static int __init exynos_iommu_create_domain(void)
 {
