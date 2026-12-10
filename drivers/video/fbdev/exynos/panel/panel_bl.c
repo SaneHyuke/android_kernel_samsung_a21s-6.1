@@ -642,9 +642,9 @@ int aor_interpolation_2(unsigned int *brt_tbl,
 		aor = disp_div64(vtotal * aor_ratio + 5 * disp_pow(10, 3), disp_pow(10, 4));
 	}
 
-	pr_debug("aor: brightness %3d.%02d aor([%d]%2lld.%02lld(0x%04X) [%d]%2lld.%02lld(0x%04X)) aor(%2lld.%02lld %3lld %04X) vtotal %d\n",
-			brightness / 100, brightness % 100, upper_idx, upper_aor_ratio / 100, upper_aor_ratio % 100, upper_aor,
-			lower_idx, lower_aor_ratio / 100, lower_aor_ratio % 100, lower_aor,
+	pr_debug("aor: brightness %3d.%02d aor([%d]%2lld.%02lld(0x%04llX) [%d]%2lld.%02lld(0x%04llX)) aor(%2lld.%02lld %3lld %04X) vtotal %d\n",
+			brightness / 100, brightness % 100, upper_idx, upper_aor_ratio / 100, upper_aor_ratio % 100, (unsigned long long)upper_aor,
+			lower_idx, lower_aor_ratio / 100, lower_aor_ratio % 100, (unsigned long long)lower_aor,
 			aor_ratio / disp_pow(10, 2), aor_ratio % disp_pow(10, 2), aor, (int)aor, vtotal);
 
 	return (int)aor;
