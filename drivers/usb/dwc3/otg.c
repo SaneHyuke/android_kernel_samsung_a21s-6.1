@@ -386,7 +386,7 @@ static int dwc3_otg_start_host(struct otg_fsm *fsm, int on)
 		}
 
 		platform_device_del(dwc->xhci);
-		dwc->xhci->dev.p->dead = 0;
+		/* 6.1: device_private is opaque; re-add workaround removed. */
 
 err2:
 		ret = dwc3_otg_phy_enable(fsm, 0, on);
@@ -448,7 +448,7 @@ static int dwc3_otg_start_gadget(struct otg_fsm *fsm, int on)
 err2:
 		ret = dwc3_otg_phy_enable(fsm, 0, on);
 err1:
-		pm_relax(dotg->wakelock);
+		__pm_relax(dotg->wakelock);
 	}
 
 	return ret;

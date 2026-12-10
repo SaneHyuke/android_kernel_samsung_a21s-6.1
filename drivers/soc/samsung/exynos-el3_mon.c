@@ -103,7 +103,8 @@ static int  __init exynos_set_debug_mem(void)
 
 	/* to map & flush memory */
 	memset(smc_debug_mem, 0x00, size);
-	__flush_dcache_area(smc_debug_mem, size);
+	dcache_clean_poc((unsigned long)smc_debug_mem,
+			(unsigned long)smc_debug_mem + size);
 
 	phys = (char *)virt_to_phys(smc_debug_mem);
 	pr_err("%s: alloc kmem for smc_dbg virt: 0x%p phys: 0x%p size: %d.\n",
@@ -160,7 +161,8 @@ static void exynos_smart_exception_handler(unsigned int id,
 				&& !(offset % 0x8) && (smc_debug_mem)) {
 
 			/* Invalidate smc_debug_mem for cache coherency */
-			__inval_dcache_area(smc_debug_mem, PAGE_SIZE * 2);
+			dcache_inval_poc((unsigned long)smc_debug_mem,
+				(unsigned long)smc_debug_mem + PAGE_SIZE * 2);
 
 			tmp = (unsigned long)smc_debug_mem;
 			tmp += (unsigned long)offset;
