@@ -79,25 +79,3 @@ int secdbg_mode_enter_upload(void)
 	return secdbg_force_upload;
 }
 
-/* Downstream DWC3 OTG state machine (drivers/usb/dwc3/otg.c) is not ported
- * yet; dwc3-exynos references these two entry points.
- */
-struct otg_fsm;
-
-void __weak dwc3_otg_run_sm(struct otg_fsm *fsm)
-{
-}
-
-int __weak dwc3_otg_phy_enable(struct otg_fsm *fsm, int owner, bool on)
-{
-	return 0;
-}
-
-/* Downstream dwc3 otg helper used by the USB DRD PHY EOM debugfs attr.
- * Real implementation disables U1/U2 via DCTL and returns dwc->level_val.
- * Stub returns 0 (= Gen2 path in the caller).
- */
-u32 __weak get_speed_and_disu1u2(void)
-{
-	return 0;
-}

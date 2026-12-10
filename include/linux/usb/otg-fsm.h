@@ -175,6 +175,8 @@ struct otg_fsm {
 	int b_ase0_brst_tmout;
 	int a_bidl_adis_tmout;
 
+	int reset;
+
 	struct otg_fsm_ops *ops;
 	struct usb_otg *otg;
 

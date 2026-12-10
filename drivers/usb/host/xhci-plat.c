@@ -30,6 +30,11 @@ static struct hc_driver __read_mostly xhci_plat_hc_driver;
 static int xhci_plat_setup(struct usb_hcd *hcd);
 static int xhci_plat_start(struct usb_hcd *hcd);
 
+/* Downstream Samsung USB port-power coordination (otg.c / DisplayPort). */
+#define PORTSC_OFFSET	0x430
+void __iomem		*usb3_portsc;
+static u32 pp_set_delayed;
+
 static const struct xhci_driver_overrides xhci_plat_overrides __initconst = {
 	.extra_priv_size = sizeof(struct xhci_plat_priv),
 	.reset = xhci_plat_setup,
@@ -99,8 +104,43 @@ static int xhci_plat_setup(struct usb_hcd *hcd)
 	return xhci_gen_setup(hcd, xhci_plat_quirks);
 }
 
+void xhci_portsc_power_off(void __iomem *portsc, u32 on, u32 prt)
+{
+	u32 reg;
+
+	reg = readl(portsc);
+
+	if (on)
+		reg |= PORT_POWER;
+	else
+		reg &= ~PORT_POWER;
+
+	writel(reg, portsc);
+	reg = readl(portsc);
+
+	pr_info("power %s portsc, reg = 0x%x addr = %p\n",
+		on ? "on" : "off", reg, portsc);
+}
+
+int xhci_portsc_set(int on)
+{
+	if (usb3_portsc != NULL && !on) {
+		xhci_portsc_power_off(usb3_portsc, 0, 2);
+		pp_set_delayed = 0;
+		return 0;
+	}
+
+	if (!on)
+		pp_set_delayed = 1;
+
+	pr_info("%s, usb3_portsc is NULL\n", __func__);
+	return -EIO;
+}
+EXPORT_SYMBOL(xhci_portsc_set);
+
 static int xhci_plat_start(struct usb_hcd *hcd)
 {
+	usb3_portsc = hcd->regs + PORTSC_OFFSET;
 	xhci_priv_plat_start(hcd);
 	return xhci_run(hcd);
 }
@@ -454,6 +494,7 @@ static int xhci_plat_remove(struct platform_device *dev)
 	struct usb_hcd *shared_hcd = xhci->shared_hcd;
 
 	xhci->xhc_state |= XHCI_STATE_REMOVING;
+	usb3_portsc = NULL;
 	pm_runtime_get_sync(&dev->dev);
 
 	if (shared_hcd) {

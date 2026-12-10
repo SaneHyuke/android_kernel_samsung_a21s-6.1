@@ -651,6 +651,14 @@
 #define DWC3_OEVTEN_BDEVSESSVLDDETEN	BIT(9)
 #define DWC3_OEVTEN_BDEVVBUSCHNGEN	BIT(8)
 
+/* Aliases matching the downstream Samsung otg.c naming. */
+#define DWC3_OTG_OCTL_PERIMODE		DWC3_OCTL_PERIMODE
+#define DWC3_OTG_OSTS_BSESVALID		DWC3_OSTS_BSESVLD
+#define DWC3_OTG_OSTS_CONIDSTS		DWC3_OSTS_CONIDSTS
+#define DWC3_OEVTEN_OTGCONIDSTSCHNGEVNT	DWC3_OEVTEN_CONIDSTSCHNGEN
+#define DWC3_OEVTEN_OTGBDEVVBUSCHNGEVNT	DWC3_OEVTEN_BDEVVBUSCHNGEN
+#define DWC3_OEVT_CLEAR_ALL		(~DWC3_OEVT_DEVICEMODE)
+
 /* OTG Status Register */
 #define DWC3_OSTS_DEVRUNSTP		BIT(13)
 #define DWC3_OSTS_XHCIRUNSTP		BIT(12)
@@ -1149,6 +1157,8 @@ struct dwc3_scratchpad_array {
  *		    fifo resized.
  * @debug_root: root debugfs directory for this device to put its files in.
  */
+struct dwc3_otg;
+
 struct dwc3 {
 	struct work_struct	drd_work;
 	struct dwc3_trb		*ep0_trb;
@@ -1160,6 +1170,9 @@ struct dwc3 {
 	dma_addr_t		scratch_addr;
 	struct dwc3_request	ep0_usb_req;
 	struct completion	ep0_in_setup;
+
+	/* signaled when gadget soft-disconnect completes (downstream otg.c) */
+	struct completion	disconnect;
 
 	/* device lock */
 	spinlock_t		lock;
@@ -1202,6 +1215,15 @@ struct dwc3 {
 	enum usb_dr_mode	dr_mode;
 	u32			current_dr_role;
 	u32			desired_dr_role;
+
+	/* Downstream Samsung OTG (otg.c) state */
+	struct dwc3_otg		*dotg;
+	bool			vbus_state;
+	int			level_val;
+	bool			is_not_vbus_pad;
+	struct workqueue_struct	*int_qos_lock_wq;
+	struct work_struct	int_qos_work;
+
 	struct extcon_dev	*edev;
 	struct notifier_block	edev_nb;
 	enum usb_phy_interface	hsphy_mode;
@@ -1556,6 +1578,8 @@ struct dwc3_gadget_ep_cmd_params {
 /* prototypes */
 void dwc3_set_prtcap(struct dwc3 *dwc, u32 mode, bool ignore_susphy);
 void dwc3_set_mode(struct dwc3 *dwc, u32 mode);
+int dwc3_core_init(struct dwc3 *dwc);
+void dwc3_core_exit(struct dwc3 *dwc);
 u32 dwc3_core_fifo_space(struct dwc3_ep *dep, u8 type);
 
 #define DWC3_IP_IS(_ip)							\
@@ -1617,6 +1641,7 @@ static inline void dwc3_host_exit(struct dwc3 *dwc)
 #if IS_ENABLED(CONFIG_USB_DWC3_GADGET) || IS_ENABLED(CONFIG_USB_DWC3_DUAL_ROLE)
 int dwc3_gadget_init(struct dwc3 *dwc);
 void dwc3_gadget_exit(struct dwc3 *dwc);
+void dwc3_gadget_disconnect_proc(struct dwc3 *dwc);
 int dwc3_gadget_set_test_mode(struct dwc3 *dwc, int mode);
 int dwc3_gadget_get_link_state(struct dwc3 *dwc);
 int dwc3_gadget_set_link_state(struct dwc3 *dwc, enum dwc3_link_state state);
@@ -1652,8 +1677,10 @@ static inline void dwc3_gadget_clear_tx_fifos(struct dwc3 *dwc)
 #if IS_ENABLED(CONFIG_USB_DWC3_DUAL_ROLE)
 int dwc3_drd_init(struct dwc3 *dwc);
 void dwc3_drd_exit(struct dwc3 *dwc);
-void dwc3_otg_init(struct dwc3 *dwc);
+int dwc3_otg_init(struct dwc3 *dwc);
 void dwc3_otg_exit(struct dwc3 *dwc);
+int dwc3_otg_start(struct dwc3 *dwc);
+void dwc3_otg_stop(struct dwc3 *dwc);
 void dwc3_otg_update(struct dwc3 *dwc, bool ignore_idstatus);
 void dwc3_otg_host_init(struct dwc3 *dwc);
 #else
@@ -1661,9 +1688,13 @@ static inline int dwc3_drd_init(struct dwc3 *dwc)
 { return 0; }
 static inline void dwc3_drd_exit(struct dwc3 *dwc)
 { }
-static inline void dwc3_otg_init(struct dwc3 *dwc)
-{ }
+static inline int dwc3_otg_init(struct dwc3 *dwc)
+{ return 0; }
 static inline void dwc3_otg_exit(struct dwc3 *dwc)
+{ }
+static inline int dwc3_otg_start(struct dwc3 *dwc)
+{ return 0; }
+static inline void dwc3_otg_stop(struct dwc3 *dwc)
 { }
 static inline void dwc3_otg_update(struct dwc3 *dwc, bool ignore_idstatus)
 { }

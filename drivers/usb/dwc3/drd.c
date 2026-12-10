@@ -164,6 +164,7 @@ out:
 	return irq;
 }
 
+#if 0 /* downstream: otg.c provides dwc3_otg_init/exit (matches stock) */
 void dwc3_otg_init(struct dwc3 *dwc)
 {
 	u32 reg;
@@ -190,6 +191,7 @@ void dwc3_otg_exit(struct dwc3 *dwc)
 	/* clear all events */
 	dwc3_otg_clear_events(dwc);
 }
+#endif
 
 /* should be called before Host controller driver is started */
 void dwc3_otg_host_init(struct dwc3 *dwc)
