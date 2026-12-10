@@ -602,11 +602,11 @@ int aor_interpolation(unsigned int *brt_tbl, unsigned int *lum_tbl,
 		aor = disp_pow_round(vtotal * aor_ratio, 4) / disp_pow(10, 4);
 	}
 
-	pr_debug("aor: brightness %3d.%02d lum %3lld aor %2lld.%02lld, vbase_lum %3lld.%04lld, intrp_brt %3lld.%03lld, aor(%2lld.%02lld %3lld %04X)\n",
+	pr_debug("aor: brightness %3d.%02d lum %3llu aor %2llu.%02llu, vbase_lum %3llu.%04llu, intrp_brt %3llu.%03llu, aor(%2llu.%02llu %3llu %04X)\n",
 			brightness / 100, brightness % 100, upper_lum / 100, upper_aor_ratio / 100, upper_aor_ratio % 100,
 			vbase_lum / disp_pow(10, 4), vbase_lum % disp_pow(10, 4),
 			intrp_brt / disp_pow(10, 6), intrp_brt % disp_pow(10, 6) / disp_pow(10, 3),
-			aor_ratio / disp_pow(10, 2), aor_ratio % disp_pow(10, 2), aor, (int)aor);
+			aor_ratio / disp_pow(10, 2), aor_ratio % disp_pow(10, 2), (unsigned long long)aor, (int)aor);
 
 	return (int)aor;
 }
@@ -642,10 +642,10 @@ int aor_interpolation_2(unsigned int *brt_tbl,
 		aor = disp_div64(vtotal * aor_ratio + 5 * disp_pow(10, 3), disp_pow(10, 4));
 	}
 
-	pr_debug("aor: brightness %3d.%02d aor([%d]%2lld.%02lld(0x%04llX) [%d]%2lld.%02lld(0x%04llX)) aor(%2lld.%02lld %3lld %04X) vtotal %d\n",
+	pr_debug("aor: brightness %3d.%02d aor([%d]%2llu.%02llu(0x%04llX) [%d]%2llu.%02llu(0x%04llX)) aor(%2llu.%02llu %3llu %04X) vtotal %d\n",
 			brightness / 100, brightness % 100, upper_idx, upper_aor_ratio / 100, upper_aor_ratio % 100, (unsigned long long)upper_aor,
 			lower_idx, lower_aor_ratio / 100, lower_aor_ratio % 100, (unsigned long long)lower_aor,
-			aor_ratio / disp_pow(10, 2), aor_ratio % disp_pow(10, 2), aor, (int)aor, vtotal);
+			aor_ratio / disp_pow(10, 2), aor_ratio % disp_pow(10, 2), (unsigned long long)aor, (int)aor, vtotal);
 
 	return (int)aor;
 }
