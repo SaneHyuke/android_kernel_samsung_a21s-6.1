@@ -1,0 +1,141 @@
+name: Build A21s Kernel (Odin package)
+
+on:
+  workflow_dispatch:
+    inputs:
+      CLANG_DIR:
+        description: 'Caminho do clang (opcional, ex: $HOME/clang)'
+        required: false
+        default: ''
+        type: string
+      boot_image_path:
+        description: 'Caminho de um boot.img pronto para empacotar no tar (opcional)'
+        required: false
+        default: ''
+        type: string
+
+jobs:
+  build:
+    name: Build (A21s / SM-A217) - Odin package
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Set Timezone
+      run: sudo ln -sf /usr/share/zoneinfo/America/Sao_Paulo /etc/localtime
+
+    - uses: actions/checkout@v5
+      with:
+        fetch-depth: 1
+
+    - name: Free disk space
+      run: |
+        sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL 2>/dev/null || true
+        sudo apt-get clean
+        df -h /
+
+    - name: Prepare Dependencies
+      run: |
+        sudo apt update -y
+        sudo apt install -y \
+          lz4 bc bison flex cpio rsync python-is-python3 zip tar gzip \
+          device-tree-compiler build-essential libssl-dev libelf-dev \
+          clang lld llvm dwarves
+
+    - name: Fetch toolchain (clang-r614150)
+      if: ${{ inputs.CLANG_DIR == '' }}
+      continue-on-error: true
+      run: |
+        git clone --depth=1 https://github.com/SaneHyuke/toolchains.git "$HOME/toolchains" || true
+        if [ -x "$HOME/toolchains/fetch-clang.sh" ]; then
+          CLANG_VERSION=clang-r614150 "$HOME/toolchains/fetch-clang.sh" clang-r614150 || true
+        fi
+        if [ -x "$HOME/toolchains/clang/host/linux-x86/clang-r614150/bin/clang" ]; then
+          echo "CLANG_DIR=$HOME/toolchains/clang/host/linux-x86/clang-r614150" >> "$GITHUB_ENV"
+        fi
+
+    - name: Show clang version
+      run: |
+        if [ -n "${{ inputs.CLANG_DIR }}" ]; then
+          "${{ inputs.CLANG_DIR }}/bin/clang" --version || true
+        elif [ -n "${CLANG_DIR:-}" ]; then
+          "$CLANG_DIR/bin/clang" --version || true
+        else
+          clang --version || true
+          ld.lld --version || true
+        fi
+
+    - name: Build Kernel
+      env:
+        CLANG_DIR_INPUT: ${{ inputs.CLANG_DIR }}
+      run: |
+        set -o pipefail
+        if [ -n "$CLANG_DIR_INPUT" ]; then
+          export CLANG_DIR="$CLANG_DIR_INPUT"
+        fi
+        export BUILD_DATE=$(date +%Y%m%d_%H%M%S_%3N)
+        export GITHEAD=$(git rev-parse --short HEAD)
+        export JOBS=4
+
+        chmod +x build_kernel.sh tools/pack_anykernel.sh
+        bash build_kernel.sh 2>&1 | tee build.log
+
+        if [ ! -f arch/arm64/boot/Image.gz ]; then
+          echo "No Image.gz found, bail."
+          exit 1
+        fi
+
+    - name: Upload build log
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: build-log-a21s-${{ github.sha }}-${{ github.run_attempt }}
+        path: build.log
+        if-no-files-found: ignore
+
+    - name: Cook Odin package (tar)
+      shell: bash
+      env:
+        BOOT_IMAGE_PATH: ${{ inputs.boot_image_path }}
+      run: |
+        set -euo pipefail
+        GITHEAD=$(git rev-parse --short HEAD 2>/dev/null || echo "local")
+        BUILD_DATE=${BUILD_DATE:-$(date +%Y%m%d_%H%M%S)}
+        CODENAME="A21S"
+        FILENAME="AP-${CODENAME}-SM-A217-6.1-${GITHEAD}-${BUILD_DATE}"
+
+        mkdir -p out/a21s/odin
+        cp arch/arm64/boot/Image.gz out/a21s/odin/
+        cp arch/arm64/boot/Image out/a21s/odin/ || true
+        cp arch/arm64/boot/dts/exynos/exynos3830.dtb out/a21s/odin/
+        for f in arch/arm64/boot/dts/samsung/a21s/a21s_eur_open_w00_r*.dtbo; do
+          [ -f "$f" ] && cp "$f" out/a21s/odin/
+        done
+        if [ -f out/a21s/a21s-modules.tar.gz ]; then
+          cp out/a21s/a21s-modules.tar.gz out/a21s/odin/
+        fi
+
+        # If a ready boot.img is supplied, include it as-is (and lz4 it for Odin naming convenience)
+        if [ -n "${BOOT_IMAGE_PATH:-}" ] && [ -s "$BOOT_IMAGE_PATH" ]; then
+          cp "$BOOT_IMAGE_PATH" out/a21s/odin/boot.img
+          lz4 -B6 --content-size -f out/a21s/odin/boot.img out/a21s/odin/boot.img.lz4
+          echo "Included boot.img from $BOOT_IMAGE_PATH"
+        else
+          echo "No boot.img supplied; packaging kernel images/DTB/DTBOs only (no flashable boot.img.lz4)."
+        fi
+
+        (cd out/a21s/odin && tar -cf "../${FILENAME}.tar" .)
+        echo "Odin package: out/a21s/${FILENAME}.tar"
+        ls -lh "out/a21s/${FILENAME}.tar"
+        (cd out/a21s && md5sum "${FILENAME}.tar" | tee "${FILENAME}.tar.md5")
+
+    - name: Upload Odin AP artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: A21S-Odin-AP-${{ github.sha }}
+        path: |
+          out/a21s/AP-*.tar
+          out/a21s/AP-*.tar.md5
+          out/a21s/odin/Image.gz
+          out/a21s/odin/exynos3830.dtb
+          out/a21s/odin/*.dtbo
+        if-no-files-found: error

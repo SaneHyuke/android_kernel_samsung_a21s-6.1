@@ -1,0 +1,181 @@
+name: Build A21s Kernel
+
+on:
+  workflow_dispatch:
+    inputs:
+      package_format:
+        description: 'Pacote (zip AnyKernel/pacote simples) e/ou tar Odin (requer boot.img pronto)'
+        required: true
+        default: 'zip'
+        type: choice
+        options:
+          - zip
+          - odin.tar
+          - both
+      boot_image_path:
+        description: 'Caminho do boot.img já atualizado com este kernel (necessário para odin.tar)'
+        required: false
+        default: 'boot.img'
+        type: string
+      publish_release:
+        description: 'Publicar GitHub Release com os artefatos'
+        required: true
+        default: false
+        type: boolean
+      release_tag:
+        description: 'Tag da release (ex: a21s-v1). Se vazio, usa data/sha'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (A21s / SM-A217 / Exynos 850)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            bc bison flex build-essential libssl-dev libelf-dev \
+            clang lld llvm \
+            python3 dwarves rsync \
+            zip tar gzip cpio zstd curl \
+            device-tree-compiler
+
+      - name: Prepare toolchains (AOSP clang)
+        env:
+          TOOLCHAINS_DIR: ${{ github.workspace }}/../toolchains
+          CLANG_VERSION: clang-r614150
+        run: |
+          # O repo SaneHyuke/toolchains só versiona o fetch-clang.sh;
+          # os binários (~3,8 GB) são asset de Release e precisam ser baixados.
+          if [ ! -d "$TOOLCHAINS_DIR/.git" ]; then
+            git clone --depth=1 https://github.com/SaneHyuke/toolchains.git "$TOOLCHAINS_DIR" || true
+          fi
+          if [ -x "$TOOLCHAINS_DIR/fetch-clang.sh" ]; then
+            "$TOOLCHAINS_DIR/fetch-clang.sh" "$CLANG_VERSION" || true
+          fi
+          if [ -x "$TOOLCHAINS_DIR/clang/host/linux-x86/$CLANG_VERSION/bin/clang" ]; then
+            echo "CLANG_DIR=$TOOLCHAINS_DIR/clang/host/linux-x86/$CLANG_VERSION" >> "$GITHUB_ENV"
+            echo "AOSP clang $CLANG_VERSION pronta em $TOOLCHAINS_DIR"
+          else
+            echo "AOSP clang não obtida; o build vai usar o clang do sistema (PATH)"
+          fi
+
+      - name: Build kernel
+        env:
+          JOBS: "4"
+        run: |
+          chmod +x build_kernel.sh tools/pack_anykernel.sh
+          ./build_kernel.sh
+
+      - name: Package for Odin
+        if: ${{ inputs.package_format == 'odin.tar' || inputs.package_format == 'both' }}
+        shell: bash
+        env:
+          BOOT_IMAGE_PATH: ${{ inputs.boot_image_path }}
+        run: |
+          test -s "$BOOT_IMAGE_PATH" || {
+            echo "boot.img atualizado não encontrado em '$BOOT_IMAGE_PATH'. Odin exige uma imagem boot completa, já contendo este kernel; Image.gz não pode ser usada como substituta." >&2
+            exit 1
+          }
+          mkdir -p out/a21s/odin
+          cp "$BOOT_IMAGE_PATH" out/a21s/odin/boot.img
+          tar --format=ustar -C out/a21s/odin -cf out/a21s/odin.tar boot.img
+          tar -tf out/a21s/odin.tar | grep -Fxq boot.img
+
+      - name: Select package artifacts
+        id: pkg
+        shell: bash
+        run: |
+          FORMAT="${{ inputs.package_format }}"
+          OUT="out/a21s"
+          FILES=""
+          case "$FORMAT" in
+            zip)
+              FILES="$OUT/A21S-AnyKernel3.zip"
+              ;;
+            odin.tar)
+              FILES="$OUT/odin.tar"
+              ;;
+            both)
+              FILES="$OUT/A21S-AnyKernel3.zip"$'\n'"$OUT/odin.tar"
+              ;;
+            *)
+              echo "Formato inválido: $FORMAT" >&2
+              exit 1
+              ;;
+          esac
+
+          echo "files<<EOF" >> "$GITHUB_OUTPUT"
+          echo "$FILES" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+
+          echo "format=$FORMAT" >> "$GITHUB_OUTPUT"
+
+          # AnyKernel/package zip is generated when format includes zip
+          if [[ "$FORMAT" == zip || "$FORMAT" == both ]]; then
+            test -s "$OUT/A21S-AnyKernel3.zip"
+          fi
+
+          # Always include raw build outputs too
+          echo "images<<EOF" >> "$GITHUB_OUTPUT"
+          echo "arch/arm64/boot/Image.gz" >> "$GITHUB_OUTPUT"
+          echo "arch/arm64/boot/Image" >> "$GITHUB_OUTPUT"
+          echo "arch/arm64/boot/dts/exynos/exynos3830.dtb" >> "$GITHUB_OUTPUT"
+          echo "arch/arm64/boot/dts/samsung/a21s/a21s_eur_open_w00_r00.dtbo" >> "$GITHUB_OUTPUT"
+          echo "arch/arm64/boot/dts/samsung/a21s/a21s_eur_open_w00_r01.dtbo" >> "$GITHUB_OUTPUT"
+          echo "arch/arm64/boot/dts/samsung/a21s/a21s_eur_open_w00_r02.dtbo" >> "$GITHUB_OUTPUT"
+          echo "arch/arm64/boot/dts/samsung/a21s/a21s_eur_open_w00_r03.dtbo" >> "$GITHUB_OUTPUT"
+          echo "arch/arm64/boot/dts/samsung/a21s/a21s_eur_open_w00_r06.dtbo" >> "$GITHUB_OUTPUT"
+          echo "out/a21s/a21s-modules.tar.gz" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: A21S-kernel-${{ inputs.package_format }}-${{ github.sha }}
+          path: |
+            ${{ steps.pkg.outputs.files }}
+            ${{ steps.pkg.outputs.images }}
+          if-no-files-found: warn
+
+      - name: Compute release tag
+        id: rel
+        if: ${{ inputs.publish_release }}
+        shell: bash
+        run: |
+          TAG="${{ inputs.release_tag }}"
+          if [ -z "$TAG" ]; then
+            TAG="a21s-$(date -u +%Y%m%d)-${GITHUB_SHA::7}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        if: ${{ inputs.publish_release }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.rel.outputs.tag }}
+          name: A21S Kernel (${{ steps.rel.outputs.tag }})
+          draft: false
+          prerelease: true
+          generate_release_notes: true
+          files: |
+            ${{ steps.pkg.outputs.files }}
+            arch/arm64/boot/Image.gz
+            arch/arm64/boot/Image
+            arch/arm64/boot/dts/exynos/exynos3830.dtb
+            arch/arm64/boot/dts/samsung/a21s/a21s_eur_open_w00_r00.dtbo
+            arch/arm64/boot/dts/samsung/a21s/a21s_eur_open_w00_r01.dtbo
+            arch/arm64/boot/dts/samsung/a21s/a21s_eur_open_w00_r02.dtbo
+            arch/arm64/boot/dts/samsung/a21s/a21s_eur_open_w00_r03.dtbo
+            arch/arm64/boot/dts/samsung/a21s/a21s_eur_open_w00_r06.dtbo
+            out/a21s/a21s-modules.tar.gz
