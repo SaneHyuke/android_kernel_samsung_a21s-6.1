@@ -2565,14 +2565,14 @@ static int of_get_panel_gpio(struct device_node *np, struct panel_gpio *gpio)
 		ret = gpio_request(gpio->num, gpio->name);
 		if (ret < 0) {
 			panel_err("PANEL:ERR:%s:failed to request gpio(%s:%d)\n",
-					__func__, gpio->num, gpio->name);
+					__func__, gpio->name, gpio->num);
 			return ret;
 		}
 	} else {
 		ret = gpio_request_one(gpio->num, GPIOF_IN, gpio->name);
 		if (ret < 0) {
 			panel_err("PANEL:ERR:%s:failed to request gpio(%s:%d)\n",
-					__func__, gpio->num, gpio->name);
+					__func__, gpio->name, gpio->num);
 			return ret;
 		}
 	}
