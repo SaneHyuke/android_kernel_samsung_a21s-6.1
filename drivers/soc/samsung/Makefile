@@ -52,3 +52,8 @@ obj-$(CONFIG_EXYNOS_EL3_MON)		+= exynos-el3_mon.o
 
 # EXYNOS_PM_QOS
 obj-$(CONFIG_EXYNOS_PM_QOS)	+= pm_qos/
+# GNSS Interface Driver
+obj-$(CONFIG_EXYNOS_GNSS_IF) += gnssif/
+
+# CPIF
+obj-$(CONFIG_EXYNOS_MODEM_IF) += cpif/

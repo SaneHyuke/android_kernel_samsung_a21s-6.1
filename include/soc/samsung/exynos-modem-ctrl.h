@@ -20,6 +20,11 @@
 #define MODEM_CTRL_UART_AP 0
 #define MODEM_CTRL_UART_CP 1
 
+struct vnet {
+	void *iod;
+	bool hiprio_ack_only;
+};
+
 #if defined(CONFIG_EXYNOS_MODEM_IF)
 extern int modem_force_crash_exit_ext(void);
 extern int modem_send_panic_noti_ext(void);
