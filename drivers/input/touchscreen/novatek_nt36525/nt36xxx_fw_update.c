@@ -1070,7 +1070,7 @@ int32_t nvt_update_firmware(const char *firmware_name)
 		goto download_fail;
 	}
 
-	dev_info(&ts->client->dev, "%s: Update firmware success! <%ld us>\n",
+	dev_info(&ts->client->dev, "%s: Update firmware success! <%lld us>\n",
 			__func__, ktime_to_us(ktime_sub(end, start)));
 
 	/* Get FW Info */
@@ -1204,7 +1204,7 @@ int nvt_ts_fw_update_from_ums(struct nvt_ts_data *ts)
 				goto download_fail;
 			}
 
-			dev_info(&ts->client->dev,"Update firmware success! <%ld us>\n",
+			dev_info(&ts->client->dev,"Update firmware success! <%lld us>\n",
 					ktime_to_us(ktime_sub(end, start)));
 
 			/* Get FW Info */
