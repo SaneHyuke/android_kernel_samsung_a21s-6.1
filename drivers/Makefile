@@ -191,6 +191,10 @@ obj-$(CONFIG_PECI)		+= peci/
 obj-$(CONFIG_HTE)		+= hte/
 
 obj-y += sensorhub/
+obj-y += sensorhub/proximity/
+obj-y += sensorhub/magnetic/
+obj-y += sensorhub/gyroscope/
+obj-y += sensorhub/accelerometer/
 obj-y += mfd/slsi/s2mu106/
 obj-y += regulator/pmic_class/
 obj-y += usb/typec/slsi/common/

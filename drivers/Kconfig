@@ -242,6 +242,10 @@ source "drivers/hte/Kconfig"
 endmenu
 
 source "drivers/sensorhub/Kconfig"
+source "drivers/sensorhub/proximity/Kconfig"
+source "drivers/sensorhub/magnetic/Kconfig"
+source "drivers/sensorhub/gyroscope/Kconfig"
+source "drivers/sensorhub/accelerometer/Kconfig"
 source "drivers/mfd/slsi/s2mu106/Kconfig"
 source "drivers/regulator/pmic_class/Kconfig"
 source "drivers/usb/typec/slsi/common/Kconfig"
