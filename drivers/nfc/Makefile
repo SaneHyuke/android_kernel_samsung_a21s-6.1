@@ -3,6 +3,8 @@
 # Makefile for nfc devices
 #
 
+obj-$(CONFIG_SEC_NFC)		+= sec_nfc.o
+obj-y				+= nfc_logger/
 obj-$(CONFIG_NFC_FDP)		+= fdp/
 obj-$(CONFIG_NFC_PN544)		+= pn544/
 obj-$(CONFIG_NFC_MICROREAD)	+= microread/
