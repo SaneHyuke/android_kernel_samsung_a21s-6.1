@@ -893,7 +893,7 @@ void himax_log_touch_int_devation(int touched)
 		timeDelta = ktime_sub(timeEnd, timeStart);
 /*  dev_info(ts->dev, "Irq finish time = %ld.%06ld s\n",
 timeEnd.tv_sec, timeEnd.tv_nsec/1000);*/
-		dev_info(g_ts->dev, "%s Touch latency = %ld us\n",  HIMAX_LOG_TAG,
+		dev_info(g_ts->dev, "%s Touch latency = %lld us\n",  HIMAX_LOG_TAG,
 				ktime_to_us(timeDelta));
 	} else {
 		dev_info(g_ts->dev, "%s %s : wrong input!\n",  HIMAX_LOG_TAG, __func__);
