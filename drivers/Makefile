@@ -191,6 +191,7 @@ obj-$(CONFIG_PECI)		+= peci/
 obj-$(CONFIG_HTE)		+= hte/
 
 obj-y += sensorhub/
+obj-y += mfd/slsi/s2mu106/
 
 obj-y += samsung/
 

@@ -242,6 +242,7 @@ source "drivers/hte/Kconfig"
 endmenu
 
 source "drivers/sensorhub/Kconfig"
+source "drivers/mfd/slsi/s2mu106/Kconfig"
 
 source "drivers/samsung/Kconfig"
 
