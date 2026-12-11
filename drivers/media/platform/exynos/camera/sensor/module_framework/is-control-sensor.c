@@ -630,8 +630,8 @@ static int is_sensor_ctl_set_totalgain(struct is_device_sensor *device,
 	FIMC_BUG(!device);
 
 	if (expo.val == 0 || adj_again.val == 0 || adj_dgain.val == 0) {
-		dbg_sensor(1, "[%s] Skip set Total gain (%d)\n",
-				__func__, expo, adj_again.val, adj_dgain.val);
+		dbg_sensor(1, "[%s] Skip set Total gain (expo:%u again:%u dgain:%u)\n",
+				__func__, expo.val, adj_again.val, adj_dgain.val);
 		return ret;
 	}
 
