@@ -3707,7 +3707,7 @@ static ssize_t prox_power_off_show(struct device *dev,
 	struct sec_cmd_data *sec = dev_get_drvdata(dev);
 	struct nvt_ts_data *ts = container_of(sec, struct nvt_ts_data, sec);
 
-	dev_info(&ts->client->dev, "%s: %d\n", __func__, ts->prox_power_off);
+	dev_info(&ts->client->dev, "%s: %ld\n", __func__, ts->prox_power_off);
 
 	return snprintf(buf, SEC_CMD_BUF_SIZE, "%ld", ts->prox_power_off);
 }
