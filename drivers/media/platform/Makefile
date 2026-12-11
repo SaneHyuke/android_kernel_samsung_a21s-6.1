@@ -21,6 +21,7 @@ obj-y += qcom/
 obj-y += renesas/
 obj-y += rockchip/
 obj-y += samsung/
+obj-y += exynos/
 obj-y += st/
 obj-y += sunxi/
 obj-y += ti/
