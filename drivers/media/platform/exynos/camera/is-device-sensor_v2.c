@@ -997,7 +997,7 @@ static int is_sensor_votf_tag(struct is_device_sensor *device, struct is_subdev 
 
 	if (test_bit(IS_SUBDEV_INTERNAL_USE, &subdev->state)) {
 		ctrl.id = V4L2_CID_IS_G_VC1_FRAMEPTR + (subdev->id - ENTRY_SSVC1);
-		ret = v4l2_subdev_call(device->subdev_csi, core, g_ctrl, &ctrl);
+		ret = v4l2_subdev_call(device->subdev_csi, core, ioctl, VIDIOC_G_CTRL, &ctrl);
 		if (ret) {
 			mserr("V4L2_CID_IS_G_VC1_FRAMEPTR(g_ctrl) is fail(%d)", subdev, subdev, ret);
 			return -EINVAL;
@@ -1249,7 +1249,7 @@ static int is_sensor_notify_by_fstr(struct is_device_sensor *device, void *arg,
 		framemgr_e_barrier_irqs(framemgr, 0, flags);
 
 		ctrl.id = V4L2_CID_IS_G_VC1_FRAMEPTR + (i - 1);
-		ret = v4l2_subdev_call(device->subdev_csi, core, g_ctrl, &ctrl);
+		ret = v4l2_subdev_call(device->subdev_csi, core, ioctl, VIDIOC_G_CTRL, &ctrl);
 		if (ret) {
 			err("csi_g_ctrl fail");
 			framemgr_x_barrier_irqr(framemgr, 0, flags);
@@ -2069,7 +2069,7 @@ int is_sensor_runtime_module_sel(struct is_device_sensor *device,
 		module->pdata->gpio_cfg(module, SENSOR_SCENARIO_READ_ROM, GPIO_SCENARIO_ON);
 
 		ctrl.id = V4L2_CID_SENSOR_GET_MODEL_ID;
-		v4l2_subdev_call(subdev_module, core, g_ctrl, &ctrl);
+		v4l2_subdev_call(subdev_module, core, ioctl, VIDIOC_G_CTRL, &ctrl);
 
 		module->pdata->gpio_cfg(module, SENSOR_SCENARIO_READ_ROM, GPIO_SCENARIO_OFF);
 
@@ -2100,7 +2100,7 @@ int is_sensor_runtime_module_sel(struct is_device_sensor *device,
 		module->pdata->gpio_cfg(module, SENSOR_SCENARIO_READ_ROM, GPIO_SCENARIO_ON);
 
 		ctrl.id = V4L2_CID_EEPROM_GET_SENSOR_ID;
-		v4l2_subdev_call(subdev_module, core, g_ctrl, &ctrl);
+		v4l2_subdev_call(subdev_module, core, ioctl, VIDIOC_G_CTRL, &ctrl);
 
 		module->pdata->gpio_cfg(module, SENSOR_SCENARIO_READ_ROM, GPIO_SCENARIO_OFF);
 	}
@@ -2821,7 +2821,7 @@ int is_sensor_s_ctrl(struct is_device_sensor *device,
 		goto p_err;
 	}
 
-	ret = v4l2_subdev_call(subdev_module, core, s_ctrl, ctrl);
+	ret = v4l2_subdev_call(subdev_module, core, ioctl, VIDIOC_S_CTRL, ctrl);
 	if (ret) {
 		err("s_ctrl is fail(%d)", ret);
 		goto p_err;
@@ -2844,7 +2844,7 @@ int is_sensor_s_ext_ctrls(struct is_device_sensor *device,
 
 	subdev_module = device->subdev_module;
 
-	ret = v4l2_subdev_call(subdev_module, core, s_ext_ctrls, ctrls);
+	ret = v4l2_subdev_call(subdev_module, core, ioctl, VIDIOC_S_EXT_CTRLS, ctrls);
 	if (ret) {
 		err("s_ext_ctrls is fail(%d)", ret);
 		goto p_err;
@@ -3077,7 +3077,7 @@ int is_sensor_g_ctrl(struct is_device_sensor *device,
 
 	subdev_module = device->subdev_module;
 
-	ret = v4l2_subdev_call(subdev_module, core, g_ctrl, ctrl);
+	ret = v4l2_subdev_call(subdev_module, core, ioctl, VIDIOC_G_CTRL, ctrl);
 	if (ret) {
 		err("g_ctrl is fail(%d)", ret);
 		goto p_err;
@@ -3186,7 +3186,7 @@ int is_sensor_g_bratio(struct is_device_sensor *device)
 	/* TODO: This is will be removed. */
 	if (module->pdata->use_binning_ratio_table) {
 		ctrl.id = V4L2_CID_SENSOR_GET_BINNING_RATIO;
-		ret = v4l2_subdev_call(device->subdev_module, core, g_ctrl, &ctrl);
+		ret = v4l2_subdev_call(device->subdev_module, core, ioctl, VIDIOC_G_CTRL, &ctrl);
 		if (ret)
 			err("g_ctrl is fail(%d), need to add binning ratio info at cis setfile", ret);
 		else if (!ctrl.value)

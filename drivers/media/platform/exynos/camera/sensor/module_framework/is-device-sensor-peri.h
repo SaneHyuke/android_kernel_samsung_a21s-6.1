@@ -14,6 +14,7 @@
 
 #ifdef CONFIG_MUIC_NOTIFIER
 #include <linux/device.h>
+#include <linux/time64.h>
 #include <linux/muic/common/muic.h>
 #include <linux/muic/common/muic_notifier.h>
 #endif
@@ -175,8 +176,8 @@ struct is_actuator {
 	u32			max_position;
 
 	/* for M2M AF */
-	struct timeval		start_time;
-	struct timeval		end_time;
+	struct timespec64		start_time;
+	struct timespec64		end_time;
 	u32			valid_flag;
 	ulong			valid_time;
 

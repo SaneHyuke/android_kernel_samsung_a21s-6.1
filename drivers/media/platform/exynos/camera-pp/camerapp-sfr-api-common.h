@@ -24,7 +24,9 @@ extern int camerapp_log_level;
 			fmt, __func__, __LINE__, ##args);		\
 	} while (0)
 
+#undef MIN
 #define MIN(a,b) (((a) < (b)) ? (a) : (b))
+#undef MAX
 #define MAX(a,b) (((a) > (b)) ? (a) : (b))
 
 enum  regdata_type {

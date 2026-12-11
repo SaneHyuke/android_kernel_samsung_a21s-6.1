@@ -138,9 +138,19 @@ p_err:
 	return ret;
 }
 
+static long flash_s2mu107_ioctl(struct v4l2_subdev *subdev, unsigned int cmd, void *arg)
+{
+	switch (cmd) {
+	case VIDIOC_S_CTRL:
+		return flash_s2mu107_s_ctrl(subdev, arg);
+	default:
+		return -ENOIOCTLCMD;
+	}
+}
+
 static const struct v4l2_subdev_core_ops core_ops = {
 	.init = flash_s2mu107_init,
-	.s_ctrl = flash_s2mu107_s_ctrl,
+	.ioctl = flash_s2mu107_ioctl,
 };
 
 static const struct v4l2_subdev_ops subdev_ops = {

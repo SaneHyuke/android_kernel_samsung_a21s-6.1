@@ -430,6 +430,18 @@ long sensor_module_ioctl(struct v4l2_subdev *subdev, unsigned int cmd, void *arg
 		}
 		break;
 
+	case VIDIOC_G_CTRL:
+		ret = sensor_module_g_ctrl(subdev, arg);
+		break;
+	case VIDIOC_S_CTRL:
+		ret = sensor_module_s_ctrl(subdev, arg);
+		break;
+	case VIDIOC_G_EXT_CTRLS:
+		ret = sensor_module_g_ext_ctrls(subdev, arg);
+		break;
+	case VIDIOC_S_EXT_CTRLS:
+		ret = sensor_module_s_ext_ctrls(subdev, arg);
+		break;
 	default:
 		err("err!!! Unknown CID(%#x)", cmd);
 		ret = -EINVAL;
@@ -589,7 +601,7 @@ int sensor_module_g_ctrl(struct v4l2_subdev *subdev, struct v4l2_control *ctrl)
 		}
 		break;
 	case V4L2_CID_ACTUATOR_GET_STATUS:
-		ret = v4l2_subdev_call(sensor_peri->subdev_actuator, core, g_ctrl, ctrl);
+		ret = v4l2_subdev_call(sensor_peri->subdev_actuator, core, ioctl, VIDIOC_G_CTRL, ctrl);
 		if (ret) {
 			err("[MOD:%s] v4l2_subdev_call(g_ctrl, id:%d) is fail(%d)",
 					module->sensor_name, ctrl->id, ret);
@@ -754,7 +766,7 @@ int sensor_module_s_ctrl(struct v4l2_subdev *subdev, struct v4l2_control *ctrl)
 			}
 		}
 
-		ret = v4l2_subdev_call(sensor_peri->subdev_actuator, core, s_ctrl, ctrl);
+		ret = v4l2_subdev_call(sensor_peri->subdev_actuator, core, ioctl, VIDIOC_S_CTRL, ctrl);
 		if (ret < 0) {
 			err("[MOD:%s] v4l2_subdev_call(s_ctrl, id:%d) is fail(%d)",
 					module->sensor_name, ctrl->id, ret);
@@ -766,7 +778,7 @@ int sensor_module_s_ctrl(struct v4l2_subdev *subdev, struct v4l2_control *ctrl)
 	case V4L2_CID_FLASH_SET_BY_CAL_CH1:
 	case V4L2_CID_FLASH_SET_INTENSITY:
 	case V4L2_CID_FLASH_SET_FIRING_TIME:
-		ret = v4l2_subdev_call(sensor_peri->subdev_flash, core, s_ctrl, ctrl);
+		ret = v4l2_subdev_call(sensor_peri->subdev_flash, core, ioctl, VIDIOC_S_CTRL, ctrl);
 		if (ret) {
 			err("[MOD:%s] v4l2_subdev_call(s_ctrl, id:%d) is fail(%d)",
 					module->sensor_name, ctrl->id, ret);
@@ -1280,10 +1292,6 @@ static int sensor_module_check_match_seq(struct is_device_sensor *device, struct
 
 static const struct v4l2_subdev_core_ops core_ops = {
 	.init = sensor_module_init,
-	.g_ctrl = sensor_module_g_ctrl,
-	.s_ctrl = sensor_module_s_ctrl,
-	.g_ext_ctrls = sensor_module_g_ext_ctrls,
-	.s_ext_ctrls = sensor_module_s_ext_ctrls,
 	.ioctl = sensor_module_ioctl,
 	.log_status = sensor_module_log_status,
 };

@@ -2016,7 +2016,7 @@ int is_vender_video_s_ctrl(struct v4l2_control *ctrl,
 					ctrl->value = 0; /* intensity */
 					flash->flash_data.mode = CAM2_FLASH_MODE_OFF;
 					flash->flash_data.flash_fired = false;
-					ret = v4l2_subdev_call(subdev_flash, core, s_ctrl, ctrl);
+					ret = v4l2_subdev_call(subdev_flash, core, ioctl, VIDIOC_S_CTRL, ctrl);
 				}
 			}
 		}

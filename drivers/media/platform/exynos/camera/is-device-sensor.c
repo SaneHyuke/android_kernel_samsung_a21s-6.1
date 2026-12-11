@@ -946,7 +946,7 @@ static int is_sensor_notify_by_fstr(struct is_device_sensor *device, void *arg,
 
 			if (test_bit(IS_SUBDEV_INTERNAL_USE, &dma_subdev->state)) {
 				ctrl.id = V4L2_CID_IS_G_VC1_FRAMEPTR + (i - 1);
-				ret = v4l2_subdev_call(device->subdev_csi, core, g_ctrl, &ctrl);
+				ret = v4l2_subdev_call(device->subdev_csi, core, ioctl, VIDIOC_G_CTRL, &ctrl);
 				if (ret) {
 					err("csi_g_ctrl fail");
 					return -EINVAL;
@@ -1835,7 +1835,7 @@ int is_sensor_s_ctrl(struct is_device_sensor *device,
 
 	subdev_module = device->subdev_module;
 
-	ret = v4l2_subdev_call(subdev_module, core, s_ctrl, ctrl);
+	ret = v4l2_subdev_call(subdev_module, core, ioctl, VIDIOC_S_CTRL, ctrl);
 	if (ret) {
 		err("s_ctrl is fail(%d)", ret);
 		goto p_err;
@@ -1998,7 +1998,7 @@ int is_sensor_g_ctrl(struct is_device_sensor *device,
 
 	subdev_module = device->subdev_module;
 
-	ret = v4l2_subdev_call(subdev_module, core, g_ctrl, ctrl);
+	ret = v4l2_subdev_call(subdev_module, core, ioctl, VIDIOC_G_CTRL, ctrl);
 	if (ret) {
 		err("g_ctrl is fail(%d)", ret);
 		goto p_err;

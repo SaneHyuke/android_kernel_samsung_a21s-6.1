@@ -393,9 +393,19 @@ static struct attribute_group is_flash_attr_group = {
 };
 
 
+static long flash_i2c_ioctl(struct v4l2_subdev *subdev, unsigned int cmd, void *arg)
+{
+	switch (cmd) {
+	case VIDIOC_S_CTRL:
+		return flash_i2c_s_ctrl(subdev, arg);
+	default:
+		return -ENOIOCTLCMD;
+	}
+}
+
 static const struct v4l2_subdev_core_ops core_ops = {
 	.init = flash_i2c_init,
-	.s_ctrl = flash_i2c_s_ctrl,
+	.ioctl = flash_i2c_ioctl,
 };
 
 static const struct v4l2_subdev_ops subdev_ops = {

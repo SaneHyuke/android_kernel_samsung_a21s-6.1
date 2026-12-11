@@ -11,6 +11,7 @@
  */
 
 #include <linux/videodev2.h>
+#include <linux/timekeeping.h>
 #include <linux/videodev2_exynos_camera.h>
 
 #include "interface/is-interface-library.h"
@@ -1054,7 +1055,7 @@ int is_sensor_flash_fire(struct is_device_sensor_peri *device,
 	if (flash->flash_data.flash_fired != (bool)on) {
 		ctrl.id = V4L2_CID_FLASH_SET_FIRE;
 		ctrl.value = on ? flash->flash_data.intensity : 0;
-		ret = v4l2_subdev_call(subdev_flash, core, s_ctrl, &ctrl);
+		ret = v4l2_subdev_call(subdev_flash, core, ioctl, VIDIOC_S_CTRL, &ctrl);
 		if (ret < 0) {
 			err("err!!! ret(%d)", ret);
 			goto p_err;
@@ -1179,7 +1180,7 @@ int is_sensor_peri_notify_vsync(struct v4l2_subdev *subdev, void *arg)
 		/* M2M case */
 		if (sensor_peri->sensor_interface.otf_flag_3aa == false) {
 			if (sensor_peri->actuator->valid_flag == 1)
-				do_gettimeofday(&sensor_peri->actuator->start_time);
+				ktime_get_real_ts64(&sensor_peri->actuator->start_time);
 
 			ret = is_actuator_notify_m2m_actuator(subdev);
 			if (ret)
@@ -1239,7 +1240,7 @@ p_err:
 	return ret;
 }
 
-#define cal_dur_time(st, ed) ((ed.tv_sec - st.tv_sec) + (ed.tv_usec - st.tv_usec))
+#define cal_dur_time(st, ed) ((ed.tv_sec - st.tv_sec) + (ed.tv_nsec / 1000 - st.tv_nsec / 1000))
 int is_sensor_peri_notify_vblank(struct v4l2_subdev *subdev, void *arg)
 {
 	int ret = 0;
@@ -1269,7 +1270,7 @@ int is_sensor_peri_notify_vblank(struct v4l2_subdev *subdev, void *arg)
 			if (actuator->valid_flag == 1) {
 				actuator->valid_flag = 0;
 
-				do_gettimeofday(&actuator->end_time);
+				ktime_get_real_ts64(&actuator->end_time);
 				actuator->valid_time = cal_dur_time(actuator->start_time, actuator->end_time);
 			}
 		}
@@ -2970,7 +2971,7 @@ int is_sensor_peri_actuator_check_move_done(struct is_device_sensor_peri *device
 		jiffies +
 		msecs_to_jiffies(actuator_itf->soft_landing_table.step_delay));
 	do {
-		ret = v4l2_subdev_call(device->subdev_actuator, core, g_ctrl, &v4l2_ctrl);
+		ret = v4l2_subdev_call(device->subdev_actuator, core, ioctl, VIDIOC_G_CTRL, &v4l2_ctrl);
 		if (ret) {
 			err("[SEN:%d] v4l2_subdev_call(g_ctrl, id:%d) is fail",
 					actuator->id, v4l2_ctrl.id);
@@ -3014,7 +3015,7 @@ int is_sensor_peri_actuator_softlanding(struct is_device_sensor_peri *device)
 	}
 #ifdef USE_CAMERA_ACT_DRIVER_SOFT_LANDING
 	v4l2_ctrl.id = V4L2_CID_ACTUATOR_SOFT_LANDING;
-	ret = v4l2_subdev_call(device->subdev_actuator, core, s_ctrl, &v4l2_ctrl);
+	ret = v4l2_subdev_call(device->subdev_actuator, core, ioctl, VIDIOC_S_CTRL, &v4l2_ctrl);
 
 	if(ret != HW_SOFTLANDING_FAIL){
 		if(ret)
@@ -3040,7 +3041,7 @@ int is_sensor_peri_actuator_softlanding(struct is_device_sensor_peri *device)
 
 		v4l2_ctrl.id = V4L2_CID_ACTUATOR_SET_POSITION;
 		v4l2_ctrl.value = soft_landing_table->hw_table[i];
-		ret = v4l2_subdev_call(device->subdev_actuator, core, s_ctrl, &v4l2_ctrl);
+		ret = v4l2_subdev_call(device->subdev_actuator, core, ioctl, VIDIOC_S_CTRL, &v4l2_ctrl);
 		if (ret) {
 			err("[SEN:%d] v4l2_subdev_call(s_ctrl, id:%d) is fail(%d)",
 					actuator->id, v4l2_ctrl.id, ret);

@@ -447,10 +447,21 @@ p_err:
 }
 #endif
 
+static long sensor_zc569_actuator_ioctl(struct v4l2_subdev *subdev, unsigned int cmd, void *arg)
+{
+	switch (cmd) {
+	case VIDIOC_G_CTRL:
+		return sensor_zc569_actuator_g_ctrl(subdev, arg);
+	case VIDIOC_S_CTRL:
+		return sensor_zc569_actuator_s_ctrl(subdev, arg);
+	default:
+		return -ENOIOCTLCMD;
+	}
+}
+
 static const struct v4l2_subdev_core_ops core_ops = {
 	.init = sensor_zc569_actuator_init,
-	.g_ctrl = sensor_zc569_actuator_g_ctrl,
-	.s_ctrl = sensor_zc569_actuator_s_ctrl,
+	.ioctl = sensor_zc569_actuator_ioctl,
 };
 
 static const struct v4l2_subdev_ops subdev_ops = {

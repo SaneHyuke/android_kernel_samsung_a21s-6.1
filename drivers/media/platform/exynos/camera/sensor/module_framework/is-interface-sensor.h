@@ -46,7 +46,9 @@
 
 #define	INVALID_LASER_DISTANCE	0
 
+#undef MIN
 #define MIN(a,b) (((a) < (b)) ? (a) : (b))
+#undef MAX
 #define MAX(a,b) (((a) > (b)) ? (a) : (b))
 
 #define FPS_TO_DURATION_US(x)  ((x == 0) ? (0) : ((1000 * 1000) / x))

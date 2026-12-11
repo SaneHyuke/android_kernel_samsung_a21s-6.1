@@ -1641,6 +1641,8 @@ static int csi_s_power(struct v4l2_subdev *subdev,
 	return ret;
 }
 
+static int csi_g_ctrl(struct v4l2_subdev *subdev, struct v4l2_control *ctrl);
+
 static long csi_ioctl(struct v4l2_subdev *subdev, unsigned int cmd, void *arg)
 {
 	int ret = 0;
@@ -1663,6 +1665,9 @@ static long csi_ioctl(struct v4l2_subdev *subdev, unsigned int cmd, void *arg)
 	device = container_of(csi->subdev, struct is_device_sensor, subdev_csi);
 
 	switch (cmd) {
+	case VIDIOC_G_CTRL:
+		ret = csi_g_ctrl(subdev, arg);
+		break;
 	/* cancel the current and next dma setting */
 	case SENSOR_IOCTL_DMA_CANCEL:
 		group = &device->group_sensor;
@@ -1825,8 +1830,7 @@ static int csi_g_ctrl(struct v4l2_subdev *subdev, struct v4l2_control *ctrl)
 static const struct v4l2_subdev_core_ops core_ops = {
 	.init = csi_init,
 	.s_power = csi_s_power,
-	.ioctl = csi_ioctl,
-	.g_ctrl = csi_g_ctrl
+	.ioctl = csi_ioctl
 };
 
 static int csi_s_fro(struct is_device_csi *csi, struct is_sensor_cfg *sensor_cfg)

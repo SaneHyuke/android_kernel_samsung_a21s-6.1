@@ -118,12 +118,25 @@ static struct is_sensor_cfg config_module_2l7[] = {
 #endif
 };
 
+static long sensor_module_ioctl(struct v4l2_subdev *subdev, unsigned int cmd, void *arg)
+{
+	switch (cmd) {
+	case VIDIOC_G_CTRL:
+		return sensor_module_g_ctrl(subdev, arg);
+	case VIDIOC_S_CTRL:
+		return sensor_module_s_ctrl(subdev, arg);
+	case VIDIOC_G_EXT_CTRLS:
+		return sensor_module_g_ext_ctrls(subdev, arg);
+	case VIDIOC_S_EXT_CTRLS:
+		return sensor_module_s_ext_ctrls(subdev, arg);
+	default:
+		return -ENOIOCTLCMD;
+	}
+}
+
 static const struct v4l2_subdev_core_ops core_ops = {
 	.init = sensor_module_init,
-	.g_ctrl = sensor_module_g_ctrl,
-	.s_ctrl = sensor_module_s_ctrl,
-	.g_ext_ctrls = sensor_module_g_ext_ctrls,
-	.s_ext_ctrls = sensor_module_s_ext_ctrls,
+	.ioctl = sensor_module_ioctl,
 	.ioctl = sensor_module_ioctl,
 	.log_status = sensor_module_log_status,
 };

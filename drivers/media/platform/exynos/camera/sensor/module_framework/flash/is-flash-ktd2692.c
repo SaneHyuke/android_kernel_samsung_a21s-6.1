@@ -155,9 +155,19 @@ p_err:
 	return ret;
 }
 
+static long flash_ktd2692_ioctl(struct v4l2_subdev *subdev, unsigned int cmd, void *arg)
+{
+	switch (cmd) {
+	case VIDIOC_S_CTRL:
+		return flash_ktd2692_s_ctrl(subdev, arg);
+	default:
+		return -ENOIOCTLCMD;
+	}
+}
+
 static const struct v4l2_subdev_core_ops core_ops = {
 	.init = flash_ktd2692_init,
-	.s_ctrl = flash_ktd2692_s_ctrl,
+	.ioctl = flash_ktd2692_ioctl,
 };
 
 static const struct v4l2_subdev_ops subdev_ops = {

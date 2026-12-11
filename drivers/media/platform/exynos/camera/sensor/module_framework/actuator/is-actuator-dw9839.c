@@ -538,10 +538,21 @@ p_err:
 	return ret;
 }
 
+static long sensor_dw9839_actuator_ioctl(struct v4l2_subdev *subdev, unsigned int cmd, void *arg)
+{
+	switch (cmd) {
+	case VIDIOC_G_CTRL:
+		return sensor_dw9839_actuator_g_ctrl(subdev, arg);
+	case VIDIOC_S_CTRL:
+		return sensor_dw9839_actuator_s_ctrl(subdev, arg);
+	default:
+		return -ENOIOCTLCMD;
+	}
+}
+
 static const struct v4l2_subdev_core_ops core_ops = {
 	.init = sensor_dw9839_actuator_init,
-	.g_ctrl = sensor_dw9839_actuator_g_ctrl,
-	.s_ctrl = sensor_dw9839_actuator_s_ctrl,
+	.ioctl = sensor_dw9839_actuator_ioctl,
 };
 
 static const struct v4l2_subdev_ops subdev_ops = {
