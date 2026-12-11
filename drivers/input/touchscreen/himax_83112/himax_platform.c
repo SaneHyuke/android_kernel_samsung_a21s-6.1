@@ -860,7 +860,7 @@ int fb_notifier_callback(struct notifier_block *self,
 
 	if (evdata && evdata->data && ts != NULL && ts->dev != NULL) {
 		blank = evdata->data;
-		dev_dbg(g_ts->dev, "%s: called! event(%d) *blank(%d)\n", __func__, event, *blank);
+		dev_dbg(g_ts->dev, "%s: called! event(%lu) *blank(%d)\n", __func__, event, *blank);
 
 		if (event == FB_EVENT_BLANK) {
 			switch (*blank) {

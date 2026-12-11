@@ -595,7 +595,7 @@ static int dwc3_exynos_suspend(struct device *dev)
 
 	dev_info(dev, "%s\n", __func__);
 #ifdef CONFIG_PM
-	dev_info(dev, "exynos RPM Usage Count: %d\n", dev->power.usage_count);
+	dev_info(dev, "exynos RPM Usage Count: %d\n", atomic_read(&dev->power.usage_count));
 #endif
 	if (pm_runtime_suspended(dev)) {
 		dev_info(dev, "%s, already suspended\n", __func__);
@@ -623,7 +623,7 @@ static int dwc3_exynos_resume(struct device *dev)
 	dev_info(dev, "%s\n", __func__);
 
 #ifdef CONFIG_PM
-	dev_info(dev, "exynos RPM Usage Count: %d\n", dev->power.usage_count);
+	dev_info(dev, "exynos RPM Usage Count: %d\n", atomic_read(&dev->power.usage_count));
 #endif
 	if (!exynos)
 		return 0;
