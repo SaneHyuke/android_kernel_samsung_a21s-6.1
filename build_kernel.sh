@@ -100,8 +100,8 @@ mkdir -p "$OUT_DIR"
 echo "==> defconfig: exynos850-a21snsxx_defconfig"
 make "${MAKE_FLAGS[@]}" exynos850-a21snsxx_defconfig
 
-echo "==> build: Image.gz + exynos3830.dtb + modules"
-make "${MAKE_FLAGS[@]}" -j"$JOBS" Image.gz exynos/exynos3830.dtb modules
+echo "==> build: Image + Image.gz + exynos3830.dtb + modules"
+make "${MAKE_FLAGS[@]}" -j"$JOBS" Image Image.gz exynos/exynos3830.dtb modules
 
 # Build A21s DTBOs (overlays need dtc with -@)
 DTC_BIN="scripts/dtc/dtc"
@@ -122,6 +122,10 @@ for dtso in a21s_eur_open_w00_r00 a21s_eur_open_w00_r01 a21s_eur_open_w00_r02 a2
     fi
 done
 
+# Pack flashable boot.img / dtb.img / dtbo.img (stock Samsung layout)
+echo "==> pack: boot.img + dtb.img + dtbo.img"
+python3 "$ROOT/tools/pack_bootimg.py" --out "$OUT_DIR"
+
 KERNELRELEASE="$(make "${MAKE_FLAGS[@]}" -s kernelrelease)"
 echo "==> modules_install (KERNELRELEASE=$KERNELRELEASE)"
 rm -rf "$MODULES_INSTALL_DIR"
@@ -140,8 +144,12 @@ else
 fi
 
 ARTIFACTS=(
+    arch/arm64/boot/Image
     arch/arm64/boot/Image.gz
     arch/arm64/boot/dts/exynos/exynos3830.dtb
+    "$OUT_DIR/boot.img"
+    "$OUT_DIR/dtb.img"
+    "$OUT_DIR/dtbo.img"
 )
 
 DTBO_ARTIFACTS=(

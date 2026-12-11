@@ -207,6 +207,7 @@ obj-y += muic/slsi/s2mu106/
 obj-y += battery/fuelgauge/s2mu106_fuelgauge/
 obj-y += battery/charger/s2mu106_charger/
 obj-y += battery/common/
+obj-y += fingerprint/
 
 obj-y += samsung/
 

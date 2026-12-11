@@ -259,6 +259,7 @@ source "drivers/muic/slsi/s2mu106/Kconfig"
 source "drivers/battery/fuelgauge/s2mu106_fuelgauge/Kconfig"
 source "drivers/battery/charger/s2mu106_charger/Kconfig"
 source "drivers/battery/common/Kconfig"
+source "drivers/fingerprint/Kconfig"
 
 source "drivers/samsung/Kconfig"
 
