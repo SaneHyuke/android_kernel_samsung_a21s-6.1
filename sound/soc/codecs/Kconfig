@@ -826,6 +826,23 @@ config SND_SOC_CX20442
 	tristate
 	depends on TTY
 
+config SND_SOC_AUD3004X_5PIN
+	tristate "AUD3004X Codec Driver"
+	default n
+
+config SND_SOC_AUD3004X_6PIN
+	tristate "AUD3004X Codec Driver"
+	default n
+
+config SND_SOC_AUD3004X_DUMP
+	tristate "AUD3004X Codec Dump"
+	default n
+
+config SND_SOC_AUD3004X_EXT_ANT
+	tristate "AUD3004X Codec Driver - EXT ANT"
+	depends on SND_SOC_AUD3004X
+	default n
+
 config SND_SOC_CX2072X
 	tristate "Conexant CX2072X CODEC"
 	depends on I2C
@@ -2169,5 +2186,9 @@ config SND_SOC_LPASS_TX_MACRO
 	select REGMAP_MMIO
 	select SND_SOC_LPASS_MACRO_COMMON
 	tristate "Qualcomm TX Macro in LPASS(Low Power Audio SubSystem)"
+
+config SND_SOC_SMA1303
+	tristate "SMA1303 speaker amplifier"
+	default n
 
 endmenu

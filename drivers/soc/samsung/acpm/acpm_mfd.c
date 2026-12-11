@@ -16,14 +16,14 @@
 
 struct device_node *acpm_mfd_node;
 
-int exynos_acpm_read_reg(u8 channel, u16 type, u8 reg, u8 *dest)
+int exynos_acpm_read_reg(struct device_node *np, u8 channel, u16 type, u8 reg, u8 *dest)
 {
 	unsigned int channel_num, size;
 	struct ipc_config config;
 	unsigned int command[4] = {0,};
 	int ret = 0;
 
-	if (!acpm_ipc_request_channel(acpm_mfd_node, NULL, &channel_num, &size)) {
+	if (!acpm_ipc_request_channel(np, NULL, &channel_num, &size)) {
 		config.cmd = command;
 		config.cmd[0] = set_protocol(type, TYPE) | set_protocol(reg, REG) |
 				set_protocol(channel, CHANNEL);
@@ -50,7 +50,7 @@ int exynos_acpm_read_reg(u8 channel, u16 type, u8 reg, u8 *dest)
 		ACPM_MFD_PRINT("%s - data = 0x%02x ret = 0x%02x\n",
 						__func__, *dest, ret);
 
-		acpm_ipc_release_channel(acpm_mfd_node, channel_num);
+		acpm_ipc_release_channel(np, channel_num);
 	} else {
 		pr_err(ACPM_MFD_PREFIX "%s ipc request_channel fail, id:%u, size:%u\n",
 				__func__, channel_num, size);
@@ -60,14 +60,14 @@ int exynos_acpm_read_reg(u8 channel, u16 type, u8 reg, u8 *dest)
 	return ret;
 }
 
-int exynos_acpm_bulk_read(u8 channel, u16 type, u8 reg, int count, u8 *buf)
+int exynos_acpm_bulk_read(struct device_node *np, u8 channel, u16 type, u8 reg, int count, u8 *buf)
 {
 	unsigned int channel_num, size;
 	struct ipc_config config;
 	unsigned int command[4] = {0,};
 	int i, ret = 0;
 
-	if (!acpm_ipc_request_channel(acpm_mfd_node, NULL, &channel_num, &size)) {
+	if (!acpm_ipc_request_channel(np, NULL, &channel_num, &size)) {
 		config.cmd = command;
 		config.cmd[0] = set_protocol(type, TYPE) | set_protocol(reg, REG) |
 				set_protocol(channel, CHANNEL);
@@ -97,7 +97,7 @@ int exynos_acpm_bulk_read(u8 channel, u16 type, u8 reg, int count, u8 *buf)
 				buf[i] = read_bulk_protocol(config.cmd[3], BULK_VAL , i - 4);
 		}
 
-		acpm_ipc_release_channel(acpm_mfd_node, channel_num);
+		acpm_ipc_release_channel(np, channel_num);
 	} else {
 		pr_err(ACPM_MFD_PREFIX "%s ipc request_channel fail, id:%u, size:%u\n",
 				__func__, channel_num, size);
@@ -107,14 +107,14 @@ int exynos_acpm_bulk_read(u8 channel, u16 type, u8 reg, int count, u8 *buf)
 	return ret;
 }
 
-int exynos_acpm_write_reg(u8 channel, u16 type, u8 reg, u8 value)
+int exynos_acpm_write_reg(struct device_node *np, u8 channel, u16 type, u8 reg, u8 value)
 {
 	unsigned int channel_num, size;
 	struct ipc_config config;
 	unsigned int command[4] = {0,};
 	int ret = 0;
 
-	if (!acpm_ipc_request_channel(acpm_mfd_node, NULL, &channel_num, &size)) {
+	if (!acpm_ipc_request_channel(np, NULL, &channel_num, &size)) {
 		config.cmd = command;
 		config.cmd[0] = set_protocol(type, TYPE) | set_protocol(reg, REG) |
 				set_protocol(channel, CHANNEL);;
@@ -139,7 +139,7 @@ int exynos_acpm_write_reg(u8 channel, u16 type, u8 reg, u8 value)
 
 		ACPM_MFD_PRINT("%s - read(ret) val: 0x%02x\n", __func__, ret);
 
-		acpm_ipc_release_channel(acpm_mfd_node, channel_num);
+		acpm_ipc_release_channel(np, channel_num);
 	} else {
 		pr_err(ACPM_MFD_PREFIX "%s ipc request_channel fail, id:%u, size:%u\n",
 				__func__, channel_num, size);
@@ -149,7 +149,7 @@ int exynos_acpm_write_reg(u8 channel, u16 type, u8 reg, u8 value)
 	return ret;
 }
 
-int exynos_acpm_bulk_write(u8 channel, u16 type, u8 reg, int count, u8 *buf)
+int exynos_acpm_bulk_write(struct device_node *np, u8 channel, u16 type, u8 reg, int count, u8 *buf)
 {
 	unsigned int channel_num, size;
 	struct ipc_config config;
@@ -157,7 +157,7 @@ int exynos_acpm_bulk_write(u8 channel, u16 type, u8 reg, int count, u8 *buf)
 	int ret = 0;
 	int i;
 
-	if (!acpm_ipc_request_channel(acpm_mfd_node, NULL, &channel_num, &size)) {
+	if (!acpm_ipc_request_channel(np, NULL, &channel_num, &size)) {
 		config.cmd = command;
 		config.cmd[0] = set_protocol(type, TYPE) | set_protocol(reg, REG) |
 				set_protocol(channel, CHANNEL);
@@ -187,7 +187,7 @@ int exynos_acpm_bulk_write(u8 channel, u16 type, u8 reg, int count, u8 *buf)
 			return ret;
 		}
 
-		acpm_ipc_release_channel(acpm_mfd_node, channel_num);
+		acpm_ipc_release_channel(np, channel_num);
 	} else {
 		pr_err(ACPM_MFD_PREFIX "%s ipc request_channel fail, id:%u, size:%u\n",
 				__func__, channel_num, size);
@@ -197,14 +197,14 @@ int exynos_acpm_bulk_write(u8 channel, u16 type, u8 reg, int count, u8 *buf)
 	return ret;
 }
 
-int exynos_acpm_update_reg(u8 channel, u16 type, u8 reg, u8 value, u8 mask)
+int exynos_acpm_update_reg(struct device_node *np, u8 channel, u16 type, u8 reg, u8 value, u8 mask)
 {
 	unsigned int channel_num, size;
 	struct ipc_config config;
 	unsigned int command[4] = {0,};
 	int ret = 0;
 
-	if (!acpm_ipc_request_channel(acpm_mfd_node, NULL, &channel_num, &size)) {
+	if (!acpm_ipc_request_channel(np, NULL, &channel_num, &size)) {
 		config.cmd = command;
 		config.cmd[0] = set_protocol(type, TYPE) | set_protocol(reg, REG) |
 				set_protocol(channel, CHANNEL);
@@ -232,7 +232,7 @@ int exynos_acpm_update_reg(u8 channel, u16 type, u8 reg, u8 value, u8 mask)
 			return ret;
 		}
 
-		acpm_ipc_release_channel(acpm_mfd_node, channel_num);
+		acpm_ipc_release_channel(np, channel_num);
 	} else {
 		pr_err(ACPM_MFD_PREFIX "%s ipc request_channel fail, id:%u, size:%u\n",
 				__func__, channel_num, size);

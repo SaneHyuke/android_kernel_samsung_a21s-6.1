@@ -326,9 +326,9 @@ static int s2mpu12_check_ibi_source(struct s2mpu12_dev *s2mpu12, u8 *ibi_src)
 					S2MPU12_NUM_IRQ_PMIC_REGS,
 					&irq_reg[PMIC_INT1]);
 
-		exynos_acpm_bulk_read(0, 0x07, 0x08, CODEC_IRQ_CNT_M, &irq_codec_m[0]);
-		exynos_acpm_bulk_read(0, 0x07, 0x01, CODEC_IRQ_CNT_M, &irq_codec[0]);
-		exynos_acpm_bulk_read(0, 0x07, 0xF0,
+		exynos_acpm_bulk_read(s2mpu12->dev->of_node, 0, 0x07, 0x08, CODEC_IRQ_CNT_M, &irq_codec_m[0]);
+		exynos_acpm_bulk_read(s2mpu12->dev->of_node, 0, 0x07, 0x01, CODEC_IRQ_CNT_M, &irq_codec[0]);
+		exynos_acpm_bulk_read(s2mpu12->dev->of_node, 0, 0x07, 0xF0,
 				CODEC_IRQ_CNT-CODEC_IRQ_CNT_M, &irq_codec[6]);
 
 		for (i = 0; i < CODEC_IRQ_CNT_M; i++) {

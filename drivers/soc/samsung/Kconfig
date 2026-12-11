@@ -7,6 +7,13 @@ menuconfig SOC_SAMSUNG
 
 if SOC_SAMSUNG
 
+# Exynos 3830 / Exynos 850 (S5E3830) compatibility symbol used by
+# downstream drivers ported from the 5.10 tree.
+config SOC_S5E3830
+	bool
+	depends on SOC_EXYNOS3830
+	default y
+
 # There is no need to enable these drivers for ARMv8
 config EXYNOS_ASV_ARM
 	bool "Exynos ASV ARMv7-specific driver extensions" if COMPILE_TEST
@@ -243,5 +250,11 @@ config GNSS_PMUCAL
 config SHUB_PMUCAL
 	bool "SHUB PMUCAL"
 	depends on PMUCAL
+
+config EXYNOS_PM_QOS
+	tristate "Exynos PM QOS"
+	default y
+	help
+	  Support Exynos PM QOS
 
 endif
