@@ -5,15 +5,9 @@ config EXYNOS_DEVICE_MIPI_CSIS_VER4
 	default n
 	help
 	  Enable Device MIPI-CSIS S/W Version 4(Including WDMA and Sensor Group)
-choice
-	prompt "Select CSIS Version"
-	depends on EXYNOS_DEVICE_MIPI_CSIS_VER4
-	help
-	  Select CSIS Version.
 
-	source "drivers/media/platform/exynos/camera/sensor/csi2/Kconfig"
-
-endchoice
+# 6.1: source inside choice rejected by modern kconfig; source directly.
+source "drivers/media/platform/exynos/camera/sensor/csi2/Kconfig"
 
 config EXYNOS_DEVICE_CAMERA_MODULE
 	bool "Use Camera modules"
