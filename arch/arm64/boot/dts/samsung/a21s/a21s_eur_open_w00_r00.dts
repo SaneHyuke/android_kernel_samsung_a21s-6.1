@@ -47,7 +47,7 @@
 					status = "okay";
 					thermistor_name = "sec-ap-thermistor";
 					id = <0x00>;
-					io-channels = <0xffffffff 0x00>;
+					io-channels = <0x142 0x00>;
 					io-channel-names = "ap_therm";
 					io-channel-ranges;
 					adc_array = <0x10f 0x141 0x17e 0x1c4 0x214 0x271 0x2de 0x360 0x3eb 0x495 0x54b 0x616 0x6ed 0x7d3 0x8bd 0x9a7 0xa89 0xb60 0xc1d 0xcd4 0xd6e 0xddb 0xe4b>;
@@ -197,7 +197,7 @@
 					battery,expired_time = <0x35e8>;
 					battery,recharging_expired_time = <0x1518>;
 					battery,battery_full_capacity = <0x1388>;
-					io-channels = <0xffffffff 0x01>;
+					io-channels = <0x142 0x01>;
 					io-channel-names = "adc-temp", "n/a", "n/a", "n/a", "n/a";
 					pinctrl-names = "default";
 					battery,chip_vendor = "LSI";
@@ -344,7 +344,7 @@
 	};
 
 	fragment@0 {
-		target = <0xffffffff>;
+		target = <0x141>;
 
 		__overlay__ {
 			os-type = "sensorhub/shub_nacho_a21s.bin";
@@ -352,7 +352,7 @@
 	};
 
 	fragment@1 {
-		target = <0xffffffff>;
+		target = <0x141>;
 
 		__overlay__ {
 			ssp-acc-position = <0x04>;
@@ -365,7 +365,7 @@
 	};
 
 	fragment@2 {
-		target = <0xffffffff>;
+		target = <0x141>;
 
 		__overlay__ {
 			os-type = "pass";
@@ -373,7 +373,7 @@
 	};
 
 	fragment@3 {
-		target = <0xffffffff>;
+		target = <0x104>;
 
 		__overlay__ {
 			#address-cells = <0x01>;
@@ -441,7 +441,7 @@
 	};
 
 	fragment@4 {
-		target = <0xffffffff>;
+		target = <0x89>;
 
 		__overlay__ {
 
@@ -456,7 +456,7 @@
 	};
 
 	fragment@5 {
-		target = <0xffffffff>;
+		target = <0x89>;
 
 		__overlay__ {
 
@@ -471,7 +471,7 @@
 	};
 
 	fragment@6 {
-		target = <0xffffffff>;
+		target = <0xff>;
 
 		__overlay__ {
 			#address-cells = <0x01>;
@@ -485,7 +485,7 @@
 				reg = <0x3d>;
 				pinctrl-names = "default";
 				pinctrl-0 = <0x01>;
-				s2mu106,irq-gpio = <0xffffffff 0x05 0x01>;
+				s2mu106,irq-gpio = <0x8c 0x05 0x01>;
 				s2mu106,wakeup;
 				phandle = <0x49>;
 
@@ -495,7 +495,7 @@
 					pinctrl-names = "default";
 					pinctrl-0 = <0x02>;
 					haptic,operation_mode = <0x01>;
-					haptic,motor_en = <0xffffffff 0x00 0x00>;
+					haptic,motor_en = <0xc4 0x00 0x00>;
 					haptic,motor_type = "COINDC";
 					samsung,steps = <0x06>;
 					samsung,intensities = <0x00 0xbb8 0xfa0 0x1770 0x1f40 0x2710>;
@@ -506,7 +506,7 @@
 	};
 
 	fragment@7 {
-		target = <0xffffffff>;
+		target = <0xff>;
 
 		__overlay__ {
 			#address-cells = <0x01>;
@@ -520,7 +520,7 @@
 				reg = <0x3c>;
 				pinctrl-names = "default";
 				pinctrl-0 = <0x03>;
-				usbpd,usbpd_int = <0xffffffff 0x06 0x00>;
+				usbpd,usbpd_int = <0x8a 0x06 0x00>;
 
 				pdic-manager {
 					pdic,max_power = <0x1388>;
@@ -541,7 +541,7 @@
 	};
 
 	fragment@8 {
-		target = <0xffffffff>;
+		target = <0xc3>;
 
 		__overlay__ {
 
@@ -558,7 +558,7 @@
 	};
 
 	fragment@9 {
-		target = <0xffffffff>;
+		target = <0x140>;
 
 		__overlay__ {
 			status = "okay";
@@ -886,7 +886,7 @@
 	};
 
 	fragment@10 {
-		target = <0xffffffff>;
+		target = <0xc3>;
 
 		__overlay__ {
 
@@ -903,7 +903,7 @@
 	};
 
 	fragment@11 {
-		target = <0xffffffff>;
+		target = <0x89>;
 
 		__overlay__ {
 
@@ -917,7 +917,7 @@
 	};
 
 	fragment@12 {
-		target = <0xffffffff>;
+		target = <0xff>;
 
 		__overlay__ {
 			status = "okay";
@@ -927,7 +927,7 @@
 				reg = <0x3b>;
 				pinctrl-names = "default";
 				pinctrl-0 = <0x05>;
-				fuelgauge,fuel_int = <0xffffffff 0x00 0x00>;
+				fuelgauge,fuel_int = <0x2d 0x00 0x00>;
 				fuelgauge,fuel_alert_soc = <0x01>;
 				fuelgauge,fuel_alert_vol = <0xce4>;
 				fuelgauge,low_temp_limit = <0x64>;
@@ -957,7 +957,7 @@
 				status = "okay";
 				pinctrl-names = "default";
 				pinctrl-0 = <0x06 0x07 0x08 0x09 0x0a 0x0b>;
-				interrupt-parent = <0xffffffff>;
+				interrupt-parent = <0x01>;
 				interrupts = <0x00 0xbe 0x04>;
 				interrupt-names = "RESET_REQ";
 				ap2cp_cfg_addr = <0x14020000>;
@@ -1319,7 +1319,7 @@
 			cp_mailbox {
 				compatible = "samsung,exynos-cp-mailbox";
 				reg = <0x00 0x11920000 0x180>;
-				interrupt-parent = <0xffffffff>;
+				interrupt-parent = <0x01>;
 				interrupts = <0x00 0x33 0x04>;
 				mcu,name = "cp_mailbox";
 				mcu,id = <0x00>;
@@ -1374,7 +1374,7 @@
 	};
 
 	fragment@13 {
-		target = <0xffffffff>;
+		target = <0x89>;
 
 		__overlay__ {
 
@@ -1626,13 +1626,13 @@
 				button@1 {
 					label = "gpio-keys: KEY_VOLUMEDOWN";
 					linux,code = <0x72>;
-					gpios = <0xffffffff 0x00 0x0f>;
+					gpios = <0x8b 0x00 0x0f>;
 				};
 
 				button@2 {
 					label = "gpio-keys: KEY_VOLUMEUP";
 					linux,code = <0x73>;
-					gpios = <0xffffffff 0x07 0x0f>;
+					gpios = <0x8a 0x07 0x0f>;
 				};
 			};
 
@@ -1640,7 +1640,7 @@
 				status = "okay";
 				compatible = "samsung,exynos-gnss-mailbox";
 				reg = <0x00 0x11980000 0x180>;
-				interrupt-parent = <0xffffffff>;
+				interrupt-parent = <0x01>;
 				interrupts = <0x00 0x35 0x04>;
 				mbox,name = "gnss_mailbox";
 				mbox,id = <0x00>;
@@ -1650,7 +1650,7 @@
 			gnssif {
 				status = "okay";
 				compatible = "samsung,exynos-gnss";
-				interrupt-parent = <0xffffffff>;
+				interrupt-parent = <0x01>;
 				interrupts = <0x00 0x25 0x04 0x00 0x82 0x01 0x00 0x81 0x04 0x00 0x80 0x01>;
 				interrupt-names = "ACTIVE", "WATCHDOG", "WAKEUP", "SW_INIT";
 				shmem,name = "KEPLER";
@@ -1667,7 +1667,7 @@
 				mbx,irq_req_wake_clr = <0x04>;
 				mbx,irq_simple_lock = <0x0f>;
 				mbx,reg_bcmd_ctrl = <0x00 0x01 0x02 0x03>;
-				memory-region = <0xffffffff>;
+				memory-region = <0xd7>;
 				reg_rx_ipc_msg = <0x01 0x05>;
 				reg_tx_ipc_msg = <0x01 0x04>;
 				reg_rx_head = <0x01 0x03>;
@@ -1746,16 +1746,16 @@
 			sound {
 				compatible = "samsung,exynos3830-madera";
 				samsung,routing = "ABOX SPDY Capture", "VINPUT_FM", "SPEAKER", "OUT", "BLUETOOTH2 SPK", "ABOX UAIF2 Playback", "ABOX UAIF2 Capture", "BLUETOOTH2 MIC", "ECHO SPK", "ABOX ECHO Playback", "ABOX ECHO Capture", "ECHO MIC", "FWD SPK", "ABOX FWD Playback", "ABOX FWD Capture", "FWD MIC";
-				samsung,aux = <0xffffffff>;
+				samsung,aux = <0x12d>;
 
 				rdma0 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x10c 0x00>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x10c 0x00>;
 					};
 
 					codec {
@@ -1766,11 +1766,11 @@
 				rdma1 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x10d 0x00>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x10d 0x00>;
 					};
 
 					codec {
@@ -1781,11 +1781,11 @@
 				rdma2 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x10e 0x00>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x10e 0x00>;
 					};
 
 					codec {
@@ -1796,11 +1796,11 @@
 				rdma3 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x10f 0x00>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x10f 0x00>;
 					};
 
 					codec {
@@ -1811,11 +1811,11 @@
 				rdma4 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x110 0x00>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x110 0x00>;
 					};
 
 					codec {
@@ -1826,11 +1826,11 @@
 				rdma5 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x111 0x00>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x111 0x00>;
 					};
 
 					codec {
@@ -1841,11 +1841,11 @@
 				rdma6 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x112 0x00>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x112 0x00>;
 					};
 
 					codec {
@@ -1856,11 +1856,11 @@
 				rdma7 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x113 0x00>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x113 0x00>;
 					};
 
 					codec {
@@ -1871,11 +1871,11 @@
 				rdma8 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x114 0x00>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x114 0x00>;
 					};
 
 					codec {
@@ -1886,11 +1886,11 @@
 				rdma9 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x115 0x00>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x115 0x00>;
 					};
 
 					codec {
@@ -1901,11 +1901,11 @@
 				rdma10 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x116 0x00>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x116 0x00>;
 					};
 
 					codec {
@@ -1916,11 +1916,11 @@
 				rdma11 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x117 0x00>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x117 0x00>;
 					};
 
 					codec {
@@ -1931,11 +1931,11 @@
 				wdma0 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x118 0x00>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x118 0x00>;
 					};
 
 					codec {
@@ -1946,11 +1946,11 @@
 				wdma1 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x119 0x00>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x119 0x00>;
 					};
 
 					codec {
@@ -1961,11 +1961,11 @@
 				wdma2 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x11a 0x00>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x11a 0x00>;
 					};
 
 					codec {
@@ -1976,11 +1976,11 @@
 				wdma3 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x11b 0x00>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x11b 0x00>;
 					};
 
 					codec {
@@ -1991,11 +1991,11 @@
 				wdma4 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x11c 0x00>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x11c 0x00>;
 					};
 
 					codec {
@@ -2006,11 +2006,11 @@
 				dual0 {
 
 					cpu {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x11d>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x11d>;
 					};
 
 					codec {
@@ -2021,11 +2021,11 @@
 				dual1 {
 
 					cpu {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x11e>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x11e>;
 					};
 
 					codec {
@@ -2036,11 +2036,11 @@
 				dual2 {
 
 					cpu {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x11f>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x11f>;
 					};
 
 					codec {
@@ -2051,11 +2051,11 @@
 				dual3 {
 
 					cpu {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x120>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x120>;
 					};
 
 					codec {
@@ -2066,11 +2066,11 @@
 				dual4 {
 
 					cpu {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x121>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x121>;
 					};
 
 					codec {
@@ -2081,11 +2081,11 @@
 				ddma0 {
 
 					cpu {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x122>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x122>;
 					};
 
 					codec {
@@ -2096,11 +2096,11 @@
 				ddma1 {
 
 					cpu {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x123>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x123>;
 					};
 
 					codec {
@@ -2111,11 +2111,11 @@
 				ddma2 {
 
 					cpu {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x124>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x124>;
 					};
 
 					codec {
@@ -2126,11 +2126,11 @@
 				ddma3 {
 
 					cpu {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x125>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x125>;
 					};
 
 					codec {
@@ -2141,11 +2141,11 @@
 				ddma4 {
 
 					cpu {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x126>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x126>;
 					};
 
 					codec {
@@ -2156,11 +2156,11 @@
 				ddma5 {
 
 					cpu {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x127>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x127>;
 					};
 
 					codec {
@@ -2172,7 +2172,7 @@
 					format = "i2s";
 
 					cpu {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x128>;
 					};
 
 					codec {
@@ -2184,7 +2184,7 @@
 					format = "i2s";
 
 					cpu {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x129>;
 					};
 
 					codec {
@@ -2196,7 +2196,7 @@
 					format = "i2s";
 
 					cpu {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x12a>;
 					};
 
 					codec {
@@ -2207,7 +2207,7 @@
 				spdy {
 
 					cpu {
-						sound-dai = <0xffffffff>;
+						sound-dai = <0x12b>;
 					};
 
 					codec {
@@ -2218,7 +2218,7 @@
 				sifs0 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x00>;
+						sound-dai = <0x5d 0x00>;
 					};
 
 					codec {
@@ -2229,7 +2229,7 @@
 				sifs1 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x5d 0x01>;
 					};
 
 					codec {
@@ -2240,7 +2240,7 @@
 				sifs2 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x02>;
+						sound-dai = <0x5d 0x02>;
 					};
 
 					codec {
@@ -2251,7 +2251,7 @@
 				sifs3 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x03>;
+						sound-dai = <0x5d 0x03>;
 					};
 
 					codec {
@@ -2262,7 +2262,7 @@
 				sifs4 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x04>;
+						sound-dai = <0x5d 0x04>;
 					};
 
 					codec {
@@ -2273,7 +2273,7 @@
 				sifs5 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x05>;
+						sound-dai = <0x5d 0x05>;
 					};
 
 					codec {
@@ -2284,7 +2284,7 @@
 				nsrc0 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x08>;
+						sound-dai = <0x5d 0x08>;
 					};
 
 					codec {
@@ -2295,7 +2295,7 @@
 				nsrc1 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x09>;
+						sound-dai = <0x5d 0x09>;
 					};
 
 					codec {
@@ -2306,7 +2306,7 @@
 				nsrc2 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x0a>;
+						sound-dai = <0x5d 0x0a>;
 					};
 
 					codec {
@@ -2317,7 +2317,7 @@
 				nsrc3 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x0b>;
+						sound-dai = <0x5d 0x0b>;
 					};
 
 					codec {
@@ -2328,7 +2328,7 @@
 				nsrc4 {
 
 					cpu {
-						sound-dai = <0xffffffff 0x0c>;
+						sound-dai = <0x5d 0x0c>;
 					};
 
 					codec {
@@ -2339,11 +2339,11 @@
 				rdma0_be {
 
 					cpu {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x10c 0x01>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x10c 0x01>;
 					};
 
 					codec {
@@ -2354,11 +2354,11 @@
 				rdma1_be {
 
 					cpu {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x10d 0x01>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x10d 0x01>;
 					};
 
 					codec {
@@ -2369,11 +2369,11 @@
 				rdma2_be {
 
 					cpu {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x10e 0x01>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x10e 0x01>;
 					};
 
 					codec {
@@ -2384,11 +2384,11 @@
 				rdma3_be {
 
 					cpu {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x10f 0x01>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x10f 0x01>;
 					};
 
 					codec {
@@ -2399,11 +2399,11 @@
 				rdma4_be {
 
 					cpu {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x110 0x01>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x110 0x01>;
 					};
 
 					codec {
@@ -2414,11 +2414,11 @@
 				rdma5_be {
 
 					cpu {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x111 0x01>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x111 0x01>;
 					};
 
 					codec {
@@ -2429,11 +2429,11 @@
 				rdma6_be {
 
 					cpu {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x112 0x01>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x112 0x01>;
 					};
 
 					codec {
@@ -2444,11 +2444,11 @@
 				rdma7_be {
 
 					cpu {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x113 0x01>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x113 0x01>;
 					};
 
 					codec {
@@ -2459,11 +2459,11 @@
 				rdma8_be {
 
 					cpu {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x114 0x01>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x114 0x01>;
 					};
 
 					codec {
@@ -2474,11 +2474,11 @@
 				rdma9_be {
 
 					cpu {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x115 0x01>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x115 0x01>;
 					};
 
 					codec {
@@ -2489,11 +2489,11 @@
 				rdma10_be {
 
 					cpu {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x116 0x01>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x116 0x01>;
 					};
 
 					codec {
@@ -2504,11 +2504,11 @@
 				rdma11_be {
 
 					cpu {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x117 0x01>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x117 0x01>;
 					};
 
 					codec {
@@ -2519,11 +2519,11 @@
 				wdma0_be {
 
 					cpu {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x118 0x01>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x118 0x01>;
 					};
 
 					codec {
@@ -2534,11 +2534,11 @@
 				wdma1_be {
 
 					cpu {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x119 0x01>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x119 0x01>;
 					};
 
 					codec {
@@ -2549,11 +2549,11 @@
 				wdma2_be {
 
 					cpu {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x11a 0x01>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x11a 0x01>;
 					};
 
 					codec {
@@ -2564,11 +2564,11 @@
 				wdma3_be {
 
 					cpu {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x11b 0x01>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x11b 0x01>;
 					};
 
 					codec {
@@ -2579,11 +2579,11 @@
 				wdma4_be {
 
 					cpu {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x11c 0x01>;
 					};
 
 					platform {
-						sound-dai = <0xffffffff 0x01>;
+						sound-dai = <0x11c 0x01>;
 					};
 
 					codec {
@@ -2594,7 +2594,7 @@
 				echo {
 
 					cpu {
-						sound-dai = <0xffffffff 0x11>;
+						sound-dai = <0x5d 0x11>;
 					};
 
 					codec {
@@ -2605,7 +2605,7 @@
 				fwd {
 
 					cpu {
-						sound-dai = <0xffffffff 0x12>;
+						sound-dai = <0x5d 0x12>;
 					};
 
 					codec {
@@ -2630,7 +2630,7 @@
 					reg = <0x07>;
 					i2c-speedy-address;
 					pinctrl-names = "default";
-					io-channels = <0xffffffff 0x07 0xffffffff 0x06>;
+					io-channels = <0x142 0x07 0x142 0x06>;
 					io-channel-names = "adc-gdet", "adc-ear";
 					#io-channel-cells = <0x01>;
 					mic-adc-range = <0x57f>;
@@ -2693,7 +2693,7 @@
 
 			usb_notifier {
 				compatible = "samsung,usb-notifier";
-				udc = <0xffffffff>;
+				udc = <0x146>;
 			};
 
 			fm@14AC0000 {
@@ -2713,7 +2713,7 @@
 	};
 
 	fragment@14 {
-		target = <0xffffffff>;
+		target = <0x13f>;
 
 		__overlay__ {
 			bootargs_ext = [00];
@@ -2721,7 +2721,7 @@
 	};
 
 	fragment@15 {
-		target = <0xffffffff>;
+		target = <0xfc>;
 
 		__overlay__ {
 			status = "okay";
@@ -2729,7 +2729,7 @@
 	};
 
 	fragment@16 {
-		target = <0xffffffff>;
+		target = <0xb5>;
 
 		__overlay__ {
 
@@ -2752,7 +2752,7 @@
 				__gpio_lcd_rst {
 					compatible = "regulator-fixed";
 					regulator-name = "gpio_lcd_rst";
-					gpio = <0xffffffff 0x04 0x00>;
+					gpio = <0x87 0x04 0x00>;
 					enable-active-high;
 					regulator-boot-on;
 					phandle = <0x68>;
@@ -2761,7 +2761,7 @@
 				__gpio_lcd_bl_en {
 					compatible = "regulator-fixed";
 					regulator-name = "gpio_lcd_bl_en";
-					gpio = <0xffffffff 0x01 0x00>;
+					gpio = <0x87 0x01 0x00>;
 					enable-active-high;
 					regulator-boot-on;
 					phandle = <0x69>;
@@ -2946,7 +2946,7 @@
 	};
 
 	fragment@17 {
-		target = <0xffffffff>;
+		target = <0x89>;
 
 		__overlay__ {
 
@@ -2959,7 +2959,7 @@
 	};
 
 	fragment@18 {
-		target = <0xffffffff>;
+		target = <0x27>;
 
 		__overlay__ {
 			samsung,pins = "gpp0-2", "gpp0-3";
@@ -2971,7 +2971,7 @@
 	};
 
 	fragment@19 {
-		target = <0xffffffff>;
+		target = <0xc3>;
 
 		__overlay__ {
 
@@ -2992,7 +2992,7 @@
 	};
 
 	fragment@20 {
-		target = <0xffffffff>;
+		target = <0xeb>;
 
 		__overlay__ {
 			status = "okay";
@@ -3006,13 +3006,13 @@
 			gpios {
 
 				conn-det {
-					gpios = <0xffffffff 0x02 0x00>;
+					gpios = <0x8b 0x02 0x00>;
 					dir = <0x01>;
 					irq-type = <0x2001>;
 				};
 
 				err-fg {
-					gpios = <0xffffffff 0x02 0x01>;
+					gpios = <0x2d 0x02 0x01>;
 					dir = <0x01>;
 					irq-type = <0x02>;
 				};
@@ -3029,7 +3029,7 @@
 	};
 
 	fragment@21 {
-		target = <0xffffffff>;
+		target = <0x5c>;
 
 		__overlay__ {
 			memory-region = <0x1c>;
@@ -3037,7 +3037,7 @@
 	};
 
 	fragment@22 {
-		target = <0xffffffff>;
+		target = <0xec>;
 
 		__overlay__ {
 			psr_mode = <0x00>;
@@ -3047,7 +3047,7 @@
 	};
 
 	fragment@23 {
-		target = <0xffffffff>;
+		target = <0x100>;
 
 		__overlay__ {
 			clock-frequency = <0x61a80>;
@@ -3061,7 +3061,7 @@
 	};
 
 	fragment@24 {
-		target = <0xffffffff>;
+		target = <0x89>;
 
 		__overlay__ {
 
@@ -3092,7 +3092,7 @@
 	};
 
 	fragment@25 {
-		target = <0xffffffff>;
+		target = <0x144>;
 
 		__overlay__ {
 			status = "okay";
@@ -3132,11 +3132,11 @@
 			ciu_clkin = <0x19 0x32 0x32 0x19 0x32 0x64 0xc8 0x32 0x32 0xc8 0xc8 0xc8>;
 			clk-drive-number = <0x04>;
 			pinctrl-names = "default", "fast-slew-rate-1x", "fast-slew-rate-2x", "fast-slew-rate-3x", "fast-slew-rate-4x";
-			pinctrl-0 = <0xffffffff 0x1d 0xffffffff 0xffffffff 0xffffffff 0xffffffff 0xffffffff>;
-			pinctrl-1 = <0xffffffff>;
-			pinctrl-2 = <0xffffffff>;
-			pinctrl-3 = <0xffffffff>;
-			pinctrl-4 = <0xffffffff>;
+			pinctrl-0 = <0xb7 0x1d 0xb9 0xba 0xc0 0xc1 0xc2>;
+			pinctrl-1 = <0xbb>;
+			pinctrl-2 = <0xbc>;
+			pinctrl-3 = <0xbd>;
+			pinctrl-4 = <0xbe>;
 
 			slot@0 {
 				reg = <0x00>;
@@ -3146,7 +3146,7 @@
 	};
 
 	fragment@26 {
-		target = <0xffffffff>;
+		target = <0x145>;
 
 		__overlay__ {
 			#address-cells = <0x01>;
@@ -3181,16 +3181,16 @@
 			ciu_clkin = <0x19 0x32 0x32 0x19 0x32 0x64 0xc8 0x32 0x32>;
 			clk-drive-number = <0x06>;
 			pinctrl-names = "init", "fast-slew-rate-1x", "fast-slew-rate-1_5x", "fast-slew-rate-2x", "fast-slew-rate-2_5x", "fast-slew-rate-3x", "fast-slew-rate-4x", "pins-as-pdn", "pins-as-func";
-			pinctrl-0 = <0xffffffff 0xffffffff 0xffffffff 0xffffffff 0x1e>;
-			pinctrl-1 = <0xffffffff>;
-			pinctrl-2 = <0xffffffff>;
-			pinctrl-3 = <0xffffffff>;
-			pinctrl-4 = <0xffffffff>;
-			pinctrl-5 = <0xffffffff>;
-			pinctrl-6 = <0xffffffff>;
-			pinctrl-7 = <0xffffffff>;
-			pinctrl-8 = <0xffffffff 0xffffffff 0xffffffff 0xffffffff>;
-			card-detect = <0xffffffff 0x03 0x0f>;
+			pinctrl-0 = <0xa2 0xa3 0xa4 0xa5 0x1e>;
+			pinctrl-1 = <0xae>;
+			pinctrl-2 = <0xaf>;
+			pinctrl-3 = <0xb0>;
+			pinctrl-4 = <0xb1>;
+			pinctrl-5 = <0xb2>;
+			pinctrl-6 = <0xb3>;
+			pinctrl-7 = <0xb4>;
+			pinctrl-8 = <0xa2 0xa3 0xa4 0xa5>;
+			card-detect = <0x8a 0x03 0x0f>;
 			sec-sd-slot-type = <0x02>;
 
 			slot@0 {
@@ -3208,7 +3208,7 @@
 	};
 
 	fragment@27 {
-		target = <0xffffffff>;
+		target = <0xc3>;
 
 		__overlay__ {
 
@@ -3233,7 +3233,7 @@
 	};
 
 	fragment@28 {
-		target = <0xffffffff>;
+		target = <0xff>;
 
 		__overlay__ {
 			#address-cells = <0x01>;
@@ -3267,7 +3267,7 @@
 	};
 
 	fragment@29 {
-		target = <0xffffffff>;
+		target = <0xf2>;
 
 		__overlay__ {
 			usi_v2_mode = "spi";
@@ -3276,7 +3276,7 @@
 	};
 
 	fragment@30 {
-		target = <0xffffffff>;
+		target = <0x89>;
 
 		__overlay__ {
 
@@ -3298,13 +3298,13 @@
 	};
 
 	fragment@31 {
-		target = <0xffffffff>;
+		target = <0xfa>;
 
 		__overlay__ {
 			status = "ok";
 			pinctrl-names = "on_state", "off_state";
-			pinctrl-0 = <0xffffffff 0xffffffff>;
-			pinctrl-1 = <0xffffffff>;
+			pinctrl-0 = <0x19 0x94>;
+			pinctrl-1 = <0x96>;
 			num-cs = <0x03>;
 
 			synaptics_tcm@0 {
@@ -3313,11 +3313,11 @@
 				reg = <0x00>;
 				spi-max-frequency = <0x6acfc0>;
 				pinctrl-names = "on_state", "off_state";
-				pinctrl-0 = <0x1f 0xffffffff 0xffffffff>;
-				pinctrl-1 = <0x20 0xffffffff>;
-				synaptics,irq-gpio = <0xffffffff 0x00 0x2008>;
+				pinctrl-0 = <0x1f 0x19 0x94>;
+				pinctrl-1 = <0x20 0x96>;
+				synaptics,irq-gpio = <0x8a 0x00 0x2008>;
 				synaptics,irq-on-state = <0x00>;
-				synaptics,cs-gpio = <0xffffffff 0x00 0x00>;
+				synaptics,cs-gpio = <0x91 0x00 0x00>;
 				synaptics,spi-mode = <0x03>;
 				synaptics,byte-delay-us = <0x00>;
 				synaptics,block-delay-us = <0x00>;
@@ -3341,10 +3341,10 @@
 				reg = <0x01>;
 				spi-max-frequency = <0x989680>;
 				pinctrl-names = "on_state", "off_state";
-				pinctrl-0 = <0x1f 0xffffffff 0xffffffff>;
-				pinctrl-1 = <0x20 0xffffffff>;
-				himax,irq-gpio = <0xffffffff 0x00 0x00>;
-				himax,cs-gpio = <0xffffffff 0x00 0x00>;
+				pinctrl-0 = <0x1f 0x19 0x94>;
+				pinctrl-1 = <0x20 0x96>;
+				himax,irq-gpio = <0x8a 0x00 0x00>;
+				himax,cs-gpio = <0x91 0x00 0x00>;
 				himax,panel_type = <0x7200>;
 				himax,panel-coords = <0x00 0x2d0 0x00 0x640>;
 				himax,display-coords = <0x00 0x2d0 0x00 0x640>;
@@ -3367,11 +3367,11 @@
 				compatible = "novatek,NVT-ts-spi";
 				reg = <0x02>;
 				spi-max-frequency = <0x4c4b40>;
-				novatek,irq-gpio = <0xffffffff 0x00 0x2002>;
-				novatek,cs-gpio = <0xffffffff 0x00 0x00>;
+				novatek,irq-gpio = <0x8a 0x00 0x2002>;
+				novatek,cs-gpio = <0x91 0x00 0x00>;
 				pinctrl-names = "on_state", "off_state";
-				pinctrl-0 = <0x1f 0xffffffff 0xffffffff>;
-				pinctrl-1 = <0x20 0xffffffff>;
+				pinctrl-0 = <0x1f 0x19 0x94>;
+				pinctrl-1 = <0x20 0x96>;
 				novatek,resolution = <0x2d0 0x640>;
 				novatek,lcdtype = <0xf200>;
 				novatek,fw_name = "tsp_novatek/nt36675_a21s_csot.bin";
@@ -3401,7 +3401,7 @@
 	};
 
 	fragment@32 {
-		target = <0xffffffff>;
+		target = <0x29>;
 
 		__overlay__ {
 			samsung,pin-pud-pdn = <0x03>;
@@ -3409,7 +3409,7 @@
 	};
 
 	fragment@33 {
-		target = <0xffffffff>;
+		target = <0x102>;
 
 		__overlay__ {
 			#address-cells = <0x01>;
@@ -3430,7 +3430,7 @@
 	};
 
 	fragment@34 {
-		target = <0xffffffff>;
+		target = <0x5d>;
 
 		__overlay__ {
 			samsung,quirks = "try to asrc off", "aram mode", "use lsi codec";
@@ -3515,7 +3515,7 @@
 	};
 
 	fragment@35 {
-		target = <0xffffffff>;
+		target = <0x147>;
 
 		__overlay__ {
 			dr_mode = "otg";
@@ -3530,7 +3530,7 @@
 	};
 
 	fragment@36 {
-		target = <0xffffffff>;
+		target = <0x68>;
 
 		__overlay__ {
 			status = "okay";
@@ -3541,7 +3541,7 @@
 	};
 
 	fragment@37 {
-		target = <0xffffffff>;
+		target = <0xd4>;
 
 		__overlay__ {
 
@@ -3576,7 +3576,7 @@
 	};
 
 	fragment@38 {
-		target = <0xffffffff>;
+		target = <0xc3>;
 
 		__overlay__ {
 
@@ -3591,7 +3591,7 @@
 	};
 
 	fragment@39 {
-		target = <0xffffffff>;
+		target = <0x8f>;
 
 		__overlay__ {
 			interrupts = <0x00 0x27 0x04 0x00 0x28 0x04 0x00 0x29 0x04 0x00 0x2a 0x04 0x00 0x2b 0x04 0x00 0x2c 0x04 0x00 0x2d 0x04>;
@@ -3602,7 +3602,7 @@
 	};
 
 	fragment@40 {
-		target = <0xffffffff>;
+		target = <0x89>;
 
 		__overlay__ {
 
@@ -3636,7 +3636,7 @@
 	};
 
 	fragment@41 {
-		target = <0xffffffff>;
+		target = <0xc3>;
 
 		__overlay__ {
 
@@ -3708,7 +3708,7 @@
 	};
 
 	fragment@42 {
-		target = <0xffffffff>;
+		target = <0x100>;
 
 		__overlay__ {
 			#address-cells = <0x01>;
@@ -3721,13 +3721,13 @@
 				compatible = "sec-nfc";
 				reg = <0x27>;
 				interrupts = <0x03 0x00 0x00>;
-				interrupt-parent = <0xffffffff>;
-				sec-nfc,ven-gpio = <0xffffffff 0x00 0x00>;
-				sec-nfc,firm-gpio = <0xffffffff 0x02 0x00>;
-				sec-nfc,irq-gpio = <0xffffffff 0x03 0x00>;
-				sec-nfc,clk_req-gpio = <0xffffffff 0x04 0x00>;
-				sec-nfc,pvdd_en = <0xffffffff 0x03 0x00>;
-				clocks = <0xffffffff 0x2bc>;
+				interrupt-parent = <0x8b>;
+				sec-nfc,ven-gpio = <0xc6 0x00 0x00>;
+				sec-nfc,firm-gpio = <0xc6 0x02 0x00>;
+				sec-nfc,irq-gpio = <0x8b 0x03 0x00>;
+				sec-nfc,clk_req-gpio = <0x2d 0x04 0x00>;
+				sec-nfc,pvdd_en = <0xc6 0x03 0x00>;
+				clocks = <0x08 0x2bc>;
 				clock-names = "oscclk_nfc";
 				sec-nfc,nfc_ap_clk;
 				pinctrl-names = "default", "nfc_nc";
@@ -3738,7 +3738,7 @@
 	};
 
 	fragment@43 {
-		target = <0xffffffff>;
+		target = <0x105>;
 
 		__overlay__ {
 			#address-cells = <0x01>;
@@ -3755,9 +3755,9 @@
 				pinctrl-0 = <0x2e>;
 				reg = <0x28>;
 				status = "okay";
-				interrupt-parent = <0xffffffff>;
+				interrupt-parent = <0x8a>;
 				interrupts = <0x01 0x00 0x00>;
-				isg5320a,irq-gpio = <0xffffffff 0x01 0x00>;
+				isg5320a,irq-gpio = <0x8a 0x01 0x00>;
 				isg5320a,hallic_detect = <0x00>;
 				isg5320a,hallic_cert_detect = <0x00>;
 			};
@@ -3768,9 +3768,9 @@
 				pinctrl-0 = <0x2f>;
 				reg = <0x2c>;
 				status = "okay";
-				interrupt-parent = <0xffffffff>;
+				interrupt-parent = <0x0c>;
 				interrupts = <0x01 0x00 0x00>;
-				isg5320a_sub,irq-gpio = <0xffffffff 0x01 0x00>;
+				isg5320a_sub,irq-gpio = <0x0c 0x01 0x00>;
 				isg5320a_sub,hallic_detect = <0x00>;
 				isg5320a_sub,hallic_cert_detect = <0x00>;
 			};
@@ -3778,7 +3778,7 @@
 	};
 
 	fragment@44 {
-		target = <0xffffffff>;
+		target = <0x89>;
 
 		__overlay__ {
 
@@ -3833,8 +3833,8 @@
 				status = "okay";
 				pinctrl-names = "pin0", "pin1", "pin2", "release";
 				pinctrl-0;
-				pinctrl-1 = <0xffffffff>;
-				pinctrl-2 = <0xffffffff>;
+				pinctrl-1 = <0xcc>;
+				pinctrl-2 = <0xcd>;
 				pinctrl-3;
 				position = <0x00>;
 				id = <0x00>;
@@ -3942,7 +3942,7 @@
 
 				power_seq {
 					use = <0x01>;
-					gpio_mclk = <0xffffffff 0x00 0x01>;
+					gpio_mclk = <0xc8 0x00 0x01>;
 
 					scenario_normal_on {
 						sensor_scenario = <0x00>;
@@ -3951,7 +3951,7 @@
 						10 {
 							pname = "sen_rst low";
 							pin = <0x01 0x00 0x00>;
-							gpio = <0xffffffff 0x03 0x01>;
+							gpio = <0x8c 0x03 0x01>;
 						};
 
 						20 {
@@ -3977,7 +3977,7 @@
 						60 {
 							pname = "sen_rst high";
 							pin = <0x01 0x01 0x3e8>;
-							gpio = <0xffffffff 0x03 0x01>;
+							gpio = <0x8c 0x03 0x01>;
 						};
 
 						70 {
@@ -4043,7 +4043,7 @@
 						80 {
 							pname = "sen_rst low";
 							pin = <0x01 0x00 0x3e8>;
-							gpio = <0xffffffff 0x03 0x01>;
+							gpio = <0x8c 0x03 0x01>;
 						};
 
 						90 {
@@ -4114,7 +4114,7 @@
 				status = "okay";
 				pinctrl-names = "pin0", "pin1", "pin2", "release";
 				pinctrl-0;
-				pinctrl-1 = <0xffffffff>;
+				pinctrl-1 = <0xcf>;
 				pinctrl-2 = <0x36>;
 				pinctrl-3;
 				position = <0x01>;
@@ -4231,7 +4231,7 @@
 
 				power_seq {
 					use = <0x01>;
-					gpio_mclk = <0xffffffff 0x01 0x01>;
+					gpio_mclk = <0xc8 0x01 0x01>;
 
 					scenario_normal_on {
 						sensor_scenario = <0x00>;
@@ -4240,7 +4240,7 @@
 						10 {
 							pname = "sen_rst low";
 							pin = <0x01 0x00 0x00>;
-							gpio = <0xffffffff 0x04 0x01>;
+							gpio = <0x8c 0x04 0x01>;
 						};
 
 						20 {
@@ -4261,7 +4261,7 @@
 						50 {
 							pname = "mipi_sel1";
 							pin = <0x01 0x01 0x3e8>;
-							gpio = <0xffffffff 0x05 0x01>;
+							gpio = <0x87 0x05 0x01>;
 						};
 
 						60 {
@@ -4282,7 +4282,7 @@
 						90 {
 							pname = "sen_rst high";
 							pin = <0x01 0x01 0x00>;
-							gpio = <0xffffffff 0x04 0x01>;
+							gpio = <0x8c 0x04 0x01>;
 						};
 					};
 
@@ -4293,7 +4293,7 @@
 						10 {
 							pname = "sen_rst low";
 							pin = <0x01 0x00 0x0a>;
-							gpio = <0xffffffff 0x04 0x01>;
+							gpio = <0x8c 0x04 0x01>;
 						};
 
 						20 {
@@ -4380,8 +4380,8 @@
 				status = "okay";
 				pinctrl-names = "pin0", "pin1", "pin2", "release";
 				pinctrl-0;
-				pinctrl-1 = <0xffffffff>;
-				pinctrl-2 = <0xffffffff>;
+				pinctrl-1 = <0xd2>;
+				pinctrl-2 = <0xd3>;
 				pinctrl-3;
 				position = <0x02>;
 				id = <0x02>;
@@ -4418,7 +4418,7 @@
 
 				power_seq {
 					use = <0x01>;
-					gpio_mclk = <0xffffffff 0x02 0x01>;
+					gpio_mclk = <0xc8 0x02 0x01>;
 
 					scenario_normal_on {
 						sensor_scenario = <0x00>;
@@ -4427,7 +4427,7 @@
 						10 {
 							pname = "sen_rst low";
 							pin = <0x01 0x00 0x00>;
-							gpio = <0xffffffff 0x07 0x01>;
+							gpio = <0x8c 0x07 0x01>;
 						};
 
 						20 {
@@ -4438,7 +4438,7 @@
 						30 {
 							pname = "dvdd_ldo_en";
 							pin = <0x01 0x01 0x00>;
-							gpio = <0xffffffff 0x00 0x01>;
+							gpio = <0xc7 0x00 0x01>;
 						};
 
 						40 {
@@ -4449,13 +4449,13 @@
 						50 {
 							pname = "mipi_sel2";
 							pin = <0x01 0x01 0x3e8>;
-							gpio = <0xffffffff 0x07 0x01>;
+							gpio = <0x87 0x07 0x01>;
 						};
 
 						60 {
 							pname = "sen_rst high";
 							pin = <0x01 0x01 0x3e8>;
-							gpio = <0xffffffff 0x07 0x01>;
+							gpio = <0x8c 0x07 0x01>;
 						};
 
 						70 {
@@ -4506,7 +4506,7 @@
 						50 {
 							pname = "sen_rst low";
 							pin = <0x01 0x00 0x00>;
-							gpio = <0xffffffff 0x07 0x01>;
+							gpio = <0x8c 0x07 0x01>;
 						};
 
 						60 {
@@ -4522,7 +4522,7 @@
 						80 {
 							pname = "dvdd_ldo_en";
 							pin = <0x01 0x00 0x1f4>;
-							gpio = <0xffffffff 0x00 0x01>;
+							gpio = <0xc7 0x00 0x01>;
 						};
 
 						90 {
@@ -4572,8 +4572,8 @@
 				status = "okay";
 				pinctrl-names = "pin0", "pin1", "pin2", "release";
 				pinctrl-0;
-				pinctrl-1 = <0xffffffff>;
-				pinctrl-2 = <0xffffffff>;
+				pinctrl-1 = <0xd2>;
+				pinctrl-2 = <0xd3>;
 				pinctrl-3;
 				id = <0x04>;
 				mclk_ch = <0x02>;
@@ -4610,7 +4610,7 @@
 
 				power_seq {
 					use = <0x01>;
-					gpio_mclk = <0xffffffff 0x02 0x01>;
+					gpio_mclk = <0xc8 0x02 0x01>;
 
 					scenario_normal_on {
 						sensor_scenario = <0x00>;
@@ -4619,7 +4619,7 @@
 						10 {
 							pname = "sen_rst low";
 							pin = <0x01 0x00 0x00>;
-							gpio = <0xffffffff 0x03 0x01>;
+							gpio = <0x2d 0x03 0x01>;
 						};
 
 						20 {
@@ -4630,25 +4630,25 @@
 						30 {
 							pname = "dvdd_ldo_en";
 							pin = <0x01 0x01 0x1f4>;
-							gpio = <0xffffffff 0x06 0x01>;
+							gpio = <0xc6 0x06 0x01>;
 						};
 
 						40 {
 							pname = "gc02m1_avdd_2p8";
 							pin = <0x01 0x01 0x3e8>;
-							gpio = <0xffffffff 0x06 0x01>;
+							gpio = <0x87 0x06 0x01>;
 						};
 
 						50 {
 							pname = "mipi_sel2";
 							pin = <0x01 0x00 0x3e8>;
-							gpio = <0xffffffff 0x07 0x01>;
+							gpio = <0x87 0x07 0x01>;
 						};
 
 						60 {
 							pname = "sen_rst high";
 							pin = <0x01 0x01 0x3e8>;
-							gpio = <0xffffffff 0x03 0x01>;
+							gpio = <0x2d 0x03 0x01>;
 						};
 
 						70 {
@@ -4699,7 +4699,7 @@
 						50 {
 							pname = "sen_rst low";
 							pin = <0x01 0x00 0x00>;
-							gpio = <0xffffffff 0x03 0x01>;
+							gpio = <0x2d 0x03 0x01>;
 						};
 
 						60 {
@@ -4710,13 +4710,13 @@
 						70 {
 							pname = "gc02m1_avdd_2p8";
 							pin = <0x01 0x00 0x1f4>;
-							gpio = <0xffffffff 0x06 0x01>;
+							gpio = <0x87 0x06 0x01>;
 						};
 
 						80 {
 							pname = "dvdd_ldo_en";
 							pin = <0x01 0x00 0x1f4>;
-							gpio = <0xffffffff 0x06 0x01>;
+							gpio = <0xc6 0x06 0x01>;
 						};
 
 						90 {
@@ -4768,8 +4768,8 @@
 				status = "okay";
 				pinctrl-names = "pin0", "pin1", "pin2", "release";
 				pinctrl-0;
-				pinctrl-1 = <0xffffffff>;
-				pinctrl-2 = <0xffffffff>;
+				pinctrl-1 = <0xd2>;
+				pinctrl-2 = <0xd3>;
 				pinctrl-3;
 				position = <0x04>;
 				id = <0x03>;
@@ -4813,7 +4813,7 @@
 
 				power_seq {
 					use = <0x01>;
-					gpio_mclk = <0xffffffff 0x02 0x01>;
+					gpio_mclk = <0xc8 0x02 0x01>;
 
 					scenario_normal_on {
 						sensor_scenario = <0x00>;
@@ -4822,7 +4822,7 @@
 						10 {
 							pname = "sen_rst low";
 							pin = <0x01 0x00 0x00>;
-							gpio = <0xffffffff 0x01 0x01>;
+							gpio = <0x2d 0x01 0x01>;
 						};
 
 						20 {
@@ -4843,13 +4843,13 @@
 						50 {
 							pname = "mipi_sel1";
 							pin = <0x01 0x00 0x3e8>;
-							gpio = <0xffffffff 0x05 0x01>;
+							gpio = <0x87 0x05 0x01>;
 						};
 
 						60 {
 							pname = "sen_rst high";
 							pin = <0x01 0x01 0x3e8>;
-							gpio = <0xffffffff 0x01 0x01>;
+							gpio = <0x2d 0x01 0x01>;
 						};
 
 						70 {
@@ -4900,7 +4900,7 @@
 						50 {
 							pname = "sen_rst low";
 							pin = <0x01 0x00 0x00>;
-							gpio = <0xffffffff 0x01 0x01>;
+							gpio = <0x2d 0x01 0x01>;
 						};
 
 						60 {
@@ -4951,7 +4951,7 @@
 						10 {
 							pname = "sen_rst low";
 							pin = <0x01 0x00 0x00>;
-							gpio = <0xffffffff 0x01 0x01>;
+							gpio = <0x2d 0x01 0x01>;
 						};
 
 						20 {
@@ -4972,13 +4972,13 @@
 						50 {
 							pname = "mipi_sel1";
 							pin = <0x01 0x00 0x3e8>;
-							gpio = <0xffffffff 0x05 0x01>;
+							gpio = <0x87 0x05 0x01>;
 						};
 
 						60 {
 							pname = "sen_rst high";
 							pin = <0x01 0x01 0x3e8>;
-							gpio = <0xffffffff 0x01 0x01>;
+							gpio = <0x2d 0x01 0x01>;
 						};
 
 						70 {
@@ -5029,7 +5029,7 @@
 						50 {
 							pname = "sen_rst low";
 							pin = <0x01 0x00 0x00>;
-							gpio = <0xffffffff 0x01 0x01>;
+							gpio = <0x2d 0x01 0x01>;
 						};
 
 						60 {
@@ -5066,7 +5066,7 @@
 	};
 
 	fragment@45 {
-		target = <0xffffffff>;
+		target = <0x61>;
 
 		__overlay__ {
 			secure_mem_info = <0xe1900000 0x1800000>;
@@ -5398,7 +5398,7 @@
 	};
 
 	fragment@46 {
-		target = <0xffffffff>;
+		target = <0xc3>;
 
 		__overlay__ {
 
@@ -5469,12 +5469,12 @@
 	};
 
 	fragment@47 {
-		target = <0xffffffff>;
+		target = <0xf4>;
 
 		__overlay__ {
 			#address-cells = <0x01>;
 			#size-cells = <0x00>;
-			gpios = <0xffffffff 0x00 0x00 0xffffffff 0x01 0x00>;
+			gpios = <0x0e 0x00 0x00 0x0e 0x01 0x00>;
 			status = "okay";
 			clock-frequency = <0x61a80>;
 			samsung,reset-before-trans;
@@ -5495,12 +5495,12 @@
 	};
 
 	fragment@48 {
-		target = <0xffffffff>;
+		target = <0xf5>;
 
 		__overlay__ {
 			#address-cells = <0x01>;
 			#size-cells = <0x00>;
-			gpios = <0xffffffff 0x02 0x00 0xffffffff 0x03 0x00>;
+			gpios = <0x0e 0x02 0x00 0x0e 0x03 0x00>;
 			status = "okay";
 			clock-frequency = <0x61a80>;
 			samsung,reset-before-trans;
@@ -5521,12 +5521,12 @@
 	};
 
 	fragment@49 {
-		target = <0xffffffff>;
+		target = <0xf6>;
 
 		__overlay__ {
 			#address-cells = <0x01>;
 			#size-cells = <0x00>;
-			gpios = <0xffffffff 0x04 0x00 0xffffffff 0x05 0x00>;
+			gpios = <0x0e 0x04 0x00 0x0e 0x05 0x00>;
 			status = "okay";
 			clock-frequency = <0x61a80>;
 			samsung,reset-before-trans;
@@ -5565,12 +5565,12 @@
 	};
 
 	fragment@50 {
-		target = <0xffffffff>;
+		target = <0x103>;
 
 		__overlay__ {
 			#address-cells = <0x01>;
 			#size-cells = <0x00>;
-			gpios = <0xffffffff 0x02 0x00 0xffffffff 0x03 0x00>;
+			gpios = <0x2a 0x02 0x00 0x2a 0x03 0x00>;
 			status = "okay";
 			samsung,i2c-sda-delay = <0x64>;
 			samsung,i2c-max-bus-freq = <0x61a80>;
@@ -5610,7 +5610,7 @@
 	};
 
 	fragment@51 {
-		target = <0xffffffff>;
+		target = <0x62>;
 
 		__overlay__ {
 			#address-cells = <0x01>;
@@ -5628,7 +5628,7 @@
 			reg-names = "csi", "phy";
 			interrupts = <0x00 0x8e 0x04 0x00 0x90 0x04 0x00 0x90 0x04 0x00 0x90 0x04 0x00 0x90 0x04>;
 			interrupt-names = "csi", "mode0_VC0", "mode0_VC1", "mode0_VC2", "mode0_VC3";
-			phys = <0xffffffff 0x00>;
+			phys = <0x4e 0x00>;
 			phy-names = "csis_dphy";
 
 			sensor0-ch-mode0 {
@@ -5639,7 +5639,7 @@
 	};
 
 	fragment@52 {
-		target = <0xffffffff>;
+		target = <0x63>;
 
 		__overlay__ {
 			#address-cells = <0x01>;
@@ -5657,7 +5657,7 @@
 			reg-names = "csi", "phy";
 			interrupts = <0x00 0x8d 0x04 0x00 0x91 0x04 0x00 0x91 0x04 0x00 0x91 0x04 0x00 0x91 0x04>;
 			interrupt-names = "csi", "mode0_VC0", "mode0_VC1", "mode0_VC2", "mode0_VC3";
-			phys = <0xffffffff 0x00>;
+			phys = <0x4d 0x00>;
 			phy-names = "csis_dphy";
 
 			sensor1-ch-mode0 {
@@ -5668,7 +5668,7 @@
 	};
 
 	fragment@53 {
-		target = <0xffffffff>;
+		target = <0x64>;
 
 		__overlay__ {
 			#address-cells = <0x01>;
@@ -5686,7 +5686,7 @@
 	};
 
 	fragment@54 {
-		target = <0xffffffff>;
+		target = <0x65>;
 
 		__overlay__ {
 			#address-cells = <0x01>;
@@ -5704,7 +5704,7 @@
 			reg-names = "csi", "phy";
 			interrupts = <0x00 0x8d 0x04 0x00 0x91 0x04 0x00 0x91 0x04 0x00 0x91 0x04 0x00 0x91 0x04>;
 			interrupt-names = "csi", "mode0_VC0", "mode0_VC1", "mode0_VC2", "mode0_VC3";
-			phys = <0xffffffff 0x00>;
+			phys = <0x4d 0x00>;
 			phy-names = "csis_dphy";
 
 			sensor3-ch-mode0 {
@@ -5715,7 +5715,7 @@
 	};
 
 	fragment@55 {
-		target = <0xffffffff>;
+		target = <0x66>;
 
 		__overlay__ {
 			#address-cells = <0x01>;
@@ -5733,7 +5733,7 @@
 	};
 
 	fragment@56 {
-		target = <0xffffffff>;
+		target = <0x146>;
 
 		__overlay__ {
 			status = "okay";
@@ -5741,7 +5741,7 @@
 	};
 
 	fragment@57 {
-		target = <0xffffffff>;
+		target = <0xc3>;
 
 		__overlay__ {
 			pinctrl-names = "default";
@@ -5774,7 +5774,7 @@
 	};
 
 	fragment@58 {
-		target = <0xffffffff>;
+		target = <0xeb>;
 
 		__overlay__ {
 
