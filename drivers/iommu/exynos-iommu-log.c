@@ -14,6 +14,7 @@
 #include <linux/vmalloc.h>
 #include <linux/debugfs.h>
 #include <linux/dma-mapping.h>
+#include <linux/ktime.h>
 
 #include "exynos-iommu-log.h"
 
@@ -70,12 +71,13 @@ static const char * const sysmmu_event_name[] = {
 static void exynos_iommu_debug_log_show(struct seq_file *s,
 					struct sysmmu_event_log *log)
 {
-	struct timeval tv = ktime_to_timeval(log->timestamp);
+	struct timespec64 ts = ktime_to_timespec64(log->timestamp);
 
 	if (log->event == EVENT_SYSMMU_NONE)
 		return;
 
-	seq_printf(s, "%06ld.%06ld: %15s", tv.tv_sec, tv.tv_usec,
+	seq_printf(s, "%06lld.%06lld: %15s", (long long)ts.tv_sec,
+			(long long)(ts.tv_nsec / 1000),
 			sysmmu_event_name[log->event]);
 
 	switch (log->event) {

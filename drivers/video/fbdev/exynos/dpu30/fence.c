@@ -127,7 +127,7 @@ static bool decon_fence_enable_signaling(struct dma_fence *fence)
 
 static void decon_fence_value_str(struct dma_fence *fence, char *str, int size)
 {
-	snprintf(str, size, "%d", fence->seqno);
+	snprintf(str, size, "%llu", fence->seqno);
 }
 
 static struct dma_fence_ops decon_fence_ops = {

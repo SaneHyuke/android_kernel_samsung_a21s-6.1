@@ -2391,7 +2391,9 @@ static int rmem_device_init(struct reserved_mem *rmem, struct device *dev)
 	dsim->fb_handover.phys_addr = rmem->base;
 	dsim->fb_handover.phys_size = rmem->size;
 
-	dsim_info("%s addr:%x size:%x\n", __func__, dsim->fb_handover.phys_addr, dsim->fb_handover.phys_size);
+	dsim_info("%s addr:0x%llx size:0x%lx\n", __func__,
+			(unsigned long long)dsim->fb_handover.phys_addr,
+			(unsigned long)dsim->fb_handover.phys_size);
 
 	dsim_info("%s -\n", __func__);
 

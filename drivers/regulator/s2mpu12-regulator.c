@@ -708,7 +708,7 @@ static irqreturn_t s2mpu12_temp_irq(int irq, void *dev_id)
 static int s2mpu12_oi_function(struct s2mpu12_info *s2mpu12)
 {
 	struct i2c_client *i2c = s2mpu12->i2c;
-	ssize_t i = 0;
+	int i = 0;
 	u8 val = 0;
 	int ret = 0;
 
@@ -750,7 +750,7 @@ err:
 static int s2mpu12_set_interrupt(struct platform_device *pdev,
 				 struct s2mpu12_info *s2mpu12, int irq_base)
 {
-	ssize_t i = 0;
+	int i = 0;
 	int ret = 0;
 
 	/* BUCK1~5 OCP interrupt */

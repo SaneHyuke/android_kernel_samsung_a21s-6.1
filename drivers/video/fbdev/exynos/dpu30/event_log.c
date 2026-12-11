@@ -613,7 +613,7 @@ void DPU_EVENT_SHOW(struct seq_file *s, struct decon_device *decon)
 		case DPU_EVT_TE_INTERRUPT:
 			prev_ktime = ktime_sub(log->time, prev_ktime);
 			seq_printf(s, "%20s  ", "TE_INTERRUPT");
-			seq_printf(s, "time_diff=[%ld.%04lds]\n",
+			seq_printf(s, "time_diff=[%lld.%04lds]\n",
 					ktime_to_timespec64(prev_ktime).tv_sec,
 					ktime_to_timespec64(prev_ktime).tv_nsec / 100);
 			/* Update for latest DPU_EVT_TE time */
@@ -700,14 +700,14 @@ void DPU_EVENT_SHOW(struct seq_file *s, struct decon_device *decon)
 		case DPU_EVT_ENTER_HIBER:
 			seq_printf(s, "%20s  ", "ENTER_HIBER");
 			tv = ktime_to_timespec64(log->data.pm.elapsed);
-			seq_printf(s, "pm=%s, elapsed=[%ld.%03lds]\n",
+			seq_printf(s, "pm=%s, elapsed=[%lld.%03lds]\n",
 					log->data.pm.pm_status ? "active " : "suspend",
 					tv.tv_sec, tv.tv_nsec / 1000);
 			break;
 		case DPU_EVT_EXIT_HIBER:
 			seq_printf(s, "%20s  ", "EXIT_HIBER");
 			tv = ktime_to_timespec64(log->data.pm.elapsed);
-			seq_printf(s, "pm=%s, elapsed=[%ld.%03lds]\n",
+			seq_printf(s, "pm=%s, elapsed=[%lld.%03lds]\n",
 					log->data.pm.pm_status ? "active " : "suspend",
 					tv.tv_sec, tv.tv_nsec / 1000);
 			break;
@@ -720,14 +720,14 @@ void DPU_EVENT_SHOW(struct seq_file *s, struct decon_device *decon)
 		case DPU_EVT_ENTER_ULPS:
 			seq_printf(s, "%20s  ", "ENTER_ULPS");
 			tv = ktime_to_timespec64(log->data.pm.elapsed);
-			seq_printf(s, "pm=%s, elapsed=[%ld.%03lds]\n",
+			seq_printf(s, "pm=%s, elapsed=[%lld.%03lds]\n",
 					log->data.pm.pm_status ? "active " : "suspend",
 					tv.tv_sec, tv.tv_nsec / 1000);
 			break;
 		case DPU_EVT_EXIT_ULPS:
 			seq_printf(s, "%20s  ", "EXIT_ULPS");
 			tv = ktime_to_timespec64(log->data.pm.elapsed);
-			seq_printf(s, "pm=%s, elapsed=[%ld.%03lds]\n",
+			seq_printf(s, "pm=%s, elapsed=[%lld.%03lds]\n",
 					log->data.pm.pm_status ? "active " : "suspend",
 					tv.tv_sec, tv.tv_nsec / 1000);
 			break;

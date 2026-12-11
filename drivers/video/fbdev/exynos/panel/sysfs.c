@@ -655,6 +655,7 @@ static ssize_t gamma_interpolation_test_store(struct device *dev,
 	struct panel_info *panel_data;
 	int ret;
 	u8 write_buf[6] = { 0x00, };
+	unsigned int input_buf[6] = { 0, };
 	int i;
 
 	if (panel == NULL) {
@@ -663,13 +664,16 @@ static ssize_t gamma_interpolation_test_store(struct device *dev,
 	}
 
 	ret = sscanf(buf, "%x %x %x %x %x %x",
-						&write_buf[0], &write_buf[1], &write_buf[2],
-						&write_buf[3], &write_buf[4], &write_buf[5]);
+						&input_buf[0], &input_buf[1], &input_buf[2],
+						&input_buf[3], &input_buf[4], &input_buf[5]);
 	if (ret != 6) {
 		panel_err("PANEL:ERR:%s:invalid input %d\n", __func__, ret);
 		return -EINVAL;
 	}
 	panel_data = &panel->panel_data;
+
+	for (i = 0; i < 6; i++)
+		write_buf[i] = input_buf[i] & 0xFF;
 
 	kfree(panel_data->props.gamma_control_buf);
 

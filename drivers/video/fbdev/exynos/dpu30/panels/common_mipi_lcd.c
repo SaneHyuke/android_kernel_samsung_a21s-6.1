@@ -72,7 +72,7 @@ static int panel_drv_notify(struct v4l2_subdev *sd,
 		break;
 	}
 
-	pr_debug("%s event type %d timestamp %ld %ld nsec\n",
+	pr_debug("%s event type %d timestamp %lld %lld nsec\n",
 			__func__, ev->type, ev->timestamp.tv_sec,
 			ev->timestamp.tv_nsec);
 
