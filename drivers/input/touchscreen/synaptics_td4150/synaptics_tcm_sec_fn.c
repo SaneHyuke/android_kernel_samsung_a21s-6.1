@@ -153,7 +153,7 @@ static int sec_fn_load_fw(struct syna_tcm_hcd *tcm_hcd,  bool signing, const cha
 				fw_size, &fp->f_pos);
 
 			dev_info(tcm_hcd->pdev->dev.parent,
-				"%s: start, file path %s, size %ld Bytes\n", __func__, file_path, fw_size);
+				"%s: start, file path %s, size %d Bytes\n", __func__, file_path, fw_size);
 
 			if (nread != fw_size) {
 				dev_err(tcm_hcd->pdev->dev.parent,
