@@ -2376,7 +2376,7 @@ static void fw_update(void *dev_data)
 			}
 			nread = kernel_read(fp, fw_data, fw_size, &fp->f_pos);
 		
-			dev_info(g_ts->dev, "%s: start, file path %s, size %ld Bytes\n",
+			dev_info(g_ts->dev, "%s: start, file path %s, size %d Bytes\n",
 					__func__, file_path, fw_size);
 
 			if (nread != fw_size) {
@@ -3415,7 +3415,8 @@ static void get_short_all(void *dev_data)
 	if (val < 0) {
 		dev_err(data->dev, "%s %s: get short fail!\n",
 				HIMAX_LOG_TAG, __func__);
-		snprintf(buf, sizeof(buf), "%s:get fail\n", __func__);
+		snprintf(buf, ic_data->HX_TX_NUM * ic_data->HX_RX_NUM * 10,
+			 "%s:get fail\n", __func__);
 		himax_int_enable(1);
 		kfree(RAW);
 		goto END_OUPUT;
@@ -4531,7 +4532,7 @@ static ssize_t sensitivity_mode_store(struct device *dev,
 static ssize_t prox_power_off_show(struct device *dev,
 		struct device_attribute *attr, char *buf)
 {
-	dev_info(g_ts->dev, "%s: %d\n", __func__, g_ts->prox_power_off);
+	dev_info(g_ts->dev, "%s: %ld\n", __func__, g_ts->prox_power_off);
 
 	return snprintf(buf, SEC_CMD_BUF_SIZE, "%ld", g_ts->prox_power_off);
 }
