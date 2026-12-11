@@ -30,7 +30,7 @@
 #include <linux/interrupt.h>
 #include <linux/pm_qos.h>
 #include <linux/bug.h>
-#include <linux/v4l2-mediabus.h>
+#include <media/v4l2-mediabus.h>
 #include <linux/gpio.h>
 
 #ifdef CONFIG_OF
