@@ -192,6 +192,21 @@ obj-$(CONFIG_HTE)		+= hte/
 
 obj-y += sensorhub/
 obj-y += mfd/slsi/s2mu106/
+obj-y += regulator/pmic_class/
+obj-y += usb/typec/slsi/common/
+obj-y += vibrator/common/
+obj-y += sti/abc/
+obj-y += muic/common/
+obj-y += usb/typec/slsi/s2mu106/
+obj-y += usb/typec/manager/
+obj-y += usb/typec/common/
+obj-y += regulator/s2mpb03/
+obj-y += hwmon/sec_thermistor/
+obj-y += vibrator/slsi/s2mu106/
+obj-y += muic/slsi/s2mu106/
+obj-y += battery/fuelgauge/s2mu106_fuelgauge/
+obj-y += battery/charger/s2mu106_charger/
+obj-y += battery/common/
 
 obj-y += samsung/
 

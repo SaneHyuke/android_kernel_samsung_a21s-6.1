@@ -1,7 +1,7 @@
 #ifndef SEC_CLASS_H
 #define SEC_CLASS_H
 
-#ifdef CONFIG_DRV_SAMSUNG
+#if defined(CONFIG_DRV_SAMSUNG) || defined(CONFIG_SEC_CLASS)
 extern struct device *sec_device_create(void *drvdata, const char *fmt);
 extern void sec_device_destroy(dev_t devt);
 extern struct device *sec_device_find(const char *name);

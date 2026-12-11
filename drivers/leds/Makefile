@@ -110,3 +110,5 @@ obj-y					+= blink/
 
 # Simple LED drivers
 obj-y					+= simple/
+
+obj-$(CONFIG_LEDS_S2MU106_FLASH)		+= leds-s2mu106.o
