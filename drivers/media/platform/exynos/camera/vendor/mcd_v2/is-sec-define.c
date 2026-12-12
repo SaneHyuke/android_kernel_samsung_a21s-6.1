@@ -3065,7 +3065,7 @@ static long is_sec_unlink_file(const char *path)
 	dentry = p.dentry;
 	dir = dentry->d_parent->d_inode;
 	inode_lock(dir);
-	ret = vfs_unlink(dir, dentry, NULL);
+	ret = vfs_unlink(&init_user_ns, dir, dentry, NULL);
 	inode_unlock(dir);
 	path_put(&p);
 
