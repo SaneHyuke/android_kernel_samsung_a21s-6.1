@@ -21,7 +21,7 @@ extern bool force_caldata_dump;
 int is_i2c_read(struct i2c_client *client, void *buf, u32 addr, size_t size)
 {
 	const u32 addr_size = 2, max_retry = 2;
-	u8 addr_buf[addr_size];
+	u8 addr_buf[2];
 	int retries = max_retry;
 	int ret = 0;
 
@@ -74,7 +74,7 @@ int is_i2c_read(struct i2c_client *client, void *buf, u32 addr, size_t size)
 int is_i2c_write(struct i2c_client *client, u16 addr, u8 data)
 {
 	const u32 write_buf_size = 3, max_retry = 2;
-	u8 write_buf[write_buf_size];
+	u8 write_buf[3];
 	int retries = max_retry;
 	int ret = 0;
 
@@ -136,7 +136,7 @@ int is_i2c_config(struct i2c_client *client, bool onoff)
 int is_i2c_read_burst(struct i2c_client *client, void *buf, u32 addr, size_t size)
 {
 	const u32 addr_size = 2;
-	u8 addr_buf[addr_size];
+	u8 addr_buf[2];
 	int index = 0;
 
 	if (!client) {
@@ -301,11 +301,9 @@ ssize_t read_data_from_file(char *name, char *buf, size_t count, loff_t *pos)
 	fp = filp_open(name, O_RDONLY, 0664);
 	if (IS_ERR(fp)) {
 		if (-ENOENT == PTR_ERR(fp))
-			info("%s: file(%s) not exist!
-", __func__, name);
+			info("%s: file(%s) not exist!\n", __func__, name);
 		else
-			info("%s: error %ld, failed to open %s
-", __func__, PTR_ERR(fp), name);
+			info("%s: error %ld, failed to open %s\n", __func__, PTR_ERR(fp), name);
 
 		return -EINVAL;
 	}
