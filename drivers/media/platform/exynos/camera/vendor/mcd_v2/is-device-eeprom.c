@@ -140,10 +140,8 @@ probe_defer:
 
 }
 
-static int sensor_eeprom_remove(struct i2c_client *client)
+static void sensor_eeprom_remove(struct i2c_client *client)
 {
-	int ret = 0;
-	return ret;
 }
 
 #ifdef CONFIG_OF
