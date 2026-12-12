@@ -1753,7 +1753,7 @@ static int __init ois_mcu_probe(struct platform_device *pdev)
 		return -ENODEV;
 	}
 
-	mcu->regs[OM_REG_CORE] = devm_ioremap_nocache(mcu->dev,
+	mcu->regs[OM_REG_CORE] = devm_ioremap(mcu->dev,
 				res->start, resource_size(res));
 	if (!mcu->regs[OM_REG_CORE]) {
 		dev_err(&pdev->dev, "[@] ioremap failed\n");
@@ -1769,7 +1769,7 @@ static int __init ois_mcu_probe(struct platform_device *pdev)
 		return -ENODEV;
 	}
 
-	mcu->regs[OM_REG_PERI1] = devm_ioremap_nocache(mcu->dev,
+	mcu->regs[OM_REG_PERI1] = devm_ioremap(mcu->dev,
 				res->start, resource_size(res));
 	if (!mcu->regs[OM_REG_PERI1]) {
 		dev_err(&pdev->dev, "[@] ioremap failed\n");
@@ -1785,7 +1785,7 @@ static int __init ois_mcu_probe(struct platform_device *pdev)
 		return -ENODEV;
 	}
 
-	mcu->regs[OM_REG_PERI2] = devm_ioremap_nocache(mcu->dev,
+	mcu->regs[OM_REG_PERI2] = devm_ioremap(mcu->dev,
 				res->start, resource_size(res));
 	if (!mcu->regs[OM_REG_PERI2]) {
 		dev_err(mcu->dev, "[@] ioremap failed\n");

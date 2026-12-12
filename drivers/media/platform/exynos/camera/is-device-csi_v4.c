@@ -2605,7 +2605,7 @@ int is_csi_probe(void *parent, u32 device_id, u32 ch)
 
 	csi->regs_start = res->start;
 	csi->regs_end = res->end;
-	csi->base_reg = devm_ioremap_nocache(dev, res->start, resource_size(res));
+	csi->base_reg = devm_ioremap(dev, res->start, resource_size(res));
 	if (!csi->base_reg) {
 		probe_err("can't ioremap for CSI");
 		ret = -ENOMEM;
@@ -2627,7 +2627,7 @@ int is_csi_probe(void *parent, u32 device_id, u32 ch)
 		goto err_get_phy_res;
 	}
 
-	csi->phy_reg = devm_ioremap_nocache(dev, res->start, resource_size(res));
+	csi->phy_reg = devm_ioremap(dev, res->start, resource_size(res));
 	if (!csi->phy_reg) {
 		probe_err("can't ioremap for PHY");
 		ret = -ENOMEM;
@@ -2671,7 +2671,7 @@ int is_csi_probe(void *parent, u32 device_id, u32 ch)
 		}
 
 		for (vc = 0; vc < CSI_VIRTUAL_CH_MAX; vc++) {
-			csi->vc_reg[cnt_of_ch_mode][vc] = devm_ioremap_nocache(dev,
+			csi->vc_reg[cnt_of_ch_mode][vc] = devm_ioremap(dev,
 					dma_res[(vc * NUM_VC_DMA_RES) + VC_DMA_START],
 					dma_res[(vc * NUM_VC_DMA_RES) + VC_DMA_SIZE]);
 			if (!csi->vc_reg[cnt_of_ch_mode][vc]) {
@@ -2681,7 +2681,7 @@ int is_csi_probe(void *parent, u32 device_id, u32 ch)
 				goto err_ioremap_vc_dma_mem;
 			}
 
-			csi->cmn_reg[cnt_of_ch_mode][vc] = devm_ioremap_nocache(dev,
+			csi->cmn_reg[cnt_of_ch_mode][vc] = devm_ioremap(dev,
 					dma_res[(vc * NUM_VC_DMA_RES) + CMN_DMA_START],
 					dma_res[(vc * NUM_VC_DMA_RES) + CMN_DMA_SIZE]);
 			if (!csi->cmn_reg[cnt_of_ch_mode][vc]) {
@@ -2706,7 +2706,7 @@ int is_csi_probe(void *parent, u32 device_id, u32 ch)
 		if (ret) {
 			probe_warn("failed to get DMA MUX memory resources");
 		} else {
-			csi->mux_reg[cnt_of_ch_mode] = devm_ioremap_nocache(dev,
+			csi->mux_reg[cnt_of_ch_mode] = devm_ioremap(dev,
 					mux_res[RES_START], mux_res[RES_SIZE]);
 			if (!csi->mux_reg[cnt_of_ch_mode]) {
 				probe_err("failed to ioremap DMA MUX memory for mode: %d",
@@ -2840,7 +2840,7 @@ int is_csi_dma_probe(struct is_device_csi_dma *csi_dma, struct platform_device *
 
 	csi_dma->regs_start = res->start;
 	csi_dma->regs_end = res->end;
-	csi_dma->base_reg =  devm_ioremap_nocache(&pdev->dev, res->start, resource_size(res));
+	csi_dma->base_reg =  devm_ioremap(&pdev->dev, res->start, resource_size(res));
 	if (!csi_dma->base_reg) {
 		probe_err("Failed to remap CSIS_DMA io region(%p)", csi_dma->base_reg);
 		ret = -ENOMEM;
@@ -2857,7 +2857,7 @@ int is_csi_dma_probe(struct is_device_csi_dma *csi_dma, struct platform_device *
 
 	csi_dma->regs_start = res->start;
 	csi_dma->regs_end = res->end;
-	csi_dma->base_reg_stat =  devm_ioremap_nocache(&pdev->dev, res->start, resource_size(res));
+	csi_dma->base_reg_stat =  devm_ioremap(&pdev->dev, res->start, resource_size(res));
 	if (!csi_dma->base_reg_stat) {
 		probe_err("Failed to remap STAT_DMA io region(%p)", csi_dma->base_reg_stat);
 		ret = -ENOMEM;

@@ -11,6 +11,7 @@
  */
 
 #include <linux/videodev2.h>
+#include <linux/ktime.h>
 #include <linux/timekeeping.h>
 #include <linux/videodev2_exynos_camera.h>
 

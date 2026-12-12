@@ -355,7 +355,7 @@ int is_hw_group_open(void *group_data)
 void is_hw_camif_init(void)
 {
 	void __iomem *sysreg_isppre_base
-		= ioremap_nocache(SYSREG_ISPPRE_BASE_ADDR, 0x4F0);
+		= ioremap(SYSREG_ISPPRE_BASE_ADDR, 0x4F0);
 
 	is_hw_set_reg(sysreg_isppre_base,
 			&sysreg_isppre_regs[SYSREG_R_ISPPRE_SC_CON0], 0);
@@ -375,7 +375,7 @@ int is_hw_camif_fix_up(struct is_device_sensor *sensor)
 	struct is_core *core;
 #endif
 	int ret = 0;
-	void __iomem *sysreg_isppre_base = ioremap_nocache(SYSREG_ISPPRE_BASE_ADDR, 0x4F0);
+	void __iomem *sysreg_isppre_base = ioremap(SYSREG_ISPPRE_BASE_ADDR, 0x4F0);
 
 	csi = (struct is_device_csi *)v4l2_get_subdevdata(sensor->subdev_csi);
 	if (!csi) {
@@ -456,7 +456,7 @@ int is_hw_camif_cfg(void *sensor_data)
 	struct is_device_ischain *ischain;
 	struct is_subdev *dma_subdev;
 	struct is_sensor_cfg *sensor_cfg;
-	void __iomem *isppre_reg = ioremap_nocache(SYSREG_ISPPRE_BASE_ADDR, 0x4F0);
+	void __iomem *isppre_reg = ioremap(SYSREG_ISPPRE_BASE_ADDR, 0x4F0);
 	int pdp_ch = -1;
 	u32 csi_ch;
 	u32 dma_ch;
@@ -768,9 +768,9 @@ int is_hw_ischain_enable(struct is_device_ischain *device)
 
 	FIMC_BUG(!device);
 
-	isppre_regs = ioremap_nocache(SYSREG_ISPPRE_BASE_ADDR, 0x1000);
-	isplp_regs = ioremap_nocache(SYSREG_ISPLP_BASE_ADDR, 0x1000);
-	isphq_regs = ioremap_nocache(SYSREG_ISPHQ_BASE_ADDR, 0x1000);
+	isppre_regs = ioremap(SYSREG_ISPPRE_BASE_ADDR, 0x1000);
+	isplp_regs = ioremap(SYSREG_ISPLP_BASE_ADDR, 0x1000);
+	isphq_regs = ioremap(SYSREG_ISPHQ_BASE_ADDR, 0x1000);
 
 	isppre_val = is_hw_get_reg(isppre_regs, &sysreg_isppre_regs[SYSREG_R_ISPPRE_USER_CON]);
 	isplp_val = is_hw_get_reg(isplp_regs, &sysreg_isplp_regs[SYSREG_R_ISPLP_USER_CON2]);
@@ -841,8 +841,8 @@ int is_hw_ischain_cfg(void *ischain_data)
 	if (test_bit(IS_ISCHAIN_REPROCESSING, &device->state))
 		return ret;
 
-	isppre_regs   = ioremap_nocache(SYSREG_ISPPRE_BASE_ADDR, 0x1000);
-	isplp_regs = ioremap_nocache(SYSREG_ISPLP_BASE_ADDR, 0x1000);
+	isppre_regs   = ioremap(SYSREG_ISPPRE_BASE_ADDR, 0x1000);
+	isplp_regs = ioremap(SYSREG_ISPLP_BASE_ADDR, 0x1000);
 
 	/*
 	 * 1-1) Select 3AA0 input
@@ -949,11 +949,11 @@ void is_hw_csi_qchannel_enable_all(bool enable)
 
 	u32 reg_val;
 
-	csi0_regs = ioremap_nocache(CSIS0_QCH_EN_ADDR, SZ_4);
-	csi1_regs = ioremap_nocache(CSIS1_QCH_EN_ADDR, SZ_4);
-	csi2_regs = ioremap_nocache(CSIS2_QCH_EN_ADDR, SZ_4);
-	csi3_regs = ioremap_nocache(CSIS3_QCH_EN_ADDR, SZ_4);
-	csi3_1_regs = ioremap_nocache(CSIS3_1_QCH_EN_ADDR, SZ_4);
+	csi0_regs = ioremap(CSIS0_QCH_EN_ADDR, SZ_4);
+	csi1_regs = ioremap(CSIS1_QCH_EN_ADDR, SZ_4);
+	csi2_regs = ioremap(CSIS2_QCH_EN_ADDR, SZ_4);
+	csi3_regs = ioremap(CSIS3_QCH_EN_ADDR, SZ_4);
+	csi3_1_regs = ioremap(CSIS3_1_QCH_EN_ADDR, SZ_4);
 
 	reg_val = readl(csi0_regs);
 	reg_val &= ~(1 << 20);
@@ -1260,7 +1260,7 @@ int is_hw_get_address(void *itfc_data, void *pdev_data, int hw_id)
 
 		itf_hwip->hw_ip->regs_start = mem_res->start;
 		itf_hwip->hw_ip->regs_end = mem_res->end;
-		itf_hwip->hw_ip->regs = ioremap_nocache(mem_res->start, resource_size(mem_res));
+		itf_hwip->hw_ip->regs = ioremap(mem_res->start, resource_size(mem_res));
 		if (!itf_hwip->hw_ip->regs) {
 			dev_err(&pdev->dev, "Failed to remap io region\n");
 			return -EINVAL;
@@ -1277,7 +1277,7 @@ int is_hw_get_address(void *itfc_data, void *pdev_data, int hw_id)
 
 		itf_hwip->hw_ip->regs_start = mem_res->start;
 		itf_hwip->hw_ip->regs_end = mem_res->end;
-		itf_hwip->hw_ip->regs = ioremap_nocache(mem_res->start, resource_size(mem_res));
+		itf_hwip->hw_ip->regs = ioremap(mem_res->start, resource_size(mem_res));
 		if (!itf_hwip->hw_ip->regs) {
 			dev_err(&pdev->dev, "Failed to remap io region\n");
 			return -EINVAL;
@@ -1294,7 +1294,7 @@ int is_hw_get_address(void *itfc_data, void *pdev_data, int hw_id)
 
 		itf_hwip->hw_ip->regs_start = mem_res->start;
 		itf_hwip->hw_ip->regs_end = mem_res->end;
-		itf_hwip->hw_ip->regs = ioremap_nocache(mem_res->start, resource_size(mem_res));
+		itf_hwip->hw_ip->regs = ioremap(mem_res->start, resource_size(mem_res));
 		if (!itf_hwip->hw_ip->regs) {
 			dev_err(&pdev->dev, "Failed to remap io region\n");
 			return -EINVAL;
@@ -1310,7 +1310,7 @@ int is_hw_get_address(void *itfc_data, void *pdev_data, int hw_id)
 		}
 		itf_hwip->hw_ip->regs_start = mem_res->start;
 		itf_hwip->hw_ip->regs_end = mem_res->end;
-		itf_hwip->hw_ip->regs = ioremap_nocache(mem_res->start, resource_size(mem_res));
+		itf_hwip->hw_ip->regs = ioremap(mem_res->start, resource_size(mem_res));
 		if (!itf_hwip->hw_ip->regs) {
 			dev_err(&pdev->dev, "Failed to remap io region\n");
 			return -EINVAL;
@@ -1327,7 +1327,7 @@ int is_hw_get_address(void *itfc_data, void *pdev_data, int hw_id)
 
 		itf_hwip->hw_ip->regs_start = mem_res->start;
 		itf_hwip->hw_ip->regs_end = mem_res->end;
-		itf_hwip->hw_ip->regs = ioremap_nocache(mem_res->start, resource_size(mem_res));
+		itf_hwip->hw_ip->regs = ioremap(mem_res->start, resource_size(mem_res));
 		if (!itf_hwip->hw_ip->regs) {
 			dev_err(&pdev->dev, "Failed to remap io region\n");
 			return -EINVAL;
@@ -1344,7 +1344,7 @@ int is_hw_get_address(void *itfc_data, void *pdev_data, int hw_id)
 
 		itf_hwip->hw_ip->regs_start = mem_res->start;
 		itf_hwip->hw_ip->regs_end = mem_res->end;
-		itf_hwip->hw_ip->regs = ioremap_nocache(mem_res->start, resource_size(mem_res));
+		itf_hwip->hw_ip->regs = ioremap(mem_res->start, resource_size(mem_res));
 		if (!itf_hwip->hw_ip->regs) {
 			dev_err(&pdev->dev, "Failed to remap io region\n");
 			return -EINVAL;
@@ -1361,7 +1361,7 @@ int is_hw_get_address(void *itfc_data, void *pdev_data, int hw_id)
 
 		itf_hwip->hw_ip->regs_start = mem_res->start;
 		itf_hwip->hw_ip->regs_end = mem_res->end;
-		itf_hwip->hw_ip->regs = ioremap_nocache(mem_res->start, resource_size(mem_res));
+		itf_hwip->hw_ip->regs = ioremap(mem_res->start, resource_size(mem_res));
 		if (!itf_hwip->hw_ip->regs) {
 			dev_err(&pdev->dev, "Failed to remap io region\n");
 			return -EINVAL;
@@ -1379,7 +1379,7 @@ int is_hw_get_address(void *itfc_data, void *pdev_data, int hw_id)
 
 		itf_hwip->hw_ip->regs_start = mem_res->start;
 		itf_hwip->hw_ip->regs_end = mem_res->end;
-		itf_hwip->hw_ip->regs = ioremap_nocache(mem_res->start, resource_size(mem_res));
+		itf_hwip->hw_ip->regs = ioremap(mem_res->start, resource_size(mem_res));
 		if (!itf_hwip->hw_ip->regs) {
 			dev_err(&pdev->dev, "Failed to remap io region\n");
 			return -EINVAL;
@@ -1395,7 +1395,7 @@ int is_hw_get_address(void *itfc_data, void *pdev_data, int hw_id)
 
 		itf_hwip->hw_ip->regs_b_start = mem_res->start;
 		itf_hwip->hw_ip->regs_b_end = mem_res->end;
-		itf_hwip->hw_ip->regs_b = ioremap_nocache(mem_res->start, resource_size(mem_res));
+		itf_hwip->hw_ip->regs_b = ioremap(mem_res->start, resource_size(mem_res));
 		if (!itf_hwip->hw_ip->regs_b) {
 			dev_err(&pdev->dev, "Failed to remap io region\n");
 			return -EINVAL;
@@ -1412,7 +1412,7 @@ int is_hw_get_address(void *itfc_data, void *pdev_data, int hw_id)
 
 		itf_hwip->hw_ip->regs_start = mem_res->start;
 		itf_hwip->hw_ip->regs_end = mem_res->end;
-		itf_hwip->hw_ip->regs = ioremap_nocache(mem_res->start, resource_size(mem_res));
+		itf_hwip->hw_ip->regs = ioremap(mem_res->start, resource_size(mem_res));
 		if (!itf_hwip->hw_ip->regs) {
 			dev_err(&pdev->dev, "Failed to remap io region\n");
 			return -EINVAL;
@@ -1428,7 +1428,7 @@ int is_hw_get_address(void *itfc_data, void *pdev_data, int hw_id)
 
 		itf_hwip->hw_ip->regs_b_start = mem_res->start;
 		itf_hwip->hw_ip->regs_b_end = mem_res->end;
-		itf_hwip->hw_ip->regs_b = ioremap_nocache(mem_res->start, resource_size(mem_res));
+		itf_hwip->hw_ip->regs_b = ioremap(mem_res->start, resource_size(mem_res));
 		if (!itf_hwip->hw_ip->regs_b) {
 			dev_err(&pdev->dev, "Failed to remap io region\n");
 			return -EINVAL;
@@ -1445,7 +1445,7 @@ int is_hw_get_address(void *itfc_data, void *pdev_data, int hw_id)
 
 		itf_hwip->hw_ip->regs_start = mem_res->start;
 		itf_hwip->hw_ip->regs_end = mem_res->end;
-		itf_hwip->hw_ip->regs = ioremap_nocache(mem_res->start, resource_size(mem_res));
+		itf_hwip->hw_ip->regs = ioremap(mem_res->start, resource_size(mem_res));
 		if (!itf_hwip->hw_ip->regs) {
 			dev_err(&pdev->dev, "Failed to remap io region\n");
 			return -EINVAL;

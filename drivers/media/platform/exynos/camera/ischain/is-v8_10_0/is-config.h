@@ -191,7 +191,7 @@
 #define SENSOR_REQUEST_DELAY		2
 
 #ifdef ENABLE_IRQ_MULTI_TARGET
-#define IS_HW_IRQ_FLAG     IRQF_GIC_MULTI_TARGET
+#define IS_HW_IRQ_FLAG     IRQF_TRIGGER_NONE
 #else
 #define IS_HW_IRQ_FLAG     0
 #endif
