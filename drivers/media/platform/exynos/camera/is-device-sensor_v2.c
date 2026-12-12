@@ -56,15 +56,15 @@
 #include "is-votfmgr.h"
 
 #if defined(QOS_INTCAM)
-extern struct pm_qos_request exynos_isp_qos_int_cam;
+extern struct dev_pm_qos_request exynos_isp_qos_int_cam;
 #endif
 #if defined(QOS_TNR)
-extern struct pm_qos_request exynos_isp_qos_tnr;
+extern struct dev_pm_qos_request exynos_isp_qos_tnr;
 #endif
-extern struct pm_qos_request exynos_isp_qos_int;
-extern struct pm_qos_request exynos_isp_qos_cam;
-extern struct pm_qos_request exynos_isp_qos_mem;
-extern struct pm_qos_request exynos_isp_qos_hpg;
+extern struct dev_pm_qos_request exynos_isp_qos_int;
+extern struct dev_pm_qos_request exynos_isp_qos_cam;
+extern struct dev_pm_qos_request exynos_isp_qos_mem;
+extern struct dev_pm_qos_request exynos_isp_qos_hpg;
 
 #if defined(CONFIG_SCHED_EHMP) || defined(CONFIG_SCHED_EMS)
 #if defined(CONFIG_SCHED_EMS_TUNE)
@@ -2554,21 +2554,21 @@ int is_sensor_s_input(struct is_device_sensor *device,
 
 		/* DEVFREQ lock */
 #if defined(QOS_INTCAM)
-			if (int_cam_qos > 0 && !pm_qos_request_active(&exynos_isp_qos_int_cam))
-				pm_qos_add_request(&exynos_isp_qos_int_cam, PM_QOS_INTCAM_THROUGHPUT, int_cam_qos);
+			if (int_cam_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_int_cam))
+				dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_int_cam, int_cam_qos);
 #endif
 #if defined(QOS_TNR)
-			if (tnr_qos > 0 && !pm_qos_request_active(&exynos_isp_qos_tnr))
-				pm_qos_add_request(&exynos_isp_qos_tnr, PM_QOS_TNR_THROUGHPUT, tnr_qos);
+			if (tnr_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_tnr))
+				dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_tnr, tnr_qos);
 #endif
-			if (int_qos > 0 && !pm_qos_request_active(&exynos_isp_qos_int))
-				pm_qos_add_request(&exynos_isp_qos_int, PM_QOS_DEVICE_THROUGHPUT, int_qos);
-			if (mif_qos > 0 && !pm_qos_request_active(&exynos_isp_qos_mem))
-				pm_qos_add_request(&exynos_isp_qos_mem, PM_QOS_BUS_THROUGHPUT, mif_qos);
-			if (cam_qos > 0 && !pm_qos_request_active(&exynos_isp_qos_cam))
-				pm_qos_add_request(&exynos_isp_qos_cam, PM_QOS_CAM_THROUGHPUT, cam_qos);
-			if (hpg_qos > 0 && !pm_qos_request_active(&exynos_isp_qos_hpg))
-				pm_qos_add_request(&exynos_isp_qos_hpg, PM_QOS_CPU_ONLINE_MIN, hpg_qos);
+			if (int_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_int))
+				dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_int, int_qos);
+			if (mif_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_mem))
+				dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_mem, mif_qos);
+			if (cam_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_cam))
+				dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_cam, cam_qos);
+			if (hpg_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_hpg))
+				dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_hpg, hpg_qos);
 
 			qos_info = __getname();
 			if (unlikely(!qos_info)) {
@@ -4034,20 +4034,20 @@ p_err:
 
 #if defined(QOS_INTCAM)
 			if (int_cam_qos > 0)
-				pm_qos_remove_request(&exynos_isp_qos_int_cam);
+				dev_pm_qos_remove_request(&exynos_isp_qos_int_cam);
 #endif
 #if defined(QOS_TNR)
 			if (tnr_qos > 0)
-				pm_qos_remove_request(&exynos_isp_qos_tnr);
+				dev_pm_qos_remove_request(&exynos_isp_qos_tnr);
 #endif
 			if (int_qos > 0)
-				pm_qos_remove_request(&exynos_isp_qos_int);
+				dev_pm_qos_remove_request(&exynos_isp_qos_int);
 			if (mif_qos > 0)
-				pm_qos_remove_request(&exynos_isp_qos_mem);
+				dev_pm_qos_remove_request(&exynos_isp_qos_mem);
 			if (cam_qos > 0)
-				pm_qos_remove_request(&exynos_isp_qos_cam);
+				dev_pm_qos_remove_request(&exynos_isp_qos_cam);
 			if (hpg_qos > 0)
-				pm_qos_remove_request(&exynos_isp_qos_hpg);
+				dev_pm_qos_remove_request(&exynos_isp_qos_hpg);
 #if defined(CONFIG_HMP_VARIABLE_SCALE)
 			if (core->resourcemgr.dvfs_ctrl.cur_hmp_bst)
 				set_hmp_boost(0);

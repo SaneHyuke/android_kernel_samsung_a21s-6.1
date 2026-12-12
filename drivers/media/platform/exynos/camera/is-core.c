@@ -59,9 +59,9 @@
 
 struct device *is_dev = NULL;
 
-extern struct pm_qos_request exynos_isp_qos_int;
-extern struct pm_qos_request exynos_isp_qos_mem;
-extern struct pm_qos_request exynos_isp_qos_cam;
+extern struct dev_pm_qos_request exynos_isp_qos_int;
+extern struct dev_pm_qos_request exynos_isp_qos_mem;
+extern struct dev_pm_qos_request exynos_isp_qos_cam;
 
 /* sysfs global variable for debug */
 struct is_sysfs_debug sysfs_debug;

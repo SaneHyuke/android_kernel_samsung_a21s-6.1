@@ -85,16 +85,16 @@ extern struct is_sysfs_debug sysfs_debug;
 extern int debug_clk;
 
 #if defined(QOS_INTCAM)
-extern struct pm_qos_request exynos_isp_qos_int_cam;
+extern struct dev_pm_qos_request exynos_isp_qos_int_cam;
 #endif
 #if defined(QOS_TNR)
-extern struct pm_qos_request exynos_isp_qos_tnr;
+extern struct dev_pm_qos_request exynos_isp_qos_tnr;
 #endif
-extern struct pm_qos_request exynos_isp_qos_int;
-extern struct pm_qos_request exynos_isp_qos_mem;
-extern struct pm_qos_request exynos_isp_qos_cam;
-extern struct pm_qos_request exynos_isp_qos_hpg;
-extern struct pm_qos_request exynos_isp_qos_cpu_online_min;
+extern struct dev_pm_qos_request exynos_isp_qos_int;
+extern struct dev_pm_qos_request exynos_isp_qos_mem;
+extern struct dev_pm_qos_request exynos_isp_qos_cam;
+extern struct dev_pm_qos_request exynos_isp_qos_hpg;
+extern struct dev_pm_qos_request exynos_isp_qos_cpu_online_min;
 
 #if defined(CONFIG_SCHED_EHMP) || defined(CONFIG_SCHED_EMS)
 #if defined(CONFIG_SCHED_EMS_TUNE)
@@ -1242,7 +1242,7 @@ int is_itf_stream_on(struct is_device_ischain *device)
 		group_leader->asyn_shots, group_leader->skip_shots);
 
 #ifdef ENABLE_DVFS
-	if ((!pm_qos_request_active(&device->user_qos)) && (sysfs_debug.en_dvfs)) {
+	if ((!cpu_latency_qos_request_active(&device->user_qos)) && (sysfs_debug.en_dvfs)) {
 		struct is_dvfs_ctrl *dvfs_ctrl;
 		int scenario_id;
 
@@ -1624,20 +1624,20 @@ int is_ischain_runtime_suspend(struct device *dev)
 
 #if defined(QOS_INTCAM)
 		if (int_cam_qos > 0)
-			pm_qos_remove_request(&exynos_isp_qos_int_cam);
+			dev_pm_qos_remove_request(&exynos_isp_qos_int_cam);
 #endif
 #if defined(QOS_TNR)
 		if (tnr_qos > 0)
-			pm_qos_remove_request(&exynos_isp_qos_tnr);
+			dev_pm_qos_remove_request(&exynos_isp_qos_tnr);
 #endif
 		if (int_qos > 0)
-			pm_qos_remove_request(&exynos_isp_qos_int);
+			dev_pm_qos_remove_request(&exynos_isp_qos_int);
 		if (mif_qos > 0)
-			pm_qos_remove_request(&exynos_isp_qos_mem);
+			dev_pm_qos_remove_request(&exynos_isp_qos_mem);
 		if (cam_qos > 0)
-			pm_qos_remove_request(&exynos_isp_qos_cam);
+			dev_pm_qos_remove_request(&exynos_isp_qos_cam);
 		if (hpg_qos > 0)
-			pm_qos_remove_request(&exynos_isp_qos_hpg);
+			dev_pm_qos_remove_request(&exynos_isp_qos_hpg);
 #if defined(CONFIG_HMP_VARIABLE_SCALE)
 		if (core->resourcemgr.dvfs_ctrl.cur_hmp_bst)
 			set_hmp_boost(0);
@@ -1653,7 +1653,7 @@ int is_ischain_runtime_suspend(struct device *dev)
 	}
 #endif
 #if defined (CONFIG_HOTPLUG_CPU) && defined (IS_ONLINE_CPU_MIN)
-	pm_qos_remove_request(&exynos_isp_qos_cpu_online_min);
+	dev_pm_qos_remove_request(&exynos_isp_qos_cpu_online_min);
 #endif
 	is_hardware_runtime_suspend(&core->hardware);
 #ifdef CAMERA_HW_BIG_DATA_FILE_IO
@@ -1722,21 +1722,21 @@ int is_ischain_runtime_resume(struct device *dev)
 
 		/* DEVFREQ lock */
 #if defined(QOS_INTCAM)
-		if (int_cam_qos > 0 && !pm_qos_request_active(&exynos_isp_qos_int_cam))
-			pm_qos_add_request(&exynos_isp_qos_int_cam, PM_QOS_INTCAM_THROUGHPUT, int_cam_qos);
+		if (int_cam_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_int_cam))
+			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_int_cam, int_cam_qos);
 #endif
 #if defined(QOS_TNR)
-		if (tnr_qos > 0 && !pm_qos_request_active(&exynos_isp_qos_tnr))
-			pm_qos_add_request(&exynos_isp_qos_tnr, PM_QOS_TNR_THROUGHPUT, tnr_qos);
+		if (tnr_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_tnr))
+			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_tnr, tnr_qos);
 #endif
-		if (int_qos > 0 && !pm_qos_request_active(&exynos_isp_qos_int))
-			pm_qos_add_request(&exynos_isp_qos_int, PM_QOS_DEVICE_THROUGHPUT, int_qos);
-		if (mif_qos > 0 && !pm_qos_request_active(&exynos_isp_qos_mem))
-			pm_qos_add_request(&exynos_isp_qos_mem, PM_QOS_BUS_THROUGHPUT, mif_qos);
-		if (cam_qos > 0 && !pm_qos_request_active(&exynos_isp_qos_cam))
-			pm_qos_add_request(&exynos_isp_qos_cam, PM_QOS_CAM_THROUGHPUT, cam_qos);
-		if (hpg_qos > 0 && !pm_qos_request_active(&exynos_isp_qos_hpg))
-			pm_qos_add_request(&exynos_isp_qos_hpg, PM_QOS_CPU_ONLINE_MIN, hpg_qos);
+		if (int_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_int))
+			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_int, int_qos);
+		if (mif_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_mem))
+			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_mem, mif_qos);
+		if (cam_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_cam))
+			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_cam, cam_qos);
+		if (hpg_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_hpg))
+			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_hpg, hpg_qos);
 
 		qos_info = __getname();
 		if (unlikely(!qos_info)) {
@@ -1758,8 +1758,7 @@ int is_ischain_runtime_resume(struct device *dev)
 	}
 #endif
 #if defined (CONFIG_HOTPLUG_CPU) && defined (IS_ONLINE_CPU_MIN)
-	pm_qos_add_request(&exynos_isp_qos_cpu_online_min, PM_QOS_CPU_ONLINE_MIN,
-		IS_ONLINE_CPU_MIN);
+	dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_cpu_online_min, IS_ONLINE_CPU_MIN);
 #endif
 	/* Clock on */
 	ret = pdata->clk_on(&pdev->dev);

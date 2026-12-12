@@ -671,11 +671,13 @@ static int is_ixs_video_s_ctrl(struct file *file, void *priv,
 		set_bit(IS_GROUP_REQUEST_FSTOP, &device->group_isp.state);
 		break;
 	case V4L2_CID_IS_DVFS_LOCK:
-		pm_qos_add_request(&device->user_qos, PM_QOS_DEVICE_THROUGHPUT, ctrl->value);
+		/* 6.1: generic pm_qos classes removed; user_qos is a
+		 * cpu_latency request (active state drives DVFS gating). */
+		cpu_latency_qos_add_request(&device->user_qos, ctrl->value);
 		mdbgv_isp("V4L2_CID_IS_DVFS_LOCK : %d\n", vctx, ctrl->value);
 		break;
 	case V4L2_CID_IS_DVFS_UNLOCK:
-		pm_qos_remove_request(&device->user_qos);
+		cpu_latency_qos_remove_request(&device->user_qos);
 		mdbgv_isp("V4L2_CID_IS_DVFS_UNLOCK : %d\n", vctx, ctrl->value);
 		break;
 	case V4L2_CID_IS_S_USE_EXT_PLANE:

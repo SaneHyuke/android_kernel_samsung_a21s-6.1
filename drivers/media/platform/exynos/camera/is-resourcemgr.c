@@ -93,23 +93,23 @@ struct gb_qos_request gb_req = {
 #define CLUSTER_MAX_SHIFT			16
 
 #if defined(QOS_INTCAM)
-struct pm_qos_request exynos_isp_qos_int_cam;
+struct dev_pm_qos_request exynos_isp_qos_int_cam;
 #endif
 #if defined(QOS_TNR)
-struct pm_qos_request exynos_isp_qos_tnr;
+struct dev_pm_qos_request exynos_isp_qos_tnr;
 #endif
-struct pm_qos_request exynos_isp_qos_int;
-struct pm_qos_request exynos_isp_qos_mem;
-struct pm_qos_request exynos_isp_qos_cam;
-struct pm_qos_request exynos_isp_qos_disp;
-struct pm_qos_request exynos_isp_qos_hpg;
+struct dev_pm_qos_request exynos_isp_qos_int;
+struct dev_pm_qos_request exynos_isp_qos_mem;
+struct dev_pm_qos_request exynos_isp_qos_cam;
+struct dev_pm_qos_request exynos_isp_qos_disp;
+struct dev_pm_qos_request exynos_isp_qos_hpg;
 struct freq_qos_request exynos_isp_qos_cluster0_min;
 struct freq_qos_request exynos_isp_qos_cluster0_max;
 struct freq_qos_request exynos_isp_qos_cluster1_min;
 struct freq_qos_request exynos_isp_qos_cluster1_max;
 struct freq_qos_request exynos_isp_qos_cluster2_min;
 struct freq_qos_request exynos_isp_qos_cluster2_max;
-struct pm_qos_request exynos_isp_qos_cpu_online_min;
+struct dev_pm_qos_request exynos_isp_qos_cpu_online_min;
 #ifdef CONFIG_CMU_EWF
 unsigned int idx_ewf;
 #endif
@@ -1083,7 +1083,7 @@ static int is_tmu_notifier(struct notifier_block *nb,
 			warn("[RSC] THROTTLING : Unlimited FPS");
 #if defined(THROTTLING_MIF_LEVEl)
 			mif_qos = dvfs_ctrl->cur_mif_qos;
-			pm_qos_update_request(&exynos_isp_qos_mem, mif_qos);
+			dev_pm_qos_update_request(&exynos_isp_qos_mem, mif_qos);
 			warn("[RSC] THROTTLING : Release min MIF level: %d", mif_qos);
 #endif
 		} else {
@@ -1091,7 +1091,7 @@ static int is_tmu_notifier(struct notifier_block *nb,
 			warn("[RSC] THROTTLING : Limited %d FPS", fps);
 #if defined(THROTTLING_MIF_LEVEl)
 			mif_qos = THROTTLING_MIF_LEVEl;
-			pm_qos_update_request(&exynos_isp_qos_mem, mif_qos);
+			dev_pm_qos_update_request(&exynos_isp_qos_mem, mif_qos);
 			warn("[RSC] THROTTLING : Reduce min MIF level: %d", mif_qos);
 #endif
 		}

@@ -54,10 +54,10 @@
 
 #include "is-vender.h"
 
-extern struct pm_qos_request exynos_isp_qos_int;
-extern struct pm_qos_request exynos_isp_qos_cam;
-extern struct pm_qos_request exynos_isp_qos_mem;
-extern struct pm_qos_request exynos_isp_qos_hpg;
+extern struct dev_pm_qos_request exynos_isp_qos_int;
+extern struct dev_pm_qos_request exynos_isp_qos_cam;
+extern struct dev_pm_qos_request exynos_isp_qos_mem;
+extern struct dev_pm_qos_request exynos_isp_qos_hpg;
 
 extern u32 __iomem *notify_fcount_sen0;
 extern u32 __iomem *notify_fcount_sen1;
@@ -1606,13 +1606,13 @@ int is_sensor_s_input(struct is_device_sensor *device,
 
 		/* DEVFREQ lock */
 		if (int_qos > 0)
-			pm_qos_add_request(&exynos_isp_qos_int, PM_QOS_DEVICE_THROUGHPUT, int_qos);
+			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_int, int_qos);
 		if (mif_qos > 0)
-			pm_qos_add_request(&exynos_isp_qos_mem, PM_QOS_BUS_THROUGHPUT, mif_qos);
+			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_mem, mif_qos);
 		if (cam_qos > 0)
-			pm_qos_add_request(&exynos_isp_qos_cam, PM_QOS_CAM_THROUGHPUT, cam_qos);
+			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_cam, cam_qos);
 		if (hpg_qos > 0)
-			pm_qos_add_request(&exynos_isp_qos_hpg, PM_QOS_CPU_ONLINE_MIN, hpg_qos);
+			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_hpg, hpg_qos);
 
 		info("[RSC] %s: QoS LOCK [INT(%d), MIF(%d), CAM(%d), HPG(%d)]\n",
 				__func__, int_qos, mif_qos, cam_qos, hpg_qos);
@@ -2689,13 +2689,13 @@ int is_sensor_runtime_suspend(struct device *dev)
 		hpg_qos = is_get_qos(core, IS_DVFS_HPG, START_DVFS_LEVEL);
 
 		if (int_qos > 0)
-			pm_qos_remove_request(&exynos_isp_qos_int);
+			dev_pm_qos_remove_request(&exynos_isp_qos_int);
 		if (mif_qos > 0)
-			pm_qos_remove_request(&exynos_isp_qos_mem);
+			dev_pm_qos_remove_request(&exynos_isp_qos_mem);
 		if (cam_qos > 0)
-			pm_qos_remove_request(&exynos_isp_qos_cam);
+			dev_pm_qos_remove_request(&exynos_isp_qos_cam);
 		if (hpg_qos > 0)
-			pm_qos_remove_request(&exynos_isp_qos_hpg);
+			dev_pm_qos_remove_request(&exynos_isp_qos_hpg);
 #if defined(CONFIG_HMP_VARIABLE_SCALE)
 		if (core->resourcemgr.dvfs_ctrl.cur_hmp_bst)
 			set_hmp_boost(0);
