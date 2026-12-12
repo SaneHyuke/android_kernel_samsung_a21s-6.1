@@ -26,8 +26,8 @@
 #define SENSOR_TIMEOUT_COUNT	2
 #define TRY_RECV_AWARE_COUNT	10000
 
-#define LOWBIT_OF(num)	(num >= 32 ? 0 : (u32)1<<num)
-#define HIGHBIT_OF(num)	(num >= 32 ? (u32)1<<(num-32) : 0)
+#define LOWBIT_OF(num)	((u32)(1ULL << (num)))
+#define HIGHBIT_OF(num)	((u32)((1ULL << (num)) >> 32))
 
 enum is_interface_state {
 	IS_IF_STATE_OPEN,

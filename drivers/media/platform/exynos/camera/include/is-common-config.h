@@ -52,7 +52,9 @@
 #endif /* CONFIG_PM_DEVFREQ */
 
 /* Config related to control HW directly */
-#define ENABLE_FPSIMD_FOR_USER
+/* 6.1: fpsimd_get/put/set_task_using removed; leave NEON lib calls
+ * unprotected for now (revisit with kernel_neon_begin at device stage). */
+/* #define ENABLE_FPSIMD_FOR_USER */
 #define ENABLE_CSIISR /* this feature is only available at csi v1 */
 
 /* notifier for MIF throttling */

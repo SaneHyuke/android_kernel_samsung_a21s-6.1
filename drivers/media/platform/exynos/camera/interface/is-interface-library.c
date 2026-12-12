@@ -1827,7 +1827,7 @@ void is_flush_ddk_thread(void)
 			if (ret) {
 				err_lib("kthread_stop fail (%d): state(%ld), exit_code(%d), exit_state(%d)",
 					ret,
-					lib->task_taaisp[i].task->state,
+					lib->task_taaisp[i].task->__state,
 					lib->task_taaisp[i].task->exit_code,
 					lib->task_taaisp[i].task->exit_state);
 			}
@@ -2242,7 +2242,7 @@ void set_os_system_funcs(os_system_func_t *funcs)
 
 	funcs[24] = (os_system_func_t)is_svc_spin_lock_save;
 	funcs[25] = (os_system_func_t)is_svc_spin_unlock_restore;
-	funcs[26] = (os_system_func_t)get_random_int;
+	funcs[26] = (os_system_func_t)get_random_u32;
 	funcs[27] = (os_system_func_t)is_add_task;
 
 	funcs[28] = (os_system_func_t)is_get_usec;
@@ -2374,7 +2374,7 @@ void set_os_system_funcs_for_rta(os_system_func_t *funcs)
 }
 #endif
 
-static int is_memory_page_range(pte_t *ptep, pgtable_t token, unsigned long addr,
+static int is_memory_page_range(pte_t *ptep, unsigned long addr,
 			void *data)
 {
 	struct is_memory_change_data *cdata = data;
@@ -2583,7 +2583,7 @@ int __nocfi is_load_ddk_bin(int loadType)
 			was_loaded_by(&bin) ? "built-in" : "user-provided");
 		if (bin.size <= bin_size) {
 			memcpy((void *)lib_addr, bin.data, bin.size);
-			__flush_dcache_area((void *)lib_addr, bin.size);
+			dcache_clean_poc((unsigned long)((void *)lib_addr), (unsigned long)(((void *)lib_addr) + bin.size));
 		} else {
 			err_lib("DDK bin size is bigger than memory area. %zd[%zd]",
 				bin.size, bin_size);
@@ -2619,7 +2619,7 @@ int __nocfi is_load_ddk_bin(int loadType)
 			memcpy((void *)lib_addr + CAMERA_BINARY_VRA_DATA_OFFSET + CDH_SIZE,
 				bin.data + CAMERA_BINARY_VRA_DATA_OFFSET + CDH_SIZE,
 				CAMERA_BINARY_VRA_DATA_SIZE);
-			__flush_dcache_area((void *)lib_addr + CAMERA_BINARY_VRA_DATA_OFFSET + CDH_SIZE,
+			dcache_clean_poc((unsigned long)((void *)lib_addr + CAMERA_BINARY_VRA_DATA_OFFSET + CDH_SIZE,
 								CAMERA_BINARY_VRA_DATA_SIZE);
 			info_lib("binary info[%s] - type: D, from: %s\n",
 				bin_type,
@@ -2627,8 +2627,8 @@ int __nocfi is_load_ddk_bin(int loadType)
 			memcpy((void *)lib_addr + CAMERA_BINARY_DDK_DATA_OFFSET + CDH_SIZE,
 				bin.data + CAMERA_BINARY_DDK_DATA_OFFSET + CDH_SIZE,
 				(bin.size - CAMERA_BINARY_DDK_DATA_OFFSET - CDH_SIZE));
-			__flush_dcache_area((void *)lib_addr + CAMERA_BINARY_DDK_DATA_OFFSET + CDH_SIZE,
-								bin.size - CAMERA_BINARY_DDK_DATA_OFFSET - CDH_SIZE);
+			dcache_clean_poc((unsigned long)((void *)lib_addr + CAMERA_BINARY_DDK_DATA_OFFSET + CDH_SIZE),
+								(unsigned long)((void *)lib_addr + bin.size));
 		} else {
 			err_lib("DDK bin size is bigger than memory area. %zd[%zd]",
 				bin.size, bin_size);
@@ -2692,13 +2692,86 @@ int __nocfi is_load_vra_bin(int loadType)
 			lib_vra, bin.size,
 			was_loaded_by(&bin) ? "built-in" : "user-provided");
 	if (bin.size <= VRA_LIB_SIZE) {
-		memcpy((void *)lib_vra, bin.data, bin.size);
+		memcpy((void *)lib_vra, bin.data), (unsigned long)(((void *)lib_addr + CAMERA_BINARY_VRA_DATA_OFFSET + CDH_SIZE,
+								CAMERA_BINARY_VRA_DATA_SIZE);
+			info_lib("binary info[%s] - type: D, from: %s\n",
+				bin_type,
+				was_loaded_by(&bin) ? "built-in" : "user-provided");
+			memcpy((void *)lib_addr + CAMERA_BINARY_DDK_DATA_OFFSET + CDH_SIZE,
+				bin.data + CAMERA_BINARY_DDK_DATA_OFFSET + CDH_SIZE,
+				(bin.size - CAMERA_BINARY_DDK_DATA_OFFSET - CDH_SIZE));
+			dcache_clean_poc((unsigned long)((void *)lib_addr + CAMERA_BINARY_DDK_DATA_OFFSET + CDH_SIZE),
+								(unsigned long)((void *)lib_addr + bin.size));
+		} else {
+			err_lib("DDK bin size is bigger than memory area. %zd[%zd]",
+				bin.size, bin_size);
+			ret = -EBADF;
+			goto fail;
+		}
+	}
+
+	carve_binary_version(IS_BIN_LIBRARY, IS_BIN_LIB_HINT_DDK, &bin);
+	release_binary(&bin);
+
+	gPtr_lib_support.log_ptr = 0;
+	set_os_system_funcs(os_system_funcs);
+	/* call start_up function for DDK binary */
+#ifdef ENABLE_FPSIMD_FOR_USER
+	fpsimd_get();
+	((start_up_func_t)lib_isp)((void **)os_system_funcs);
+	fpsimd_put();
+#else
+	((start_up_func_t)lib_isp)((void **)os_system_funcs);
+#endif
+	return 0;
+
+fail:
+	carve_binary_version(IS_BIN_LIBRARY, IS_BIN_LIB_HINT_DDK, &bin);
+	release_binary(&bin);
+	return ret;
+}
+
+int __nocfi is_load_vra_bin(int loadType)
+{
+#ifdef USE_ONE_BINARY
+	/* VRA binary loading was included in ddk binary */
+#else
+	int ret = 0;
+	struct is_binary bin;
+	struct device *device = &gPtr_lib_support.pdev->dev;
+	/* fixup the memory attribute for every region */
+	ulong lib_isp = DDK_LIB_ADDR;
+	ulong lib_vra = VRA_LIB_ADDR;
+	struct is_memory_attribute memory_attribute[] = {
+		{__pgprot(PTE_RDONLY), PFN_UP(LIB_VRA_CODE_SIZE), lib_vra},
+		{__pgprot(PTE_RDONLY), PFN_UP(LIB_ISP_CODE_SIZE), lib_isp}
+	};
+
+	/* load VRA library */
+	ret = is_memory_attribute_nxrw(&memory_attribute[INDEX_VRA_BIN]);
+	if (ret) {
+		err_lib("failed to change into NX memory attribute (%d)", ret);
+		return ret;
+	}
+
+	setup_binary_loader(&bin, 3, -EAGAIN, NULL, NULL);
+	ret = request_binary(&bin, IS_ISP_LIB_SDCARD_PATH,
+						IS_VRA_LIB, device);
+	if (ret) {
+		err_lib("failed to load VRA library (%d)", ret);
+		return ret;
+	}
+	info_lib("binary info[VRA] - type: C/D, addr: %#lx, size: 0x%lx from: %s\n",
+			lib_vra, bin.size,
+			was_loaded_by(&bin) ? "built-in" : "user-provided");
+	if (bin.size <= VRA_LIB_SIZE) {
+		memcpy((void *)lib_vra, bin.data) + bin.size));
 	} else {
 		err_lib("VRA bin size is bigger than memory area. %d[%d]",
 			(unsigned int)bin.size, (unsigned int)VRA_LIB_SIZE);
 		goto fail;
 	}
-	__flush_dcache_area((void *)lib_vra, bin.size);
+	dcache_clean_poc((unsigned long)((void *)lib_vra), (unsigned long)(((void *)lib_vra) + bin.size));
 	flush_icache_range(lib_vra, bin.size);
 
 	release_binary(&bin);
@@ -2776,7 +2849,7 @@ int __nocfi is_load_rta_bin(int loadType)
 			was_loaded_by(&bin) ? "built-in" : "user-provided");
 		if (bin.size <= RTA_LIB_SIZE) {
 			memcpy((void *)lib_rta, bin.data, bin.size);
-			__flush_dcache_area((void *)lib_rta, bin.size);
+			dcache_clean_poc((unsigned long)((void *)lib_rta), (unsigned long)(((void *)lib_rta) + bin.size));
 		} else {
 			err_lib("RTA bin size is bigger than memory area. %d[%d]",
 				(unsigned int)bin.size, (unsigned int)RTA_LIB_SIZE);
@@ -2803,8 +2876,8 @@ int __nocfi is_load_rta_bin(int loadType)
 			memcpy((void *)lib_rta + CAMERA_BINARY_RTA_DATA_OFFSET,
 				bin.data + CAMERA_BINARY_RTA_DATA_OFFSET,
 				bin.size - CAMERA_BINARY_RTA_DATA_OFFSET);
-			__flush_dcache_area((void *)lib_rta + CAMERA_BINARY_RTA_DATA_OFFSET,
-								bin.size - CAMERA_BINARY_RTA_DATA_OFFSET);
+			dcache_clean_poc((unsigned long)((void *)lib_rta + CAMERA_BINARY_RTA_DATA_OFFSET),
+								(unsigned long)((void *)lib_rta + bin.size));
 		} else {
 			err_lib("RTA bin size is bigger than memory area. %d[%d]",
 				(unsigned int)bin.size, (unsigned int)RTA_LIB_SIZE);

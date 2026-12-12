@@ -1132,7 +1132,7 @@ static int is_subdev_internal_alloc_buffer(struct is_subdev *subdev,
 				header_size = byte_per_line * SDC_HEADER_LINE;
 
 				memcpy((void *)frame->kvaddr_buffer[0], header, header_size);
-				__flush_dcache_area((void *)frame->kvaddr_buffer[0], header_size);
+				dcache_clean_poc((unsigned long)((void *)frame->kvaddr_buffer[0]), (unsigned long)((void *)frame->kvaddr_buffer[0] + header_size));
 
 				msinfo("Write SDC header: width(%d) size(%d)\n",
 					subdev, subdev, width, header_size);
