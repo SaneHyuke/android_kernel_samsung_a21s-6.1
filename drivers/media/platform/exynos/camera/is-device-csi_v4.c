@@ -2322,7 +2322,7 @@ p_err:
 }
 
 static int csi_s_format(struct v4l2_subdev *subdev,
-	struct v4l2_subdev_pad_config *cfg,
+	struct v4l2_subdev_state *state,
 	struct v4l2_subdev_format *fmt)
 {
 	int ret = 0;

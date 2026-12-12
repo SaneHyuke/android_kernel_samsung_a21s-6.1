@@ -681,7 +681,7 @@ static int pafstat_s_stream(struct v4l2_subdev *subdev, int enable)
 }
 
 static int pafstat_s_format(struct v4l2_subdev *subdev,
-	struct v4l2_subdev_pad_config *cfg,
+	struct v4l2_subdev_state *state,
 	struct v4l2_subdev_format *fmt)
 {
 	int ret = 0;
@@ -776,7 +776,7 @@ int is_pafstat_reset_recovery(struct v4l2_subdev *subdev, u32 reset_mode, int pd
 {
 	int ret = 0;
 	struct is_pafstat *pafstat;
-	struct v4l2_subdev_pad_config *cfg = NULL;
+	struct v4l2_subdev_state *state = NULL;
 	struct v4l2_subdev_format *fmt = NULL;
 
 	pafstat = v4l2_get_subdevdata(subdev);

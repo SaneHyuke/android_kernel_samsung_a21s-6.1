@@ -746,6 +746,7 @@ int sensor_module_s_ctrl(struct v4l2_subdev *subdev, struct v4l2_control *ctrl)
 		}
 		break;
 	}
+	fallthrough;
 	case V4L2_CID_SENSOR_SET_DIGITAL_GAIN:
 		/* long_digital_gain and short_digital_gain is same value */
 		ae_val.val = ae_val.short_val = ctrl->value;
@@ -1129,7 +1130,7 @@ err_peri_s_stream:
 }
 
 int sensor_module_s_format(struct v4l2_subdev *subdev,
-	struct v4l2_subdev_pad_config *cfg,
+	struct v4l2_subdev_state *state,
 	struct v4l2_subdev_format *fmt)
 {
 	int ret = 0;
