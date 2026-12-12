@@ -37,7 +37,8 @@ static char test_buf[PAGE_SIZE];
 
 static void test_helper_strtoint(int *out)
 {
-	kstrtoint(test_buf, 10, out);
+	if (kstrtoint(test_buf, 10, out))
+		*out = 0;
 }
 
 static void test_helper_reset_test_buf(void)
