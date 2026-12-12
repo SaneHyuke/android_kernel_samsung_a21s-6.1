@@ -14,13 +14,16 @@
 #include <linux/kernel.h>
 #include <linux/errno.h>
 #include <linux/time.h>
+#include <linux/time64.h>
+#include <linux/ktime.h>
+#include <linux/timekeeping.h>
 
 #include "is-time.h"
 #include "is-groupmgr.h"
 #include "is-device-sensor.h"
 #include "is-device-ischain.h"
 
-static struct timeval itime[10];
+static struct timespec64 itime[10];
 
 #define JITTER_CNT 50
 static u64 jitter_array[JITTER_CNT];
@@ -29,17 +32,17 @@ static u64 jitter_cnt = 0;
 
 void TIME_STR(unsigned int index)
 {
-	do_gettimeofday(&itime[index]);
+	ktime_get_real_ts64(&itime[index]);
 }
 
 void TIME_END(unsigned int index, const char *name)
 {
 	long time;
-	struct timeval temp;
+	struct timespec64 temp;
 
-	do_gettimeofday(&temp);
+	ktime_get_real_ts64(&temp);
 	time = (temp.tv_sec - itime[index].tv_sec)*1000000 +
-		(temp.tv_usec - itime[index].tv_usec);
+		(temp.tv_nsec / 1000 - itime[index].tv_nsec / 1000);
 
 	info("TIME(%s) : %ld us\n", name, time);
 }
@@ -76,25 +79,25 @@ void is_jitter(u64 timestamp)
 
 u64 is_get_timestamp(void)
 {
-	struct timespec curtime;
+	struct timespec64 curtime;
 
-	ktime_get_ts(&curtime);
+	ktime_get_ts64(&curtime);
 
 	return (u64)curtime.tv_sec*1000000000 + curtime.tv_nsec;
 }
 
 u64 is_get_timestamp_boot(void)
 {
-	struct timespec curtime;
+	struct timespec64 curtime;
 
-	curtime = ktime_to_timespec(ktime_get_boottime());
+	curtime = ktime_to_timespec64(ktime_get_boottime());
 
 	return (u64)curtime.tv_sec*1000000000 + curtime.tv_nsec;
 }
 
-static inline u32 is_get_time(struct timeval *str, struct timeval *end)
+static inline u32 is_get_time(struct timespec64 *str, struct timespec64 *end)
 {
-	return (end->tv_sec - str->tv_sec)*1000000 + (end->tv_usec - str->tv_usec);
+	return (end->tv_sec - str->tv_sec)*1000000 + (end->tv_nsec / 1000 - str->tv_nsec / 1000);
 }
 
 #ifdef MEASURE_TIME
@@ -256,8 +259,8 @@ void measure_init(struct is_interface_time *time, u32 cmd)
 void measure_time(struct is_interface_time *time,
 	u32 instance,
 	u32 group,
-	struct timeval *start,
-	struct timeval *end)
+	struct timespec64 *start,
+	struct timespec64 *end)
 {
 	u32 temp;
 

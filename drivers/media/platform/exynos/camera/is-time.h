@@ -108,8 +108,8 @@ void measure_init(struct is_interface_time *time, u32 cmd);
 void measure_time(struct is_interface_time *time,
 	u32 instance,
 	u32 group,
-	struct timeval *start,
-	struct timeval *end);
+	struct timespec64 *start,
+	struct timespec64 *end);
 #endif
 #endif
 
