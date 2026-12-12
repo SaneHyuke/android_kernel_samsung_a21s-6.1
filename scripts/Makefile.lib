@@ -346,6 +346,19 @@ DTC_FLAGS += -Wno-unit_address_vs_reg \
 	-Wno-graph_child_address \
 	-Wno-simple_bus_reg \
 	-Wno-unique_unit_address
+# ANDROID/Samsung: base DTS uses placeholder phandles (<0x00>) resolved by
+# DTBO overlays at boot; phandle-property and unit-name-format checks are
+# noise on exynos3830.dts (333 warnings in CI logs).
+DTC_FLAGS += -Wno-unit_address_format \
+	-Wno-clocks_property \
+	-Wno-iommus_property \
+	-Wno-power_domains_property \
+	-Wno-dmas_property \
+	-Wno-phys_property \
+	-Wno-cooling_device_property \
+	-Wno-thermal_sensors_property \
+	-Wno-gpios_property \
+	-Wno-interrupts_property
 endif
 
 ifneq ($(findstring 2,$(KBUILD_EXTRA_WARN)),)
