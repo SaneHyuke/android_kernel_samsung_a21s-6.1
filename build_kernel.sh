@@ -111,6 +111,21 @@ if [ -z "$DTC_BIN" ] || [ ! -x "$DTC_BIN" ]; then
     exit 1
 fi
 echo "Using dtc: $DTC_BIN"
+
+# Same noisy-check suppression as scripts/Makefile.lib (base DTS uses <0x00>
+# placeholder phandles resolved by the DTBO at boot; phandle/unit-name checks
+# are pure noise), plus overlay-only checks hit by the a21s fragment sources.
+DTC_FLAGS="-Wno-interrupt_provider"
+DTC_FLAGS="$DTC_FLAGS -Wno-unit_address_vs_reg -Wno-avoid_unnecessary_addr_size"
+DTC_FLAGS="$DTC_FLAGS -Wno-avoid_default_addr_size -Wno-unique_unit_address"
+DTC_FLAGS="$DTC_FLAGS -Wno-unit_address_format -Wno-alias_paths -Wno-graph_child_address"
+DTC_FLAGS="$DTC_FLAGS -Wno-simple_bus_reg -Wno-spi_bus_reg"
+DTC_FLAGS="$DTC_FLAGS -Wno-clocks_property -Wno-gpios_property -Wno-interrupts_property"
+DTC_FLAGS="$DTC_FLAGS -Wno-phys_property -Wno-io_channels_property -Wno-sound_dai_property"
+DTC_FLAGS="$DTC_FLAGS -Wno-iommus_property -Wno-power_domains_property -Wno-dmas_property"
+DTC_FLAGS="$DTC_FLAGS -Wno-cooling_device_property -Wno-thermal_sensors_property"
+DTC_FLAGS="$DTC_FLAGS -Wno-reg_format -Wno-pci_device_reg -Wno-pci_device_bus_num"
+
 for dtso in a21s_eur_open_w00_r00 a21s_eur_open_w00_r01 a21s_eur_open_w00_r02 a21s_eur_open_w00_r03 a21s_eur_open_w00_r06; do
     SRC="arch/arm64/boot/dts/samsung/a21s/${dtso}.dts"
     OUT="arch/arm64/boot/dts/samsung/a21s/${dtso}.dtbo"

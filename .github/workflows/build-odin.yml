@@ -137,7 +137,8 @@ jobs:
         with open(path + '.md5', 'wb') as f:
             f.write(data + digest)
         PYEOF
-        mv "${TAR_FILE}.md5" "$OUT_ABS/${FILENAME}.tar.md5"
+        # python already wrote <TAR_FILE>.md5 == $OUT_ABS/${FILENAME}.tar.md5
+        # (TAR_FILE lives in OUT_ABS); mv would be same-file and fail under set -e.
         rm -f "$TAR_FILE"
 
         echo "Odin package: out/a21s/${FILENAME}.tar.md5"
