@@ -363,7 +363,7 @@ int is_votf_destroy_link(struct is_group *group)
 	}
 
 	if (group->id >= GROUP_ID_MAX) {
-		mgerr("group ID is invalid(%d)", group, group);
+		mgerr("group ID is invalid(%d)", group, group->id);
 
 		/* Do not access C2SERV after power off */
 		return 0;

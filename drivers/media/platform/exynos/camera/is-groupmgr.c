@@ -2405,10 +2405,10 @@ int is_group_stop(struct is_groupmgr *groupmgr,
 		 * 'v4l2_reqbufs()' can be called for another stream
 		 * and it means every work in frame is going to be initialized.
 		 */
-		spin_lock_irqsave(&gtask->worker.lock, flags);
+		raw_spin_lock_irqsave(&gtask->worker.lock, flags);
 		INIT_LIST_HEAD(&gtask->worker.work_list);
 		INIT_LIST_HEAD(&gtask->worker.delayed_work_list);
-		spin_unlock_irqrestore(&gtask->worker.lock, flags);
+		raw_spin_unlock_irqrestore(&gtask->worker.lock, flags);
 	}
 	/* the count of request should be clear for next streaming */
 	atomic_set(&head->rcount, 0);
@@ -3255,7 +3255,7 @@ p_skip_sync:
 	mutex_lock(&resourcemgr->dvfs_ctrl.lock);
 	is_dual_mode_update(device, group, frame);
 
-	if ((!pm_qos_request_active(&device->user_qos)) && (sysfs_debug.en_dvfs)) {
+	if ((!cpu_latency_qos_request_active(&device->user_qos)) && (sysfs_debug.en_dvfs)) {
 		int scenario_id;
 
 		/* try to find dynamic scenario to apply */
