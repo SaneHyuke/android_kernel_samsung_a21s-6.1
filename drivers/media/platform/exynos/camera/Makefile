@@ -51,6 +51,13 @@ else
 fimc-is-objs += is-device-sensor.o
 endif
 
+# VOTF postprocess driver (camera-pp) is not built unless
+# CONFIG_VIDEO_EXYNOS_CAMERA_POSTPROCESS_VOTF=y; provide stubs so fimc-is links.
+ifeq ($(CONFIG_VIDEO_EXYNOS_CAMERA_POSTPROCESS_VOTF),y)
+else
+fimc-is-objs += is-votf-stub.o
+endif
+
 obj-$(CONFIG_EXYNOS_DEVICE_MIPI_CSIS_VER4) += is-device-csi_v4.o
 
 obj-$(CONFIG_VIDEO_EXYNOS_PABLO_ISP) += fimc-is.o

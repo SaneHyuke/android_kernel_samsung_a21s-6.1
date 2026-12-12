@@ -1139,7 +1139,7 @@ int is_sensor_dm_tag(struct is_device_sensor *device,
 				sub_f_id & GENMASK(F_ID_SIZE - 1, 0);
 		}
 		if (debug_csi && merge_f_id)
-			minfo("[SS%d][F%d] frame_id(0x%lx)\n", device, device->device_id,
+			minfo("[SS%d][F%d] frame_id(0x%llx)\n", device, device->device_id,
 				frame->fcount, merge_f_id);
 
 #ifdef DBG_JITTER

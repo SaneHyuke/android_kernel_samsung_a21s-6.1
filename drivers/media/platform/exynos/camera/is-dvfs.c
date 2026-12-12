@@ -11,6 +11,7 @@
  */
 
 #include <linux/slab.h>
+#include <linux/pm_qos.h>
 #if defined(CONFIG_SCHED_EHMP)
 #include <linux/ehmp.h>
 #elif defined(CONFIG_SCHED_EMS)
@@ -24,15 +25,15 @@
 #ifdef CONFIG_PM_DEVFREQ
 
 #if defined(QOS_INTCAM)
-extern struct pm_qos_request exynos_isp_qos_int_cam;
+extern struct dev_pm_qos_request exynos_isp_qos_int_cam;
 #endif
 #if defined(QOS_TNR)
-extern struct pm_qos_request exynos_isp_qos_tnr;
+extern struct dev_pm_qos_request exynos_isp_qos_tnr;
 #endif
-extern struct pm_qos_request exynos_isp_qos_int;
-extern struct pm_qos_request exynos_isp_qos_mem;
-extern struct pm_qos_request exynos_isp_qos_cam;
-extern struct pm_qos_request exynos_isp_qos_hpg;
+extern struct dev_pm_qos_request exynos_isp_qos_int;
+extern struct dev_pm_qos_request exynos_isp_qos_mem;
+extern struct dev_pm_qos_request exynos_isp_qos_cam;
+extern struct dev_pm_qos_request exynos_isp_qos_hpg;
 
 #if defined(CONFIG_SCHED_EHMP) || defined(CONFIG_SCHED_EMS)
 #if defined(CONFIG_SCHED_EMS_TUNE)
@@ -258,7 +259,7 @@ int is_dvfs_sel_static(struct is_device_ischain *device)
 	resol = is_get_target_resol(device);
 #endif
 
-	dbg_dvfs(1, "pos(%d), res(%d), fps(%d), sc(%d, %d), map(%d), dual(%d, %d, %d, %d, %d)(%d), setfile(%d),\
+	dbg_dvfs(1, "pos(%d), res(%d), fps(%d), sc(%d, %d), map(%lu), dual(%d, %d, %d, %d, %d)(%d), setfile(%d),\
  limited_fps(%d)\n",
 		device,	position, resol, fps, stream_cnt, streaming_cnt, sensor_map,
 		dual_info->max_fps[SENSOR_POSITION_REAR],
@@ -592,7 +593,7 @@ int is_set_dvfs(struct is_core *core, struct is_device_ischain *device, u32 scen
 			}
 		}
 
-		pm_qos_update_request(&exynos_isp_qos_int, int_qos);
+		dev_pm_qos_update_request(&exynos_isp_qos_int, int_qos);
 		dvfs_ctrl->cur_int_qos = int_qos;
 
 		if (i2c_qos && device) {
@@ -606,27 +607,27 @@ int is_set_dvfs(struct is_core *core, struct is_device_ischain *device, u32 scen
 	}
 
 	if (cam_qos && dvfs_ctrl->cur_cam_qos != cam_qos) {
-		pm_qos_update_request(&exynos_isp_qos_cam, cam_qos);
+		dev_pm_qos_update_request(&exynos_isp_qos_cam, cam_qos);
 		dvfs_ctrl->cur_cam_qos = cam_qos;
 	}
 
 #if defined(QOS_INTCAM)
 	/* check current qos */
 	if (int_cam_qos && dvfs_ctrl->cur_int_cam_qos != int_cam_qos) {
-		pm_qos_update_request(&exynos_isp_qos_int_cam, int_cam_qos);
+		dev_pm_qos_update_request(&exynos_isp_qos_int_cam, int_cam_qos);
 		dvfs_ctrl->cur_int_cam_qos = int_cam_qos;
 	}
 #endif
 #if defined(QOS_TNR)
 	/* check current qos */
 	if (tnr_qos && dvfs_ctrl->cur_tnr_qos != tnr_qos) {
-		pm_qos_update_request(&exynos_isp_qos_tnr, tnr_qos);
+		dev_pm_qos_update_request(&exynos_isp_qos_tnr, tnr_qos);
 		dvfs_ctrl->cur_tnr_qos = tnr_qos;
 	}
 #endif
 
 	if (mif_qos && dvfs_ctrl->cur_mif_qos != mif_qos) {
-		pm_qos_update_request(&exynos_isp_qos_mem, mif_qos);
+		dev_pm_qos_update_request(&exynos_isp_qos_mem, mif_qos);
 		dvfs_ctrl->cur_mif_qos = mif_qos;
 	}
 
@@ -634,7 +635,7 @@ int is_set_dvfs(struct is_core *core, struct is_device_ischain *device, u32 scen
 	/* hpg_qos : number of minimum online CPU */
 	if (hpg_qos && device && (dvfs_ctrl->cur_hpg_qos != hpg_qos)
 		&& !test_bit(IS_ISCHAIN_REPROCESSING, &device->state)) {
-		pm_qos_update_request(&exynos_isp_qos_hpg, hpg_qos);
+		dev_pm_qos_update_request(&exynos_isp_qos_hpg, hpg_qos);
 		dvfs_ctrl->cur_hpg_qos = hpg_qos;
 
 #if defined(CONFIG_HMP_VARIABLE_SCALE)

@@ -92,50 +92,63 @@ jobs:
         path: build.log
         if-no-files-found: ignore
 
-    - name: Cook Odin package (tar)
+    - name: Cook Odin package (tar.md5)
       shell: bash
       env:
         BOOT_IMAGE_PATH: ${{ inputs.boot_image_path }}
       run: |
         set -euo pipefail
         GITHEAD=$(git rev-parse --short HEAD 2>/dev/null || echo "local")
-        BUILD_DATE=${BUILD_DATE:-$(date +%Y%m%d_%H%M%S)}
         CODENAME="A21S"
-        FILENAME="AP-${CODENAME}-SM-A217-6.1-${GITHEAD}-${BUILD_DATE}"
+        FILENAME="AP-${CODENAME}-6.1-${GITHEAD}"
 
-        mkdir -p out/a21s/odin
-        cp arch/arm64/boot/Image.gz out/a21s/odin/
-        cp arch/arm64/boot/Image out/a21s/odin/ || true
-        cp arch/arm64/boot/dts/exynos/exynos3830.dtb out/a21s/odin/
-        for f in arch/arm64/boot/dts/samsung/a21s/a21s_eur_open_w00_r*.dtbo; do
-          [ -f "$f" ] && cp "$f" out/a21s/odin/
-        done
-        if [ -f out/a21s/a21s-modules.tar.gz ]; then
-          cp out/a21s/a21s-modules.tar.gz out/a21s/odin/
-        fi
-
-        # If a ready boot.img is supplied, include it as-is (and lz4 it for Odin naming convenience)
+        # Odin flashes partition images named after the partition.
+        # build_kernel.sh already produces stock-layout boot.img/dtbo.img.
+        BOOT_IMG="out/a21s/boot.img"
         if [ -n "${BOOT_IMAGE_PATH:-}" ] && [ -s "$BOOT_IMAGE_PATH" ]; then
-          cp "$BOOT_IMAGE_PATH" out/a21s/odin/boot.img
-          lz4 -B6 --content-size -f out/a21s/odin/boot.img out/a21s/odin/boot.img.lz4
-          echo "Included boot.img from $BOOT_IMAGE_PATH"
-        else
-          echo "No boot.img supplied; packaging kernel images/DTB/DTBOs only (no flashable boot.img.lz4)."
+          BOOT_IMG="$BOOT_IMAGE_PATH"
+          echo "Using supplied boot image: $BOOT_IMAGE_PATH"
+        fi
+        if [ ! -s "$BOOT_IMG" ]; then
+          echo "ERROR: no boot image found at $BOOT_IMG" >&2
+          exit 1
+        fi
+        if [ ! -s "out/a21s/dtbo.img" ]; then
+          echo "ERROR: no dtbo image found at out/a21s/dtbo.img" >&2
+          exit 1
         fi
 
-        (cd out/a21s/odin && tar -cf "../${FILENAME}.tar" .)
-        echo "Odin package: out/a21s/${FILENAME}.tar"
-        ls -lh "out/a21s/${FILENAME}.tar"
-        (cd out/a21s && md5sum "${FILENAME}.tar" | tee "${FILENAME}.tar.md5")
+        PKG_DIR="out/a21s/odin-pkg"
+        rm -rf "$PKG_DIR"
+        mkdir -p "$PKG_DIR"
+        cp "$BOOT_IMG" "$PKG_DIR/boot.img"
+        cp "out/a21s/dtbo.img" "$PKG_DIR/dtbo.img"
+
+        # Samsung .tar.md5 = tar archive + md5 hex of the tar body appended
+        # as the last 32 bytes (no newline).
+        TAR_FILE="out/a21s/${FILENAME}.tar"
+        (cd "$PKG_DIR" && tar -cf "../../${TAR_FILE}" boot.img dtbo.img)
+        python3 - "$TAR_FILE" <<'PYEOF'
+        import hashlib, sys
+        path = sys.argv[1]
+        data = open(path, 'rb').read()
+        digest = hashlib.md5(data).hexdigest().encode('ascii')
+        with open(path + '.md5', 'wb') as f:
+            f.write(data + digest)
+        PYEOF
+        mv "${TAR_FILE}.md5" "out/a21s/${FILENAME}.tar.md5"
+        rm -f "$TAR_FILE"
+
+        echo "Odin package: out/a21s/${FILENAME}.tar.md5"
+        ls -lh "out/a21s/${FILENAME}.tar.md5"
+        tar -tf "out/a21s/${FILENAME}.tar.md5"
 
     - name: Upload Odin AP artifact
       uses: actions/upload-artifact@v4
       with:
         name: A21S-Odin-AP-${{ github.sha }}
         path: |
-          out/a21s/AP-*.tar
           out/a21s/AP-*.tar.md5
-          out/a21s/odin/Image.gz
-          out/a21s/odin/exynos3830.dtb
-          out/a21s/odin/*.dtbo
+          out/a21s/boot.img
+          out/a21s/dtbo.img
         if-no-files-found: error
