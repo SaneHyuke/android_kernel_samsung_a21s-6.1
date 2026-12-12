@@ -745,7 +745,7 @@ static int is_3aa_video_s_ctrl(struct file *file, void *priv,
 				list_add_tail(&fast_ctl->list, &fastctlmgr->queued_list[state]);
 				fastctlmgr->queued_count[state]++;
 			} else {
-				mwarn("not enough fast_ctl free queue\n", device, ctrl->value);
+				mwarn("not enough fast_ctl free queue (%d)\n", device, ctrl->value);
 			}
 
 			spin_unlock_irqrestore(&fastctlmgr->slock, flags);
