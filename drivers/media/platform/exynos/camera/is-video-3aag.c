@@ -374,12 +374,6 @@ static int is_3xg_video_try_format_mplane(struct file *file, void *fh,
 	return 0;
 }
 
-static int is_3xg_video_cropcap(struct file *file, void *fh,
-	struct v4l2_cropcap *cropcap)
-{
-	dbg("%s\n", __func__);
-	return 0;
-}
 
 static int is_3xg_video_get_crop(struct file *file, void *fh,
 	struct v4l2_selection *s)

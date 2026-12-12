@@ -354,21 +354,6 @@ p_err:
 	return ret;
 }
 
-static int is_ixs_video_cropcap(struct file *file, void *fh,
-	struct v4l2_cropcap *cropcap)
-{
-	struct is_video_ctx *vctx;
-
-	FIMC_BUG(!cropcap);
-	FIMC_BUG(!file);
-	FIMC_BUG(!file->private_data);
-	vctx = file->private_data;
-
-	mdbgv_isp("%s\n", vctx, __func__);
-
-	return 0;
-}
-
 static int is_ixs_video_get_crop(struct file *file, void *fh,
 	struct v4l2_selection *s)
 {
