@@ -319,22 +319,16 @@ p_err:
 	return ret;
 }
 
-static int is_ssx_video_cropcap(struct file *file, void *fh,
-	struct v4l2_cropcap *cropcap)
-{
-	/* Todo : add to crop capability code */
-	return 0;
-}
 
 static int is_ssx_video_get_crop(struct file *file, void *fh,
-	struct v4l2_crop *crop)
+	struct v4l2_selection *s)
 {
 	/* Todo : add to get crop control code */
 	return 0;
 }
 
 static int is_ssx_video_set_crop(struct file *file, void *fh,
-	const struct v4l2_crop *crop)
+	struct v4l2_selection *s)
 {
 	/* Todo : add to set crop control code */
 	return 0;
@@ -1057,15 +1051,14 @@ p_err:
 
 const struct v4l2_ioctl_ops is_ssx_video_ioctl_ops = {
 	.vidioc_querycap		= is_ssx_video_querycap,
-	.vidioc_enum_fmt_vid_out_mplane	= is_ssx_video_enum_fmt_mplane,
-	.vidioc_enum_fmt_vid_cap_mplane	= is_ssx_video_enum_fmt_mplane,
+	.vidioc_enum_fmt_vid_out	= is_ssx_video_enum_fmt_mplane,
+	.vidioc_enum_fmt_vid_cap	= is_ssx_video_enum_fmt_mplane,
 	.vidioc_g_fmt_vid_out_mplane	= is_ssx_video_get_format_mplane,
 	.vidioc_g_fmt_vid_cap_mplane	= is_ssx_video_get_format_mplane,
 	.vidioc_s_fmt_vid_out_mplane	= is_ssx_video_set_format_mplane,
 	.vidioc_s_fmt_vid_cap_mplane	= is_ssx_video_set_format_mplane,
-	.vidioc_cropcap			= is_ssx_video_cropcap,
-	.vidioc_g_crop			= is_ssx_video_get_crop,
-	.vidioc_s_crop			= is_ssx_video_set_crop,
+	.vidioc_g_selection			= is_ssx_video_get_crop,
+	.vidioc_s_selection			= is_ssx_video_set_crop,
 	.vidioc_reqbufs			= is_ssx_video_reqbufs,
 	.vidioc_querybuf		= is_ssx_video_querybuf,
 	.vidioc_qbuf			= is_ssx_video_qbuf,

@@ -370,7 +370,7 @@ static int is_ixs_video_cropcap(struct file *file, void *fh,
 }
 
 static int is_ixs_video_get_crop(struct file *file, void *fh,
-	struct v4l2_crop *crop)
+	struct v4l2_selection *s)
 {
 	struct is_video_ctx *vctx;
 
@@ -385,7 +385,7 @@ static int is_ixs_video_get_crop(struct file *file, void *fh,
 }
 
 static int is_ixs_video_set_crop(struct file *file, void *fh,
-	const struct v4l2_crop *crop)
+	struct v4l2_selection *s)
 {
 	struct is_video_ctx *vctx;
 
@@ -757,12 +757,11 @@ static int is_ixs_video_g_ext_ctrl(struct file *file, void *priv,
 
 const struct v4l2_ioctl_ops is_ixs_video_ioctl_ops = {
 	.vidioc_querycap		= is_ixs_video_querycap,
-	.vidioc_enum_fmt_vid_out_mplane	= is_ixs_video_enum_fmt_mplane,
+	.vidioc_enum_fmt_vid_out	= is_ixs_video_enum_fmt_mplane,
 	.vidioc_g_fmt_vid_out_mplane	= is_ixs_video_get_format_mplane,
 	.vidioc_s_fmt_vid_out_mplane	= is_ixs_video_set_format_mplane,
-	.vidioc_cropcap			= is_ixs_video_cropcap,
-	.vidioc_g_crop			= is_ixs_video_get_crop,
-	.vidioc_s_crop			= is_ixs_video_set_crop,
+	.vidioc_g_selection			= is_ixs_video_get_crop,
+	.vidioc_s_selection			= is_ixs_video_set_crop,
 	.vidioc_reqbufs			= is_ixs_video_reqbufs,
 	.vidioc_querybuf		= is_ixs_video_querybuf,
 	.vidioc_qbuf			= is_ixs_video_qbuf,

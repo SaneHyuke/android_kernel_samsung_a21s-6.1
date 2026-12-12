@@ -778,7 +778,7 @@ static int is_vra_video_g_ext_ctrl(struct file *file, void *priv,
 
 const struct v4l2_ioctl_ops is_vra_video_ioctl_ops = {
 	.vidioc_querycap		= is_vra_video_querycap,
-	.vidioc_enum_fmt_vid_out_mplane	= is_vra_video_enum_fmt_mplane,
+	.vidioc_enum_fmt_vid_out	= is_vra_video_enum_fmt_mplane,
 	.vidioc_g_fmt_vid_out_mplane	= is_vra_video_get_format_mplane,
 	.vidioc_s_fmt_vid_out_mplane	= is_vra_video_set_format_mplane,
 	.vidioc_reqbufs			= is_vra_video_reqbufs,

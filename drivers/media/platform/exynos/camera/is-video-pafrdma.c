@@ -376,22 +376,16 @@ p_err:
 	return ret;
 }
 
-static int is_paf_video_cropcap(struct file *file, void *fh,
-	struct v4l2_cropcap *cropcap)
-{
-	/* Todo : add to crop capability code */
-	return 0;
-}
 
 static int is_paf_video_get_crop(struct file *file, void *fh,
-	struct v4l2_crop *crop)
+	struct v4l2_selection *s)
 {
 	/* Todo : add to get crop control code */
 	return 0;
 }
 
 static int is_paf_video_set_crop(struct file *file, void *fh,
-	const struct v4l2_crop *crop)
+	struct v4l2_selection *s)
 {
 	/* Todo : add to set crop control code */
 	return 0;
@@ -732,8 +726,8 @@ static int is_paf_video_g_ext_ctrl(struct file *file, void *priv,
 const struct v4l2_ioctl_ops is_paf_video_ioctl_ops = {
 	.vidioc_querycap		= is_paf_video_querycap,
 
-	.vidioc_enum_fmt_vid_out_mplane	= is_paf_video_enum_fmt_mplane,
-	.vidioc_enum_fmt_vid_cap_mplane	= is_paf_video_enum_fmt_mplane,
+	.vidioc_enum_fmt_vid_out	= is_paf_video_enum_fmt_mplane,
+	.vidioc_enum_fmt_vid_cap	= is_paf_video_enum_fmt_mplane,
 
 	.vidioc_g_fmt_vid_out_mplane	= is_paf_video_get_format_mplane,
 	.vidioc_g_fmt_vid_cap_mplane	= is_paf_video_get_format_mplane,
@@ -760,9 +754,8 @@ const struct v4l2_ioctl_ops is_paf_video_ioctl_ops = {
 	.vidioc_s_ext_ctrls		= is_paf_video_s_ext_ctrl,
 	.vidioc_g_ext_ctrls		= is_paf_video_g_ext_ctrl,
 
-	.vidioc_cropcap			= is_paf_video_cropcap,
-	.vidioc_g_crop			= is_paf_video_get_crop,
-	.vidioc_s_crop			= is_paf_video_set_crop,
+	.vidioc_g_selection			= is_paf_video_get_crop,
+	.vidioc_s_selection			= is_paf_video_set_crop,
 };
 
 static int is_paf_queue_setup(struct vb2_queue *vbq,
