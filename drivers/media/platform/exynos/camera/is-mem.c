@@ -34,6 +34,7 @@
 #include <linux/ion_exynos.h>
 #include <asm/cacheflush.h>
 #include <media/videobuf2-memops.h>
+#include <media/videobuf2-dma-sg.h>
 
 #include "is-core.h"
 #include "is-cmd.h"
@@ -81,9 +82,12 @@ static inline ulong is_vb2_dma_sg_plane_kvaddr(
 
 static inline dma_addr_t is_vb2_dma_sg_plane_dvaddr(
 		struct is_vb2_buf *vbuf, u32 plane)
-
 {
-	return vb2_dma_sg_plane_dma_addr(&vbuf->vb.vb2_buf, plane);
+	struct vb2_buffer *vb = &vbuf->vb.vb2_buf;
+	struct sg_table *sgt = vb2_dma_sg_plane_desc(vb, plane);
+
+	/* 6.1: vb2_dma_sg_plane_dma_addr() removed; use plane sg desc. */
+	return sg_dma_address(sgt->sgl) + vb->planes[plane].m.offset;
 }
 
 static inline ulong is_vb2_dma_sg_plane_kmap(
@@ -92,6 +96,7 @@ static inline ulong is_vb2_dma_sg_plane_kmap(
 	struct vb2_buffer *vb = &vbuf->vb.vb2_buf;
 	struct vb2_dma_sg_buf *buf = vb->planes[plane].mem_priv;
 	struct dma_buf *dbuf;
+	struct iosys_map map;
 
 	if (likely(vbuf->kva[plane]))
 		return vbuf->kva[plane];
@@ -110,17 +115,17 @@ static inline ulong is_vb2_dma_sg_plane_kmap(
 		return 0;
 	}
 
-	vbuf->kva[plane] = (ulong)dma_buf_kmap(dbuf, buf->offset / PAGE_SIZE);
-	if (!vbuf->kva[plane]) {
+	/* 6.1: dma_buf_kmap() removed; vmap whole dmabuf and add offset. */
+	if (dma_buf_vmap(dbuf, &map) || map.is_iomem) {
 		dma_buf_end_cpu_access(dbuf, buf->dma_dir);
 		dma_buf_put(dbuf);
 		pr_err("failed to kmapping dmabuf of fd: %d, plane: %d\n",
 				vb->planes[plane].m.fd, plane);
 		return 0;
 	}
+	vbuf->kva[plane] = (ulong)(map.vaddr + buf->offset);
 
 	vbuf->dbuf[plane] = dbuf;
-	vbuf->kva[plane] += buf->offset & ~PAGE_MASK;
 
 	return vbuf->kva[plane];
 }
@@ -131,7 +136,13 @@ static inline void is_vb2_dma_sg_plane_kunmap(
 	struct dma_buf *dbuf = vbuf->dbuf[plane];
 
 	if (vbuf->kva[plane]) {
-		dma_buf_kunmap(dbuf, 0, (void *)vbuf->kva[plane]);
+		struct vb2_buffer *vb = &vbuf->vb.vb2_buf;
+		struct vb2_dma_sg_buf *buf = vb->planes[plane].mem_priv;
+		struct iosys_map map = {
+			.vaddr = (void *)vbuf->kva[plane] - buf->offset
+		};
+
+		dma_buf_vunmap(dbuf, &map);
 		dma_buf_end_cpu_access(dbuf, 0);
 		dma_buf_put(dbuf);
 
@@ -421,8 +432,11 @@ static void is_ion_free(struct is_priv_buf *pbuf)
 		ion_iovmm_unmap(pbuf->attachment, pbuf->iova);
 	mutex_unlock(&alloc_ctx->lock);
 
-	if (pbuf->kva)
-		dma_buf_vunmap(pbuf->dma_buf, pbuf->kva);
+	if (pbuf->kva) {
+		struct iosys_map map = { .vaddr = pbuf->kva };
+
+		dma_buf_vunmap(pbuf->dma_buf, &map);
+	}
 
 	dma_buf_unmap_attachment(pbuf->attachment, pbuf->sgt,
 				DMA_BIDIRECTIONAL);
@@ -434,11 +448,14 @@ static void is_ion_free(struct is_priv_buf *pbuf)
 
 static ulong is_ion_kvaddr(struct is_priv_buf *pbuf)
 {
+	struct iosys_map map;
+
 	if (!pbuf)
 		return 0;
 
-	if (!pbuf->kva)
-		pbuf->kva = dma_buf_vmap(pbuf->dma_buf);
+	/* 6.1: dma_buf_vmap() fills struct iosys_map. */
+	if (!pbuf->kva && !dma_buf_vmap(pbuf->dma_buf, &map))
+		pbuf->kva = map.vaddr;
 
 	return (ulong)pbuf->kva;
 }
@@ -476,7 +493,13 @@ static void is_ion_sync_for_device(struct is_priv_buf *pbuf,
 		FIMC_BUG_VOID((offset + size) < size);
 		FIMC_BUG_VOID((size > pbuf->size) || ((offset + size) > pbuf->size));
 
-		__dma_map_area(pbuf->kva + offset, size, dir);
+		/* 6.1: __dma_map_area() removed; clean/invalidate to PoC. */
+		if (dir != DMA_FROM_DEVICE)
+			dcache_clean_poc((unsigned long)(pbuf->kva + offset),
+					(unsigned long)(pbuf->kva + offset + size));
+		if (dir != DMA_TO_DEVICE)
+			dcache_inval_poc((unsigned long)(pbuf->kva + offset),
+					(unsigned long)(pbuf->kva + offset + size));
 	}
 }
 
@@ -488,7 +511,10 @@ static void is_ion_sync_for_cpu(struct is_priv_buf *pbuf,
 		FIMC_BUG_VOID((offset + size) < size);
 		FIMC_BUG_VOID((size > pbuf->size) || ((offset + size) > pbuf->size));
 
-		__dma_unmap_area(pbuf->kva + offset, size, dir);
+		/* 6.1: __dma_unmap_area() removed; invalidate to PoC. */
+		if (dir != DMA_TO_DEVICE)
+			dcache_inval_poc((unsigned long)(pbuf->kva + offset),
+					(unsigned long)(pbuf->kva + offset + size));
 	}
 }
 
