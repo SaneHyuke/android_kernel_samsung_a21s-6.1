@@ -836,6 +836,7 @@ static void csi_err_check(struct is_device_csi *csi, u32 *err_id, enum csis_hw_t
 				if (sensor)
 					is_sensor_dump(sensor);
 			}
+			fallthrough;
 		default:
 			break;
 		}

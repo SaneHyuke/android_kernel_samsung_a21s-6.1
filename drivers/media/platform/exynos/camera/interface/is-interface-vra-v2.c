@@ -291,7 +291,7 @@ int __nocfi is_lib_vra_alloc_memory(struct is_lib_vra *lib_vra, ulong dma_addr)
 	memset(lib_vra->fr_work_heap, 0, size);
 
 	dbg_lib(3, "lib_vra_alloc_memory: dma_out_heap(0x%p), fr_work_heap(0x%p), net_array(0x%p)\n",
-		lib_vra->dma_out_heap, lib_vra->fr_work_heap, lib_vra->dma_net_array);
+		lib_vra->dma_out_heap, lib_vra->fr_work_heap, lib_vra->dma_net_array_heap);
 
 	return 0;
 }
