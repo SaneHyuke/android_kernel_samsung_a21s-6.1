@@ -11,6 +11,9 @@
  */
 
 #include <linux/memblock.h>
+#include <linux/mm.h>
+#include <linux/pm_qos.h>
+#include <linux/cpufreq.h>
 #include <linux/slab.h>
 #include <linux/irq.h>
 #include <linux/interrupt.h>
@@ -100,35 +103,54 @@ struct pm_qos_request exynos_isp_qos_mem;
 struct pm_qos_request exynos_isp_qos_cam;
 struct pm_qos_request exynos_isp_qos_disp;
 struct pm_qos_request exynos_isp_qos_hpg;
-struct pm_qos_request exynos_isp_qos_cluster0_min;
-struct pm_qos_request exynos_isp_qos_cluster0_max;
-struct pm_qos_request exynos_isp_qos_cluster1_min;
-struct pm_qos_request exynos_isp_qos_cluster1_max;
-struct pm_qos_request exynos_isp_qos_cluster2_min;
-struct pm_qos_request exynos_isp_qos_cluster2_max;
+struct freq_qos_request exynos_isp_qos_cluster0_min;
+struct freq_qos_request exynos_isp_qos_cluster0_max;
+struct freq_qos_request exynos_isp_qos_cluster1_min;
+struct freq_qos_request exynos_isp_qos_cluster1_max;
+struct freq_qos_request exynos_isp_qos_cluster2_min;
+struct freq_qos_request exynos_isp_qos_cluster2_max;
 struct pm_qos_request exynos_isp_qos_cpu_online_min;
 #ifdef CONFIG_CMU_EWF
 unsigned int idx_ewf;
 #endif
 
-#define C0MIN_QOS_ADD(freq) pm_qos_add_request(&exynos_isp_qos_cluster0_min, PM_QOS_CLUSTER0_FREQ_MIN, freq * 1000)
-#define C0MIN_QOS_DEL() pm_qos_remove_request(&exynos_isp_qos_cluster0_min)
-#define C0MIN_QOS_UPDATE(freq) pm_qos_update_request(&exynos_isp_qos_cluster0_min, freq * 1000)
-#define C0MAX_QOS_ADD(freq) pm_qos_add_request(&exynos_isp_qos_cluster0_max, PM_QOS_CLUSTER0_FREQ_MAX, freq * 1000)
-#define C0MAX_QOS_DEL() pm_qos_remove_request(&exynos_isp_qos_cluster0_max)
-#define C0MAX_QOS_UPDATE(freq) pm_qos_update_request(&exynos_isp_qos_cluster0_max, freq * 1000)
-#define C1MIN_QOS_ADD(freq) pm_qos_add_request(&exynos_isp_qos_cluster1_min, PM_QOS_CLUSTER1_FREQ_MIN, freq * 1000)
-#define C1MIN_QOS_DEL() pm_qos_remove_request(&exynos_isp_qos_cluster1_min)
-#define C1MIN_QOS_UPDATE(freq) pm_qos_update_request(&exynos_isp_qos_cluster1_min, freq * 1000)
-#define C1MAX_QOS_ADD(freq) pm_qos_add_request(&exynos_isp_qos_cluster1_max, PM_QOS_CLUSTER1_FREQ_MAX, freq * 1000)
-#define C1MAX_QOS_DEL() pm_qos_remove_request(&exynos_isp_qos_cluster1_max)
-#define C1MAX_QOS_UPDATE(freq) pm_qos_update_request(&exynos_isp_qos_cluster1_max, freq * 1000)
-#define C2MIN_QOS_ADD(freq) pm_qos_add_request(&exynos_isp_qos_cluster2_min, PM_QOS_CLUSTER2_FREQ_MIN, freq * 1000)
-#define C2MIN_QOS_DEL() pm_qos_remove_request(&exynos_isp_qos_cluster2_min)
-#define C2MIN_QOS_UPDATE(freq) pm_qos_update_request(&exynos_isp_qos_cluster2_min, freq * 1000)
-#define C2MAX_QOS_ADD(freq) pm_qos_add_request(&exynos_isp_qos_cluster2_max, PM_QOS_CLUSTER2_FREQ_MAX, freq * 1000)
-#define C2MAX_QOS_DEL() pm_qos_remove_request(&exynos_isp_qos_cluster2_max)
-#define C2MAX_QOS_UPDATE(freq) pm_qos_update_request(&exynos_isp_qos_cluster2_max, freq * 1000)
+
+/* 6.1: generic pm_qos_add_request() with PM_QOS_CLUSTER* classes removed;
+ * use freq QoS on the cluster cpufreq policy (cpu0 = cluster0, cpu4 = cluster1). */
+static int is_qos_cluster_add(struct freq_qos_request *req, int cluster,
+			      enum freq_qos_req_type type, int freq)
+{
+	struct cpufreq_policy *policy;
+	int cpu = (cluster == 1) ? 4 : 0;
+	int ret;
+
+	policy = cpufreq_cpu_get(cpu);
+	if (!policy)
+		return -ENODEV;
+	ret = freq_qos_add_request(&policy->constraints, req, type, freq);
+	cpufreq_cpu_put(policy);
+
+	return ret;
+}
+
+#define C0MIN_QOS_ADD(freq) is_qos_cluster_add(&exynos_isp_qos_cluster0_min, 0, FREQ_QOS_MIN, (freq) * 1000)
+#define C0MIN_QOS_DEL() freq_qos_remove_request(&exynos_isp_qos_cluster0_min)
+#define C0MIN_QOS_UPDATE(freq) freq_qos_update_request(&exynos_isp_qos_cluster0_min, (freq) * 1000)
+#define C0MAX_QOS_ADD(freq) is_qos_cluster_add(&exynos_isp_qos_cluster0_max, 0, FREQ_QOS_MAX, (freq) * 1000)
+#define C0MAX_QOS_DEL() freq_qos_remove_request(&exynos_isp_qos_cluster0_max)
+#define C0MAX_QOS_UPDATE(freq) freq_qos_update_request(&exynos_isp_qos_cluster0_max, (freq) * 1000)
+#define C1MIN_QOS_ADD(freq) is_qos_cluster_add(&exynos_isp_qos_cluster1_min, 1, FREQ_QOS_MIN, (freq) * 1000)
+#define C1MIN_QOS_DEL() freq_qos_remove_request(&exynos_isp_qos_cluster1_min)
+#define C1MIN_QOS_UPDATE(freq) freq_qos_update_request(&exynos_isp_qos_cluster1_min, (freq) * 1000)
+#define C1MAX_QOS_ADD(freq) is_qos_cluster_add(&exynos_isp_qos_cluster1_max, 1, FREQ_QOS_MAX, (freq) * 1000)
+#define C1MAX_QOS_DEL() freq_qos_remove_request(&exynos_isp_qos_cluster1_max)
+#define C1MAX_QOS_UPDATE(freq) freq_qos_update_request(&exynos_isp_qos_cluster1_max, (freq) * 1000)
+#define C2MIN_QOS_ADD(freq) is_qos_cluster_add(&exynos_isp_qos_cluster2_min, 2, FREQ_QOS_MIN, (freq) * 1000)
+#define C2MIN_QOS_DEL() freq_qos_remove_request(&exynos_isp_qos_cluster2_min)
+#define C2MIN_QOS_UPDATE(freq) freq_qos_update_request(&exynos_isp_qos_cluster2_min, (freq) * 1000)
+#define C2MAX_QOS_ADD(freq) is_qos_cluster_add(&exynos_isp_qos_cluster2_max, 2, FREQ_QOS_MAX, (freq) * 1000)
+#define C2MAX_QOS_DEL() freq_qos_remove_request(&exynos_isp_qos_cluster2_max)
+#define C2MAX_QOS_UPDATE(freq) freq_qos_update_request(&exynos_isp_qos_cluster2_max, (freq) * 1000)
 
 extern struct is_sysfs_debug sysfs_debug;
 extern int is_sensor_runtime_suspend(struct device *dev);
@@ -845,7 +867,7 @@ static int __init is_lib_mem_alloc(char *str)
 		probe_warn("use different address [reserve-fimc=0x%lx default:0x%lx]",
 				addr, __LIB_START);
 
-	is_lib_vm.phys_addr = memblock_alloc(LIB_SIZE, SZ_2M);
+	is_lib_vm.phys_addr = (phys_addr_t)(uintptr_t)memblock_alloc(LIB_SIZE, SZ_2M);
 	is_lib_vm.addr = (void *)addr;
 	is_lib_vm.size = LIB_SIZE + PAGE_SIZE;
 #ifdef CONFIG_UH_RKP
@@ -888,6 +910,31 @@ static int __init is_lib_mem_alloc(char *str)
 __setup("reserve-fimc=", is_lib_mem_alloc);
 #endif
 
+/* 6.1: map_vm_area() removed; reimplement via apply_to_page_range(). */
+struct is_map_vm_ctx {
+	struct page **pages;
+	pgprot_t prot;
+	unsigned long idx;
+};
+
+static int is_map_vm_pte(pte_t *ptep, unsigned long addr, void *data)
+{
+	struct is_map_vm_ctx *ctx = data;
+
+	set_pte(ptep, mk_pte(ctx->pages[ctx->idx++], ctx->prot));
+
+	return 0;
+}
+
+static int is_map_vm_area(struct vm_struct *area, pgprot_t prot,
+			  struct page **pages)
+{
+	struct is_map_vm_ctx ctx = { .pages = pages, .prot = prot, .idx = 0 };
+
+	return apply_to_page_range(&init_mm, (unsigned long)area->addr,
+				   area->size, is_map_vm_pte, &ctx);
+}
+
 static int is_lib_mem_map(void)
 {
 	int page_size, i;
@@ -913,7 +960,7 @@ static int is_lib_mem_map(void)
 	for (i = 0; i < page_size; i++)
 		pages[i] = page++;
 
-	if (map_vm_area(&is_lib_vm, prot, pages)) {
+	if (is_map_vm_area(&is_lib_vm, prot, pages)) {
 		probe_err("failed to mapping between virt and phys for binary");
 		vunmap(is_lib_vm.addr);
 		kfree(pages);
@@ -962,7 +1009,7 @@ static int is_heap_mem_map(struct is_resourcemgr *resourcemgr,
 			*(tmp++) = page++;
 	}
 
-	if (map_vm_area(vm, PAGE_KERNEL, pages)) {
+	if (is_map_vm_area(vm, PAGE_KERNEL, pages)) {
 		probe_err("failed to mapping between virt and phys for binary");
 		vunmap(vm->addr);
 		vfree(pages);
@@ -1528,6 +1575,9 @@ static int is_panic_handler(struct notifier_block *nb, ulong l,
 #endif
 	return 0;
 }
+
+/* 6.1: panic_notifier_list is exported by panic.c but not declared in headers. */
+extern struct atomic_notifier_head panic_notifier_list;
 
 static struct notifier_block notify_panic_block = {
 	.notifier_call = is_panic_handler,
