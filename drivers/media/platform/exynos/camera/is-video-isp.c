@@ -372,14 +372,22 @@ static int is_ixs_video_cropcap(struct file *file, void *fh,
 static int is_ixs_video_get_crop(struct file *file, void *fh,
 	struct v4l2_selection *s)
 {
-	struct is_video_ctx *vctx;
+	struct v4l2_format fmt = { .type = s->type };
+	int ret;
 
-	FIMC_BUG(!crop);
-	FIMC_BUG(!file);
-	FIMC_BUG(!file->private_data);
-	vctx = file->private_data;
+	if (s->target != V4L2_SEL_TGT_CROP &&
+	    s->target != V4L2_SEL_TGT_CROP_DEFAULT &&
+	    s->target != V4L2_SEL_TGT_CROP_BOUNDS)
+		return -EINVAL;
 
-	mdbgv_isp("%s\n", vctx, __func__);
+	ret = is_ixs_video_get_format_mplane(file, fh, &fmt);
+	if (ret)
+		return ret;
+
+	s->r.left = 0;
+	s->r.top = 0;
+	s->r.width = fmt.fmt.pix_mp.width;
+	s->r.height = fmt.fmt.pix_mp.height;
 
 	return 0;
 }
@@ -387,16 +395,20 @@ static int is_ixs_video_get_crop(struct file *file, void *fh,
 static int is_ixs_video_set_crop(struct file *file, void *fh,
 	struct v4l2_selection *s)
 {
-	struct is_video_ctx *vctx;
+	struct v4l2_format fmt = { .type = s->type };
+	int ret;
 
-	FIMC_BUG(!crop);
-	FIMC_BUG(!file);
-	FIMC_BUG(!file->private_data);
-	vctx = file->private_data;
+	if (s->target != V4L2_SEL_TGT_CROP)
+		return -EINVAL;
 
-	mdbgv_isp("%s\n", vctx, __func__);
+	ret = is_ixs_video_get_format_mplane(file, fh, &fmt);
+	if (ret)
+		return ret;
 
-	return 0;
+	fmt.fmt.pix_mp.width = s->r.width;
+	fmt.fmt.pix_mp.height = s->r.height;
+
+	return is_ixs_video_set_format_mplane(file, fh, &fmt);
 }
 
 static int is_ixs_video_reqbufs(struct file *file, void *priv,

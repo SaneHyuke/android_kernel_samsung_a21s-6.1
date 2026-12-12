@@ -354,15 +354,43 @@ static int is_ixp_video_cropcap(struct file *file, void *fh,
 static int is_ixp_video_get_crop(struct file *file, void *fh,
 	struct v4l2_selection *s)
 {
-	dbg("%s\n", __func__);
+	struct v4l2_format fmt = { .type = s->type };
+	int ret;
+
+	if (s->target != V4L2_SEL_TGT_CROP &&
+	    s->target != V4L2_SEL_TGT_CROP_DEFAULT &&
+	    s->target != V4L2_SEL_TGT_CROP_BOUNDS)
+		return -EINVAL;
+
+	ret = is_ixp_video_get_format_mplane(file, fh, &fmt);
+	if (ret)
+		return ret;
+
+	s->r.left = 0;
+	s->r.top = 0;
+	s->r.width = fmt.fmt.pix_mp.width;
+	s->r.height = fmt.fmt.pix_mp.height;
+
 	return 0;
 }
 
 static int is_ixp_video_set_crop(struct file *file, void *fh,
 	struct v4l2_selection *s)
 {
-	dbg("%s\n", __func__);
-	return 0;
+	struct v4l2_format fmt = { .type = s->type };
+	int ret;
+
+	if (s->target != V4L2_SEL_TGT_CROP)
+		return -EINVAL;
+
+	ret = is_ixp_video_get_format_mplane(file, fh, &fmt);
+	if (ret)
+		return ret;
+
+	fmt.fmt.pix_mp.width = s->r.width;
+	fmt.fmt.pix_mp.height = s->r.height;
+
+	return is_ixp_video_set_format_mplane(file, fh, &fmt);
 }
 
 static int is_ixp_video_reqbufs(struct file *file, void *priv,
