@@ -748,7 +748,7 @@ int kbase_mem_evictable_init(struct kbase_context *kctx)
 
 void kbase_mem_evictable_deinit(struct kbase_context *kctx)
 {
-	unregister_shrinker(&kctx->reclaim, "mali_kbase");
+	unregister_shrinker(&kctx->reclaim);
 }
 
 /**

@@ -457,7 +457,7 @@ void kbase_mem_pool_term(struct kbase_mem_pool *pool)
 
 	pool_dbg(pool, "terminate()\n");
 
-	unregister_shrinker(&pool->reclaim, "mali_mem_pool");
+	unregister_shrinker(&pool->reclaim);
 
 	kbase_mem_pool_lock(pool);
 	pool->max_size = 0;
