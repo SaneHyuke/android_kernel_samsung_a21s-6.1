@@ -515,7 +515,7 @@ static int str_video_qbuf(struct file *file, void *fh, struct v4l2_buffer *buf)
 
 	pr_info("[STR][%s:%d]index(%d) length(%d)\n", __func__, __LINE__, buf->index, buf->length);
 
-	return vb2_qbuf(&ctx->vb2_q, buf);
+	return vb2_qbuf(&ctx->vb2_q, ctx->video->v4l2_dev.mdev, buf);
 }
 
 static int str_video_dqbuf(struct file *file, void *fh, struct v4l2_buffer *buf)
@@ -638,7 +638,7 @@ int str_video_probe(void *data)
 	video_dev->ioctl_ops = &str_v4l2_ioctl_ops;
 	video_dev->release = video_device_release;
 
-	ret = video_register_device(video_dev, VFL_TYPE_GRABBER, video->video_id);
+	ret = video_register_device(video_dev, VFL_TYPE_VIDEO, video->video_id);
 	if (ret) {
 		dev_err(dev, "Failed to register video device. ret(%d)\n", ret);
 		goto err_v4l2_dev;

@@ -1419,7 +1419,7 @@ int is_video_probe(struct is_video *video,
 	video_set_drvdata(&video->vd, video);
 
 	video_id = EXYNOS_VIDEONODE_FIMC_IS + video_number;
-	ret = video_register_device(&video->vd, VFL_TYPE_GRABBER, video_id);
+	ret = video_register_device(&video->vd, VFL_TYPE_VIDEO, video_id);
 	if (ret) {
 		err("[V%02d] Failed to register video device", video->id);
 		goto p_err;
@@ -1743,7 +1743,7 @@ int is_video_qbuf(struct is_video_ctx *vctx,
 
 	queue->buf_req++;
 
-	ret = vb2_qbuf(queue->vbq, buf);
+	ret = vb2_qbuf(vbq, video->vd.v4l2_dev->mdev, buf);
 	if (ret) {
 		mverr("vb2_qbuf is fail(index : %d, %d)", vctx, video, buf->index, ret);
 
@@ -1799,7 +1799,13 @@ int is_video_qbuf(struct is_video_ctx *vctx,
 
 		/* for detect vb2 framework err, operate some vb2 functions */
 		memset(planes, 0, sizeof(planes[0]) * vb->num_planes);
-		vb->vb2_queue->buf_ops->fill_vb2_buffer(vb, buf, planes);
+		/* 6.1: fill_vb2_buffer(vb, planes) no longer takes the v4l2_buffer;
+		 * copy fd/length from buf->m.planes first (as the old op did). */
+		for (plane = 0; plane < vb->num_planes; ++plane) {
+			planes[plane].m.fd = buf->m.planes[plane].m.fd;
+			planes[plane].length = buf->m.planes[plane].length;
+		}
+		vb->vb2_queue->buf_ops->fill_vb2_buffer(vb, planes);
 
 		for (plane = 0; plane < vb->num_planes; ++plane) {
 			struct dma_buf *dbuf;
@@ -1986,7 +1992,7 @@ int is_video_prepare(struct file *file,
 		goto p_err;
 	}
 
-	ret = vb2_prepare_buf(vbq, buf);
+	ret = vb2_prepare_buf(vbq, video->vd.v4l2_dev->mdev, buf);
 	if (ret) {
 		mverr("vb2_prepare_buf is fail(index : %d, %d)", vctx, video, buf->index, ret);
 		goto p_err;
