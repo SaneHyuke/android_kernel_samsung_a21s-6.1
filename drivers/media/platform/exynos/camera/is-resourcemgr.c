@@ -2467,7 +2467,7 @@ int is_resource_update_lic_sram(struct is_resourcemgr *resourcemgr, void *device
 	}
 
 p_skip_update_sram:
-	minfo("[RSC] LIC taa_sram([0]%d, [1]%d, [2]%d, [3]%d, [sum]%d)\n", ischain,
+	minfo("[RSC] LIC taa_sram([0]%zu, [1]%zu, [2]%zu, [3]%zu, [sum]%d)\n", ischain,
 		lic_sram->taa_sram[0],
 		lic_sram->taa_sram[1],
 		lic_sram->taa_sram[2],
