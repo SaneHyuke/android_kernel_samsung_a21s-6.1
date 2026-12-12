@@ -10,6 +10,7 @@
  * published by the Free Software Foundation.
  */
 
+#include <linux/namei.h>
 #include "is-sec-util.h"
 #include "is-sec-define.h"
 #include "is-vender-specific.h"
@@ -224,68 +225,45 @@ int is_sec_set_registers(struct i2c_client *client, const u32 *regs, const u32 s
 
 bool is_sec_file_exist(char *name)
 {
-	mm_segment_t old_fs;
 	bool exist = true;
+	struct path path;
 	int ret;
 
-	old_fs = get_fs();
-	set_fs(KERNEL_DS);
-
-	ret = ksys_access(name, 0);
+	ret = kern_path(name, LOOKUP_FOLLOW, &path);
 	if (ret) {
 		exist = false;
 		if (-ENOENT == ret)
 			info("%s: file(%s) not exist!\n", __func__, name);
 		else
 			info("%s: error %d, failed to access %s\n", __func__, ret, name);
+	} else {
+		path_put(&path);
 	}
 
-	set_fs(old_fs);
 	return exist;
 }
 
 ssize_t write_data_to_file(char *name, char *buf, size_t count, loff_t *pos)
 {
 	struct file *fp;
-	mm_segment_t old_fs;
 	ssize_t tx = -ENOENT;
-	int fd /*, old_mask = 0*/;
+	umode_t mode = force_caldata_dump ? 0666 : 0664;
 
-	old_fs = get_fs();
-	set_fs(KERNEL_DS);
-
-	/* old_mask = sys_umask(0); */  /*Fix Me: 4.19 version */
-
-	if (force_caldata_dump) {
-		ksys_rmdir(name);
-		fd = ksys_open(name, O_WRONLY | O_CREAT | O_TRUNC | O_SYNC, 0666);
-	} else {
-		fd = ksys_open(name, O_WRONLY | O_CREAT | O_TRUNC | O_SYNC, 0664);
-	}
-	if (fd < 0) {
+	/* 6.1: ksys_rmdir()/ksys_open() gone; filp_open() replaces fd+ksys_open. */
+	fp = filp_open(name, O_WRONLY | O_CREAT | O_TRUNC | O_SYNC, mode);
+	if (IS_ERR(fp)) {
 		err("open file error: %s", name);
-		/* sys_umask(old_mask); */ /*Fix Me: 4.19 version */
-		set_fs(old_fs);
 		return -EINVAL;
 	}
 
-	fp = fget(fd);
-	if (fp) {
-		tx = vfs_write(fp, buf, count, pos);
-		if (tx != count) {
-			err("fail to write %s. ret %zd", name, tx);
-			tx = -ENOENT;
-		}
-
-		vfs_fsync(fp, 0);
-		fput(fp);
-	} else {
-		err("fail to get file *: %s", name);
+	tx = kernel_write(fp, buf, count, pos);
+	if (tx != count) {
+		err("fail to write %s. ret %zd", name, tx);
+		tx = -ENOENT;
 	}
 
-	ksys_close(fd);
-	/* sys_umask(old_mask); */ /*Fix Me: 4.19 version */
-	set_fs(old_fs);
+	vfs_fsync(fp, 0);
+	filp_close(fp, NULL);
 
 	return tx;
 }
@@ -293,45 +271,24 @@ ssize_t write_data_to_file(char *name, char *buf, size_t count, loff_t *pos)
 ssize_t write_data_to_file_append(char *name, char *buf, size_t count, loff_t *pos)
 {
 	struct file *fp;
-	mm_segment_t old_fs;
 	ssize_t tx = -ENOENT;
-	int fd /*, old_mask = 0 */;
+	umode_t mode = force_caldata_dump ? 0666 : 0664;
 
-	old_fs = get_fs();
-	set_fs(KERNEL_DS);
-
-	/* old_mask = sys_umask(0); */
-
-	if (force_caldata_dump) {
-		ksys_rmdir(name);
-		fd = ksys_open(name, O_WRONLY | O_CREAT | O_APPEND | O_SYNC, 0666);
-	} else {
-		fd = ksys_open(name, O_WRONLY | O_CREAT | O_APPEND | O_SYNC, 0664);
-	}
-	if (fd < 0) {
+	/* 6.1: ksys_rmdir()/ksys_open() gone; filp_open() replaces fd+ksys_open. */
+	fp = filp_open(name, O_WRONLY | O_CREAT | O_APPEND | O_SYNC, mode);
+	if (IS_ERR(fp)) {
 		err("open file error: %s", name);
-		/* sys_umask(old_mask); */ /*Fix Me: 4.19 version */
-		set_fs(old_fs);
 		return -EINVAL;
 	}
 
-	fp = fget(fd);
-	if (fp) {
-		tx = vfs_write(fp, buf, count, pos);
-		if (tx != count) {
-			err("fail to write %s. ret %zd", name, tx);
-			tx = -ENOENT;
-		}
-
-		vfs_fsync(fp, 0);
-		fput(fp);
-	} else {
-		err("fail to get file *: %s", name);
+	tx = kernel_write(fp, buf, count, pos);
+	if (tx != count) {
+		err("fail to write %s. ret %zd", name, tx);
+		tx = -ENOENT;
 	}
 
-	ksys_close(fd);
-	/* sys_umask(old_mask); */
-	set_fs(old_fs);
+	vfs_fsync(fp, 0);
+	filp_close(fp, NULL);
 
 	return tx;
 }
@@ -339,30 +296,22 @@ ssize_t write_data_to_file_append(char *name, char *buf, size_t count, loff_t *p
 ssize_t read_data_from_file(char *name, char *buf, size_t count, loff_t *pos)
 {
 	struct file *fp;
-	mm_segment_t old_fs;
 	ssize_t tx;
-	int fd;
 
-	old_fs = get_fs();
-	set_fs(KERNEL_DS);
-
-	fd = ksys_open(name, O_RDONLY, 0664);
-	if (fd < 0) {
-		if (-ENOENT == fd)
-			info("%s: file(%s) not exist!\n", __func__, name);
+	fp = filp_open(name, O_RDONLY, 0664);
+	if (IS_ERR(fp)) {
+		if (-ENOENT == PTR_ERR(fp))
+			info("%s: file(%s) not exist!
+", __func__, name);
 		else
-			info("%s: error %d, failed to open %s\n", __func__, fd, name);
+			info("%s: error %ld, failed to open %s
+", __func__, PTR_ERR(fp), name);
 
-		set_fs(old_fs);
 		return -EINVAL;
 	}
-	fp = fget(fd);
-	if (fp) {
-		tx = vfs_read(fp, buf, count, pos);
-		fput(fp);
-	}
-	ksys_close(fd);
-	set_fs(old_fs);
+	tx = kernel_read(fp, buf, count, pos);
+	filp_close(fp, NULL);
+	(void)tx;
 
 	return count;
 }

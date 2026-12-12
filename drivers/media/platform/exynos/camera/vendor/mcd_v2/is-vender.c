@@ -98,24 +98,17 @@ void is_sec_init_err_cnt(struct cam_hw_param *hw_param)
 void is_sec_copy_err_cnt_to_file(void)
 {
 	struct file *fp = NULL;
-	mm_segment_t old_fs;
 	long nwrite = 0;
-	bool ret = false;
 	/* int old_mask = 0; */
 
 	if (current && current->fs) {
-		old_fs = get_fs();
-		set_fs(KERNEL_DS);
 
-		ret = ksys_access(CAM_HW_ERR_CNT_FILE_PATH, 0);
-
-		if (ret != 0) {
+		if (!is_sec_file_exist(CAM_HW_ERR_CNT_FILE_PATH)) {
 			/* old_mask = sys_umask(7); */ /* Fix Me */
 			fp = filp_open(CAM_HW_ERR_CNT_FILE_PATH, O_WRONLY | O_CREAT | O_TRUNC | O_SYNC, 0660);
 			if (IS_ERR_OR_NULL(fp)) {
 				warn("%s open failed", CAM_HW_ERR_CNT_FILE_PATH);
 				/* sys_umask(old_mask); */ /* Fix Me */
-				set_fs(old_fs);
 				return;
 			}
 
@@ -126,14 +119,12 @@ void is_sec_copy_err_cnt_to_file(void)
 		fp = filp_open(CAM_HW_ERR_CNT_FILE_PATH, O_WRONLY | O_TRUNC | O_SYNC, 0660);
 		if (IS_ERR_OR_NULL(fp)) {
 			warn("%s open failed", CAM_HW_ERR_CNT_FILE_PATH);
-			set_fs(old_fs);
 			return;
 		}
 
-		nwrite = vfs_write(fp, (char *)&cam_hwparam_collector, sizeof(struct cam_hw_param_collector), &fp->f_pos);
+		nwrite = kernel_write(fp, (char *)&cam_hwparam_collector, sizeof(struct cam_hw_param_collector), &fp->f_pos);
 
 		filp_close(fp, current->files);
-		set_fs(old_fs);
 		need_update_to_file = false;
 	}
 }
@@ -141,27 +132,22 @@ void is_sec_copy_err_cnt_to_file(void)
 void is_sec_copy_err_cnt_from_file(void)
 {
 	struct file *fp = NULL;
-	mm_segment_t old_fs;
 	long nread = 0;
 	bool ret = false;
 
 	ret = is_sec_file_exist(CAM_HW_ERR_CNT_FILE_PATH);
 
 	if (ret) {
-		old_fs = get_fs();
-		set_fs(KERNEL_DS);
 
 		fp = filp_open(CAM_HW_ERR_CNT_FILE_PATH, O_RDONLY, 0660);
 		if (IS_ERR_OR_NULL(fp)) {
 			warn("%s open failed", CAM_HW_ERR_CNT_FILE_PATH);
-			set_fs(old_fs);
 			return;
 		}
 
-		nread = vfs_read(fp, (char *)&cam_hwparam_collector, sizeof(struct cam_hw_param_collector), &fp->f_pos);
+		nread = kernel_read(fp, (char *)&cam_hwparam_collector, sizeof(struct cam_hw_param_collector), &fp->f_pos);
 
 		filp_close(fp, current->files);
-		set_fs(old_fs);
 	}
 }
 

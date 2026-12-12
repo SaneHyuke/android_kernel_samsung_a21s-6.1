@@ -11,6 +11,7 @@
  */
 
 #include <linux/i2c.h>
+#include <linux/namei.h>
 
 #include "is-sec-define.h"
 #include "is-vender-specific.h"
@@ -400,7 +401,7 @@ bool is_sec_check_eeprom_crc32(char *buf, int position)
 
 	/***** SKIP CHECK CRC *****/
 #ifdef SKIP_CHECK_CRC
-	pr_warning("Camera[%d]: Skip check crc32\n", position);
+	pr_warn("Camera[%d]: Skip check crc32\n", position);
 
 	crc32_check_temp = true;
 	crc32_check_list[position][CRC32_CHECK] = crc32_check_temp;
@@ -480,7 +481,7 @@ bool is_sec_check_eeprom_crc32(char *buf, int position)
 			goto out;
 		}
 	} else {
-		pr_warning("Camera[%d]: Skip to check oem crc32\n", position);
+		pr_warn("Camera[%d]: Skip to check oem crc32\n", position);
 	}
 
 	/* AWB Cal Data CRC CHECK */
@@ -519,7 +520,7 @@ bool is_sec_check_eeprom_crc32(char *buf, int position)
 			goto out;
 		}
 	} else {
-		pr_warning("Camera[%d]: Skip to check awb crc32\n", position);
+		pr_warn("Camera[%d]: Skip to check awb crc32\n", position);
 	}
 
 	/* Shading Cal Data CRC CHECK*/
@@ -558,7 +559,7 @@ bool is_sec_check_eeprom_crc32(char *buf, int position)
 			goto out;
 		}
 	} else {
-		pr_warning("Camera[%d]: Skip to check shading crc32\n", position);
+		pr_warn("Camera[%d]: Skip to check shading crc32\n", position);
 	}
 
 #ifdef USE_AE_CAL
@@ -600,7 +601,7 @@ bool is_sec_check_eeprom_crc32(char *buf, int position)
 					goto out;
 				}
 			} else {
-				pr_warning("Camera[%d]: Skip to check AE Cal Data crc32\n", position);
+				pr_warn("Camera[%d]: Skip to check AE Cal Data crc32\n", position);
 			}
 
 		}
@@ -639,7 +640,7 @@ bool is_sec_check_eeprom_crc32(char *buf, int position)
 			goto out;
 		}
 	} else {
-		pr_warning("Camera[%d]: Skip to check Dual Cal Data crc32\n", position);
+		pr_warn("Camera[%d]: Skip to check Dual Cal Data crc32\n", position);
 	}
 #endif
 
@@ -676,7 +677,7 @@ bool is_sec_check_eeprom_crc32(char *buf, int position)
 			goto out;
 		}
 	} else {
-		pr_warning("Camera[%d]: Skip to check Sensor Cal Data crc32\n", position);
+		pr_warn("Camera[%d]: Skip to check Sensor Cal Data crc32\n", position);
 	}
 #endif
 
@@ -713,7 +714,7 @@ bool is_sec_check_eeprom_crc32(char *buf, int position)
 			goto out;
 		}
 	} else {
-		pr_warning("Camera[%d]: Skip to check PDAF Cal Data crc32\n", position);
+		pr_warn("Camera[%d]: Skip to check PDAF Cal Data crc32\n", position);
 	}
 #endif
 
@@ -769,7 +770,7 @@ bool is_sec_check_otp_crc32(char *buf, int position) {
 
 	/***** SKIP CHECK CRC *****/
 #ifdef SKIP_CHECK_CRC
-	pr_warning("Camera[%d]: Skip check crc32\n", position);
+	pr_warn("Camera[%d]: Skip check crc32\n", position);
 
 	return crc32_check_temp;
 #endif
@@ -940,7 +941,7 @@ int is_sec_ldo_enable(struct device *dev, char *name, bool on)
 
 	if (on) {
 		if (regulator_is_enabled(regulator)) {
-			pr_warning("%s: regulator is already enabled\n", name);
+			pr_warn("%s: regulator is already enabled\n", name);
 			goto exit;
 		}
 
@@ -951,7 +952,7 @@ int is_sec_ldo_enable(struct device *dev, char *name, bool on)
 		}
 	} else {
 		if (!regulator_is_enabled(regulator)) {
-			pr_warning("%s: regulator is already disabled\n", name);
+			pr_warn("%s: regulator is already disabled\n", name);
 			goto exit;
 		}
 
@@ -1050,11 +1051,8 @@ int is_sec_check_caldata_reload(struct is_core *core)
 {
 	struct file *reload_key_fp = NULL;
 	struct file *supend_resume_key_fp = NULL;
-	mm_segment_t old_fs;
 	struct is_vender_specific *specific = core->vender.private_data;
 
-	old_fs = get_fs();
-	set_fs(KERNEL_DS);
 
 	reload_key_fp = filp_open("/data/vendor/camera/reload/r1e2l3o4a5d.key", O_RDONLY, 0);
 	if (IS_ERR(reload_key_fp)) {
@@ -1079,7 +1077,6 @@ int is_sec_check_caldata_reload(struct is_core *core)
 	if (supend_resume_key_fp)
 		filp_close(supend_resume_key_fp, current->files);
 
-	set_fs(old_fs);
 
 	return 0;
 }
@@ -1093,11 +1090,8 @@ bool is_sec_readcal_dump(struct is_vender_specific *specific, char **buf, int si
 	bool rom_valid = false;
 	struct file *key_fp = NULL;
 	struct file *dump_fp = NULL;
-	mm_segment_t old_fs;
 	loff_t pos = 0;
 
-	old_fs = get_fs();
-	set_fs(KERNEL_DS);
 	key_fp = filp_open("/data/vendor/camera/1q2w3e4r.key", O_RDONLY, 0);
 	if (IS_ERR(key_fp)) {
 		info("KEY does not exist.\n");
@@ -1162,7 +1156,6 @@ key_err:
 	if (key_fp)
 		filp_close(key_fp, current->files);
 
-	set_fs(old_fs);
 
 	return ret;
 }
@@ -2752,7 +2745,6 @@ int is_sec_write_phone_firmware(int id)
 	int ret = 0;
 
 	struct file *fp = NULL;
-	mm_segment_t old_fs;
 	long fsize, nread;
 	u8 *read_buf = NULL;
 	u8 *temp_buf = NULL;
@@ -2765,8 +2757,6 @@ int is_sec_write_phone_firmware(int id)
 
 	snprintf(fw_path, sizeof(fw_path), "%s%s", IS_FW_PATH, finfo->load_fw_name);
 
-	old_fs = get_fs();
-	set_fs(KERNEL_DS);
 
 	fp = filp_open(fw_path, O_RDONLY, 0);
 	if (IS_ERR(fp)) {
@@ -2790,7 +2780,7 @@ int is_sec_write_phone_firmware(int id)
 		}
 		temp_buf = read_buf;
 	}
-	nread = vfs_read(fp, (char __user *)temp_buf, fsize, &fp->f_pos);
+	nread = kernel_read(fp, temp_buf, fsize, &fp->f_pos);
 	if (nread != fsize) {
 		err("failed to read firmware file, %ld Bytes", nread);
 		ret = -EIO;
@@ -2813,7 +2803,6 @@ read_phone_fw_exit:
 		fp = NULL;
 	}
 
-	set_fs(old_fs);
 
 	return ret;
 }
@@ -3061,16 +3050,35 @@ int is_sec_core_voltage_select(struct device *dev, char *header_ver)
 	return ret;
 }
 
+/* 6.1: ksys_unlink() gone; unlink via kern_path() + vfs_unlink(). */
+static long is_sec_unlink_file(const char *path)
+{
+	struct path p;
+	struct dentry *dentry;
+	struct inode *dir;
+	long ret;
+
+	ret = kern_path(path, LOOKUP_FOLLOW, &p);
+	if (ret)
+		return ret;
+
+	dentry = p.dentry;
+	dir = dentry->d_parent->d_inode;
+	inode_lock(dir);
+	ret = vfs_unlink(dir, dentry, NULL);
+	inode_unlock(dir);
+	path_put(&p);
+
+	return ret;
+}
+
 void remove_dump_fw_file(void)
 {
-	mm_segment_t old_fs;
 	/* int old_mask = 0; */
 	long ret;
 	char fw_path[100];
 	struct is_rom_info *sysfs_finfo = NULL;
 
-	old_fs = get_fs();
-	set_fs(KERNEL_DS);
 
 	/* old_mask = sys_umask(0); */ /*Fix Me: 4.19 version */
 
@@ -3079,17 +3087,16 @@ void remove_dump_fw_file(void)
 	/* RTA binary */
 	snprintf(fw_path, sizeof(fw_path), "%s%s", IS_FW_DUMP_PATH, sysfs_finfo->load_rta_fw_name);
 
-	ret = ksys_unlink(fw_path);
+	ret = is_sec_unlink_file(fw_path);
 	info("sys_unlink (%s) %ld", fw_path, ret);
 
 	/* DDK binary */
 	snprintf(fw_path, sizeof(fw_path), "%s%s", IS_FW_DUMP_PATH, sysfs_finfo->load_fw_name);
 
-	ret = ksys_unlink(fw_path);
+	ret = is_sec_unlink_file(fw_path);
 	info("sys_unlink (%s) %ld", fw_path, ret);
 
 	/* sys_umask(old_mask); */ /*Fix Me: 4.19 version */
-	set_fs(old_fs);
 
 	is_dumped_fw_loading_needed = false;
 }

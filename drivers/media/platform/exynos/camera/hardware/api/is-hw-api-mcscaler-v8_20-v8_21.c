@@ -1119,7 +1119,8 @@ void is_scaler_set_bchs_clamp(void __iomem *base_addr, u32 output_id,
 	is_hw_set_reg(base_addr, &mcsc_regs[MCSC_R_POST_CHAIN0_BCHS_CLAMP], reg_val);
 	dbg_hw(2, "[OUT:%d]set_bchs_clamp: [%#x]%#x, C:[%#x]%#x\n", output_id,
 			mcsc_regs[MCSC_R_POST_CHAIN0_BCHS_CLAMP].sfr_offset,
-			is_hw_get_reg(base_addr, &mcsc_regs[MCSC_R_POST_CHAIN0_BCHS_CLAMP]));
+			is_hw_get_reg(base_addr, &mcsc_regs[MCSC_R_POST_CHAIN0_BCHS_CLAMP]),
+			c_max, c_min);
 }
 
 void is_scaler_set_dma_out_enable(void __iomem *base_addr, u32 output_id, bool dma_out_en)

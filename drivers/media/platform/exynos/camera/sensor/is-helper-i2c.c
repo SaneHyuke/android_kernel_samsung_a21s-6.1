@@ -206,7 +206,7 @@ int is_sensor_read8_size(struct i2c_client *client, void *buf,
 {
 	int ret = 0;
 	const u32 addr_size = 2;
-	u8 addr_buf[addr_size];
+	u8 addr_buf[2];
 
 	if (!client->adapter) {
 		pr_err("Could not find adapter!\n");
