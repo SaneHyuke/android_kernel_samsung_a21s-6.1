@@ -11,6 +11,7 @@
  */
 
 #include <linux/debugfs.h>
+#include <linux/ktime.h>
 #include <linux/delay.h>
 
 #ifdef CONFIG_S3C2410_WATCHDOG
@@ -579,14 +580,15 @@ int is_debug_probe(void)
 		probe_info("%s is created\n", DEBUG_FS_LOGFILE_NAME);
 
 	is_debug.event_dir = debugfs_create_dir(DEBUG_FS_EVENT_DIR_NAME, is_debug.root);
-	is_debug_event.logfilter = debugfs_create_u32(DEBUG_FS_EVENT_FILTER, 0644,
+	/* 6.1: debugfs_create_u32() returns void */
+	debugfs_create_u32(DEBUG_FS_EVENT_FILTER, 0644,
 		is_debug.event_dir,
 		&is_debug_event.log_filter);
 	is_debug_event.log = debugfs_create_file(DEBUG_FS_EVENT_LOGFILE, 0644,
 		is_debug.event_dir,
 		&is_debug_event,
 		&debug_event_fops);
-	is_debug_event.logenable = debugfs_create_u32(DEBUG_FS_EVENT_LOGEN, 0644,
+	debugfs_create_u32(DEBUG_FS_EVENT_LOGEN, 0644,
 		is_debug.event_dir,
 		&is_debug_event.log_enable);
 
@@ -1010,7 +1012,7 @@ int is_debug_info_dump(struct seq_file *s, struct is_debug_event *debug_event)
 		int latest_critical = atomic_read(&is_debug_event.critical_log_tail);
 		bool normal_done = 0;
 		bool critical_done = 0;
-		struct timeval tv;
+		struct timespec64 tv;
 		struct is_debug_event_log *log_critical;
 		struct is_debug_event_log *log_normal;
 		struct is_debug_event_log *log_print;
@@ -1055,9 +1057,9 @@ int is_debug_info_dump(struct seq_file *s, struct is_debug_event *debug_event)
 			if (latest_critical == index_critical)
 				critical_done = 1;
 
-			tv = ktime_to_timeval(log_print->time);
-			seq_printf(s, "[%d][%6ld.%06ld] num(%d) ", log_print->cpu,
-				tv.tv_sec, tv.tv_usec, log_print->log_num);
+			tv = ktime_to_timespec64(log_print->time);
+			seq_printf(s, "[%d][%6lld.%06lld] num(%d) ", log_print->cpu,
+				(long long)tv.tv_sec, (long long)(tv.tv_nsec / 1000), log_print->log_num);
 			seq_printf(s, "%s\n", log_print->dbg_msg);
 
 			if (log_print->callfunc != NULL)
@@ -1093,11 +1095,11 @@ void is_debug_s2d(bool en_s2d, const char *fmt, ...)
 
 	if (en_s2d || debug_s2d) {
 #ifdef CONFIG_S3C2410_WATCHDOG
-		err("[DBG] S2D!!!", buf);
+		err("[DBG] S2D!!! %s", buf);
 		dump_stack();
 		s3c2410wdt_set_emergency_reset(100, 0);
 #else
-		panic("S2D is not enabled.", buf);
+		panic("S2D is not enabled: %s", buf);
 #endif
 	} else {
 		panic(buf);
