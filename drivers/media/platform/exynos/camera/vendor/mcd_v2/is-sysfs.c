@@ -208,7 +208,7 @@ static ssize_t camera_ssrm_camera_info_store(struct device *dev,
 	ret_count = sscanf(buf, "%d%d%d%d%d%d%d", &temp.operation, &temp.cameraID, &temp.previewMinFPS,
 		&temp.previewMaxFPS, &temp.previewSizeWidth,  &temp.previewSizeHeight, &temp.sensorOn);
 
-	if (ret_count > sizeof(SsrmCameraInfo)/sizeof(int))
+	if (ret_count > sizeof(temp)/sizeof(int))
 		return -EINVAL;
 
 	switch (temp.operation) {
@@ -924,7 +924,7 @@ static ssize_t camera_supported_cameraIds_show(struct device *dev,
 		struct device_attribute *attr, char *buf)
 {
 	const int max_supported_camera = common_cam_infos.max_supported_camera;
-	char temp_buf[max_supported_camera];
+	char temp_buf[16];
 	char *end = "\n";
 	int i;
 

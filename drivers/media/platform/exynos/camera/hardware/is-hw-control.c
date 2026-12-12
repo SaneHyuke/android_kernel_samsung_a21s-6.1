@@ -169,7 +169,7 @@ void _is_hw_frame_dbg_trace(struct is_hw_ip *hw_ip, u32 fcount, u32 dbg_pts)
 		break;
 	default:
 		merr_hw("%s: Invalid event (%d)\n",
-			hw_ip->instance, __func__, dbg_pts);
+			atomic_read(&hw_ip->instance), __func__, dbg_pts);
 		break;
 	}
 
@@ -960,6 +960,7 @@ int is_hardware_get_meta(struct is_hw_ip *hw_ip, struct is_frame *frame,
 	case DEV_HW_3AA1:
 	case DEV_HW_3AA2:
 		copy_ctrl_to_dm(frame->shot);
+		fallthrough;
 	case DEV_HW_ISP0:
 	case DEV_HW_ISP1:
 		ret = CALL_HW_OPS(hw_ip, get_meta, frame, hw_map);
@@ -1850,8 +1851,9 @@ void is_hardware_process_stop(struct is_hardware *hardware, u32 instance,
 		framemgr_x_barrier_common(framemgr, 0, flags);
 		if (frame && frame->instance != instance) {
 			msinfo_hw("frame->instance(%d), state(%s): queued_count(%d)\n",
-					instance, hw_ip, hw_frame_state_name[state],
-					frame->instance, framemgr->queued_count[state]);
+					instance, hw_ip, frame->instance,
+					hw_frame_state_name[state],
+					framemgr->queued_count[state]);
 		} else {
 			retry = 10;
 			while (--retry && framemgr->queued_count[state]) {
@@ -2660,16 +2662,19 @@ static void set_hw_slots_bit(unsigned long *slots, int nslots, int hw_id)
 		if (valid_hw_slot_id(hw_slot))
 			set_bit(hw_slot, slots);
 		hw_id = DEV_HW_3AA1;
+		fallthrough;
 	case DEV_HW_3AA1:
 		hw_slot = is_hw_slot_id(hw_id);
 		if (valid_hw_slot_id(hw_slot))
 			set_bit(hw_slot, slots);
 		hw_id = DEV_HW_3AA2;
+		fallthrough;
 	case DEV_HW_3AA2:
 		hw_slot = is_hw_slot_id(hw_id);
 		if (valid_hw_slot_id(hw_slot))
 			set_bit(hw_slot, slots);
 		hw_id = DEV_HW_ISP0;
+		fallthrough;
 	case DEV_HW_ISP0:
 		hw_slot = is_hw_slot_id(hw_id);
 		if (valid_hw_slot_id(hw_slot))
