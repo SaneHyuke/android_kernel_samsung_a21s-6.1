@@ -2555,20 +2555,20 @@ int is_sensor_s_input(struct is_device_sensor *device,
 		/* DEVFREQ lock */
 #if defined(QOS_INTCAM)
 			if (int_cam_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_int_cam))
-				dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_int_cam, int_cam_qos);
+				dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_int_cam, DEV_PM_QOS_MIN_FREQUENCY, int_cam_qos);
 #endif
 #if defined(QOS_TNR)
 			if (tnr_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_tnr))
-				dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_tnr, tnr_qos);
+				dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_tnr, DEV_PM_QOS_MIN_FREQUENCY, tnr_qos);
 #endif
 			if (int_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_int))
-				dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_int, int_qos);
+				dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_int, DEV_PM_QOS_MIN_FREQUENCY, int_qos);
 			if (mif_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_mem))
-				dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_mem, mif_qos);
+				dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_mem, DEV_PM_QOS_MIN_FREQUENCY, mif_qos);
 			if (cam_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_cam))
-				dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_cam, cam_qos);
+				dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_cam, DEV_PM_QOS_MIN_FREQUENCY, cam_qos);
 			if (hpg_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_hpg))
-				dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_hpg, hpg_qos);
+				dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_hpg, DEV_PM_QOS_MIN_FREQUENCY, hpg_qos);
 
 			qos_info = __getname();
 			if (unlikely(!qos_info)) {

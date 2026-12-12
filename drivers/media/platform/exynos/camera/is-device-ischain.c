@@ -1723,20 +1723,20 @@ int is_ischain_runtime_resume(struct device *dev)
 		/* DEVFREQ lock */
 #if defined(QOS_INTCAM)
 		if (int_cam_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_int_cam))
-			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_int_cam, int_cam_qos);
+			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_int_cam, DEV_PM_QOS_MIN_FREQUENCY, int_cam_qos);
 #endif
 #if defined(QOS_TNR)
 		if (tnr_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_tnr))
-			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_tnr, tnr_qos);
+			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_tnr, DEV_PM_QOS_MIN_FREQUENCY, tnr_qos);
 #endif
 		if (int_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_int))
-			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_int, int_qos);
+			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_int, DEV_PM_QOS_MIN_FREQUENCY, int_qos);
 		if (mif_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_mem))
-			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_mem, mif_qos);
+			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_mem, DEV_PM_QOS_MIN_FREQUENCY, mif_qos);
 		if (cam_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_cam))
-			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_cam, cam_qos);
+			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_cam, DEV_PM_QOS_MIN_FREQUENCY, cam_qos);
 		if (hpg_qos > 0 && !dev_pm_qos_request_active(&exynos_isp_qos_hpg))
-			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_hpg, hpg_qos);
+			dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_hpg, DEV_PM_QOS_MIN_FREQUENCY, hpg_qos);
 
 		qos_info = __getname();
 		if (unlikely(!qos_info)) {
@@ -1758,7 +1758,7 @@ int is_ischain_runtime_resume(struct device *dev)
 	}
 #endif
 #if defined (CONFIG_HOTPLUG_CPU) && defined (IS_ONLINE_CPU_MIN)
-	dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_cpu_online_min, IS_ONLINE_CPU_MIN);
+	dev_pm_qos_add_request(&core->pdev->dev, &exynos_isp_qos_cpu_online_min, DEV_PM_QOS_MIN_FREQUENCY, IS_ONLINE_CPU_MIN);
 #endif
 	/* Clock on */
 	ret = pdata->clk_on(&pdev->dev);
@@ -1897,7 +1897,7 @@ p_sensor_config:
 	else
 		binning = is_sensor_g_bratio(device->sensor);
 
-	minfo("[ISC:D] binning(%d):%d\n", device, binning);
+	minfo("[ISC:D] binning: %d\n", device, binning);
 
 	if (test_bit(IS_ISCHAIN_REPROCESSING, &device->state))
 		bns_binning = 1000;
@@ -3092,7 +3092,7 @@ static int is_ischain_init_wrap(struct is_device_ischain *device,
 			set_bit(IS_ISCHAIN_REPROCESSING, &device->state);
 
 			if (!test_bit(IS_SENSOR_S_CONFIG, &sensor->state)) {
-				merr("[SS%d]invalid sensor state(%x)", device,
+				merr("[SS%d]invalid sensor state(%lx)", device,
 						sensor->device_id, sensor->state);
 				ret = -EINVAL;
 				goto p_err;
