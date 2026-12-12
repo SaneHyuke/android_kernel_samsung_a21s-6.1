@@ -126,8 +126,9 @@ jobs:
 
         # Samsung .tar.md5 = tar archive + md5 hex of the tar body appended
         # as the last 32 bytes (no newline).
-        TAR_FILE="out/a21s/${FILENAME}.tar"
-        (cd "$PKG_DIR" && tar -cf "../../${TAR_FILE}" boot.img dtbo.img)
+        OUT_ABS="$GITHUB_WORKSPACE/out/a21s"
+        TAR_FILE="$OUT_ABS/${FILENAME}.tar"
+        (cd "$PKG_DIR" && tar -cf "$TAR_FILE" boot.img dtbo.img)
         python3 - "$TAR_FILE" <<'PYEOF'
         import hashlib, sys
         path = sys.argv[1]
@@ -136,7 +137,7 @@ jobs:
         with open(path + '.md5', 'wb') as f:
             f.write(data + digest)
         PYEOF
-        mv "${TAR_FILE}.md5" "out/a21s/${FILENAME}.tar.md5"
+        mv "${TAR_FILE}.md5" "$OUT_ABS/${FILENAME}.tar.md5"
         rm -f "$TAR_FILE"
 
         echo "Odin package: out/a21s/${FILENAME}.tar.md5"
