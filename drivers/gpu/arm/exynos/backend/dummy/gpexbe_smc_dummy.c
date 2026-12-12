@@ -21,21 +21,21 @@
 /* Implements */
 #include <gpexbe_smc.h>
 
-int gpexbe_smc_protection_enable(void)
+int gpexbe_smc_protection_enable()
 {
 	return 0;
 }
 
-int gpexbe_smc_protection_disable(void)
+int gpexbe_smc_protection_disable()
 {
 	return 0;
 }
 
-void gpexbe_smc_notify_power_on(void)
+void gpexbe_smc_notify_power_on()
 {
 }
 
-void gpexbe_smc_notify_power_off(void)
+void gpexbe_smc_notify_power_off()
 {
 }
 

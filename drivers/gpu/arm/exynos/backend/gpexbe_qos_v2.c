@@ -18,33 +18,59 @@
  * http://www.gnu.org/licenses/gpl-2.0.html.
  */
 
-/*
- * 6.1 port: the global PM_QOS classes (PM_QOS_BUS_THROUGHPUT,
- * PM_QOS_CLUSTER*_FREQ_MIN) and pm_qos_add/update/remove_request() were
- * removed. The proper replacement is dev_pm_qos or the interconnect
- * framework, wired to the Exynos devfreq drivers. For bringup the requests
- * are no-ops.
- */
+#include <linux/pm_qos.h>
 
 #include <gpexbe_qos.h>
 #include "gpexbe_qos_internal.h"
 
+static struct pm_qos_request exynos5_g3d_mif_min_qos;
+static struct pm_qos_request exynos5_g3d_cpu_cluster0_min_qos;
+static struct pm_qos_request exynos5_g3d_cpu_cluster1_min_qos;
+
 void gpexbe_qos_request_add(mali_pmqos_flags type)
 {
-	/* TODO(6.1): dev_pm_qos / interconnect */
+	if (pmqos_flag_check(type, PMQOS_MIF | PMQOS_MIN))
+		pm_qos_add_request(&exynos5_g3d_mif_min_qos, PM_QOS_BUS_THROUGHPUT, 0);
+
+	if (pmqos_flag_check(type, PMQOS_LITTLE | PMQOS_MIN))
+		pm_qos_add_request(&exynos5_g3d_cpu_cluster0_min_qos, PM_QOS_CLUSTER0_FREQ_MIN, 0);
+
+	if (pmqos_flag_check(type, PMQOS_MIDDLE | PMQOS_MIN))
+		pm_qos_add_request(&exynos5_g3d_cpu_cluster1_min_qos, PM_QOS_CLUSTER1_FREQ_MIN, 0);
 }
 
 void gpexbe_qos_request_remove(mali_pmqos_flags type)
 {
-	/* TODO(6.1): dev_pm_qos / interconnect */
+	if (pmqos_flag_check(type, PMQOS_MIF | PMQOS_MIN))
+		pm_qos_remove_request(&exynos5_g3d_mif_min_qos);
+
+	if (pmqos_flag_check(type, PMQOS_LITTLE | PMQOS_MIN))
+		pm_qos_remove_request(&exynos5_g3d_cpu_cluster0_min_qos);
+
+	if (pmqos_flag_check(type, PMQOS_MIDDLE | PMQOS_MIN))
+		pm_qos_remove_request(&exynos5_g3d_cpu_cluster1_min_qos);
 }
 
 void gpexbe_qos_request_update(mali_pmqos_flags type, s32 clock)
 {
-	/* TODO(6.1): dev_pm_qos / interconnect */
+	if (pmqos_flag_check(type, PMQOS_MIF | PMQOS_MIN))
+		pm_qos_update_request(&exynos5_g3d_mif_min_qos, clock);
+
+	if (pmqos_flag_check(type, PMQOS_LITTLE | PMQOS_MIN))
+		pm_qos_update_request(&exynos5_g3d_cpu_cluster0_min_qos, clock);
+
+	if (pmqos_flag_check(type, PMQOS_MIDDLE | PMQOS_MIN))
+		pm_qos_update_request(&exynos5_g3d_cpu_cluster1_min_qos, clock);
 }
 
 void gpexbe_qos_request_unset(mali_pmqos_flags type)
 {
-	/* TODO(6.1): dev_pm_qos / interconnect */
+	if (pmqos_flag_check(type, PMQOS_MIF | PMQOS_MIN))
+		pm_qos_update_request(&exynos5_g3d_mif_min_qos, 0);
+
+	if (pmqos_flag_check(type, PMQOS_LITTLE | PMQOS_MIN))
+		pm_qos_update_request(&exynos5_g3d_cpu_cluster0_min_qos, 0);
+
+	if (pmqos_flag_check(type, PMQOS_MIDDLE | PMQOS_MIN))
+		pm_qos_update_request(&exynos5_g3d_cpu_cluster1_min_qos, 0);
 }

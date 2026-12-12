@@ -21,7 +21,7 @@
 #ifndef _MALI_EXYNOS_THERMAL_H_
 #define _MALI_EXYNOS_THERMAL_H_
 
-#include <linux/types.h>
+#include <stdbool.h>
 
 /**
  * gpex_thermal_init() - initializes mali exynos thermal module

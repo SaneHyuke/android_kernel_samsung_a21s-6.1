@@ -28,9 +28,15 @@
 
 static int translate_notifier_type(gpex_notifier_type type)
 {
-	/* 6.1: global PM_QOS_GPU_THROUGHPUT_* classes were removed.
-	 * dev_pm_qos / thermal notifiers will replace them.
-	 */
+	switch (type) {
+	case GPU_NOTIFIER_MIN_LOCK:
+		return PM_QOS_GPU_THROUGHPUT_MIN;
+	case GPU_NOTIFIER_MAX_LOCK:
+		return PM_QOS_GPU_THROUGHPUT_MAX;
+	default:
+		return -1;
+	}
+
 	return -1;
 }
 
@@ -43,7 +49,7 @@ int gpexbe_notifier_internal_add(gpex_notifier_type type, struct notifier_block 
 
 	external_pmqos_type = translate_notifier_type(type);
 	if (external_pmqos_type >= 0)
-		return -ENODEV; /* TODO(6.1): dev_pm_qos notifier */
+		return pm_qos_add_notifier(external_pmqos_type, nb);
 
 	/* TODO: return some enum val stating NO_NOTIFIER or something */
 	return 0;
@@ -55,7 +61,7 @@ int gpexbe_notifier_internal_remove(gpex_notifier_type type, struct notifier_blo
 
 	external_pmqos_type = translate_notifier_type(type);
 	if (external_pmqos_type >= 0)
-		return 0; /* TODO(6.1): dev_pm_qos notifier */
+		return pm_qos_remove_notifier(external_pmqos_type, nb);
 
 	return 0;
 }
